@@ -1,0 +1,58 @@
+name: Verify Research Reports
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate Structure & Metadata
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run report validator
+        run: python3 scripts/validate_reports.py
+
+  lean-verify:
+    name: Build Lean 4 Formalizations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for Lean 4 projects under reports/
+        id: find_lean
+        run: |
+          projects=$(find reports -maxdepth 3 \( -name "lakefile.lean" -o -name "lakefile.toml" \) -exec dirname {} \; | sort -u)
+          if [ -z "$projects" ]; then
+            echo "has_lean=false" >> "$GITHUB_OUTPUT"
+            echo "No Lean 4 projects found under reports/ yet."
+          else
+            echo "has_lean=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "projects<<EOF"
+              echo "$projects"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install elan (Lean toolchain manager)
+        if: steps.find_lean.outputs.has_lean == 'true'
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build each Lean 4 project
+        if: steps.find_lean.outputs.has_lean == 'true'
+        run: |
+          set -euo pipefail
+          while IFS= read -r dir; do
+            [ -n "$dir" ] || continue
+            echo "=== Building $dir ==="
+            (
+              cd "$dir"
+              lake exe cache get || true
+              lake build
+            )
+          done <<< "${{ steps.find_lean.outputs.projects }}"
