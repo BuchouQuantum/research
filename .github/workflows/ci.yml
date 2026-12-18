@@ -8,18 +8,24 @@ on:
 
 jobs:
   validate:
-    name: Validate Structure & Metadata
+    name: Validate Structure, PDFs & Hygiene
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install poppler-utils (pdfinfo)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+      - name: Run validator unit tests
+        run: python3 scripts/test_validate_reports.py
       - name: Run report validator
         run: python3 scripts/validate_reports.py
 
   lean-verify:
-    name: Build Lean 4 Formalizations
+    name: Build Optional Lean 4 Formalizations
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
