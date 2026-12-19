@@ -1,0 +1,1622 @@
+\raggedbottom
+\section{Physical Four-Dimensional (\texorpdfstring{$D = 4 - 2\epsilon$}{D = 4 - 2 epsilon}) Renormalized Amplitudes}\label{sec:4d}
+
+We set \(m=\mu=1\) and use the Euclidean measure
+\(d^Dk/\pi^{D/2}\) for each loop.  Thus, initially at \(p_E^2=-t\),
+\[
+ I_L^{(D)}(t)=
+ \int \prod_{i=1}^L\frac{d^Dk_i}{\pi^{D/2}(1+k_i^2)}
+ \,\frac{1}{1+(p_E-\sum_{i=1}^L k_i)^2},
+ \qquad n=L+1.
+\]
+The Schwinger integral defines the continuation in \(D\), and
+\(I_L^{(2)}=I_L\) in the notation of Section~\ref{sec:geometry}.
+We use the upper boundary value in \(t\) for the causal amplitude.  Put
+\[
+ \cB_L^{(4)}(t,\epsilon)=e^{L\gamma_E\epsilon} I_L^{(4-2\epsilon)}(t),
+ \qquad F_L(t)=[\epsilon^0]\cB_L^{(4)}(t,\epsilon),
+ \qquad \theta=t\frac{d}{dt}.
+\]
+The exponential is part of the definition of the finite term.
+
+\subsection{The dimensional shift}
+
+Dimensional-recurrence relations for Feynman integrals go back to
+Tarasov~\cite{Tarasov1996} and Lee~\cite{Lee2010}; for equal-mass
+banana integrals, Vanhove~\cite[\S5]{Vanhove2026} gives the dimension
+relation and explicit results at these orders.  In the normalization
+below, the published coefficient table and the following formulas agree
+identically after converting Euler derivatives to ordinary derivatives.
+We include a direct derivation to control local terms, signs, and the
+arithmetic of the finite parts; the full derivative columns are compared
+in Theorem~\ref{thm:all-loop-4d} and Corollary~\ref{cor:finite-columns}.
+
+Two local terms enter the computation.  The first comes from integration
+by parts at the origin in position space.  The second accounts for the
+choice of regulator.  To separate them, let
+\[
+ f_\nu(y)={}_0F_1(\,;\nu;y)=\sum_{h\ge0}\frac{y^h}{h!(\nu)_h},
+ \quad H(x)=\frac{2K_1(2\sqrt{x})}{\sqrt{x}},
+ \quad
+ J_n(t)=\FP\int_0^\infty x f_2(tx)H(x)^n\,dx ,
+\]
+where \(K_\alpha\) is the modified Bessel function of the second kind.
+For \(\FP\), integrate from \(\delta\) to infinity and take the coefficient
+of \(\delta^0(\log\delta+2\gamma_E)^0\) in the expansion at \(\delta=0\).
+All such integrals are first taken for \(|t|<n^2\).
+
+\begin{theorem}[Dimension shift]\label{thm:dim-shift-formulas}
+For \(L=3,4\), let \(D_L=\sum_{j=0}^{L-1}c_j^{(L)}(t)\theta^j\),
+with the coefficients acting on the left.  Then
+\[
+ J_{L+1}(t)=D_L I_L(t)+Q_L(t),\qquad
+ F_L(t)=D_L I_L(t)+P_L^{\mathrm{loc}}(t).
+\]
+Here \(P_L^{\mathrm{loc}}(t)\) denotes the local polynomial in this normalization.  The identities continue
+to the physical sheet, including both boundary values above threshold.
+At \(t=0\) the combinations are interpreted by continuity.
+
+\smallskip
+\noindent\textup{Three loops.} The coefficients and local terms are
+\begin{align*}
+ c_0^{(3)}(t)&=\frac{t^3+6t^2-72t-256}{288},\\
+ c_1^{(3)}(t)&=\frac{(t-1)(t^2+16t-320)}{144},\\
+ c_2^{(3)}(t)&=\frac{(t-16)(t-4)(t^2+40t+64)}{288t},\\
+ Q_3(t)&=\frac{5t^2}{18}+\frac{19t}{6}-\frac{37}{6},\\
+ P_3^{\mathrm{loc}}(t)&=\frac{71t^2}{216}
+       +\left(\frac{1}{12}-\frac{\zeta(2)}{2}\right)t
+       +\frac{113}{4}+\frac{23}{2}\zeta(2)-2\zeta(3).
+\end{align*}
+The Laurent expansion through the finite term is
+\begin{align*}
+ \cB_3^{(4)}(t,\epsilon)
+ &=\frac{2}{\epsilon^3}
+   +\frac{1}{\epsilon^2}\left(\frac{23}{3}-\frac{t}{3}\right)\\
+ &\quad+\frac{1}{\epsilon}\left(
+ \frac{t^2}{36}-\frac{3t}{2}+3\zeta(2)+\frac{35}{2}\right)
+ +F_3(t)+O(\epsilon).
+\end{align*}
+
+\smallskip
+\noindent\textup{Four loops.} The coefficients are
+\begin{align*}
+ c_0^{(4)}(t)&=\frac{t^4+72t^3+1260t^2-25060t-465}{17280},\\
+ c_1^{(4)}(t)&=
+ \frac{(t-1)(t^4+90t^3+730t^2-25710t-27815)}{5760t},\\
+ c_2^{(4)}(t)&=
+ \frac{3t^6+310t^5+219t^4-132600t^3+178625t^2+524250t+887625}
+      {17280t^2},\\
+ c_3^{(4)}(t)&=
+ \frac{(t-25)(t-9)(t-1)(t^3+145t^2+3505t+3945)}{17280t^2}.
+\end{align*}
+The two local terms are
+\begin{align*}
+ Q_4(t)&=\frac{47t^3}{1728}+\frac{155t^2}{108}
+          +\frac{7195t}{288}-\frac{2345}{108},\\
+ P_4^{\mathrm{loc}}(t)&=\frac{71t^3}{2304}
+     +\left(\frac{4975}{5184}-\frac{5}{72}\zeta(2)\right)t^2\\
+ &\quad+\left(\frac{22805}{576}+\frac{35}{8}\zeta(2)
+               -\frac{5}{9}\zeta(3)\right)t\\
+ &\quad-\frac{790625}{5184}-\frac{4565}{72}\zeta(2)
+                +\frac{140}{9}\zeta(3)-15\zeta(4).
+\end{align*}
+The Laurent expansion is
+\begin{align*}
+ \cB_4^{(4)}(t,\epsilon)
+ &=-\frac{5}{2\epsilon^4}
+   +\frac{1}{\epsilon^3}\left(\frac{5t}{12}-\frac{35}{3}\right)\\
+ &\quad+\frac{1}{\epsilon^2}\left(-\frac{5t^2}{144}
+        +\frac{35t}{16}-5\zeta(2)-\frac{4565}{144}\right)\\
+ &\quad+\frac{1}{\epsilon}\left[
+       \frac{t^3}{576}-\frac{175t^2}{864}
+       +\left(\frac{5}{6}\zeta(2)+\frac{605}{96}\right)t
+       -\frac{70}{3}\zeta(2)
+       +\frac{10}{3}\zeta(3)-\frac{58345}{864}\right]\\
+ &\quad+F_4(t)+O(\epsilon).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Converting the Schwinger integral into a one-dimensional Bessel radial
+integral expresses both \(I_L^{(2)}\) and the position-space finite part
+\(J_{L+1}\) as moments \(X_{a,j}\) satisfying a closed
+integration-by-parts recurrence with explicit origin boundary terms
+\(B_{a,j}\).  Triangular elimination of the negative-index variables
+\(Y_{-k}\) (\(k=n-1,\ldots,1\)) reduces \(J_4\) and \(J_5\) directly to
+\(D_L I_L+Q_L\), with the \(Z_0\)-terms canceling identically at the
+final elimination.  Matching the dimensionally regularized small-\(x\)
+branch expansion of \(K_{2-\epsilon}^*(x)^n\) against \(J_{L+1}\) then
+isolates the regulator difference \(\Delta_n(t,\epsilon)\) entirely at
+\(q=0\), yielding both the UV poles and \(P_L^{\mathrm{loc}}-Q_L\).
+
+\smallskip
+\noindent\emph{Radial integral.}
+Write \(\nu=D/2\) and put
+\[
+ K_\nu^*(x)=\int_0^\infty a^{-\nu}e^{-a-x/a}\,da
+           =2x^{(1-\nu)/2}K_{\nu-1}(2\sqrt{x}).
+\]
+Gaussian integration with Schwinger parameters \(a_i>0\) gives the
+density
+\[
+ e^{-\sum_i a_i+t/S}\left(S\prod_i a_i\right)^{-\nu}
+ \prod_i da_i,\qquad S=\sum_i a_i^{-1}.
+\]
+Indeed the loop quadratic form has determinant
+\(S\prod_i a_i\), and its minimum is \(p_E^2/S\).  Inserting
+\[
+ S^{-\nu}e^{t/S}=\frac{1}{\Gamma(\nu)}
+       \int_0^\infty x^{\nu-1}e^{-Sx}f_\nu(tx)\,dx
+\]
+and integrating each \(a_i\) yields
+\[
+ I_L^{(D)}(t)=\frac{1}{\Gamma(\nu)}
+     \int_0^\infty x^{\nu-1}f_\nu(tx)K_\nu^*(x)^n\,dx .
+\]
+The Laplace identity follows term by term.  For example,
+\(1<\nu<n/(n-1)\) and \(|t|<n^2\) give absolute convergence.
+At \(\nu=1\) integration of the common Schwinger scale gives
+\(\Omega/(\Phi_n-t)\) in the chart \(a_n=1\) of the projective simplex.
+
+\smallskip
+\emph{Boundary terms in integration by parts.}
+Set \(K=K_1^*=2K_0(2\sqrt{x})\), \(R=xK'(x)\) and \(f=f_1(tx)\).
+The Bessel equations give
+\[
+ x\partial_x K=R,\qquad x\partial_x R=xK,\qquad
+ x\partial_x f=\theta f,\qquad \theta^2f=txf.
+\]
+For \(a\in\Z\) and \(0\le j\le n\), define
+\[
+ X_{a,j}=\FP\int_0^\infty x^a f K^{n-j}R^j\,\frac{dx}{x}.
+\]
+Differentiation commutes with this finite part by the locally uniform
+expansions at zero and exponential decay at infinity.  Since
+\(H=K_2^*=-K'=-R/x\) and \(\theta f=txf_2(tx)\), we obtain
+\[
+ X_{1,0}=I_L,\qquad
+ J_n=\frac{(-1)^n}{t}\theta X_{1-n,n},\qquad
+ \theta^2 X_{a,j}=tX_{a+1,j}.
+\]
+In particular, the power \(1-n\) refers to the measure \(dx/x\).
+
+Write \(w=\log x+2\gamma_E\) and \(H_r=\sum_{i=1}^r1/i\), with \(H_0=0\).
+The origin series are
+\[
+ K=\sum_{r\ge0}\frac{(2H_r-w)x^r}{(r!)^2},\qquad
+ R=\sum_{r\ge0}\frac{(2rH_r-1-rw)x^r}{(r!)^2}.
+\]
+Thus the constant boundary coefficient of \(x^a fK^{n-j}R^j\) is
+\[
+ B_{a,j}=[x^{-a}]\, f
+ \left(\sum_{r\ge0}\frac{2H_r x^r}{(r!)^2}\right)^{n-j}
+ \left(\sum_{r\ge0}\frac{(2rH_r-1)x^r}{(r!)^2}\right)^j .
+\]
+It vanishes for \(a>0\).  The integral of the total derivative has
+finite part \(-B_{a,j}\), the minus sign coming from the lower endpoint.
+Consequently
+\begin{align*}
+ (n-j)X_{a,j+1}
+   &=-(\theta+a)X_{a,j}-jX_{a+1,j-1}-B_{a,j}
+       &&(0\le j<n),\\
+ 0&=(\theta+a)X_{a,n}+nX_{a+1,n-1}+B_{a,n}
+       &&(j=n).
+\end{align*}
+The term with index \(j-1\) is omitted at \(j=0\).
+
+\smallskip
+\emph{Elimination.}
+Here are explicit row operations for the reduction.  Write \(Y_a=X_{a,0}\)
+and reduce \(X_{a,j}\) in increasing \(j\) by the first recurrence.
+Keep \(Y_a,\theta Y_a\) for \(a\le0\), using
+\[
+ \theta(\theta Y_a)=tY_{a+1}\quad(a\le0),\qquad
+ Y_{a+1}=t^{-1}\theta^2Y_a\quad(a\ge1).
+\]
+In these rules \(\theta\) differentiates the coefficients as well.
+For fixed \(a=-k<0\) the part of \(X_{-k,j}\) at index \(-k\) is
+\[
+ \frac{(-1)^j(n-j)!}{n!}(\theta-k)^jY_{-k}
+ \pmod{\text{higher indices and boundary terms}} .
+\]
+This follows by induction since the second term of the recurrence
+raises \(a\).  On this quotient \(\theta^2Y_{-k}=0\).  Let \(T_k\)
+denote \((\theta-k)X_{-k,n}+nX_{1-k,n-1}+B_{-k,n}\).  Write
+\[
+ T_k=u_kY_{-k}+v_k\theta Y_{-k}+U_k,\qquad
+ u_k=-\frac{k^{n+1}}{n!},\qquad v_k=\frac{(n+1)k^n}{n!}.
+\]
+Indeed the two coefficients come from
+\((-1)^n(\theta-k)^{n+1}/n!\).  Hence \(T_k=\theta T_k=0\) reads
+\[
+ \begin{pmatrix}u_k&v_k\\0&u_k\end{pmatrix}
+ \binom{Y_{-k}}{\theta Y_{-k}}
+ =-\binom{U_k}{\theta U_k+v_ktY_{1-k}}.
+\]
+The determinant is \(u_k^2\ne0\).  Starting with
+\((-1)^nt^{-1}\theta X_{1-n,n}\), substitute the second row and then
+the first at \(k=n-1,n-2,\ldots,1\).
+
+One can check the last elimination as follows.  Set
+\(Z_a=(Y_a,\theta Y_a)^{\mathsf T}\) and
+\[
+ \mathsf{E}_n(t)=\begin{pmatrix}t+n&2-2t\\ t&n-t\end{pmatrix}.
+\]
+Modulo boundary terms, \(Y_1\) and its derivatives, the two
+rows for \(k=1\) give \(Z_{-1}=\mathsf{E}_n(t)Z_0\).  Just before this
+substitution, the terms of \(J_n\) at indices \(-1,0\) are
+\[
+ \frac{1}{h_n}\,(a_n,b_n)\bigl(Z_{-1}-\mathsf{E}_n(t)Z_0\bigr),
+\]
+where for the two reductions the recurrence gives
+\[
+ \begin{array}{c|r|l|l}
+ n&h_n&a_n&b_n\\ \hline
+ 4&288t&t(t+20)&-4(t-1)(t+16)\\
+ 5&17280t&-t(t^2+90t+1175)&5(t-1)(t^2+80t+789)
+ \end{array}
+\]
+Thus neither component of \(Z_0\) remains.  Collecting the coefficients
+of \(\theta^jY_1\) gives the listed \(c_j^{(L)}\).  Collecting the
+boundary terms, for which it suffices to truncate the series in
+\(B_{a,j}\) at degree \(n-1\), gives respectively
+\[
+ \frac{5t^2}{18}+\frac{19t}{6}-\frac{37}{6},
+ \qquad
+ \frac{47t^3}{1728}+\frac{155t^2}{108}
+ +\frac{7195t}{288}-\frac{2345}{108}.
+\]
+This proves the assertions about \(J_4\) and \(J_5\).
+
+\smallskip
+\emph{Matching the Laurent coefficients.}
+The two branches of the Bessel expansion at the origin are
+\[
+ K_{2-\epsilon}^*(x)
+ =\Gamma(1-\epsilon)x^{-1+\epsilon}f_\epsilon(x)
+   +\Gamma(-1+\epsilon)f_{2-\epsilon}(x).
+\]
+Choose the first branch \(r\) times in the \(n\)-th power.  A term
+of total series degree \(h\), including the external factor
+\(f_{2-\epsilon}(tx)\), has measure
+\[
+ x^{q+(r-1)\epsilon}\frac{dx}{x},\qquad q=2-r+h.
+\]
+Only \(q=0\) can change the poles or the constant term relative to
+\(J_n\).  We justify this assertion because the individual branches
+have poles at \(\epsilon=0\).
+
+Split the integral at \(w=0\).  The upper part is regular at
+\(\epsilon=0\).  In the lower part group terms with the same \(q\).
+At each nonnegative integer power of \(x\) in \(K_{2-\epsilon}^*\)
+the residues of the two series cancel after expansion of
+\(x^\epsilon\), and the leading \(x^{-1+\epsilon}\) coefficient is
+regular.  Thus at fixed \(q\) the Laurent expansion of the grouped
+integrand has no negative powers of \(\epsilon\).  Its constant term
+is the corresponding term of the four-dimensional integrand.
+Only finitely many \(q\le0\) occur.  For \(q>0\) the series can be
+integrated termwise near \(\epsilon=0\), as is seen by clearing the
+branch poles with \(\epsilon^n\) and using the factorial denominators.
+
+For \(q\ne0\), integration from \(w=-\infty\) to \(0\) by meromorphic
+continuation commutes with taking the constant term, with the
+integral on the latter side understood as a finite part.  Indeed,
+expanding \(1/(q+(r-1)\epsilon)\) amounts to the rule
+\[
+ \FP\int_{-\infty}^0 e^{qw}w^b\,dw
+    =\partial_q^b\frac1q \qquad (b\ge0).
+\]
+For \(q=0\) the finite part of every polynomial in \(w\) integrated
+up to \(0\) is zero.  The dimensionally continued integral instead
+contributes the factor
+\[
+ \frac{\exp(-2\gamma_E(r-1)\epsilon)}{(r-1)\epsilon},
+ \qquad r\ge2,\qquad h=r-2.
+\]
+In particular this calculation fixes the scale in the finite part.
+
+Set
+\[
+ D_{n,r}(t,\epsilon)=[x^{r-2}]\,
+ f_{2-\epsilon}(tx)f_\epsilon(x)^r f_{2-\epsilon}(x)^{n-r}.
+\]
+Multiplying the last integral by
+\[
+ \binom nr D_{n,r}(t,\epsilon)
+ \frac{e^{L\gamma_E\epsilon}\Gamma(1-\epsilon)^r
+               \Gamma(-1+\epsilon)^{n-r}}{\Gamma(2-\epsilon)}
+\]
+and summing gives the complete correction through degree zero.
+Indeed \(\Gamma(-1+\epsilon)=-\Gamma(1+\epsilon)/
+(\epsilon(1-\epsilon))\), and the linear terms in the logarithms
+of the gamma factors cancel the two exponentials involving
+\(\gamma_E\), since \(L=n-1\).  We obtain
+\begin{align*}
+ \cB_L^{(4)}(t,\epsilon)&=J_n(t)+\Delta_n(t,\epsilon)+O(\epsilon),\\
+ \Delta_n(t,\epsilon)
+ &=\sum_{r=2}^n\binom nr
+    \frac{(-1)^{n-r}D_{n,r}(t,\epsilon)}
+    {(r-1)\epsilon^{n-r+1}(1-\epsilon)^{n-r+1}}\\
+ &\hspace{12mm}\cdot
+ \exp\left(\sum_{k\ge2}
+ \frac{r-1+(-1)^k(n-r)}{k}\,\zeta(k)\epsilon^k\right).
+\end{align*}
+Thus \(F_L=J_{L+1}+[\epsilon^0]\Delta_{L+1}\).  As
+\(\deg_t D_{n,r}\le r-2\), the correction is local of degree
+at most \(n-2=L-1\).
+
+For an explicit finite expansion put
+\[
+ R_{n,r}=\binom nr\frac{(-1)^{n-r}\epsilon^{r-2}D_{n,r}(t,\epsilon)}
+                       {(r-1)(1-\epsilon)^{n-r+1}},\qquad
+ U_n(\epsilon)=\sum_{r=2}^n R_{n,r},\quad
+ V_n(\epsilon)=\sum_{r=2}^n(2r-n-1)R_{n,r}.
+\]
+Each \(R_{n,r}\) is regular since a positive degree from
+\(f_\epsilon\) costs at most one pole.  For \(n=4,5\) we have
+\begin{align*}
+ \epsilon^L\Delta_n
+ &\equiv U_n\left(1+\frac{L}{2}\zeta(2)\epsilon^2+
+       \left(\frac{L}{4}\zeta(4)+\frac{L^2}{8}\zeta(2)^2\right)
+             \epsilon^4\right)
+      +\frac{\zeta(3)}{3}\epsilon^3 V_n
+       \pmod{\epsilon^{L+1}} .
+\end{align*}
+For example, the \(r=2,3\) inputs are \(D_{n,2}=1\) and
+\(D_{n,3}=3/\epsilon+(t+n-3)/(2-\epsilon)\).  For the remaining
+inputs, start with \(d_0=1\), \(d_j=0\) for \(1\le j\le r-2\).
+For each factor \(f_\nu(yx)\) replace the row simultaneously by
+\[
+ d'_j=\sum_{i=0}^j\frac{y^i d_{j-i}}{i!(\nu)_i},
+ \qquad 0\le j\le r-2,
+\]
+and take \(d_{r-2}\) at the end.  This gives
+\(U_4(0)=2\), \(U_5(0)=-5/2\),
+\(V_4(0)=-6\) and \(V_5=10+(140-5t)\epsilon/3+O(\epsilon^2)\).
+The congruence gives the pole coefficients in the statement and,
+using Euler's identity \(\zeta(2)^2=\tfrac52\zeta(4)\), gives
+\[
+ [\epsilon^0]\Delta_4=P_3^{\mathrm{loc}}-Q_3,\qquad
+ [\epsilon^0]\Delta_5=P_4^{\mathrm{loc}}-Q_4 .
+\]
+In particular the weight-four coefficient is
+\((-5/2)(1+2\cdot 5/2)=-15\).  This proves the finite-term formulas.
+Analytic continuation from the disk, followed by passage to the two
+boundary values, proves the asserted identities on the cut.
+\end{proof}
+
+\subsection{The sign of the physical cut}
+
+\begin{proposition}\label{prop:4d-positivity}
+Let \(\sigma=\{x_i>0,\ \sum_{i=1}^n x_i=1\}\), with
+\(d^Lx=dx_1\cdots dx_L\) and \(x_n=1-\sum_{i=1}^Lx_i\).  Write
+\(P=\prod_i x_i\) and \(\Phi=\Phi_n|_\sigma=\sum_i x_i^{-1}\).
+For every \(L\ge2\) and \(t>(L+1)^2\),
+\[
+ \operatorname{Im}F_L(t+i0)
+ =\frac{\pi}{(L-1)!}
+   \int_{\sigma,\,\Phi<t}
+   \frac{(t-\Phi)^{L-1}}{P^2\Phi^{L+1}}\,d^Lx>0 .
+\]
+In particular, whenever \(F_L=D_L I_L+P_L^{\mathrm{loc}}\) with
+\(D_L\in\Q[t,t^{-1}]\langle\theta\rangle\) and \(P_L^{\mathrm{loc}}\in\R[t]\)
+(established explicitly for \(L=3,4\) in
+Theorem~\ref{thm:dim-shift-formulas} and for all \(L\ge 2\) in
+Theorem~\ref{thm:all-loop-4d}), one has \(D_L A_L(t)>0\) for all
+\(t>(L+1)^2\).
+\end{proposition}
+
+\begin{proof}
+Projectivizing the Schwinger parameters onto the simplex \(\sigma\)
+expresses the discontinuity of \(\cB_L^{(4)}(t\pm i0,\epsilon)\), via
+Euler's reflection formula, as an integral supported strictly on the
+compact interior sublevel set \(\Phi<t\).  Subtracting the first \(L\)
+Taylor terms on the tail \(\Phi>2|t_0|+1\) separates the analytic
+discontinuity from the UV poles, justifying passage to \(\epsilon=0\)
+under the integral and yielding the strictly positive integral formula
+for \(\operatorname{Im}F_L(t+i0)\).
+
+In the Schwinger integral write \(a_i=\lambda x_i\) and integrate
+\(\lambda\) first.  The Symanzik polynomials on \(\sigma\) are
+\(\cU=P\Phi\) and \(\mathcal F=P(\Phi-t)\).  Setting
+\(\alpha=n-L\nu=1-L+L\epsilon\) gives exactly
+\begin{align*}
+ \cB_L^{(4)}(t\pm i0,\epsilon)
+ &=e^{L\gamma_E\epsilon}\Gamma(\alpha)
+   \int_\sigma P^{-2+\epsilon}\Phi^{-L-1+(L+1)\epsilon}
+           (\Phi-t\mp i0)^{-\alpha}\,d^Lx .
+\end{align*}
+First take \(1<\nu<n/L\), so \(0<\alpha<1\).  The difference of
+the two integrals divided by \(2i\) is supported on \(\Phi<t\),
+where the power contributes \(\sin(\pi\alpha)(t-\Phi)^{-\alpha}\).
+By reflection,
+\[
+ \Gamma(\alpha)\sin(\pi\alpha)=\frac{\pi}{\Gamma(1-\alpha)} .
+\]
+The closure of this sublevel set lies in the interior of the simplex,
+since each \(x_i\ge 1/t\) there.  Its boundary is regular, so the
+remaining integral is holomorphic for \(\operatorname{Re}\alpha<1\).
+To justify taking the boundary value of the finite part at a fixed
+kinematic point \(t_0>n^2\), localize first near this compact regular
+level.  In a normal coordinate the boundary powers are locally integrable
+and holomorphic in \(\alpha\) for \(\operatorname{Re}\alpha<1\), and the
+gamma factor is meromorphic.  On the fixed tail \(\Phi>2|t_0|+1\),
+subtract the first \(L\) Taylor terms of
+\(\Gamma(\alpha)(1-z/\Phi)^{-\alpha}\) in \(z/\Phi\), uniformly for
+complex \(z\) near \(t_0\).  The remainder contains
+\(\Gamma(\alpha+L)=\Gamma(1+L\epsilon)\) and is uniformly \(O(\Phi^{-L})\)
+near \(\epsilon=0\).  After multiplication by \((P\Phi)^{-\nu}\), its
+absolute value in an ordered sector \(x_1\le\cdots\le x_n\) is bounded by
+\(C x_1^L\prod_{i=2}^{L}x_i^{-\operatorname{Re}\nu}\), which is
+integrable by successive integration for
+\(\operatorname{Re}\nu<2+2/(L-1)\), hence in a neighborhood of \(\nu=2\).
+The subtracted terms depend polynomially on \(z\) and have zero
+discontinuity across the real axis; their meromorphic continuation
+follows also from the Taylor coefficients of the Euclidean integral after
+removing the compact part.  We may therefore continue the difference to
+\(\epsilon=0\) and take its constant term under the integral.  Schwarz reflection and
+\(\Gamma(L)=(L-1)!\) give the formula.  The barycentre has
+\(\Phi=n^2<t\), so the positive integrand is integrated over a
+nonempty open set.
+
+Finally, whenever \(F_L=D_L I_L+P_L^{\mathrm{loc}}\) on the physical sheet and on both
+boundary values with \(D_L\in\Q[t,t^{-1}]\langle\theta\rangle\) and
+\(P_L^{\mathrm{loc}}\in\R[t]\)---as established for \(L=3,4\) in
+Theorem~\ref{thm:dim-shift-formulas} and for every \(L\ge 2\) by the
+\(Z_0\)-cancellation argument in the proof of
+Theorem~\ref{thm:all-loop-4d} below---the real
+polynomial \(P_L^{\mathrm{loc}}(t)\) drops out of the discontinuity and
+Proposition~\ref{prop:cut-contours} yields
+\[
+ F_L(t+i0)-F_L(t-i0)=2\pi i\,D_L A_L(t)\qquad (t>(L+1)^2).
+\]
+This identifies the sign of the differentiated period.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:4d-amplitudes} and Renormalization Scheme Invariance}\label{subsec:proof-4d}
+
+\begin{proof}[Proof of Theorem~\ref{thm:4d-amplitudes}]
+Because \(\cP_{\MT}\) is closed under complex conjugation, transcendence
+of either causal boundary value \(F_L(t\pm i0)\) reduces to
+transcendence of the strictly positive discontinuity \(D_L A_L(t)\).  At
+three loops, positivity of \(c_2^{(3)}(t)\) gives a nonzero
+\((0,2)\)-component moved by the K3 Hodge circle; at four loops, odd
+weight yields all-parameter transcendence via
+Theorem~\ref{thm:odd-weight} while \(c_3^{(4)}(t)>0\) gives
+transcendence over \(\cB_{\le 3}\) at \(t=27\); and along the three-loop
+prime sequence, independent \(\SO_3\)-factors isolated by inertia move
+the individual causal coordinates simultaneously.
+
+By Theorem~\ref{thm:dim-shift-formulas} and
+Proposition~\ref{prop:4d-positivity} it remains to prove the
+arithmetic assertions and their scheme invariance.
+In a de Rham expression
+\(\theta\) acts by the Gauss--Manin connection in the direction
+\(t\partial_t\).  At a real algebraic point \(t\in\Qbar\cap((L+1)^2,\infty)\) put
+\[
+ v_{L,t}=(D_L\overline{\eta}_L)_t,\qquad
+ e_{L,t}=[C_L(t)]\big|_{W_{L,t,\Betti}},\qquad
+ D_L A_L(t)=e_{L,t}(\Omega_{W_{L,t}}v_{L,t}).
+\]
+Here the cut cycle is locally horizontal.  By
+Section~\ref{sec:framework}, the period field \(\cP_{\MT}\) (and
+likewise \(\cP_{\AT}\) and \(\cB_{\le 3}\)) is closed under complex
+conjugation.  Hence if either \(F_L(t+i0)\) or
+\(F_L(t-i0)=\overline{F_L(t+i0)}\) were algebraic over \(\cP_{\MT}\),
+both boundary values would be algebraic over \(\cP_{\MT}\).  Taking their
+difference and dividing by \(2\pi i\in\cP_{\MT}^{\times}\) would
+make \(D_L A_L(t)\) algebraic over that field.
+
+\smallskip
+\emph{(i) Three loops at every real algebraic \(t\in\Qbar\cap(16,\infty)\).}
+Set \(K:=\Q(t)\subset\R\).  On this interval
+\(\overline{\eta}_3,\theta\overline{\eta}_3,\theta^2\overline{\eta}_3\)
+form a basis of the de Rham fibre.  Indeed, pairing with a horizontal
+dual basis gives the Wronskian of a fundamental system by
+Theorem~\ref{thm:pf-exact-rank}.  It is nonzero at every ordinary
+point, and passage to Euler derivatives has nonzero determinant
+there.  The rank-three K3 structure has Hodge numbers \(1,1,1\).
+By Griffiths transversality the first two vectors lie in \(F^1\)
+and therefore span it.  Projection to the remaining Hodge line gives
+\[
+ c_2^{(3)}(t)=\frac{(t-16)(t-4)(t^2+40t+64)}{288t}>0
+ \quad\Longrightarrow\quad
+ (D_3\overline{\eta}_3)_t^{0,2}
+ =c_2^{(3)}(t)(\theta^2\overline{\eta}_3)_t^{0,2}\ne0 .
+\]
+Here Hodge components are taken after comparison.  The real functional \(e_{3,t}\) is nonzero
+on the \((2,0)\)-line by \(A_3(t)>0\), hence also on its conjugate.
+
+We recall why the Hodge circle acts even after the mixed Tate
+periods in any proposed relation have been fixed.  Take a finite
+mixed Tate system \(B_E\) over a finite Galois extension \(E/\Q\)
+containing \(K=\Q(t)\), the coefficients, and the Tate line, and replace
+it by \(B=B_E\oplus{}^c B_E\) as in Proposition~\ref{prop:complex-conj}.
+By the K3 comparison of Tankeev and Andr\'e
+\cite{Tankeev1990,Andre1996} (over the number field \(K\)) used in
+Theorem~\ref{thm:three-loop-all-t}, the connected arithmetic group
+on \(W_{3,t}\) is its Mumford--Tate group.  Modulo the image of the
+connected kernel fixing the mixed Tate system, this reductive group
+has a solvable quotient, hence a torus quotient.  Up to isogeny the
+latter is a quotient of the single Tate torus.  The polarization
+similitude already supplies a nontrivial Tate character on this
+quotient.  Its connected kernel on \(W_{3,t}\) thus lies in the
+image of the relative kernel.  This image contains the Hodge
+circle, which preserves the polarization.
+
+On the circle the \((0,2)\)-component contributes a nonzero
+coefficient of a nontrivial character to
+\(e_{3,t}(g\Omega_{W_{3,t}}v_{3,t})\).  The other two Hodge types
+have distinct characters, so this function is nonconstant.
+Lemma~\ref{lem:relative-orbit} and Theorem~\ref{thm:period-orbit}
+now give transcendence of \(D_3 A_3(t)\) over \(\cP_{\MT}\).
+The difference argument proves the assertion for both \(F_3(t+i0)\) and
+\(F_3(t-i0)\), including fibres with extra algebraic classes.
+
+\smallskip
+\emph{(ii) Four loops at every real algebraic \(t\in\Qbar\cap(25,\infty)\).}
+The system \(W_{4,t}\) over \(K=\Q(t)\) is pure of weight three.  Its period
+\(e_{4,t}(\Omega_{W_{4,t}}v_{4,t})=D_4 A_4(t)\) is strictly positive.
+Theorem~\ref{thm:odd-weight} makes this period transcendental over
+\(\cP_{\AT}\), hence over \(\cP_{\MT}\).  The same difference argument
+applies to both \(F_4(t+i0)\) and \(F_4(t-i0)\).
+
+\smallskip
+\emph{(iii) The larger field at four loops.}
+At the point of Theorems~\ref{thm:cert-t27}
+and~\ref{thm:explicit-t27}, in increasing order of Euler derivative,
+\[
+ c^{(4)}(27)=
+ \left(\frac{91253}{720},\frac{3433781}{9720},
+       \frac{7551163}{29160},\frac{60658}{3645}\right).
+\]
+At every \(t>25\) the factorization of \(c_3^{(4)}(t)\) gives
+\(c_3^{(4)}(t)>0\).  The coefficient of \(\partial_t^3 I_4\) in
+\(D_4 I_4\) is \(t^3c_3^{(4)}(t)\), since
+\(\theta^3=t^3\partial_t^3+3t^2\partial_t^2+t\partial_t\).
+At \(27\) and at the Hilbertian points \(t\in\mathscr{H}_4\) above threshold,
+the four causal masters are algebraically independent over
+\(\cB_{\le 3}\) by Theorems~\ref{thm:explicit-t27}
+and~\ref{thm:master-indep}.  Their indicated nonzero rational linear
+combination plus \(P_4^{\mathrm{loc}}(t)\in\cP_{\MT}\) is therefore transcendental
+over \(\cB_{\le 3}\).
+
+\smallskip
+\emph{(iv) A simultaneous three-loop assertion.}
+Use the recursive primes \(p_j\) of Theorem~\ref{thm:three-loop-seq}
+and put \(t_j=17+1/p_j\).  At the \(j\)-th step the prime is new
+and the earlier fibres have good reduction there, whereas
+\(v_{p_j}(t_j)=-1\) gives the degeneration at infinity.
+Fix an initial segment of length \(s\) and a finite mixed Tate system
+\(T_{0,E}\) over a finite Galois extension \(E/\Q\) containing the
+Tate line and the data of a putative relation; pass to the
+conjugate-symmetric system \(T_0=T_{0,E}\oplus{}^c T_{0,E}\) as in
+Proposition~\ref{prop:complex-conj}.  Write
+\(M^{(j)}=M_{3,t_j}\), \(W^{(j)}=W_{3,t_j}\) and let
+\[
+ N=\ker\left(G_{T_0\oplus\bigoplus_{j=1}^s M^{(j)}}
+                \longrightarrow G_{T_0}\right)^\circ .
+\]
+The image of \(N\) on \(\bigoplus_j W^{(j)}\) contains
+\(\prod_j\SO(W^{(j)},B)\).  Indeed, by the semistable calculation
+of Theorem~\ref{thm:three-loop-seq} the inertia logarithm at
+\(p_j\) has nonzero square
+on \(W^{(j)}\) and vanishes on earlier fibres.  Each connected K3
+group is reductive, and the nontrivial unipotent rules out a torus
+in the orthogonal projection.  Its derived image is thus \(\SO_3\).
+Inductively the kernel over the earlier factors has nontrivial
+connected normal image in this simple group, giving the product.
+The derived factors survive fixing \(T_0\) by solvability of its
+connected group.  Passage from the \(W^{(j)}\) to the \(M^{(j)}\) preserves
+this projection by Theorem~\ref{thm:relative-ext}.
+
+For each \(j\) let \(N_j\) be the connected kernel in \(N\) of the
+action on all \(M^{(i)}\) with \(i\ne j\).  Its projection to
+\(\SO(W^{(j)},B)\) is still surjective.  In fact, take the identity
+component of the inverse image in \(N\) of the single \(j\)-th factor.
+On every other extension both graded pieces are fixed, so
+the action there is by an abelian group of translations.  Taking
+commutators kills these translations and preserves the perfect
+\(j\)-th factor, as in Lemma~\ref{lem:goursat-comm}.
+
+Let \(\widetilde v_j\) be the relative de Rham class obtained by
+applying \(D_3\) to the class for \(I_3\) before specialization at
+\(t_j\).  The regular representatives and residue compatibility in
+Proposition~\ref{prop:cut-contours} give functions on \(N_j\)
+\[
+ h_{j,\pm}(g)=\Gamma_\pm(g\Omega_{M^{(j)}}\widetilde v_j),
+ \qquad
+ h_{j,+}(g)-h_{j,-}(g)
+ =2\pi i\,e_{3,t_j}\bigl(g|_{W^{(j)}}\Omega_{W^{(j)}}v_{3,t_j}\bigr).
+\]
+The right side is nonconstant.  It is nonzero at the identity by
+Proposition~\ref{prop:4d-positivity}, and the standard representation
+of \(\SO_3\) has no trivial constituent.  In particular a matrix
+coefficient cannot be a nonzero constant.
+
+To pass to the causal values, use the Betti involution \(F_\infty\)
+of complex conjugation on the joint system, with the descent of
+Proposition~\ref{prop:complex-conj}.  It exchanges the two contours
+and normalizes \(N_j\), since the defining fixed systems are stable
+under conjugation.  Also \(N_j\) is defined over \(\Q\) by
+Theorem~\ref{thm:period-orbit}.  Rationality of \(\widetilde v_j\)
+gives \(\overline{\Omega_{M^{(j)}}\widetilde v_j}
+=F_\infty\Omega_{M^{(j)}}\widetilde v_j\).  Consequently
+\[
+ h_{j,-}(g)=\overline{h_{j,+}(F_\infty\overline g\,F_\infty^{-1})}.
+\]
+Constancy of \(h_{j,+}\) would force constancy of the difference.
+Thus \(h_{j,+}\) has Zariski dense image in the affine line.  Evaluating
+the joint orbit on products \(g_1\cdots g_s\), \(g_j\in N_j\),
+varies these \(s\) coordinates independently.  Its projection is
+Zariski dense in \(\A^s\), since each \(N_j\) fixes every other \(M^{(i)}\).
+Lemma~\ref{lem:relative-orbit} gives algebraic independence over
+the field of periods of \(T_0\), which we may take to contain
+all \(P_3^{\mathrm{loc}}(t_j)\) for \(j\le s\).  Translating by these constants and
+using finiteness of any putative relation gives the assertion
+\[
+ \bigl\{F_3(17+1/p_j+i0)\bigr\}_{j\ge1}
+ \quad\text{is algebraically independent over }\cP_{\MT}.
+\]
+The final scheme-invariance assertion of
+Theorem~\ref{thm:4d-amplitudes} is a special case of
+Proposition~\ref{prop:scheme-invariance} below.
+\end{proof}
+
+\begin{proposition}[All-loop local renormalization scheme invariance]\label{prop:scheme-invariance}
+Let \(L\ge 2\) (\(n=L+1\)), fix a positive algebraic scale ratio
+\(\mu/m\in\Qbar\cap\R_{>0}\), and work in the \(e^{L\gamma_E\epsilon}\)
+normalization.  In any Euclidean/Lorentz-covariant local scalar
+renormalization scheme for the equal-mass banana family whose local
+counterterm Laurent coefficients contributing to the renormalized finite
+part all belong to \(\cP_{\MT}\), the renormalized finite amplitude
+satisfies
+\[
+ I_{L,\ren}^{(4)}(t)-F_L(t)\in\cP_{\MT}[t].
+\]
+In particular, this hypothesis holds for fixed-mass
+\(\overline{\mathrm{MS}}\) at every fixed positive algebraic
+\(\mu/m\in\Qbar\cap\R_{>0}\), for any finite local counterterm
+adjustment with coefficients in \(\cP_{\MT}\), and at \(L=2\) for
+single-graph on-shell value and first-derivative subtractions at
+\(t=1\) (where \(F_2(1)=-\frac{59}{8}-\frac{3}{2}\zeta(2)\in\cP_{\MT}\)
+and \(F_2'(1)=-\frac{3}{8}\in\Q\)).  Consequently, at every algebraic
+kinematic point \(t\in\mathcal{S}_L(\Qbar)\), every value and
+derivative-column transcendence and algebraic independence result for
+\(F_L\) persists identically for \(I_{L,\ren}^{(4)}\); whenever these
+counterterm coefficients are real at real kinematics, one also has
+\(\operatorname{Im}I_{L,\ren}^{(4)}(t+i0)=\operatorname{Im}F_L(t+i0)>0\)
+for all \(t>(L+1)^2\).
+\end{proposition}
+
+\begin{proof}
+Contracting any proper connected UV-divergent subgraph of the equal-mass
+banana graph collapses the remaining edges into a bouquet of one-loop
+tadpoles, whose normalized gamma Laurent expansions and fixed-scale
+logarithms all lie in \(\cP_{\MT}\).  Tracking these local counterterm
+insertions shows that any \(\cP_{\MT}\)-controlled covariant local
+scheme shifts \(F_L(t)\) by a polynomial in \(\cP_{\MT}[t]\), and strong
+induction on loop order verifies this hypothesis for fixed-mass
+\(\overline{\mathrm{MS}}\) at every \(L\ge 1\).
+
+Every proper connected UV divergent subgraph with a loop has \(m\)
+parallel edges (\(2\le m\le n-1\), loop number \(\ell_\gamma=m-1\),
+superficial degree of divergence \(\omega(\gamma)=2m-4\ge0\)) and
+contains both vertices.  Its contraction identifies the two vertices,
+turning the remaining \(n-m\) edges into a single-vertex product of
+\(n-m\) one-loop tadpole self-loops.  The local counterterm insertion
+is polynomial in the external and remaining loop momenta.  Tensor
+reduction of its moments leaves a polynomial in \(t\) times products
+of one-loop tadpoles with coefficients in \(\Q(D)\).  Indeed, at unit
+mass the scalar moments reduce to
+\[
+ e^{\gamma_E\epsilon}
+ \int\frac{d^D k}{\pi^{D/2}}\frac{(k^2)^a}{(1+k^2)^b}
+ =e^{\gamma_E\epsilon}
+ \frac{\Gamma(a+D/2)\Gamma(b-a-D/2)}
+      {\Gamma(D/2)\Gamma(b)}
+ \qquad(a\ge0,\ b\ge1\text{ integral}).
+\]
+With the normalization \(e^{L\gamma_E\epsilon}\) and a fixed positive
+algebraic scale ratio \(\mu/m\in\Qbar\cap\R_{>0}\), the Laurent
+expansions of the normalized gamma factors
+\(e^{\gamma_E\epsilon}\Gamma(a+D/2)\Gamma(b-a-D/2)/(\Gamma(D/2)\Gamma(b))\)
+and of \(\log(\mu^2/m^2)\) have coefficients in \(\cP_{\MT}\); moreover,
+the one-loop bubble subgraph
+\[
+ e^{\gamma_E\epsilon}\Gamma(\epsilon)\int_0^1(1-tx(1-x))^{-\epsilon}\,dx
+\]
+has pole part \(1/\epsilon\), and by the small-\(x\) Laurent matching in
+the proof of Theorem~\ref{thm:all-loop-4d} below (which depends only on
+the Bessel radial expansion), at \(m=\mu=1\) every UV pole coefficient
+satisfies
+\([\epsilon^{-j}]\cB_L^{(4)}(t,\epsilon)\in\Q[\zeta(k):2\le k\le L-j][t]
+\subset\cP_{\MT}[t]\) (\(1\le j\le L\)), with general fixed positive
+algebraic \(\mu/m\) introducing only powers of
+\(\log(\mu^2/m^2)\in\cP_{\MT}\).  Note that an \(O(\epsilon^r)\)
+(\(r\ge 1\)) change in a subdivergence counterterm can multiply a
+\(1/\epsilon^r\) tadpole pole to shift the finite part (for instance,
+shifting an \((n-1)\)-edge subgraph counterterm by \(c\epsilon\) shifts
+\([\epsilon^0]\{c\epsilon\,e^{\gamma_E\epsilon}\Gamma(-1+\epsilon)\}=-c\)).
+Therefore, under the stated hypothesis that all Laurent coefficients of
+the local counterterms contributing to the renormalized finite part
+belong to \(\cP_{\MT}\), nested subtractions plus the overall local
+counterterm satisfy \(I_{L,\ren}^{(4)}(t)-F_L(t)\in\cP_{\MT}[t]\).
+
+For fixed-mass \(\overline{\mathrm{MS}}\) at any fixed positive
+algebraic \(\mu/m\in\Qbar\cap\R_{>0}\), this hypothesis holds for every
+\(L\ge 1\) by strong induction on the loop order: at \(L=1\) both the
+one-loop tadpole and the one-loop bubble have \(\overline{\mathrm{MS}}\)
+counterterms in \(\Q[\epsilon^{-1}]\subset\cP_{\MT}[\epsilon^{-1}]\);
+for \(L\ge 2\), every proper connected 1PI UV-divergent subgraph
+\(\gamma\subsetneq G_L\) is a lower-loop equal-mass banana graph
+(\(1\le\ell_\gamma\le L-1\)) containing both vertices, so by the
+induction hypothesis its local \(\overline{\mathrm{MS}}\) counterterm
+lies in \(\cP_{\MT}[\epsilon^{-1}][p_\gamma^2]\) and its insertion
+into the cograph \(G_L/\gamma\) (a bouquet of \(L-\ell_\gamma\)
+independent one-loop tadpoles, with any further one-loop tadpole
+subtractions in \(\Q[\epsilon^{-1}]\)) has its entire Laurent series in
+\(\cP_{\MT}[t]((\epsilon))\).  Since the unsubtracted UV poles of
+\((\mu^2/m^2)^{L\epsilon}\cB_L^{(4)}(t,\epsilon)\) also belong to
+\(\cP_{\MT}[t][\epsilon^{-1}]\), and its \([\epsilon^0]\)-part differs
+from \(F_L(t)\) by a polynomial in \(\log(\mu^2/m^2)\) and the UV pole
+coefficients (hence in \(\cP_{\MT}[t]\)), the overall
+\(\overline{\mathrm{MS}}\) counterterm lies in
+\(\cP_{\MT}[\epsilon^{-1}][t]\), closing the induction for all
+\(L\ge 2\).  At \(L=2\), direct evaluation of
+Corollary~\ref{cor:finite-columns}\textup{(i)} at the pseudothreshold
+\(t=1<9\) (where the physical branch is analytic and \(\cH_2 I_2=-6t\)
+gives \(I_2(1)+4I_2'(1)=3\)) yields
+\(F_2(1)=-\frac{59}{8}-\frac{3}{2}\zeta(2)\in\cP_{\MT}\) and
+\(F_2'(1)=-\frac{3}{8}\in\Q\), covering two-loop single-graph on-shell
+value and first-derivative subtractions.
+
+Finally, differentiating any polynomial in \(\cP_{\MT}[t]\) at an
+algebraic point adds only elements of \(\cP_{\MT}\), leaving every value
+and derivative-column transcendence and algebraic independence assertion
+over any field \(K\supseteq\cP_{\MT}\) unchanged; whenever the
+counterterm coefficients are real at real kinematics,
+\(\operatorname{Im} I_{L,\ren}^{(4)}(t+i0)
+=\operatorname{Im} F_L(t+i0)>0\) persists for all \(t>(L+1)^2\).
+\end{proof}
+
+\begin{remark}[Scope and boundary of scheme invariance]\label{rem:scheme-boundary}
+Proposition~\ref{prop:scheme-invariance} asserts no general guarantee of
+scheme invariance for the following schemes:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+\item unnormalized raw \(\mathrm{MS}\) without the
+\(e^{L\gamma_E\epsilon}\) factor, which introduces \(\gamma_E\) (not
+known to lie in \(\cP_{\MT}\));
+\item on-shell mass or field renormalization at \(L\ge 3\): for every
+even \(L\ge 4\), \(t=1\in\Sigma_{L+1}\) is a pseudothreshold singular
+fiber with \(\det T_4(1)=0\) (even though the physical branch remains
+analytic below threshold), while for every odd \(L\ge 3\) it is a smooth
+subthreshold fiber, and membership of the resulting subtraction
+constants in \(\cP_{\MT}\) is not established here;
+\item Euclidean \(\mathrm{MOM}\) subtractions (at \(t_*<0\) in our
+convention \(p_E^2=-t\)), general subthreshold subtractions
+(\(t_*<n^2\)), or arbitrary finite counterterms not known to lie in
+\(\cP_{\MT}\)---for instance, subtracting the constant
+\(\operatorname{Re}F_4(t_*+i0)\) at a kinematic point \(t_*\) forces the
+renormalized real part at \(t_*\) to vanish;
+\item momentum-dependent renormalization scales \(\mu(t)\), which need
+not preserve polynomiality in \(t\); or
+\item multi-graph or unequal-mass renormalization outside the
+single-graph equal-mass banana family.
+\end{enumerate}
+\end{remark}
+
+\subsection{All-loop dimensional shift and four-dimensional hierarchy}\label{subsec:all-loop-4d}
+
+We now prove Theorem~\ref{thm:all-loop-4d} for every loop order
+\(L\ge 2\), establishing the exact all-loop inhomogeneous Picard--Fuchs
+equation, the all-loop dimensional shift without Picard--Fuchs division,
+a reverse same-order differential operator \(\mathcal{G}_L\) and an
+explicit left inverse \(E_L\), the exact global closed-form factorization
+of the four-dimensional jet determinant \(\det T_L(t)\) on the entire
+smooth complex base \(\mathcal{S}_L(\C)=\C\setminus\Sigma_n\), and the
+transfer of the entire two-dimensional transcendence and hierarchy theory
+to physical four-dimensional renormalized amplitudes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-loop-4d}]
+The proof proceeds in five parts.  First, extending the small-\(x\)
+Bessel branch expansion uniformly to all \(n=L+1\ge 3\) shows that the
+regulator difference \(\Delta_n(t,\epsilon)\) has leading pole
+\((-1)^n n/(2\epsilon^L)\) and finite part in
+\(\Q[\zeta(2),\ldots,\zeta(L)][t]\) of degree at most \(L-1\).  Second,
+the \(k=0\) Bessel integration-by-parts relation yields an inhomogeneous
+order-\(L\) differential equation whose leading symbol matches the
+tridiagonal recurrence of Theorem~\ref{thm:pf-exact-rank}, pinning down
+\(\cH_L I_L=-n!\,t^{m_L-1}\).  Third, tracking a filtration weight
+through the negative-index elimination bounds the shift order by \(L-1\)
+without Picard--Fuchs division, while constructing an explicit
+homogeneous IBP solution annihilating \(J_n\) forces the \(Z_0\)-terms
+to vanish identically.  Fourth, reversing the Bessel recurrence produces
+a same-order operator \(\mathcal{G}_L\) and an explicit left inverse
+\(E_L\) showing global invertibility of \(D_L\) on \(\mathcal{S}_L(\C)\);
+combining the Abel--Wronskian subleading coefficients (evaluated by
+reflection averaging on matching polynomials) with a Mellin-transform
+asymptotic at \(t=\infty\) yields the closed form of \(\det T_L(t)\) and
+the field equality \(K(\bF_L(t))=K(\bI_L(t))\).  Fifth, combining
+\(D_L A_L(t_0)>0\) with Theorem~\ref{thm:odd-weight} establishes
+even-loop all-parameter transcendence for \(F_L(t_0\pm i0)\), the
+invertible jet matrix transfers the causal hierarchy from \(\bI_L\) to
+\(\bF_L\), and Proposition~\ref{prop:scheme-invariance} yields scheme
+invariance.
+
+Fix any loop order \(L\ge 2\) and put \(n=L+1\ge 3\),
+\(m_L=\lceil n/2\rceil=\lfloor(n+1)/2\rfloor\),
+\[
+ \rho_n(u):=\prod_{0\le k<n/2}\!\bigl(1-(n-2k)^2 u\bigr),
+ \qquad
+ h_L^{(L)}(t):=t^{m_L}\rho_n(1/t)
+ =\prod_{0\le k<n/2}\!\bigl(t-(n-2k)^2\bigr).
+\]
+Recall from Theorem~\ref{thm:pf-exact-rank} (Section~\ref{sec:monodromy})
+that \(\cL_L=\sum_{j=0}^{m_L}t^{-j}R_j(\theta-j)\) annihilates
+\(tA_L(t)\) with \([\theta^L]\cL_L=\rho_n(1/t)\), and that
+\(\widetilde{\cL}_L:=\cL_L\circ m_t
+=t\sum_{j=0}^{m_L}t^{-j}R_j(\theta+1-j)\) annihilates \(A_L(t)\) with
+\([\theta^L]\widetilde{\cL}_L=t\rho_n(1/t)\).  Hence
+\[
+ \cH_L:=t^{m_L-1}\widetilde{\cL}_L
+ =\sum_{j=0}^{m_L}t^{m_L-j}R_j(\theta+1-j)
+ =\sum_{i=0}^L h_i^{(L)}(t)\theta^i\in\Q[t]\langle\theta\rangle
+\]
+has leading \(\theta^L\)-coefficient \(h_L^{(L)}(t)\).
+
+\smallskip
+\noindent\emph{All-loop small-\(x\) Laurent matching.}
+The radial integral and small-\(x\) branch expansion in the proof of
+Theorem~\ref{thm:dim-shift-formulas} hold for every \(n=L+1\ge 3\) and
+\(|t|<n^2\), giving
+\[
+ \cB_L^{(4)}(t,\epsilon)=J_n(t)+\Delta_n(t,\epsilon)+O(\epsilon),
+\]
+where
+\begin{align*}
+ \Delta_n(t,\epsilon)
+ &=\sum_{r=2}^n\binom{n}{r}
+   \frac{(-1)^{n-r}D_{n,r}(t,\epsilon)}
+        {(r-1)\epsilon^{n-r+1}(1-\epsilon)^{n-r+1}}\\
+ &\qquad\cdot
+   \exp\!\left(\sum_{k\ge 2}
+     \frac{r-1+(-1)^k(n-r)}{k}\,\zeta(k)\epsilon^k\right),
+\end{align*}
+and \(D_{n,r}(t,\epsilon)=[x^{r-2}]\,f_{2-\epsilon}(tx)
+f_\epsilon(x)^r f_{2-\epsilon}(x)^{n-r}\).
+Let us check uniformity for arbitrary \(n\ge 3\).  Fix
+\(0<\rho<\frac{1}{2(n-1)}\).  For \(|\epsilon|\le\rho\) and
+\(q=2-r+h\ge 1\), we have
+\(\operatorname{Re}(q+(r-1)\epsilon)\ge q-\tfrac12>0\), hence
+\(|q+(r-1)\epsilon|^{-1}\le(q-\tfrac12)^{-1}\).  After clearing branch
+poles by \(\epsilon^n\), the factorial denominators of \(f_\nu\) yield
+normal convergence on compact subsets of \(|t|<n^2\), justifying
+termwise integration and Laurent extraction for \(q>0\); residue
+cancellation between the two Bessel branches removes the \(\epsilon=0\)
+pole on each fixed-\(q\) group.  For the finitely many indices with
+\(q<0\), start in the convergence strip
+\(\frac{n-2}{n-1}<\operatorname{Re}\epsilon<1\) and continue
+meromorphically to \(\epsilon=0\), where \((q+(r-1)\epsilon)^{-1}\) is
+holomorphic and matches
+\(\FP\int_{-\infty}^0 e^{qw}w^b\,dw=\partial_q^b(1/q)\).  For \(q=0\)
+(\(2\le r\le n\), \(h=r-2\)), the linear \(\gamma_E\epsilon\) exponents
+sum to \(L+(r-1)-(n-r)-2(r-1)=0\), producing \(\Delta_n\).
+
+Since \(f_{2-\epsilon}\) is regular at \(\epsilon=0\) and every
+positive power of \(x\) in \(f_\epsilon(x)\) carries a simple pole at
+\(\epsilon=0\), we have \(\operatorname{ord}_{\epsilon=0}D_{n,r}\ge -(r-2)\),
+with exact leading term
+\([\epsilon^{-(r-2)}]D_{n,r}=\binom{r}{2}\) coming uniquely from
+selecting \(r-2\) linear terms \(x/\epsilon\) from \(f_\epsilon(x)^r\)
+and the constant term from the remaining factors.  Thus every summand
+of \(\Delta_n\) has pole order at most \((n-r+1)+(r-2)=n-1=L\), and
+the coefficient of \(\epsilon^{-L}\) equals
+\[
+ [\epsilon^{-L}]\cB_L^{(4)}(t,\epsilon)
+ =[\epsilon^{-L}]\Delta_n(t,\epsilon)
+ =\sum_{r=2}^n\binom{n}{r}(-1)^{n-r}\frac{\binom{r}{2}}{r-1}
+ =\frac12\sum_{r=2}^n(-1)^{n-r}\binom{n}{r}r
+ =\frac{(-1)^n n}{2}\ne 0.
+\]
+Hence \(\epsilon^L\Delta_n(t,\epsilon)\) is regular at \(\epsilon=0\),
+and the finite term
+\([\epsilon^0]\Delta_n(t,\epsilon)=[\epsilon^L](\epsilon^L\Delta_n(t,\epsilon))\)
+involves only \(\zeta(2),\ldots,\zeta(L)\) and has \(t\)-degree at most
+\(\max_r(r-2)=L-1\):
+\[
+ [\epsilon^0]\Delta_n(t,\epsilon)
+ \in\Q[\zeta(2),\ldots,\zeta(L)][t]\subset\cP_{\MT}[t]\cap\R[t],
+ \qquad
+ \deg_t[\epsilon^0]\Delta_n\le L-1.
+\]
+Here \(\zeta(k)\in\cP_{\MT}\cap\R\) for every \(k\ge 2\) by the
+Goncharov--Manin realization of Section~\ref{sec:intro}.
+
+\smallskip
+\noindent\emph{Exact all-loop inhomogeneous Picard--Fuchs equation.}
+In the Bessel integration-by-parts system of the proof of
+Theorem~\ref{thm:dim-shift-formulas} for general \(n=L+1\ge 3\),
+\begin{align*}
+ (n-j)X_{a,j+1}&=-(\theta+a)X_{a,j}-jX_{a+1,j-1}-B_{a,j}
+                &&(0\le j<n),\\
+ T_k&:=(\theta-k)X_{-k,n}+nX_{1-k,n-1}+B_{-k,n}=0
+                &&(k\ge 0),
+\end{align*}
+with \(\theta^2 X_{a,j}=tX_{a+1,j}\) and \(Y_a:=X_{a,0}\)
+(\(Y_1=I_L\)).  Since the regular parts at \(x=0\) satisfy
+\(K_{\mathrm{reg}}(0)=2H_0=0\) and \(R_{\mathrm{reg}}(0)=-1\), we have
+\(B_{a,j}=0\) for all \(a>0\), \(B_{0,j}=0\) for \(0\le j<n\), and
+\(B_{0,n}=(-1)^n\).  Thus \(E_0:=T_0\) reads
+\[
+ E_0=\theta X_{0,n}+nX_{1,n-1}+(-1)^n=0.
+\]
+Using \(Y_{a+1}=t^{-1}\theta^2 Y_a\) for \(a\ge 1\), induction on \(j\)
+shows that for every \(a\ge 1\), \(X_{a,j}\) is a
+\(\Q[t^{-1}]\langle\theta\rangle\)-expression in \(Y_1\) of
+\(\theta\)-order at most \(2a+j-2\).  At \(a=0\),
+\(X_{0,1}=-\frac{1}{n}\theta Y_0\), and therefore
+\[
+ X_{0,2}=\frac{-\theta X_{0,1}-Y_1}{n-1}
+ =\frac{\theta^2 Y_0/n-Y_1}{n-1}
+ =\frac{t-n}{n(n-1)}\,Y_1,
+\]
+which has \(\theta\)-order \(0=2-2\) in \(Y_1\) with no \(Y_0\) or
+\(\theta Y_0\).  By induction on \(j\ge 2\), every \(X_{0,j}\) is a
+\(\Q[t,t^{-1}]\langle\theta\rangle\)-expression in \(Y_1\) of
+\(\theta\)-order at most \(j-2\), free of \(Y_0\) and \(\theta Y_0\).
+Hence \(E_0=E_0^{\mathrm{hom}}(Y_1)+(-1)^n=0\) for an operator
+\(E_0^{\mathrm{hom}}\in\Q[t,t^{-1}]\langle\theta\rangle\) of order at
+most \(n-1=L\).
+
+Write the coefficient of \(\theta^{2a+j-2}Y_1\) in \(X_{a,j}\)
+(\(a\ge 0\), \(2a+j\ge 2\)) as \(d_j(t)t^{1-a}\), with \(d_0:=1\) and
+\(d_1:=-1/n\) (consistent with \(X_{0,2}=\frac{1-n/t}{n(n-1)}\,tY_1\)).
+The recurrence gives
+\((n-j)d_{j+1}=-d_j-jt^{-1}d_{j-1}\) for \(1\le j<n\).  Setting
+\(u=t^{-1}\) and \(e_j:=(-1)^j\frac{n!}{(n-j)!}d_j\) (\(0\le j\le n\))
+gives \(e_0=e_1=1\),
+\[
+ e_{j+1}=e_j-j(n-j+1)u\,e_{j-1}\qquad (1\le j<n),
+\]
+and defining \(e_{n+1}:=e_n-nu\,e_{n-1}\), the \(\theta^L\)-coefficient
+of \(E_0^{\mathrm{hom}}=\theta X_{0,n}+nX_{1,n-1}\) equals
+\[
+ \ell_n(t)=td_n+nd_{n-1}=\frac{(-1)^n}{n!}\,t\,e_{n+1}.
+\]
+This is identically the tridiagonal principal-minor recurrence in the
+proof of Theorem~\ref{thm:pf-exact-rank} (Section~\ref{sec:monodromy})
+evaluated at \(\lambda=1\), \(z=u\), whence \(e_{n+1}=\rho_n(u)\) and
+\[
+ [\theta^L]E_0^{\mathrm{hom}}=\frac{(-1)^n}{n!}\,t\rho_n(1/t).
+\]
+Analytically continuing \(E_0^{\mathrm{hom}}(I_L)=-(-1)^n\) to the
+physical sheet and taking the discontinuity across \(t>n^2\) gives
+\(E_0^{\mathrm{hom}}(A_L)=0\).  Since \(\widetilde{\cL}_L\) also
+annihilates \(A_L\) and has leading \(\theta^L\)-coefficient
+\(t\rho_n(1/t)\), the difference
+\(E_0^{\mathrm{hom}}-\frac{(-1)^n}{n!}\widetilde{\cL}_L\) has order
+strictly less than \(L\) and annihilates \(A_L\), so by minimality of
+\(\cL_L\) (Theorem~\ref{thm:pf-exact-rank}) it vanishes identically:
+\(E_0^{\mathrm{hom}}=\frac{(-1)^n}{n!}\widetilde{\cL}_L\).  Multiplying
+\(E_0=0\) by \((-1)^n n!\,t^{m_L-1}\) yields
+\[
+ \cH_L I_L(t)=-n!\,t^{m_L-1}
+\]
+on the physical sheet and on both causal boundary values above
+threshold.
+
+\smallskip
+\noindent\emph{All-loop \(Z_0\)-cancellation, order bound without
+Picard--Fuchs division, and polynomiality of \(Q_L\).}
+Carry out the triangular negative-index elimination of the proof of
+Theorem~\ref{thm:dim-shift-formulas} for \(k=n-1,n-2,\ldots,1\), working
+in the two-component variables \(Y_{b,d}:=\theta^d Y_b\)
+(\(d\in\{0,1\}\), with \(\theta Y_{b,0}=Y_{b,1}\) and
+\(\theta Y_{b,1}=tY_{b+1,0}\)) and attaching a formal book-keeping
+parameter \(\lambda\) to every boundary term (\(B_{a,j}\mapsto\lambda B_{a,j}\)).
+Define a weight strictly on the \(Y_{b,d}\)-linear part modulo pure
+boundary terms by
+\[
+ w\!\left(\sum_{b,d}p_{b,d}(t)\,Y_{b,d}+\lambda q(t)\right)
+ :=\max_{p_{b,d}\ne 0}(2b+d),
+ \qquad
+ \max\varnothing:=-\infty.
+\]
+Applying \(\theta\) raises \(w\) by at most \(1\) (leaving pure boundary
+terms at weight \(-\infty\)).  Induction on \(j\) therefore gives
+\(w(X_{a,j})\le 2a+j\), whence \(w(T_k)\le n+1-2k\),
+\(w(\theta T_k)\le n+2-2k\), and
+\(w(J_n)=w((-1)^n t^{-1}\theta X_{1-n,n})\le 3-n\).  During the
+substitutions \(k=n-1,\ldots,1\), each replacement of \(Y_{-k,1}\) or
+\(Y_{-k,0}\) introduces terms of weight at most \(n+2-2k\), so the
+maximum weight present at the end of elimination is at most
+\(\max_{k\ge 1}(n+2-2k)=n\).  Since every positive-index variable
+\(Y_{b,d}=\theta^d(t^{-1}\theta^2)^{b-1}Y_1\) (\(b\ge 1\)) has
+\(\theta\)-order \(2b+d-2\le n-2=L-1\) in \(Y_1\), the elimination
+produces directly---without any final division by \(\cH_L\)---an
+identity
+\[
+ J_n=r_0(t)Y_0+r_1(t)\theta Y_0
+     +\sum_{j=0}^{L-1}c_j^{(L)}(t)\theta^j Y_1+\lambda Q_L(t),
+\]
+with \(r_0,r_1,c_j^{(L)},Q_L\in\Q[t,t^{-1}]\) (the only denominators
+arise from the nonzero constants \(u_k=-k^{n+1}/n!\) and powers of
+\(t\)).
+
+To prove \(Q_L\in\Q[t]\) with \(\deg Q_L\le L-1\), note by induction on
+\(j\) in the two-component variables \((Y_{b,d})\) that every monomial
+\(t^p Y_{b,d}\) appearing in \(X_{a,j}\) satisfies \(0\le p\le b-a\)
+and every pure boundary monomial \(\lambda t^p\) satisfies
+\(0\le p\le -a\).  Both bounds are preserved by the triangular
+eliminations \(T_k=\theta T_k=0\) (\(k=n-1,\ldots,1\)), so the pure
+boundary term in \(\theta X_{1-n,n}\) lies in \(\Q[t]\) of degree at
+most \(n-1\).  Working modulo \(t\), we have \(\theta(c)=0\) for
+constants, \(\theta Y_{b,0}=Y_{b,1}\), and
+\(\theta Y_{b,1}=tY_{b+1,0}\equiv 0\pmod{t}\), so
+applying \(\theta\) to any expression affine-linear in the \(Y_{b,d}\)
+with coefficients in \(\Q[t]\) leaves only a \(\Q\)-linear combination of
+the second components \(Y_{b,1}\) (with zero constant pure-boundary term)
+modulo \(t\).
+In particular, this holds for the initial numerator \(\theta X_{1-n,n}\).
+At each elimination step \(k=n-1,\ldots,1\), the second row
+\(u_k Y_{-k,1}=-\theta U_k-v_k t Y_{1-k,0}\equiv -\theta U_k\pmod{t}\)
+replaces \(Y_{-k,1}\) modulo \(t\) by another \(\Q\)-linear combination
+of the \(Y_{b,1}\) with zero constant pure-boundary term, while the first
+row is never needed modulo \(t\) because no \(Y_{-k,0}\) term remains
+modulo \(t\).  Hence the pure boundary polynomial in
+\(\theta X_{1-n,n}\) belongs to \(t\Q[t]\) of degree at most \(n-1\),
+and dividing by \(t\) gives \(Q_L\in\Q[t]\) with
+\(\deg Q_L\le n-2=L-1\).
+
+To prove \(r_0\equiv r_1\equiv 0\), set \(\lambda=0\) (all
+\(B_{a,j}=0\)) and fix arbitrary \(\alpha,\beta\in\C\).  We construct a
+smooth solution \((\widetilde{X}_{a,j}(t))\) of the homogeneous IBP
+system on \(t\in(0,\infty)\) with \(\widetilde{X}_{a,j}\equiv 0\) for
+all \(a\ge 1\) and \(\widetilde{Y}_0=\alpha+\beta\log t\):
+\begin{itemize}[leftmargin=1.8em]
+\item For \(a\ge 1\) set \(\widetilde{X}_{a,j}\equiv 0\); for \(a=0\)
+set \(\widetilde{X}_{0,0}=\alpha+\beta\log t\),
+\(\widetilde{X}_{0,1}=-\beta/n\), and \(\widetilde{X}_{0,j}\equiv 0\)
+(\(2\le j\le n\)).  All equations for \(a\ge 0\), including
+\(\widetilde{T}_0=0\), hold identically.
+\item Inductively for \(k=1,\ldots,n-1\), in the coordinate
+\(s=\log t\in\R\) the equation \(\theta^2 Y_*=t\widetilde{Y}_{1-k}\) is
+a second-order integration of a smooth function on \(\R\), so it admits
+a smooth particular solution \(Y_*\) on \((0,\infty)\).  Put
+\(\widetilde{Y}_{-k}=Y_*+c_0+c_1\log t\) and define
+\(\widetilde{X}_{-k,j}\) recursively by
+\((n-j)\widetilde{X}_{-k,j+1}
+=-(\theta-k)\widetilde{X}_{-k,j}-j\widetilde{X}_{1-k,j-1}\).
+Using \((\theta-k)(tf)=t(\theta+1-k)f\), induction on \(j\) yields
+\(\theta^2\widetilde{X}_{-k,j}=t\widetilde{X}_{1-k,j}\) and
+\(\theta^2\widetilde{T}_k=t\widetilde{T}_{k-1}=0\), so
+\(\widetilde{T}_k=A+B\log t\) for constants \(A,B\).  Shifting
+\((c_0,c_1)\) shifts \((A,B)\) by the upper-triangular matrix
+\(\bigl(\begin{smallmatrix}u_k&v_k\\0&u_k\end{smallmatrix}\bigr)\) of
+determinant \(u_k^2=k^{2n+2}/(n!)^2\ne 0\), uniquely fixing
+\((c_0,c_1)\) so that \(\widetilde{T}_k\equiv 0\) and
+\(\theta\widetilde{T}_k\equiv 0\).
+\end{itemize}
+We now check by induction on \(k=0,\ldots,n-1\) that
+\(\widetilde{X}_{-k,k+1}=-\frac{k+1}{n}\beta\) and
+\(\widetilde{X}_{-k,j}\equiv 0\) for \(k+1<j\le n\).  For \(k=0\) this
+is immediate.  For \(1\le k\le n-1\), the induction hypothesis gives
+\(\widetilde{X}_{1-k,j}\equiv 0\) for all \(j\ge k+1\), hence
+\(\theta^2\widetilde{X}_{-k,j}=t\widetilde{X}_{1-k,j}=0\), so
+\(\widetilde{X}_{-k,j}=\gamma_j+\delta_j\log t\).  Since
+\(\ker(\theta-k)=0\) on \(\C\oplus\C\log t\) for \(k\ge 1\):
+if \(k<n-1\), descending from \(j=n\) (\(\widetilde{T}_k=0\)) down to
+\(j=k+2\) forces \(\widetilde{X}_{-k,j}\equiv 0\), and then \(j=k+1\)
+gives
+\((\theta-k)(\gamma_{k+1}+\delta_{k+1}\log t)
+=-(k+1)\widetilde{X}_{1-k,k}=\frac{k(k+1)}{n}\beta\),
+forcing \(\delta_{k+1}=0\) and \(\gamma_{k+1}=-\frac{k+1}{n}\beta\);
+if \(k=n-1\), \(\widetilde{T}_{n-1}=0\) gives
+\((\theta-(n-1))(\gamma_n+\delta_n\log t)
+=-n\widetilde{X}_{2-n,n-1}=(n-1)\beta\),
+forcing \(\delta_n=0\) and \(\gamma_n=-\beta\).
+Thus \(\widetilde{X}_{1-n,n}\equiv -\beta\), whence
+\(\widetilde{J}_n=(-1)^n t^{-1}\theta\widetilde{X}_{1-n,n}\equiv 0\).
+Evaluating the algebraic elimination identity at \(\lambda=0\) on this
+exact solution yields \(0=r_0(t)(\alpha+\beta\log t)+r_1(t)\beta\) for
+all \(t>0\) and all \(\alpha,\beta\in\C\), forcing
+\(r_0\equiv r_1\equiv 0\).
+
+Setting \(\lambda=1\) and combining with the small-\(x\) Laurent
+matching above gives
+\(J_{L+1}(t)=D_L I_L(t)+Q_L(t)\) and \(F_L(t)=D_L I_L(t)+P_L^{\mathrm{loc}}(t)\),
+where \(D_L=\sum_{j=0}^{L-1}c_j^{(L)}(t)\theta^j\in\Q[t,t^{-1}]\langle\theta\rangle\)
+and \(P_L^{\mathrm{loc}}=Q_L+[\epsilon^0]\Delta_{L+1}\in\Q[\zeta(2),\ldots,\zeta(L)][t]\)
+has degree at most \(L-1\).  Analytic continuation to the physical
+sheet and both boundary values above threshold, together with
+Proposition~\ref{prop:4d-positivity}, gives
+\(\operatorname{Im}F_L(t+i0)=\pi D_L A_L(t)>0\) for all \(t>n^2\); in
+particular \(D_L\not\equiv 0\).  This proves~(i).
+
+\smallskip
+\noindent\emph{Reverse differential operator \(\mathcal{G}_L\), explicit
+left inverse \(E_L\), and global closed-form \(\det T_L(t)\).}
+Work modulo \(\Q[t,t^{-1}]\) (which is closed under \(\theta\),
+multiplication by \(t^{\pm 1}\), and addition of \(B_{a,j}\in\Q[t]\)).
+Put \(B_j^*:=X_{1-n+j,\,n-j}\) for \(0\le j\le n\), so
+\(B_0^*=X_{1-n,n}\), \(B_{n-1}^*=X_{0,1}=-\frac{1}{n}\theta Y_0\),
+\(B_n^*=Y_1=I_L\), and \(J_n=(-1)^n t^{-1}\theta B_0^*\).  The IBP
+recurrence at \(a=1-n+j\) and index \(n-j\), together with
+\(X_{1-n+j,\,n-j+1}=t^{-1}\theta^2 B_{j-1}^*\), reads modulo
+\(\Q[t,t^{-1}]\):
+\begin{align*}
+ nB_1^*&\equiv -(\theta+1-n)B_0^*,\\
+ (n-j)B_{j+1}^*&\equiv -(\theta+1-n+j)B_j^*
+                       -jt^{-1}\theta^2 B_{j-1}^*
+                 &&(1\le j<n).
+\end{align*}
+Set \(u:=t^{-1}\) and \(c_j:=j(n-j+1)=c_{n+1-j}\) (\(1\le j\le n\)), and
+define operators \(S_0,\ldots,S_n\in\Q[t,t^{-1}]\langle\theta\rangle\) in
+left-coefficient normal form by \(S_0=1\), \(S_1=\theta+1-n\), and
+\[
+ S_{j+1}=(\theta+1-n+j)S_j-c_j u\,\theta^2 S_{j-1}
+ \qquad (1\le j<n).
+\]
+Induction on \(j\) gives
+\(S_j B_0^*\equiv (-1)^j\frac{n!}{(n-j)!}B_j^*\pmod{\Q[t,t^{-1}]}\).
+Since \(\theta B_{n-1}^*=-\frac{1}{n}\theta^2 Y_0=-\frac{t}{n}B_n^*\),
+we have
+\[
+ nt^{-1}\theta S_{n-1}B_0^*
+ \equiv (-1)^{n-1}n!\,nt^{-1}\theta B_{n-1}^*
+ =(-1)^n n!B_n^*
+ \equiv S_n B_0^*\pmod{\Q[t,t^{-1}]}.
+\]
+Hence \(\mathcal{U}:=S_n-nt^{-1}\theta S_{n-1}
+\in\Q[t,t^{-1}]\langle\theta\rangle\) satisfies
+\(\mathcal{U}B_0^*\in\Q[t,t^{-1}]\).
+Evaluating the recurrence on the constant function \(1\) (annihilated by
+\(\theta\) and \(\theta^2\)) yields \(S_j(1)=\prod_{i=1}^j(i-n)\), so
+\(S_n(1)=0\) and \(\theta S_{n-1}(1)=0\).  Because \(S_n\) and
+\(\mathcal{U}\) have zero constant terms in left-coefficient normal form,
+there exist unique operators \(Z_L,\mathcal{V}\in\Q[t,t^{-1}]\langle\theta\rangle\)
+such that
+\[
+ S_n=Z_L\circ\theta,\qquad \mathcal{U}=\mathcal{V}\circ\theta.
+\]
+Define \(A_0=A_1=1\) and \(A_{k+1}(u)=A_k(u)-c_k u A_{k-1}(u)\)
+(\(1\le k\le n\)), which is identically the polynomial sequence \(e_k(u)\)
+from the inhomogeneous Picard--Fuchs derivation above, with
+\(A_{n+1}(u)=\rho_n(u)\) and \(A_k(0)=1\).  Induction on
+\(j\) shows that \([\theta^j]S_j=A_j(u)\), so \(\operatorname{ord} Z_L
+=n-1=L\) with \([\theta^L]Z_L=A_n(u)\), and
+\[
+ [\theta^L]\mathcal{V}=[\theta^n]\mathcal{U}
+ =A_n(u)-nu A_{n-1}(u)=A_{n+1}(u)=\rho_n(u).
+\]
+Now define
+\[
+ E_L:=\frac{1}{n!}\,Z_L\circ m_t,\qquad
+ \mathcal{G}_L:=t^{m_L-1}\mathcal{V}\circ m_t
+ \;\in\;\Q[t,t^{-1}]\langle\theta\rangle.
+\]
+Then \(\mathcal{G}_L\) has order \(L\) and leading \(\theta^L\)-coefficient
+\(t^{m_L}\rho_n(1/t)=h_L^{(L)}(t)\), while using
+\(tJ_n=(-1)^n\theta B_0^*\) gives directly
+\begin{align*}
+ E_L J_n&=\frac{1}{n!}Z_L(tJ_n)
+         =\frac{(-1)^n}{n!}S_n B_0^*\equiv B_n^*=I_L
+         \pmod{\Q[t,t^{-1}]},\\
+ \mathcal{G}_L J_n&=t^{m_L-1}\mathcal{V}(tJ_n)
+                   =(-1)^n t^{m_L-1}\mathcal{U}B_0^*\in\Q[t,t^{-1}].
+\end{align*}
+Analytically continuing to the physical sheet and taking the
+discontinuity across \(t>n^2\) (using \(J_n=D_L I_L+Q_L\) and
+Proposition~\ref{prop:cut-contours}) yields
+\[
+ E_L D_L A_L=A_L,\qquad \mathcal{G}_L D_L A_L=0.
+\]
+By Theorem~\ref{thm:pf-exact-rank}, the analytic continuations of \(A_L\)
+span the \(L\)-dimensional local solution space \(V=\ker\cH_L\) at every
+point of the smooth complex base \(\mathcal{S}_L(\C)=\C\setminus\Sigma_n\).
+Since \(D_L,E_L,\mathcal{G}_L\in\Q[t,t^{-1}]\langle\theta\rangle\) have
+single-valued coefficients on \(\mathcal{S}_L(\C)\) and
+\(\dim\ker\mathcal{G}_L=L\) at every point of \(\mathcal{S}_L(\C)\) (as
+\(t^L h_L^{(L)}(t)\ne 0\) there), it follows that \(E_L D_L|_V=\mathrm{Id}_V\),
+\(D_L\colon V\xrightarrow{\sim}\ker\mathcal{G}_L\) is an isomorphism of
+local systems on \(\mathcal{S}_L(\C)\), and
+\(D_L E_L|_{\ker\mathcal{G}_L}=\mathrm{Id}_{\ker\mathcal{G}_L}\).
+In particular, at every \(t_0\in\mathcal{S}_L(\C)\), choosing a local
+basis \(f_1,\ldots,f_L\) of \(V\) gives invertible Euler Wronskian
+matrices \(\Phi(t_0)=\operatorname{Wr}_\theta(f_1,\ldots,f_L)(t_0)\) and
+\(\operatorname{Wr}_\theta(D_L f_1,\ldots,D_L f_L)(t_0)=T_L(t_0)\Phi(t_0)\),
+proving \(\det T_L(t_0)\ne 0\) everywhere on \(\mathcal{S}_L(\C)\).
+
+We next compute \(\det T_L(t)\) in closed form via the Abel--Wronskian
+identity and matching polynomials.  For \(1\le r\le n+2\), let \(M_{r,n}(u)\)
+be the matching polynomial on the interval \(\{r,\ldots,n\}\) defined by
+\(M_{n+1,n}=M_{n+2,n}=1\) and \(M_{r,n}=M_{r+1,n}-c_r u M_{r+2,n}\).
+Explicitly, \(M_{r,n}(u)=\sum_I w(I)\), summed over non-adjacent subsets
+\(I\subset\{r,\ldots,n\}\) (i.e.\ subsets containing no consecutive
+integers), with weight \(w(I):=(-u)^{|I|}\prod_{i\in I}c_i\).  Since
+\(c_i=c_{n+1-i}\), the reflection \(i\mapsto n+1-i\) maps
+\(\{k+2,\ldots,n\}\) bijectively onto \(\{1,\ldots,n-k-1\}\) preserving
+non-adjacency and weights, so \(M_{k+2,n}(u)=A_{n-k}(u)\) for all
+\(0\le k\le n\) and \(M_{1,n}(u)=A_{n+1}(u)=\rho_n(u)\).  Moreover, if a
+sequence \((X_k)_{k=0}^{n+1}\) satisfies \(X_0=0\), \(X_1=b_0\), and
+\(X_{k+1}=X_k-c_k u X_{k-1}+b_k\) for \(1\le k\le n\), then descending
+induction on \(r\) from \(r=n+1\) down to \(r=2\) gives
+\(X_{n+1}=M_{r,n}X_{r-1}-c_{r-1}u M_{r+1,n}X_{r-2}+\sum_{k=r-1}^n b_k M_{k+2,n}\),
+and setting \(r=2\) yields the tail formula
+\[
+ X_{n+1}=\sum_{k=0}^n b_k M_{k+2,n}(u)=\sum_{k=0}^n b_k A_{n-k}(u).
+\]
+We apply this formula to the subleading Euler coefficients of both
+\(\cL_L\) and \(\mathcal{V}\):
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Subleading coefficient of \(\cL_L\).}
+In the symmetric-power recurrence \(P_{k+1}=\vartheta P_k-c_k z P_{k-1}\)
+of Theorem~\ref{thm:pf-exact-rank}, write
+\(P_k=\sum_{j\ge 0}z^j p_{k,j}(\vartheta)\) with \(\deg p_{k,j}\le k-2j\),
+put \(c_{k,j}:=[X^{k-2j}]p_{k,j}(X)\) and
+\(d_{k,j}:=[X^{k-2j-1}]p_{k,j}(X)\), and set
+\(\mathscr{D}_k(u):=\sum_j d_{k,j}u^j\).  Using \(\vartheta z^j=z^j(\vartheta+j)\)
+gives \(\mathscr{D}_0=\mathscr{D}_1=0\) and
+\(\mathscr{D}_{k+1}=\mathscr{D}_k-c_k u\mathscr{D}_{k-1}+u A_k'(u)\),
+whence the tail formula gives
+\(\mathscr{D}_{n+1}(u)=\sum_{k=1}^n u A_k'(u)M_{k+2,n}(u)\).
+A non-adjacent subset \(I=\{i_1<\cdots<i_r\}\subset\{1,\ldots,n\}\)
+splits across \(A_k\) (on \(\{1,\ldots,k-1\}\)) and \(M_{k+2,n}\) (on
+\(\{k+2,\ldots,n\}\)) precisely when \(k\notin I\) and \(k+1\notin I\),
+with factor \(|I\cap\{1,\ldots,k-1\}|\) from \(u\partial_u\).  Swapping
+sums, for each \(i_a\in I\) the excluded values of \(k\in\{i_a+1,\ldots,n\}\)
+are precisely the \(r-a\) disjoint pairs \(\{i_b-1,i_b\}\) (\(b>a\)),
+leaving \(n-i_a-2(r-a)\) valid indices \(k\).  Summing over \(a\) gives
+the multiplicity
+\[
+ M(I)=\sum_{a=1}^r\bigl(n-i_a-2(r-a)\bigr)=rn-s_I-r(r-1),
+ \qquad s_I:=\sum_{i\in I}i.
+\]
+Averaging \(I\) with its reflection \(I^*=\{n+1-i:i\in I\}\) (which
+preserves \(w(I)\) and \(|I|=r\), and sends \(s_I\mapsto r(n+1)-s_I\))
+replaces \(M(I)\) by \(\frac{L}{2}r-r(r-1)\), whence
+\(\mathscr{D}_{n+1}(u)=\frac{L}{2}u\rho_n'(u)-u^2\rho_n''(u)\).
+By Theorem~\ref{thm:pf-exact-rank},
+\(\cL_L=\theta^L+\sum_{j=1}^{m_L}u^j(-1)^{n+1}p_{n+1,j}(-\theta)
+\prod_{a=1}^{j-1}(\theta-a)^2\).  Since
+\((-1)^{n+1}p_{n+1,j}(-\theta)=c_{n+1,j}\theta^{n+1-2j}-d_{n+1,j}\theta^{n-2j}+\cdots\)
+and \(\prod_{a=1}^{j-1}(\theta-a)^2=\theta^{2j-2}-j(j-1)\theta^{2j-3}+\cdots\),
+we obtain
+\[
+ [\theta^{L-1}]\cL_L
+ =\sum_{j\ge 1}\bigl(-j(j-1)c_{n+1,j}-d_{n+1,j}\bigr)u^j
+ =-u^2\rho_n''(u)-\mathscr{D}_{n+1}(u)
+ =-\frac{L}{2}\,u\rho_n'(u).
+\]
+
+\item \emph{Subleading coefficient of \(\mathcal{V}\).}
+Write \(S_k=A_k(u)\theta^k+F_k(u)\theta^{k-1}+O(\theta^{k-2})\)
+(\(0\le k\le n\)), so \(F_0=0\) and \(F_1=1-n\).  Since
+\(\theta(A_k)=-u A_k'\) and
+\(\theta^2\circ A_{k-1}=A_{k-1}\theta^2-2u A_{k-1}'\theta+O(1)\), the
+recurrence for \(S_{k+1}\) gives for \(1\le k<n\):
+\[
+ F_{k+1}=F_k-c_k u F_{k-1}+(1-n+k)A_k-u A_k'+2c_k u^2 A_{k-1}',
+\]
+and \(\mathcal{U}=S_n-c_n u\,\theta S_{n-1}=\mathcal{V}\circ\theta\)
+(as \(c_n=n\)) gives
+\[
+ [\theta^{L-1}]\mathcal{V}
+ =F_n-c_n u F_{n-1}+c_n u^2 A_{n-1}'.
+\]
+Setting \(F_{n+1}:=[\theta^{L-1}]\mathcal{V}\), the tail formula applies
+with \(b_0=1-n\), \(b_k=(1-n+k)A_k-u A_k'+2c_k u^2 A_{k-1}'\)
+(\(1\le k<n\)), and \(b_n=c_n u^2 A_{n-1}'\).  Fix any non-adjacent
+\(I=\{i_1<\cdots<i_r\}\subset\{1,\ldots,n\}\) and put
+\(\delta:=\mathbf{1}_{n\in I}\).  Its coefficient relative to \(w(I)\)
+from the three pieces is:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.6em]
+\item From \(\sum_{k=0}^{n-1}(1-n+k)A_k M_{k+2,n}\): summing \(1-n+k\)
+over all \(0\le k\le n-1\) gives \(-\frac{Ln}{2}\); subtracting the
+disjoint excluded pairs \(\{i-1,i\}\) for \(i\in I\setminus\{n\}\) (sum
+\(2i-2n+1\) each) and the single index \(k=n-1\) (contributing \(0\)) when
+\(n\in I\) gives \(-\frac{Ln}{2}-2s_I+(2n-1)r+\delta\).
+\item From \(-\sum_{k=1}^{n-1}u A_k' M_{k+2,n}\): this is
+\(-\mathscr{D}_{n+1}+u A_n'\), contributing \(-M(I)+r(1-\delta)\).
+\item From \(\sum_{k=1}^{n-1}2c_k u^2 A_{k-1}'M_{k+2,n}+c_n u^2 A_{n-1}'\):
+writing \(c_k u^2 A_{k-1}'=-(-c_k u)(u A_{k-1}')\), choosing \(k=i_a\in I\)
+contributes \(-(2-\mathbf{1}_{i_a=n})(a-1)\), summing to
+\(-r(r-1)+(r-1)\delta\).
+\end{enumerate}
+Summing~(a)--(c), every \(\delta\) and \(r(r-1)\) cancels identically,
+leaving \(-\frac{Ln}{2}+rn-s_I\).  Reflection averaging over \(I\) and
+\(I^*\) replaces \(s_I\) by \(\frac{r(n+1)}{2}\), giving
+\(-\frac{Ln}{2}+\frac{L}{2}r\), and hence
+\[
+ [\theta^{L-1}]\mathcal{V}
+ =-\frac{Ln}{2}\,\rho_n(u)+\frac{L}{2}\,u\rho_n'(u).
+\]
+\end{itemize}
+Both \(\cH_L=t^{m_L-1}\cL_L\circ m_t\) and
+\(\mathcal{G}_L=t^{m_L-1}\mathcal{V}\circ m_t\) share the same leading
+coefficient \(h_L^{(L)}(t)=t^{m_L}\rho_n(1/t)\) and undergo the identical
+gauge shift \(t^{m_L-1}(\cdot)\circ m_t\), which adds \(+L h_L^{(L)}\)
+to both subleading coefficients \(h_{L-1}^{(L)}:=[\theta^{L-1}]\cH_L\)
+and \(g_{L-1}^{(L)}:=[\theta^{L-1}]\mathcal{G}_L\).  By Abel's identity
+for Euler Wronskians,
+\(\theta\log\det\Phi=-h_{L-1}^{(L)}/h_L^{(L)}\) and
+\(\theta\log\det(T_L\Phi)=-g_{L-1}^{(L)}/h_L^{(L)}\), whence
+\[
+ \theta\log\det T_L(t)
+ =\frac{h_{L-1}^{(L)}-g_{L-1}^{(L)}}{h_L^{(L)}}
+ =\frac{Ln}{2}-Lu\frac{\rho_n'(u)}{\rho_n(u)}
+ =\theta\log\!\left(t^{L(L+1)/2}\rho_n(1/t)^L\right).
+\]
+Because both \(\det T_L(t)\) and \(t^{L(L+1)/2}\rho_n(1/t)^L\) are
+nonzero rational functions in \(\Q(t)^\times\) whose ratio has zero
+Euler derivative, there exists a constant \(C_L\in\Q^\times\) such that
+\[
+ \det T_L(t)=C_L\,t^{L(L+1)/2}\rho_n(1/t)^L
+ =C_L\,t^{L(n/2-m_L)}\bigl(h_L^{(L)}(t)\bigr)^L.
+\]
+
+To determine \(C_L\), apply the simplex involution
+\(x_i:=y_i^{-1}/\Phi(y)\) on \(\sigma\) in Proposition~\ref{prop:4d-positivity}.
+It satisfies \(\Phi(x)=\Phi(y)\) and \(P(x)=P(y)^{-1}\Phi(y)^{-n}\), and
+in log-ratio coordinates \(v_i=\log(y_i/y_n)\) it acts as \(v\mapsto -v\),
+so its Jacobian determinant is \((-1)^L P(y)^{-2}\Phi(y)^{-n}\) and its
+absolute Jacobian is \(P(y)^{-2}\Phi(y)^{-n}\).  Hence
+\[
+ B(t):=D_L A_L(t)=\frac{1}{(L-1)!}\int_{\sigma,\,\Phi(y)<t}
+ (t-\Phi(y))^{L-1}\,d^Ly,
+ \qquad 0<B(t)\le\frac{t^{L-1}}{(L-1)!L!}\quad(t>n^2).
+\]
+For real \(s>L-1\), set \(w:=s-L+1>0\); since the integrands are
+nonnegative, Tonelli's theorem and the Beta integral give
+\[
+ M_B(s):=\int_{n^2}^\infty B(t)t^{-s-1}\,dt
+ =\frac{\Gamma(w)}{\Gamma(s+1)}\int_\sigma\Phi(y)^{-w}\,d^Ly,
+\]
+and writing \(q(u):=uH(u)=\int_0^\infty e^{-a-u/a}\,da\) with
+\(a_i=\lambda y_i\) (\(\lambda>0\), \(y\in\sigma\)) yields
+\[
+ \int_0^\infty u^{w-1}q(u)^n\,du
+ =\Gamma(w)\Gamma(n+w)\int_\sigma\Phi(y)^{-w}\,d^Ly.
+\]
+For complex \(s\) in the half-plane \(\operatorname{Re}s>L-1\)
+(\(\operatorname{Re}w>0\)), replacing the integrands by their absolute
+values reduces directly to the convergent real case at
+\(\operatorname{Re}s\), so Fubini's theorem validates both identities
+throughout \(\operatorname{Re}s>L-1\).  Since \(n+w=s+2\), we obtain for
+\(\operatorname{Re}s>L-1\),
+\[
+ M_B(s)=\frac{1}{\Gamma(s+1)\Gamma(s+2)}\int_0^\infty u^{s-L}q(u)^n\,du.
+\]
+By \(a+u/a\ge \frac{a}{2}+\sqrt{2u}\), one has \(q(u)\le 2e^{-\sqrt{2u}}\),
+so \(\int_1^\infty u^{s-L}q(u)^n\,du\) is entire.  Near \(u=0\), using
+\(q(u)=-R(u)\) and the convergent Bessel series of Section~\ref{sec:4d},
+\[
+ q(u)=1+\sum_{r\ge 1}\frac{1+r(\log u+2\gamma_E)-2rH_r}{(r!)^2}\,u^r,
+\]
+expanding \(q(u)^n\) yields
+\(q(u)^n=\sum_{k=0}^{L-1}u^k Q_k(\log u)+O\bigl(u^L(1+|\log u|)^n\bigr)\)
+with \(\deg Q_k\le k\) and \([X^k]Q_k(X)=\binom{n}{k}\) (coming uniquely
+from picking \(k\) factors of \(u\log u\) and \(n-k\) constant terms).
+Subtracting this finite sum on \((0,1]\) leaves a remainder locally
+uniformly absolutely integrable on \(\operatorname{Re}s>-1\).  Using
+\(\int_0^1 u^{s-L+k}(\log u)^k\,du=(-1)^k k!/(s-L+1+k)^{k+1}\), we see
+that \(M_B(s)\) continues meromorphically to \(\operatorname{Re}s>-1\)
+with poles at \(s_k=L-1-k\) (\(0\le k\le L-1\)) of exact order \(k+1\)
+and leading Laurent coefficients
+\[
+ \frac{1}{\Gamma(L-k)\Gamma(L+1-k)}\binom{n}{k}(-1)^k k!
+ =\frac{(-1)^k(L+1)!}{(L-1-k)!(L-k)!(L+1-k)!},
+\]
+as neither reciprocal Gamma factor vanishes at \(s_k\in\{0,\ldots,L-1\}\).
+On the other hand, by the convergent Frobenius expansion of \(A_L(t)\)
+near \(t=\infty\) (Theorem~\ref{thm:pf-exact-rank}) and
+\(D_L\in\Q[t,t^{-1}]\langle\theta\rangle\), the function \(B(t)=D_L A_L(t)\)
+admits a convergent Laurent--logarithmic expansion for large \(t\), and
+the bound \(0<B(t)\le\frac{t^{L-1}}{(L-1)!L!}\) forces
+\[
+ B(t)=\sum_{p=0}^{L-1}t^p P_p(\log t)+O\bigl(t^{-1}(1+\log t)^{L-1}\bigr),
+\]
+where the remainder satisfies the same bound after any fixed number of
+Euler derivatives.  Since the \(O(t^{-1}(1+\log t)^{L-1})\) tail integrates
+to a holomorphic function on \(\operatorname{Re}s>-1\) and
+\(\int_{n^2}^\infty t^{p-s-1}(\log t)^k\,dt
+=\frac{k!}{(s-p)^{k+1}}+\text{entire}\), matching principal parts at
+\(s_k=L-1-k\) yields \(\deg P_{L-1-k}=k\) and
+\[
+ [X^k]P_{L-1-k}(X)=\frac{(-1)^k(L+1)!}{k!(L-1-k)!(L-k)!(L+1-k)!}
+ \qquad (0\le k\le L-1).
+\]
+Now let \(T_\infty\) be the counterclockwise monodromy around \(z=1/t=0\)
+(sending \(\ell:=\log t\mapsto \ell-2\pi i\) while fixing convergent
+Laurent series in \(t^{-1}\)).  Its nilpotent logarithm
+\(N:=-\frac{1}{2\pi i}\log T_\infty\) acts on convergent
+Laurent--logarithmic germs near \(t=\infty\) as the formal partial
+derivative \(\partial_\ell\) holding Laurent coefficients fixed
+(\(N(t^p\ell^q)=q t^p\ell^{q-1}\)), and therefore commutes with
+\(D_L\in\Q[t,t^{-1}]\langle\theta\rangle\).  Put
+\(f_j:=N^{L-j}\bigl(A_L/(L+1)!\bigr)\) for \(1\le j\le L\).  By
+Proposition~\ref{prop:asymptotics} and Theorem~\ref{thm:pf-exact-rank},
+\(A_L(t)=L(L+1)t^{-1}\ell^{L-1}+\text{lower }\ell\text{-powers}
++O(t^{-2}(1+\ell)^{L-1})\), so \(\frac{L(L+1)}{(L+1)!}=\frac{1}{(L-1)!}\)
+gives
+\[
+ f_j(t)=t^{-1}\!\left(\frac{\ell^{j-1}}{(j-1)!}+O(\ell^{j-2})\right)
+ +O\bigl(t^{-2}(1+\ell)^{L-1}\bigr),
+\]
+uniformly under fixed Euler derivatives.  Replacing row \(\theta^a\) by
+\((\theta+1)^a\) (unit determinant) and factoring \(t^{-1}\) from each
+column leaves an upper-triangular leading matrix with diagonal entries
+\(1\), whence \(\det\operatorname{Wr}_\theta(f_1,\ldots,f_L)=t^{-L}(1+o(1))\)
+as \(t\to+\infty\).  For \(g_j:=D_L f_j=\frac{1}{(L+1)!}N^{L-j}B(t)\),
+every term \(t^p P_p(\ell)\) with \(p>j-1\) has \(\deg P_p=L-1-p<L-j\)
+and is annihilated by \(N^{L-j}\), leaving
+\[
+ g_j(t)=\gamma_{L-j}\,t^{j-1}+O\bigl(t^{j-2}(1+\ell)^{L-1}\bigr),
+ \qquad \gamma_{L-j}=\frac{(-1)^{L-j}}{(j-1)!j!(j+1)!},
+\]
+again valid under fixed Euler derivatives.  Hence
+\[
+ \det\operatorname{Wr}_\theta(g_1,\ldots,g_L)
+ =t^{L(L-1)/2}\left(\prod_{j=1}^L\gamma_{L-j}\right)
+  \det\bigl((j-1)^a\bigr)_{0\le a<L,\,1\le j\le L}\,\bigl(1+o(1)\bigr).
+\]
+The Vandermonde determinant is positive and equals
+\(\prod_{1\le i<j\le L}(j-i)=\prod_{j=1}^L(j-1)!\), canceling the
+\((j-1)!\) denominators in \(\gamma_{L-j}\).  Dividing by
+\(\det\operatorname{Wr}_\theta(f_1,\ldots,f_L)=t^{-L}(1+o(1))\) and using
+\(\rho_n(1/t)\to 1\) as \(t\to+\infty\) yields the exact constant
+\[
+ C_L=\frac{(-1)^{L(L-1)/2}}{\displaystyle\prod_{j=1}^L j!(j+1)!}.
+\]
+
+Finally, using \(\cH_L I_L=-n!\,t^{m_L-1}\) established above, the Euler
+derivative columns \(\bF_{\theta,L}(t)=(\theta^a F_L(t))_{0\le a<L}\) and
+\(\bI_{\theta,L}(t)=(\theta^a I_L(t))_{0\le a<L}\) satisfy on
+\(\mathcal{S}_L(\C)\setminus[(L+1)^2,\infty)\) and on both causal
+boundary values above threshold:
+\[
+ \bF_{\theta,L}(t)=T_L(t)\bI_{\theta,L}(t)+b_L(t),
+\]
+where the physical-sheet functions \(I_L(t)\) and \(F_L(t)\) are
+themselves analytic across the pseudothreshold points
+\(\Sigma_n\setminus\{(L+1)^2\}\), so the apparent poles of \(T_L(t)\)
+and \(b_L(t)\) cancel in this physical solution combination.  Here the
+rows \(a^{(k)}\) of \(T_L\) and entries \(b^{(k)}\) of \(b_L\)
+are given recursively (with \(a_{-1}^{(k)}=0\)) by
+\begin{align*}
+ a^{(0)}&=(c_0^{(L)},\ldots,c_{L-1}^{(L)}),
+ & a_i^{(k+1)}&=\theta a_i^{(k)}+a_{i-1}^{(k)}
+                -a_{L-1}^{(k)}\frac{h_i^{(L)}}{h_L^{(L)}},\\
+ b^{(0)}&=P_L^{\mathrm{loc}},
+ & b^{(k+1)}&=\theta b^{(k)}
+              -a_{L-1}^{(k)}\frac{n!\,t^{m_L-1}}{h_L^{(L)}}.
+\end{align*}
+At every algebraic point \(t\in\mathcal{S}_L(\Qbar)\) (in particular every
+real algebraic \(t>(L+1)^2\) on the causal upper boundary), we have
+\(h_L^{(L)}(t)\ne 0\), \(\det T_L(t)\ne 0\) so \(T_L(t)\in\GL_L(\Qbar)\),
+and \(b_L(t)\in\cP_{\MT}^L\).  Converting Euler derivatives to ordinary
+derivatives on both sides conjugates \(T_L(t)\) by the same invertible
+triangular matrix with diagonal entries \(t^a\ne 0\).  Hence
+\(K(\bF_L(t))=K(\bI_L(t))\) for every field \(K\supseteq\cP_{\MT}\) and
+every algebraic \(t\in\mathcal{S}_L(\Qbar)\), proving~(ii).
+
+\smallskip
+\noindent\emph{All-loop four-dimensional transcendence, hierarchy, and
+scheme invariance.}
+For any even \(L\ge 2\) and any real algebraic
+\(t_0\in\Qbar\cap((L+1)^2,\infty)\), specialize
+the family-level algebraic de Rham class
+\(w_D(t_0):=(\sum_{j=0}^{L-1}c_j^{(L)}(t)\nabla_{t\partial_t}^j
+\overline{\eta}_L)_{t=t_0}\in W_{L,t_0,\dR}\) over \(K:=\Q(t_0)\subset\R\).  Its pairing with the
+cut cycle \([C_L(t_0)]\) equals
+\(D_L A_L(t_0)=\frac{1}{\pi}\operatorname{Im}F_L(t_0+i0)>0\) by
+part~(i).  Since \(W_{L,t_0}\) is pure of odd weight \(L-1\) (including
+\(L=2\), weight~\(1\)), Theorem~\ref{thm:odd-weight} proves that
+\(D_L A_L(t_0)\) is transcendental over \(\cP_{\AT}\).  Because
+\(\cP_{\AT}\) is closed under complex conjugation
+(Section~\ref{sec:framework}) and contains \(2\pi i\in\cP_{\MT}\),
+algebraicity of either \(F_L(t_0+i0)\) or
+\(F_L(t_0-i0)=\overline{F_L(t_0+i0)}\) over \(\cP_{\AT}\) would force
+\(D_L A_L(t_0)=(F_L(t_0+i0)-F_L(t_0-i0))/(2\pi i)\) to be algebraic
+over \(\cP_{\AT}\), a contradiction.
+
+For the all-loop causal hierarchy, note that \(K_L\supseteq\cP_{\MT}\)
+and \(K_0\supseteq\cP_{\MT}\).  Applying part~(ii) at every real
+algebraic point above threshold transfers
+Theorem~\ref{thm:causal-all-orders} and Corollary~\ref{cor:across}
+from the columns \(\bI_L(t_j)\) to the four-dimensional
+columns \(\bF_L(t_j)\), yielding
+\begin{align*}
+ \trdeg_{K_L}K_L\bigl(\bF_L(t_1),\ldots,\bF_L(t_r)\bigr)&=rL,\\
+ \trdeg_{K_0}K_0\bigl(\bF_L(t_j)\mid 2\le L\le N,\,1\le j\le r\bigr)
+  &=r\bigl(N(N+1)/2-1\bigr),
+\end{align*}
+infinite transcendence degree on every nonempty open interval above
+threshold, and the countable all-loop independent family across all
+\(L\ge 2\) (applying the finite-subset field equality to any putative
+relation).
+
+Finally, all scheme-invariance assertions (and their scope boundaries)
+follow directly from Proposition~\ref{prop:scheme-invariance} and
+Remark~\ref{rem:scheme-boundary}.
+\end{proof}
+
+\begin{corollary}[Explicit low-loop shifts, reverse operators, and jet determinants]\label{cor:finite-columns}
+For every \(L\ge 2\), every algebraic
+\(t\in\mathcal{S}_L(\Qbar)\) (evaluated on the same fixed branch of the
+physical sheet or either causal boundary value above threshold), and
+every field \(K\supseteq\cP_{\MT}\), one has
+\(K(\bF_L(t))=K(\bI_L(t))\).  In particular:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+\item At two loops (\(L=2\), \(n=3\)), the
+inhomogeneous equation, dimensional shift, local polynomials, reverse
+operator, explicit left inverse, and jet determinant are given explicitly by
+\begin{align*}
+ h_2^{(2)}(t)&=(t-1)(t-9),
+ & \cH_2&=h_2^{(2)}\theta^2+2t(t-5)\theta+t(t-3),\quad \cH_2 I_2=-6t,\\
+ D_2&=\frac{h_2^{(2)}}{12}+\frac{h_2^{(2)}(t+3)}{12t}\theta,
+ & Q_2(t)&=\frac54 t-\frac32,\qquad
+   P_2^{\mathrm{loc}}(t)=\frac{13}{8}t-9-\frac32\zeta(2),\\
+ \mathcal{G}_2&=h_2^{(2)}\theta^2+(9-t^2)\theta+4t,
+ & E_2&=\frac{t-7}{6}\theta^2-\frac{t+3}{6}\theta+\frac{2}{3},\\
+ \det T_2(t)&=-\frac{(t-1)^2(t-9)^2}{24t}.
+\end{align*}
+\item At three through seven loops,
+the exact rational jet determinants (specializations of the closed form
+in Theorem~\ref{thm:all-loop-4d}\textup{(ii)}) are
+\begin{align*}
+ \det T_3(t)&=-\frac{(t-16)^3(t-4)^3}{3456},\\
+ \det T_4(t)&=\frac{(t-25)^4(t-9)^4(t-1)^4}{9953280\,t^2},\\
+ \det T_5(t)&=\frac{(t-36)^5(t-16)^5(t-4)^5}{859963392000},\\
+ \det T_6(t)&=-\frac{(t-49)^6(t-25)^6(t-9)^6(t-1)^6}{3120635156889600000\,t^3},\\
+ \det T_7(t)&=-\frac{(t-64)^7(t-36)^7(t-16)^7(t-4)^7}{634153008009974906880000000},
+\end{align*}
+with \(\cH_3 I_3=-24t\) and \(\cH_4 I_4=-120t^2\) for the operators
+\begin{align*}
+ h^{(3)}&=(t(t-4),\,3t(t-6),\,3t(t-10),\,(t-16)(t-4)),\\
+ h^{(4)}&=(t^2(t-5),\,4t^2(t-7),\,6t^3-63t^2+26t-225,\\
+        &\qquad 4t^3-70t^2+450,\,(t-25)(t-9)(t-1)),
+\end{align*}
+and \(\det T_4(27)=28561/270\).
+\item Consequently,
+at four loops the four entries of \(\bF_4(t)\) are algebraically
+independent over \(\cB_{\le 3}\) at every point of
+Corollary~\ref{cor:congruence} (including \(t=27\)) and at every point
+of Theorem~\ref{thm:explicit-4loop-ext}\textup{(ii)} (including
+\(t=304/11\)).  Separately along each of the explicit
+three- through seven-loop sequences of
+Theorem~\ref{thm:explicit-4loop-ext}\textup{(i)--(v)} (starting at
+\(t_1=86/5\), \(304/11\), \(458/11\), \(721/11\), and \(960/13\),
+respectively), the four-dimensional derivative columns \(\bF_L(t_j)\)
+(together with the cut columns \(\bA_L(t_j)\) over the smaller fields
+\(\cB_{\le 3}\), \(\cB_{<6}\), and \(\cB_{<7}\)) satisfy the exact joint
+transcendence counts of Theorem~\ref{thm:explicit-4loop-ext}:
+specifically, \(3r\) for \(\bF_3\) over \(K_3\); \(8r\) for
+\((\bA_4,\bF_4)\) over \(\cB_{\le 3}\) and \(4r\) for \(\bF_4\) over
+\(K_4\); \(9r\) for \((\bA_5,\bF_5)\) over \(\cB_{\le 3}\) and \(5r\)
+for \(\bF_5\) over \(K_5\); \(12r\) for \((\bA_6,\bF_6)\) over
+\(\cB_{<6}\) and \(6r\) for \(\bF_6\) over \(K_6\); and \(13r\) for
+\((\bA_7,\bF_7)\) over \(\cB_{<7}\) and \(7r\) for \(\bF_7\) over
+\(K_7\).  Likewise, along the universal
+Chinese-remainder sequence \(t_j=370+1309/p_j\) of
+Theorem~\ref{thm:explicit-4loop-ext}\textup{(vi)} (starting at
+\(t_1=6119/13\)), one has
+\(\trdeg_{K_0}K_0(\bF_L(t_j)\mid 2\le L\le 7,\,1\le j\le r)=27r\) for
+every \(r\ge 1\).  All arithmetic conclusions in~\textup{(iii)} persist
+upon adding any polynomial in \(\cP_{\MT}[t]\) to \(F_L\).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The general field identity is Theorem~\ref{thm:all-loop-4d}(ii).  The
+explicit formulas in~(i) and~(ii) follow by substituting the Bessel-IBP
+elimination and the operator recurrences in the proof of
+Theorem~\ref{thm:all-loop-4d} into the row
+recurrence for \(T_L\) and the closed-form formula for \(\det T_L(t)\)
+(cross-checked in exact rational arithmetic in
+Appendix~\ref{app:verification}).
+Part~(iii) follows from \(K(\bF_L(t))=K(\bI_L(t))\) for
+\(L\in\{2,3,4,5,6,7\}\) and
+\(K\in\{K_0,\cB_{\le 3},\cB_{<6},\cB_{<7},K_L\}\),
+Corollary~\ref{cor:congruence}, and Theorem~\ref{thm:explicit-4loop-ext}.
+\end{proof}

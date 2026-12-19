@@ -1,0 +1,17 @@
+\appendix
+\section{Source-File Discrepancies and Normalization Notes}
+\label{sec:errata}
+
+The following verification notes concern the specific arXiv \TeX{} source files consulted during this study: \texttt{CY-PRD.tex} from arXiv:2401.07899 for~\cite{KNSP24}, and both \texttt{arXive.tex} and \texttt{Supplementary-stripped.tex} from arXiv:2411.11846 for~\cite{DJKMNPSU25}. We make no assertion regarding subsequent revisions or final journal-typeset versions. Recording these source-level discrepancies explains why our proofs re-derive every Picard--Fuchs operator, Betti cycle, and normalization from first principles.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \textbf{Second-order Ap\'ery operator (\cite[Appendix~A]{KNSP24}, \texttt{CY-PRD.tex}):} The inline formula prints $\theta^2 + z^2(\theta + \frac{1}{2})^2 - \frac{z}{2}(\theta^2 + 34\theta + 5)$, omitting the factor~$68$ multiplying $\theta^2$ in the last parenthesis; the corrected operator $\mathcal{L}_A^{(2)} = \theta^2 + z^2(\theta+\frac{1}{2})^2 - \frac{z}{2}(68\theta^2 + 34\theta + 5)$ is required for $D_A\Sym^2(D_A^{-1}\mathcal{L}_A^{(2)}) = \mathcal{L}_A^{(3)}$ (Proposition~\ref{prop:apery-model}).
+
+\item \textbf{Monodromy arrays (\cite[Appendix~A]{KNSP24}, \texttt{CY-PRD.tex}):} The displayed matrix $M_0$ at $z = 0$ has determinant $-1$ and characteristic polynomial $(T-1)^3(T+1)$, incompatible with maximally unipotent symplectic monodromy, and the second displayed array has three rows and four columns. Theorem~\ref{thm:betti-3cycles} bypasses both arrays via constructive rational Betti $3$-cycles.
+
+\item \textbf{Mirror-map normalization (\cite[Appendix~A]{KNSP24}, \texttt{CY-PRD.tex}):} Defining $t = \varpi_1 / (2\pi i\,\varpi_0)$ gives $(\theta_z t)^{-1} = 2\pi i + O(z)$, whereas the printed formula writes $\alpha_1 = 1/(\theta t)$ with constant term~$1$. Section~\ref{subsec:sp4-orbits} adopts $\widehat{\alpha}_1 = (2\pi i\,\theta_z t)^{-1} = A^2 / (2\pi i\,W_z)$, whose constant term is~$1$.
+
+\item \textbf{Additional notation items in \texttt{CY-PRD.tex}~\cite{KNSP24}:} For the $1\SF$ CY3, the conifold lies at $z_1 = 2^{-8}$ rather than $2^{-10}$; the elliptic square formula prints $\sqrt{z}(\sum_{k\ge 0}\binom{-1/2}{k} z^k)^2$ without squaring the binomial coefficient; and the $2\SF$ Hadamard operator mixes $w^2$ and $z$ in the same line rather than writing all terms in $w = z/(1+1024z)^2$.
+
+\item \textbf{Boundary expansions in \texttt{Supplementary-stripped.tex}~\cite{DJKMNPSU25}:} Expanding the solutions of $[(\theta_x - 1)^4 - x^4(\theta_x + 1)^4]\varpi = 0$ in $d := 1 - x$, the printed analytic solution $\varpi_0^{[1]}$ matches the ODE, whereas the printed coefficients of $d^3, d^4$ in $\varpi_1^{[1]}$ do not satisfy the local recurrence $u = c - b/3$, $v = (-a - 25b + 50c)/72$ for an analytic solution $a + bd + cd^2 + ud^3 + vd^4 + \cdots$, the sign of $\alpha_1^{[1]}(1)$ is inverted relative to $\alpha_1 = \varpi_0^2/(x(\varpi_0\varpi_1' - \varpi_0'\varpi_1))$, and odd powers $d, d^3$ in $\frac{4}{\pi^2} K(1-x^2)^2 = 1 + d + \frac{7}{8}d^2 + \frac{3}{4}d^3 + \frac{331}{512}d^4 + \cdots$ appear with negative signs.
+\end{enumerate}

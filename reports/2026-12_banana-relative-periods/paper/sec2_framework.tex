@@ -1,0 +1,927 @@
+\section{Compatibly Presented Systems, SNC Reduction, and General Period Criteria}\label{sec:framework}
+
+\subsection{Realizations and the period orbit}
+
+Fix a number field $E\subset\Qbar\subset\C$ and a geometric point
+compatible with this embedding.  Write $G_E=\Gal(\Qbar/E)$.  We use
+the category of compatibly presented systems of
+\cite{OpenAI-Monodromy}.  We recall the presentation requirement, since
+it matters when several components of a relative boundary meet.
+
+The initial objects are the Tate objects and the cohomology of smooth
+quasi-projective varieties and of pairs consisting of such a variety
+and a smooth, possibly disconnected, divisor.  Our convention is
+$\Q(-1)=H^1(\Gm)$, of weight two.  On a common spread one takes the
+rational Betti variation with its mixed Hodge structure, the filtered
+algebraic de Rham bundle with connection, and the arithmetic
+$\Q_2$-local system.  The first two are identified over $\C$ by
+filtered horizontal comparison.  The comparison at two identifies the
+geometric fibers compatibly with topological monodromy.
+
+A \emph{compatibly presented system} is a subquotient of a finite
+direct sum of tensor products of initial objects, presented in all
+three realizations.  The defining subobjects must be rational
+subvariations of mixed Hodge structure, horizontal algebraic de Rham
+subbundles and arithmetic dyadic subsystems which correspond under the
+comparisons.  A compatible map is given by corresponding maps of these
+three kinds on a common refinement.  This requirement applies also at a
+point.  We use strictness for mixed Hodge structures
+\cite[Theorem~2.3.5]{DeligneII} and flatness to pass to kernels,
+images and quotients, shrinking the spread to ensure constant filtered
+ranks.  Subquotients of subquotients have presentations by inverse
+images.  In particular a compatible isomorphism has a compatible inverse.
+
+At our point the two directions of complex comparison are denoted by
+\[
+ c_U\colon U_\Betti\otimes_\Q\C
+       \xrightarrow{\ \sim\ } U_\dR\otimes_E\C,
+ \qquad \Omega_U:=c_U^{-1}.
+\]
+Thus integration gives $e(\Omega_U v)$, with $e\in U_\Betti^\vee$
+and $v\in U_\dR$.  We also allow algebraic linear combinations of
+rows and columns.  We write $\Qbar(\Omega_U)$ for the field generated
+by the entries in rational Betti and algebraic de Rham bases.  It equals
+$\Qbar(c_U)$ by matrix inversion.  Use the Betti marking to write the
+arithmetic representation as
+$\rho_U\colon G_E\to\GL(U_\Betti\otimes_\Q\Q_2)$.
+
+\begin{theorem}[Standing Hypothesis: period orbit bound; {\cite[\S7]{OpenAI-Monodromy}}]\label{thm:period-orbit}
+Let $U$ be a compatibly presented system (in the sense of
+\cite[\S\texttt{sec:M1}]{OpenAI-Monodromy}) at a number field point
+$E\subset\Qbar\subset\C$.  In the rational Betti marking the identity
+component of the Zariski closure of the dyadic Galois image is defined
+over $\Q$.  Denote this rational algebraic group by $G_U$, so that
+\[
+ (G_U)_{\Q_2}=\overline{\rho_U(G_E)}^{\Zar,\circ}.
+\]
+Every polynomial over $\Qbar$ vanishing at $\Omega_U$ vanishes on
+$G_U(\C)\Omega_U$.  In particular,
+\[
+ \trdeg_{\Qbar}\Qbar(c_U)\geq\dim G_U.
+\]
+\end{theorem}
+
+\noindent\emph{Interface remark.}
+Theorem~\ref{thm:period-orbit} \cite{OpenAI-Monodromy} serves as our
+sole external hypothesis for numerical transcendence and algebraic
+independence, entering through four specific properties: (i)~rational
+descent of $G_U$ in the Betti marking; (ii)~propagation of all
+$\Qbar$-polynomial relations along the orbit $G_U(\C)\Omega_U$ (used in
+Lemma~\ref{lem:relative-orbit}); (iii)~closure of compatibly presented
+systems under direct sums, tensor products, duals, subquotients, Tate
+twists, and complex conjugation; and (iv)~compatible presentation of
+smooth quasi-projective cohomology and relative SNC pairs via
+Theorem~\ref{thm:snc-suspension}.  As stated in Section~\ref{sec:intro},
+all subsequent numerical transcendence and algebraic independence proofs
+operate under Theorem~\ref{thm:period-orbit} without restating it in
+each theorem.
+
+A finite extension of $E$ preserves $G_U$, since a subgroup of finite
+index has Zariski closure with the same identity component.  For a
+direct sum $U=T\oplus B$ the block projection $G_U\to G_B$ is
+surjective.  Indeed the image of a homomorphism of algebraic groups is
+closed, and passage to the identity component commutes with a
+surjection.  The assertion follows first over $\Q_2$ and then over
+$\Q$ in the given markings.  We use $T$ and $B$ locally for the target
+and the systems whose periods are to be fixed.
+
+\begin{lemma}[Relative orbit criterion]\label{lem:relative-orbit}
+Put
+\[
+ N=\ker(G_U\longrightarrow G_B)^\circ,\qquad
+ x_j=e_j\Omega_T v_j,\qquad f_j(n)=e_j n\Omega_T v_j
+ \quad(1\leq j\leq r),
+\]
+where $n$ acts through its target block.  Then
+\[
+ \trdeg_{\Qbar(\Omega_B)}
+       \Qbar(\Omega_B)(x_1,\ldots,x_r)
+ \ \geq\ \dim\overline{(f_1,\ldots,f_r)(N(\C))}^{\Zar}.
+\]
+In particular a nonconstant $f_1$ gives transcendence of $x_1$ over
+$\Qbar(\Omega_B)$, and a dominant map to $\A^r_\C$ gives algebraic
+independence.
+\end{lemma}
+
+\begin{proof}
+Set $K=\Qbar(\Omega_B)$.  In any polynomial relation over $K$ clear
+denominators at the given matrix to obtain
+\[
+ \sum_\nu P_\nu(\Omega_B)x^\nu=0,\qquad
+ P_\nu\in\Qbar[X_{ab}:1\leq a,b\leq\dim B].
+\]
+For a nonzero relation at least one evaluated coefficient is nonzero.
+This is a polynomial identity at $\Omega_U$.  By
+Theorem~\ref{thm:period-orbit} it holds at $n\Omega_U$ for every
+$n\in N(\C)$, with all coefficients unchanged.  Hence the orbit image
+lies in the complex zero set of the ideal of relations of $x$ over $K$.
+This affine scheme has dimension $\trdeg_K K(x)$, unchanged by
+extension to $\C$.  For one coordinate a nonzero polynomial has only
+finitely many roots, and a regular function on the connected group
+$N$ taking only those values is constant.
+\end{proof}
+
+For a field generated by infinitely many periods we shall apply the
+lemma to every finite list of generators, allowing the list to be
+enlarged each time.  Every putative relation involves only such a list.
+We can include $\Q(-1)$ in $B$ whenever we wish to fix $2\pi i$.
+
+\subsection{Removing a normal crossings boundary}
+
+The relative cohomology of a union of smooth divisors has a natural
+description by a finite complex.  The presentation condition concerns
+subquotients of prescribed objects, so one must also realize the
+cohomology of that complex inside such an object.  The following
+theorem extends the single-divisor suspension construction in the
+proof of Lemma~\texttt{lem:Msmooth} of~\cite{OpenAI-Monodromy}
+(\S\texttt{sec:M1}) inductively to arbitrary strict normal crossings
+divisors.
+
+For related simultaneous suspension constructions see
+\cite[Lemma~3.2]{Goel2026} and \cite[Lemma~4.1]{LLB2026}.
+Here we remove one label at a time on a smooth quasi-projective
+variety and track the maps in all three realizations.
+
+\begin{theorem}[SNC suspension reduction]\label{thm:snc-suspension}
+Let $Z/E$ be smooth and quasi-projective, and let
+$D=\bigcup_{i=1}^m D_i$ be a strict normal crossings divisor with
+smooth, possibly disconnected, labelled divisors $D_i$ over $E$
+such that distinct labels $D_i,D_j$ ($i\ne j$) share no common
+irreducible component and every nonempty intersection
+$D_I=\bigcap_{i\in I}D_i$ is smooth of pure codimension $|I|$ in $Z$.
+There is a smooth quasi-projective $Z_m/E$ and, for every $a$, an
+injection in all three realizations
+\[
+ H^a(Z,D)\hookrightarrow H^{a+m}(Z_m)(m).
+\]
+In the classical three-realization framework, after passage to a common
+smooth spread, this injection is compatible with the Betti variation of mixed Hodge
+structure, the filtered algebraic de Rham bundle with its Katz--Oda
+connection, horizontal analytic comparison, and the arithmetic $2$-adic
+local systems, with commensurable torsion-free lattices on the rational
+image.  Under the presentation conventions and axioms of
+\cite[\S\texttt{sec:M1}]{OpenAI-Monodromy}, its image gives a compatible
+presentation of $H^a(Z,D)$.
+\end{theorem}
+
+\begin{proof}
+The initial category includes pairs only along a single smooth divisor,
+whereas a strict normal crossings boundary has intersecting components.
+To bridge this gap, we first realize $H^a(Z,D)$ across all three
+realizations via the finite augmented intersection complex, and then
+eliminate one labelled divisor $D_1$ at a time by passing to the
+quadric-bundle suspension $R=\{uv=\sigma\}$ over $Z$, on which
+removing $H=\{u=0\}$ identifies the pair $(R,F\cup B')$ with
+$(Z,D)\times\Gm$.  Codimension-one purity
+on every stratum makes restriction $H^k(R,F\cup B')\xrightarrow{\sim}
+H^k((Z,D)\times\Gm)$ an isomorphism, forgetting $F$ embeds the second
+K\"unneth summand $H^{k-1}(Z,D)(-1)$ into $H^k(R,B')$, and compactifying
+each suspension in a single blowup spreads the entire diagram, its
+Katz--Oda connection, and its commensurable $2$-adic lattices over a
+common smooth base.
+
+\smallskip
+\noindent\emph{The relative complex.}
+Write $D_\varnothing=Z$ and $D_I=\bigcap_{i\in I}D_i$ for
+$I\ne\varnothing$.  For each realization
+$\rho\in\{\Betti,\dR,\et\}$ let $C_\rho$ denote a functorial complex
+computing cohomology.  Use the augmented intersection complex
+\[
+ K_\rho(Z,D)=\Tot\left[
+ C_\rho(Z)\longrightarrow\bigoplus_{|I|=1} C_\rho(D_I)
+ \longrightarrow\bigoplus_{|I|=2} C_\rho(D_I)
+ \longrightarrow\cdots\right].
+\]
+Column $p$ has $|I|=p$.  The differential is alternating restriction
+plus $(-1)^p$ times the internal differential.  This is a model for
+\[
+ \Cone\bigl(C_\rho(Z)\longrightarrow C_\rho(D)\bigr)[-1].
+\]
+Indeed, for the closed cover of $D$, the augmented resolution of the
+constant sheaf by the direct images from the intersections has at each
+point the augmented cochains of the nonempty simplex on the branches
+through the point.  This proves exactness both on Betti stalks and on
+geometric \'{e}tale stalks with coefficients $\Z/2^s$.  The Betti
+construction in mixed Hodge complexes gives the canonical relative
+mixed Hodge structure \cite{DeligneII,DeligneIII}.  Equivalently one
+can form the diagram in mixed Hodge modules and check the resolution
+on its underlying rational complexes \cite[Theorem~2.14 and \S4.3]{SaitoMHM}.  In particular
+restriction, forgetting a boundary condition and the connecting maps
+of triples are morphisms of mixed Hodge structures.
+
+For de Rham cohomology choose a smooth projective compactification
+$\overline Z$ with boundary $D_\infty$ such that
+$D_\infty\cup\bigcup_i\overline D_i$ has strict normal crossings.
+Embedded resolution can be taken to be an isomorphism on $Z$
+\cite[Main Theorem~II]{Hironaka}.  Here the closures are the strict transforms.  Distinct
+geometric components of a fixed $D_i$ are disjoint on $Z$; if their
+closures met, their intersection would have pure codimension two by
+strict normal crossings and would be contained in $D_\infty$, which is
+impossible since intersection with any component of $D_\infty$ has
+codimension three whenever nonempty.  More generally, by the same
+codimension argument, no component of an intersection of distinct
+labelled branches is contained in $D_\infty$.  Thus each
+$\overline D_I=\bigcap_{i\in I}\overline D_i$ is a smooth projective
+compactification of $D_I$ with strict normal crossings boundary
+$D_\infty\cap\overline D_I$.  Use in column $|I|$ the
+filtered complexes
+\[
+ R\Gamma\bigl(\overline D_I,
+   \Omega^\bullet_{\overline D_I/E}
+        (\log (D_\infty\cap\overline D_I))\bigr),
+\]
+with the filtration by form degree.  The restrictions respect logarithmic
+poles.  Logarithmic comparison and cohomological descent give the
+filtered comparison with the Betti complex above
+\cite[Corollaire~3.2.13]{DeligneII}, \cite[\S8.3.8--8.3.9]{DeligneIII}.  Common resolutions of compactifications
+and of graphs of maps give independence of choices and functoriality.
+
+For the arithmetic realization take the diagram over $\Qbar$ with
+its $G_E$-action.  Finite-coefficient Artin comparison
+\cite[Exp.~XI, Th\'eor\`eme~4.4]{SGA4} is
+natural on this entire diagram.  For each $s\geq 1$, the universal
+coefficient sequence
+\[
+ 0\longrightarrow H^a_\Betti(Z,D;\Z)/2^s
+  \longrightarrow H^a_\Betti(Z,D;\Z/2^s)
+  \longrightarrow H^{a+1}_\Betti(Z,D;\Z)[2^s]
+  \longrightarrow 0
+\]
+has transition maps on the finite $2$-primary torsion term
+$H^{a+1}_\Betti(Z,D;\Z)[2^s]$ given by multiplication by $2$; since
+$H^{a+1}_\Betti(Z,D;\Z)$ is finitely generated, its $2$-primary torsion
+has bounded exponent and the inverse limit of these torsion terms is zero.
+Moreover the finite-coefficient groups are finite and satisfy the
+Mittag--Leffler condition as $s$ varies.  The inverse limit thus identifies
+the dyadic completion of the integral Betti group, including its
+possible $2$-primary torsion, with the integral dyadic group. Taking
+the quotient by torsion on both sides identifies the two lattices.
+Inverting two gives
+\[
+ H^a_\Betti(Z,D)\otimes_\Q\Q_2
+   \simeq H^a_\et(Z_{\Qbar},D_{\Qbar},\Q_2).
+\]
+In particular the maps of pairs and triples defined over $E$ have
+arithmetic realizations.  We have constructed the comparisons without
+assuming the asserted presentation.
+
+\medskip
+\noindent\emph{The suspension.}
+Suppose $m>0$, put $B=\bigcup_{i=2}^m D_i$, and let $\sigma$ be the
+canonical section of $\cL=\cO_Z(D_1)$.  Define
+\[
+ \begin{gathered}
+ R=\{uv=\sigma\}\ \subset\ \Tot(\cO_Z\oplus\cL),
+ \qquad p\colon R\longrightarrow Z,\\
+ F=\{v=0\},\qquad H=\{u=0\},\qquad B'=p^{-1}(B).
+ \end{gathered}
+\]
+Here $u$ is scalar and $v$ takes values in $\cL$.  Near $D_1$ we may
+trivialize $\cL$ and choose \'{e}tale coordinates with $\sigma=z_1$
+and the remaining branches coordinate hyperplanes in
+$z_2,\ldots,z_{\dim Z}$.  Eliminating $z_1$ from $uv=z_1$ gives
+coordinates $u,v,z_2,\ldots,z_{\dim Z}$.  Off $D_1$ the projection is
+the product with $\Gm$.  Thus $R$ is smooth and quasi-projective and
+$F\cup H\cup B'$ has strict normal crossings.  We have
+\[
+ F=D_1\times\A^1,\qquad H=\Tot(\cL|_{D_1}),\qquad F\cap H=D_1.
+\]
+For $j\colon R\setminus H\hookrightarrow R$, solving $v=\sigma/u$
+identifies the open triple with
+\[
+ (R\setminus H,(F\cup B')\setminus H,B'\setminus H)
+       \simeq (Z,D,B)\times\Gm .
+\]
+
+\medskip
+\noindent\emph{Purity on the intersections.}
+We claim that for every $k$ restriction induces an isomorphism
+\[
+ j^*\colon H^k(R,F\cup B')\xrightarrow{\ \sim\ }
+                   H^k((Z,D)\times\Gm).
+\]
+For each $I\subseteq\{2,\ldots,m\}$, including the empty set, put
+\[
+ B_I=D_I,\quad T_I=D_1\cap B_I,\quad R_I=p^{-1}(B_I),
+ \quad F_I=F\cap R_I,\quad H_I=H\cap R_I .
+\]
+The nonempty strata are smooth.  In $R_I$ the divisors $F_I$ and
+$H_I$ meet transversally, with $H_I=\Tot(\cL|_{T_I})$ and
+$H_I\cap F_I=T_I$ the zero section.  Codimension-one purity for
+$H_I\subset R_I$ and $T_I\subset F_I$ gives the commutative square
+\[
+ \begin{array}{ccc}
+ H^q_{H_I}(R_I)&\longrightarrow&H^q_{T_I}(F_I)\\
+ \big\downarrow\scriptstyle{\sim}&&\big\downarrow\scriptstyle{\sim}\\
+ H^{q-2}(H_I)(-1)&\xrightarrow{\ s_I^*\ }&H^{q-2}(T_I)(-1),
+ \end{array}
+\]
+where $s_I$ is the zero section.  Indeed $u$ cuts out both supports
+in their respective ambient spaces, and pullback identifies the
+normal lines.  The complex Thom class, the residue class of $du/u$
+and the Kummer class of $u$ give the compatible purity maps with
+$\Q(-1)=H^1(\Gm)$.  In particular the top arrow pulls back the Thom
+class without an excess term.  Homotopy invariance for the line bundle
+makes $s_I^*$ an isomorphism.  For $T_I=\varnothing$ both support
+groups vanish.
+
+Take the morphism of localization triangles for $R_I$ and $F_I$ with
+these supports.  Its map on the terms with support is a
+quasi-isomorphism by the square.  Taking shifted cones of the vertical
+maps therefore gives a quasi-isomorphism
+\[
+ C_\rho(R_I,F_I)\xrightarrow{\ \sim\ }
+ C_\rho(R_I\setminus H_I,F_I\setminus H_I).
+\]
+Ordering $F$ last in the intersection complex and grouping the terms
+with and without $F$ identifies $K_\rho(R,F\cup B')$ with the
+total complex of $C_\rho(R_I,F_I)$ in columns $|I|$, with the usual
+totalization signs.  The open pair has the same description.
+The maps just obtained are restrictions by a single open immersion,
+so they commute with all face maps.  Filtering by the finitely many
+columns proves the claim.  This also proves compatibility of $j^*$
+and its inverse in all realizations.
+
+\medskip
+\noindent\emph{Forgetting $F$.}
+The triple $(R,F\cup B',B')$ gives an exact sequence
+\[
+ H^{k-1}(F,F\cap B')\xrightarrow{\ \delta_R\ }
+ H^k(R,F\cup B')\xrightarrow{\ q\ }H^k(R,B').
+\]
+The first term uses excision for the closed union, equivalently the
+same grouping of the intersection complex.  By the external product
+on each column, relative K\"unneth gives
+\[
+ H^k((Z,D)\times\Gm)
+  =H^k(Z,D)\oplus H^{k-1}(Z,D)(-1).
+\]
+We show that $j^*(\ker q)$ lies in the first summand.  Write
+$D_{1B}=D_1\cap B$.  The pair $(F,F\cap B')$ is
+$(D_1,D_{1B})\times\A^1$, so every element of the first term of the
+exact sequence is $\operatorname{pr}^*\alpha$ for some
+$\alpha\in H^{k-1}(D_1,D_{1B})$.  On the open pair this is the
+restriction from $\A^1$ to $\Gm$ in the second factor.  Its image
+is precisely the summand with $H^0(\Gm)$.  Let $\delta_Z$ be the boundary map
+for $(Z,D,B)$.  By naturality, first for open restriction and then
+for projection of the open triple to $(Z,D,B)$,
+\[
+ j^*\delta_R(\operatorname{pr}^*\alpha)
+       =\operatorname{pr}_Z^*(\delta_Z\alpha)
+       =(\delta_Z\alpha,0).
+\]
+This controls the connecting map as well as the restriction of its
+source.  If $\kappa$ denotes inclusion of the second K\"unneth
+summand, it follows that
+\[
+ q\circ(j^*)^{-1}\circ\kappa\colon
+ H^{k-1}(Z,D)(-1)\hookrightarrow H^k(R,B')
+\]
+is injective.  The three operations are external product with
+$H^1(\Gm)$, inverse restriction and forgetting $F$.  Each respects
+the comparisons and filtrations.
+
+\medskip
+\noindent\emph{Iteration and the presentation.}
+Set $k=a+1$ and twist by $(1)$.  This gives
+$H^a(Z,D)\hookrightarrow H^{a+1}(R,B')(1)$, with one fewer labelled
+divisor.  Repeat for the pullbacks of the remaining divisors.  An
+empty divisor gives the product suspension with $\Gm$, so the number
+of steps may always be taken to be $m$.  For $m=0$ take $Z_0=Z$.
+The composite is the asserted injection.
+
+The target is the tensor product of an allowed absolute cohomology
+object with a Tate object.  The Betti image is a rational mixed Hodge
+substructure, the de Rham image is defined over $E$, and the dyadic
+image is $G_E$-stable.  The comparisons identify them, and strictness
+identifies their induced filtrations with those on the source.
+Horizontality at the number field point follows from
+$\Omega^1_{E/\Q}=0$.
+
+For clarity, the finite diagram also spreads out over a smooth base $S$
+(with $2$ invertible on the arithmetic model), completely independently
+of~\cite[\S\texttt{sec:M1}]{OpenAI-Monodromy}.  At a suspension step one
+may compactify $R$ in
+\[
+ \Bl_{\overline D_1\times\{0\}}(\overline Z\times\PP^1).
+\]
+Remove the fiber at infinity, the strict transform of the zero section
+and the inverse image of $D_\infty$.  The remaining blowup chart has
+$z_1=uv$, with the same coordinate boundary as above.  Thus after
+shrinking a common smooth base $S$, every compactified stratum
+$f_I\colon\overline{\mathcal D}_I\to S$ is smooth and proper; its
+boundary $E_I:=\mathcal D_\infty\cap\overline{\mathcal D}_I$ is a
+relative strict normal crossings divisor, and every nonempty
+intersection of one or more distinct boundary components is smooth and
+proper over $S$.  All face inclusions, open immersions, projections,
+and blowup contractions used in the construction are compatible
+morphisms over $S$.
+
+For each finite level $\Lambda_s=\Z/2^s\Z$ ($s\ge 1$), start from smooth
+and proper base change \cite[Exp.~XII--XIII, XVI]{SGA4} on the closed
+compactified strata and remove the relative boundary branches one by
+one: removing a smooth relative divisor $T\subset X$ yields the
+distinguished triangle of relative cohomological purity
+\cite[Exp.~XVI, Th\'eor\`eme~3.7]{SGA4}
+\[
+ R(f_T)_*\Lambda_s(-1)[-2]\longrightarrow R(f_X)_*\Lambda_s
+ \longrightarrow R(f_{X\setminus T})_*\Lambda_s\xrightarrow{+1},
+\]
+which commutes with arbitrary base change.  Induction on the number of
+removed branches shows that each open stratum pushforward has finite
+locally constant cohomology sheaves commuting with base change on this
+same fixed base $S$ (for all $s\ge 1$ simultaneously), and taking the
+finite total complex of intersections gives locally constant $\Z/2^s\Z$-sheaves
+whose pullbacks to the complex-analytic base (and geometric fibers)
+agree naturally with the Betti realization via finite-coefficient
+Artin comparison \cite[Exp.~XI, Th\'eor\`eme~4.4]{SGA4}.
+
+On the algebraic de Rham side, assemble the relative logarithmic
+de Rham complexes into the finite total complex
+\[
+ K_{\mathrm{rel}}
+ :=\Tot_p\bigoplus_{|I|=p}
+   Rf_{I,*}\Omega^\bullet_{\overline{\mathcal D}_I/S}(\log E_I),
+\]
+filtered by form degree $F^\bullet$.  Each logarithmic differential
+sheaf is locally free and flat over $S$, so properness and derived base
+change on the finite collection of strata imply that $K_{\mathrm{rel}}$,
+each $F^r K_{\mathrm{rel}}$, and each $\Gr_F^r K_{\mathrm{rel}}$ are
+perfect and satisfy derived base change.  Shrinking $S$ so that the
+cohomology sheaves and filtration maps have constant rank yields locally
+free filtered de Rham cohomology bundles commuting with fiber
+specialization.  Indeed, over a smooth base in characteristic zero,
+integrability of the Katz--Oda connection together with Deligne's
+$E_1$-degeneration and local topological triviality below already
+guarantees constant filtered ranks without deleting smooth fibers.
+Filtering the corresponding absolute logarithmic total
+complex $K_{\mathrm{abs}}$ by base form degree $L^\bullet$, the
+identification
+$\beta\otimes\alpha\mapsto (-1)^{rp}f_I^*\beta\wedge\widetilde{\alpha}\pmod{L^{r+1}}$
+in column $p=|I|$ matches the total differential $\delta+(-1)^p d$ and
+gives $\Gr_L^r K_{\mathrm{abs}}\simeq\Omega^r_S\otimes K_{\mathrm{rel}}[-r]$.
+The connecting morphism of the short exact sequence of filtered
+complex models (inducing a distinguished triangle in the derived
+category; note that the absolute differential is not $\cO_S$-linear)
+\[
+ 0\longrightarrow\Omega^1_S\otimes K_{\mathrm{rel}}[-1]
+ \longrightarrow K_{\mathrm{abs}}/L^2
+ \longrightarrow K_{\mathrm{rel}}
+ \longrightarrow 0
+\]
+defines the algebraic Gauss--Manin connection
+$\nabla\colon\mathcal H^a(K_{\mathrm{rel}})\to
+\Omega^1_S\otimes\mathcal H^a(K_{\mathrm{rel}})$, which commutes with
+face restrictions and relative connecting homomorphisms and satisfies
+the Leibniz rule for external products \cite[\S3]{KatzOda}.
+
+To verify horizontal comparison and the variation of mixed Hodge
+structure, fix a sufficiently small contractible analytic polydisc
+$U\subset S(\C)$.  The proper smooth compactified families with their
+relative normal crossings divisors are locally topologically trivial as
+labelled pairs over $U$: in relative normal crossings coordinates one
+lifts real base vector fields to vector fields tangent to every boundary
+and labelled branch, patches them with a smooth partition of unity
+preserving all tangency conditions, and integrates along radial paths in
+$U$ by properness; restricting gives the corresponding trivializations
+on all open pairs and intersections.  Consequently, restriction
+identifies $H^a(\mathcal Z_U,\mathcal D_U;\C)$ with the space of flat
+sections of the complexified relative Betti local system over $U$.
+Local analytic logarithmic comparison on each compactified intersection
+(by the holomorphic logarithmic Poincar\'e lemma in relative normal
+crossings coordinates, \cite[\S3.1 and Corollaire~3.2.13]{DeligneII}),
+followed by finite totalization, identifies this cohomology with
+$\mathbb H^a(U,K_{\mathrm{abs}}^{\mathrm{hol}})$,
+where $K_{\mathrm{abs}}^{\mathrm{hol}}$ is formed from absolute
+holomorphic logarithmic forms.  Its image in the relative de Rham bundle
+agrees fiberwise with the comparison image of the given flat section and
+factors through the cohomology of $K_{\mathrm{abs}}^{\mathrm{hol}}/L^2$,
+so the connecting homomorphism defining the Gauss--Manin connection
+annihilates it.  Proper coherent comparison on the individual
+form-degree terms and finite filtrations identifies the analytic
+relative complex with the analytification of $K_{\mathrm{rel}}$, and
+naturality of the absolute-to-relative maps identifies the resulting
+connection with the analytification of the algebraic Katz--Oda
+connection.  On the complex base, taking the derived direct image of the
+relative cone of constant mixed Hodge modules yields a variation of
+mixed Hodge structure whose underlying rational local system is locally
+constant by the topological trivialization above and whose Hodge
+filtration matches the fiberwise logarithmic comparison
+\cite{DeligneII,DeligneIII}, \cite[Theorem~2.14 and \S4.3]{SaitoMHM}.
+
+After shrinking $S$ for constant ranks, the three images are therefore
+compatible subobjects on a common spread.  For integral lattices, take
+the ambient integral Betti cohomology modulo torsion $\Lambda$, form the
+saturated intersection $\Lambda_V:=\Lambda\cap V$ with the rational
+image $V$, and on quotients pass to the torsion-free quotient lattice
+$\Lambda/\Lambda_V$.  Because $0\to\Lambda_V\to\Lambda\to\Lambda/\Lambda_V\to 0$
+consists of torsion-free finitely generated $\Z$-modules, completion at
+$2$ satisfies
+\[
+ (\Lambda\cap V)\otimes_\Z\Z_2
+ =(\Lambda\otimes_\Z\Z_2)\cap(V\otimes_\Q\Q_2),
+\]
+and reduction modulo $2^s$ preserves exactness for every $s\geq 1$.
+Finally, if $\Lambda_1,\ldots,\Lambda_r$ is any finite collection of
+commensurable $\Z_2$-lattices in the same $2$-adic representation,
+choosing $c\ge 0$ with $2^c\Lambda\subseteq\Lambda_j\subseteq 2^{-c}\Lambda$
+for every $j$ gives
+$(g-1)\Lambda\subseteq 2^{s+2c}\Lambda\implies
+(g-1)\Lambda_j\subseteq 2^{s+c}\Lambda\subseteq 2^s\Lambda_j$, so every
+finite congruence level on each $\Lambda_j$ is controlled by a deeper
+congruence level on $\Lambda$.  This completes the unconditional
+three-realization spread construction; under the external axioms of
+\cite[\S\texttt{sec:M1}]{OpenAI-Monodromy}, the image therefore gives a
+compatible presentation of $H^a(Z,D)$.
+\end{proof}
+
+\subsection{Complex conjugation and the two boundary values}
+
+A discontinuity involves two periods.  To recover a specified boundary
+value from it, we need complex conjugation both on the group fixing the
+coefficients and on the contours.  We first observe that every
+compatibly presented system admits a canonical complex-conjugate
+presentation, requiring no assumptions about arbitrary Galois
+embeddings.
+
+Fix the reference embedding $\iota\colon\Qbar\hookrightarrow\C$, and
+let $c\in G_\Q=\Gal(\Qbar/\Q)$ denote the induced complex conjugation.
+Given any finite list of compatibly presented systems over number
+fields, pass to a common finite Galois extension $E/\Q$ containing all
+fields of definition (so $c(E)=E$ and $c G_E c^{-1}=G_E$).  For any
+smooth quasi-projective $E$-variety $X$, let ${}^c X=X\times_{E,c}E$
+be its complex conjugate over $E$; complex conjugation on complex
+points gives a canonical real-analytic anti-holomorphic diffeomorphism
+$F_X\colon X(\C)\xrightarrow{\sim}({}^c X)(\C)$.  By functoriality of
+conjugate logarithmic mixed Hodge complexes on a conjugate SNC
+compactification, $F_X^*$ preserves the rational Betti weight filtration
+and sends the Hodge filtration to its complex conjugate,
+\[
+ F_X^* W_k({}^c X)=W_k(X),\qquad
+ F_X^* F^p({}^c X)=\overline{F^p(X)},\qquad
+ F_X^*\Omega_{{}^c X}({}^c v)=\overline{\Omega_X(v)}
+\]
+(and flips Tate twists $\Q(-k)$ by $(-1)^k$).  Conjugating all
+defining equations, algebraic subbundles, and morphisms by $c$,
+transporting Betti subspaces by $(F_X^*)^{-1}$, and conjugating the
+$G_E$-action by $c$ canonically associates to every compatibly
+presented system $B_E$ over $E$ (including arbitrary mixed Hodge
+subquotients and tensor constructions) a compatibly presented
+complex-conjugate system ${}^c B_E$ over $E$.  In the Betti basis
+transported via $(F_X^*)^{-1}$ and the conjugated de Rham basis, its
+comparison matrix is the entrywise complex conjugate of that of $B_E$.
+Since complex conjugation preserves pure Betti weights and geometric
+origin, the period fields $\cP_{\MT}$, $\cP_{\AT}$, $\cP_{\mathrm{pure}}$,
+$\cP_{\ellp}$, and $\cP_{\mathrm{banana},k}$ are all stable under
+complex conjugation:
+\[
+ \begin{gathered}
+  \overline{\cP_{\MT}}=\cP_{\MT},\qquad
+  \overline{\cP_{\AT}}=\cP_{\AT},\qquad
+  \overline{\cP_{\mathrm{pure}}}=\cP_{\mathrm{pure}},\\
+  \overline{\cB_{\le 3}}=\cB_{\le 3},\qquad
+  \overline{\cB_{<L}}=\cB_{<L},\qquad
+  \overline{K_0}=K_0,\qquad
+  \overline{K_L}=K_L.
+ \end{gathered}
+\]
+
+Setting $B^{\mathrm{sym}}:=B_E\oplus{}^c B_E$ over $E$, complex
+conjugation acts by a rational Betti involution $F_B$ swapping the two
+summands $B_E$ and ${}^c B_E$, and naturality of finite-coefficient
+Artin comparison yields
+\[
+ F_B\,\rho_{B^{\mathrm{sym}}}(\gamma)\,F_B^{-1}
+ =\rho_{B^{\mathrm{sym}}}(c\gamma c^{-1})
+ \qquad(\gamma\in G_E).
+\]
+Moreover, if $B_E$ is mixed Tate, Artin--Tate, or has Hodge--Tate
+weight span bounded by $m$ on its simple constituents, then ${}^c B_E$
+and $B^{\mathrm{sym}}$ inherit the exact same property.  Indeed,
+conjugating by $c$ preserves cyclotomic twists and sends each $2$-adic
+place $w\mid 2$ to the conjugate place $c(w)\mid 2$, preserving the
+multiset of Hodge--Tate weights.
+
+When $B_E$ arises from explicit algebraic varieties or morphisms over
+$E$ (such as elliptic curves or banana systems), one may alternatively
+view each smooth quasi-projective $E$-variety $X$ as a $\Q$-scheme
+$X_{[\Q]}$ via $\Spec E\to\Spec\Q$; its cohomology decomposes over
+$\Qbar$ as $\bigoplus_{\sigma\in\Gal(E/\Q)}H^*({}^\sigma X)$ with
+$\rho\simeq\Ind_{G_E}^{G_\Q}\rho_{X_E}$.  For tensor products, the
+matching summands are cut out in de Rham cohomology by the diagonal
+idempotent of $E\otimes_\Q E$ and in Betti cohomology by the indicator
+function of the diagonal on $\Hom(E,\C)^2$.  For arbitrary abstract
+compatibly presented coefficient systems, however, the two-summand
+conjugate system $B^{\mathrm{sym}}=B_E\oplus{}^c B_E$ over $E$ already
+suffices completely and requires no extra presentation hypothesis at
+non-conjugate embeddings.
+
+\begin{proposition}[Complex conjugation descent]\label{prop:complex-conj}
+Let $K\subset\R$ be a real number field, let $T_K$ be a compatibly
+presented system over $K$ containing the relative and cut systems at
+real algebraic kinematics in $K$, and let $B_E$ be any finite compatibly
+presented coefficient system containing $\Q(-1)$, defined over a finite
+Galois extension $E/\Q$ containing $K$.  Form the conjugate-symmetric
+system over $E$:
+\[
+ B=B_E\oplus{}^c B_E,\qquad
+ U=T_E\oplus B,\qquad
+ N=\ker(G_U\to G_B)^\circ .
+\]
+Write $F_\infty=F_T\oplus F_B$ for the rational Betti involution
+induced by complex conjugation (acting as real conjugation on $T_K$
+with respect to the real embedding $K\hookrightarrow\R\subset\C$,
+and swapping $B_E$ with ${}^c B_E$).  Let $v\in T_{K,\dR}$ be a
+real algebraic de Rham class and $e_\pm\in T_{K,\Betti}^\vee$ the
+rational rows of two conjugate causal contours satisfying
+$e_-=e_+F_T$, extended by zero on $B$.  Set
+\[
+ f_\pm(n)=e_\pm n\Omega_T v.
+\]
+Then $n\mapsto F_\infty\bar n F_\infty^{-1}$ preserves $N(\C)$ and
+\[
+ f_-(n)=\overline{f_+(F_\infty\bar n F_\infty^{-1})}.
+\]
+If $f_+(1)-f_-(1)=2\pi i f_{\cut}(1)$ for a cut matrix coefficient
+and $f_{\cut}$ is nonconstant on $N(\C)$, then both boundary values
+$f_+(1)$ and $f_-(1)$ are transcendental over $\Qbar(\Omega_B)$ (hence
+over $\Qbar(\Omega_{B_E})$).
+\end{proposition}
+
+\begin{proof}
+To transfer nonconstancy from the discontinuity
+$2\pi i f_{\cut}=f_+-f_-$ to each individual causal boundary value, we
+construct an antiholomorphic involution $\iota$ on $N(\C)$ that
+exchanges $f_+$ and $\overline{f_-}$, so that
+$f_-(n)=\overline{f_+(\iota(n))}$.  Adjoining ${}^c B_E$ guarantees that the rational Betti
+conjugation $F_\infty$ normalizes $G_U$ and hence $N$, while the real
+de Rham structure and the contour relation $e_-=e_+F_T$ intertwine the
+two orbit functions.
+
+Since $E/\Q$ is Galois, $c G_E c^{-1}=G_E$.  Because $K\subset E\cap\R$
+is fixed pointwise by complex conjugation $c$, we have ${}^c(T_K)=T_K$;
+hence in the Betti--\'{e}tale comparison at $2$, the rational involution
+$F_\infty=F_T\oplus F_B$ intertwines $\rho_U(\gamma)$ with
+$\rho_U(c\gamma c^{-1})$ for every $\gamma\in G_E$:
+\[
+ F_\infty\,\rho_U(\gamma)\,F_\infty^{-1}=\rho_U(c\gamma c^{-1}).
+\]
+Consequently $F_\infty$ normalizes the Zariski closure
+$\overline{\rho_U(G_E)}^{\Zar}$ inside $\GL(U_{\Q_2})$ and therefore
+normalizes its identity component $(G_U)_{\Q_2}$.  By
+Theorem~\ref{thm:period-orbit} the identity component $G_U$ is defined
+over $\Q$ in the Betti marking, and since $F_\infty$ is a rational
+matrix, equality of the rational subgroups $F_\infty G_U F_\infty^{-1}$
+and $G_U$ follows from their equality over $\Q_2$.  Moreover
+\[
+ \operatorname{pr}_B(F_\infty g F_\infty^{-1})
+       =F_B\operatorname{pr}_B(g)F_B^{-1}.
+\]
+It follows that $F_\infty$ normalizes the kernel $\ker(G_U\to G_B)$
+and hence its identity component $N$.  Rationality of $N$ gives
+$\bar n\in N(\C)$ for $n\in N(\C)$.  Consequently
+$\iota(n)=F_\infty\bar n F_\infty^{-1}$ is an antiholomorphic
+involution of $N(\C)$, whether or not $F_\infty$ belongs to $G_U$.
+
+The real structure on comparison (with respect to the given real
+embedding $K\hookrightarrow\R\subset\C$, under which $v\in T_{K,\dR}$ is
+a real differential form) gives
+$\overline{\Omega_T v}=F_T\Omega_T v$.  Indeed for a chain $\gamma$
+one has $\overline{\int_\gamma v}=\int_{\bar\gamma}v$.  In the
+application the form is the pullback of $\Omega/(\Phi_n-t)$ (or its
+$t$-derivatives).  Near the real level set take the transverse
+coordinate $s=\Phi_n-t$.  The two detours of the oriented real
+$s$-interval run on opposite sides of zero, with the same initial and
+terminal points in the same order.  Complex conjugation exchanges the
+detours and fixes the parameters along the real level set and the
+undeformed part of the chain.  With the parameter orientation on both
+chains this gives $\Gamma_-=\overline{\Gamma_+}$ and hence
+\[
+ e_-=e_+F_T .
+\]
+The contour construction is given in
+Proposition~\ref{prop:cut-contours}.  This identity of rows uses the
+chains themselves.  Equality of two numerical integrals at a single
+class would not imply it.  Since the rows and $F_T$ are rational,
+on the target block we obtain
+\[
+ \begin{aligned}
+ \overline{f_+(\iota(n))}
+    &= e_+F_T nF_T^{-1}\overline{\Omega_T v}\\
+    &= e_+F_T nF_T^{-1}F_T\Omega_T v
+     = e_- n\Omega_T v=f_-(n).
+ \end{aligned}
+\]
+
+Finally the period $2\pi i$ is the entry of $\Omega_{\Q(-1)}$ for
+$d u/u$ and the positively oriented circle.  The discontinuity at the
+identity is therefore a polynomial relation over $\Qbar$ in the entries
+of $\Omega_U$.  Theorem~\ref{thm:period-orbit} transports it to
+$G_U(\C)$, with the Tate entry transformed as well.  On $N(\C)$ it reads
+\[
+ f_+(n)-f_-(n)=2\pi i f_{\cut}(n).
+\]
+Constancy of either boundary function implies constancy of the other
+by the involution, hence constancy of the cut.  The assertion follows
+from Lemma~\ref{lem:relative-orbit}.
+\end{proof}
+
+\begin{remark}[Arithmetic subgroups]
+Equivalently, if $K_{\mathrm{im}}=\operatorname{im}(\ker(G_{T_E\oplus B_E}\to G_{B_E})^\circ\to G_T)$
+denotes the rational image of the connected kernel before adjoining
+${}^c B_E$, then the subgroup $K_{\mathrm{im}}'=(K_{\mathrm{im}}\cap F_T K_{\mathrm{im}} F_T^{-1})^\circ$ is
+rational and normalized by $F_T$, and contains the image on $T$ of the
+connected kernel $N=\ker(G_{T_E\oplus B_E\oplus{}^c B_E}\to G_{B_E\oplus{}^c B_E})^\circ$.
+Working directly with $B=B_E\oplus{}^c B_E$ in
+Proposition~\ref{prop:complex-conj} makes this symmetry automatic in
+all applications in Sections~\ref{sec:explicit}--\ref{sec:4d}.
+\end{remark}
+
+\subsection{Pure periods of odd weight}
+
+By a \emph{geometric Artin system} over a number field $E$ we mean a
+compatibly presented subquotient of $H^0(X)$ for a finite \'{e}tale
+$E$-scheme $X$, so that over a finite splitting extension $E'/E$ it
+trivializes simultaneously in all three realizations as a finite direct
+sum of copies of $\Q(0)$.  An \emph{Artin--Tate system} over $E$ has a
+finite compatible filtration whose graded pieces are sums of geometric
+Artin systems tensored with Tate objects; for mixed Tate systems over
+$E$, the Artin factors are trivial.  The fields
+$\cP_{\AT}\supseteq\cP_{\MT}$ contain $\Qbar$ and are generated by all
+comparison entries of such systems, allowing arbitrary number fields of
+definition.
+
+Under this convention of allowing base change to arbitrary finite
+extensions $E'/E$, every Artin--Tate system over $E$ becomes mixed Tate
+over a finite extension $E'/E$ trivializing the geometric Artin graded
+pieces in all three realizations, with comparison matrices differing
+over $\Qbar$ only by algebraic change-of-basis entries.  Hence
+$\cP_{\AT}=\cP_{\MT}$ as subfields of $\C$.  By contrast, over a fixed
+base number field $E$, Artin--Tate systems over $E$ strictly enlarge
+mixed Tate systems over $E$, for instance by adjoining cyclotomic
+polylogarithms.  We retain both notations because the proof of
+Theorem~\ref{thm:odd-weight} below operates directly on any finite
+Artin--Tate coefficient system over $E$ without first reducing its
+graded pieces to trivial actions, using only that its arithmetic
+realization becomes successive extensions of Tate representations after
+a finite extension.
+
+\begin{theorem}[Odd-weight pure period lemma]\label{thm:odd-weight}
+Let $V$ be a compatibly presented system of geometric origin at a
+number field point, pure of odd weight $w$.  Every nonzero period
+$e\Omega_V v$ with algebraic row and column is transcendental over
+$\cP_{\AT}=\cP_{\MT}$.  In fact its orbit function is
+nonconstant on the connected kernel fixing any finite Artin--Tate
+coefficient system.
+\end{theorem}
+
+\begin{proof}
+Suppose a nonzero period of a pure odd-weight system $V$ were constant
+on the connected kernel $N$ fixing a finite Artin--Tate base $B$.  The
+resulting $N$-invariant evaluation functional yields a simple
+$(G_U)_{\Qbar}$-composition factor $S_i$ of $V$ on which $N$ acts
+trivially; because $G_U/N$ is a finite central extension of the
+connected solvable group $G_B$, Lie--Kolchin forces $S_i$ to be
+one-dimensional with a character whose positive power equals an integer
+power of the cyclotomic character.  Comparing good-place Frobenius
+weights (via Deligne's Weil~I) against $2$-adic Hodge--Tate integrality
+(via smooth projective $p$-adic comparison) then forces the weight $w$
+to be even, yielding a contradiction.
+
+We first record the two arithmetic consequences of purity and
+geometric origin that we will use.  At all but finitely many places
+$\mathfrak p\nmid 2$, with residue cardinality $q_{\mathfrak p}$,
+every geometric Frobenius eigenvalue $\alpha$ on $V$ satisfies
+\[
+ |\alpha|=q_{\mathfrak p}^{w/2}
+\]
+in every complex embedding.  At
+places above two the dyadic realization is de Rham and its
+Hodge--Tate weights are integers.  Both facts persist after finite
+extension and passage to arithmetic composition factors.
+
+Here is a reduction to the smooth projective comparison theorems.
+By Theorem~\ref{thm:snc-suspension} the initial relative objects
+embed into twists of smooth absolute cohomology.  For a smooth open
+$X$ with smooth projective compactification and strict normal
+crossings boundary, let $D^{(r)}$ be the disjoint union of its
+$r$-fold boundary intersections, with $D^{(0)}$ the compactification.
+The weight spectral sequence has terms
+\[
+ E_1^{-r,q}=H^{q-2r}(D^{(r)})(-r)
+       \ \Longrightarrow\ H^{q-r}(X).
+\]
+The filtration and Gysin maps agree under comparison
+\cite{DeligneII,DeligneIII,DeligneWeilII}.  In particular the graded
+piece of weight $q$ is a subquotient of terms of weight $q$ on this
+page.  On presentations by sums and tensor products one uses the
+sum and tensor filtrations.  Strictness on Betti subquotients
+identifies the filtration on $V$ with the induced filtration, and
+the geometric comparison at two carries intersections and quotients
+to the corresponding arithmetic subspaces.  Thus $V=\Gr^W_w V$ is
+arithmetically a subquotient of sums of tensor products of twisted
+smooth projective cohomologies of total weight $w$.  The assertion
+about Frobenius follows by good reduction and Deligne's Weil~I
+\cite{DeligneWeilI}.  The de Rham assertion holds for every smooth projective variety over
+any finite extension of $\Q_2$ (without requiring good or semistable
+reduction): one may invoke Scholze's general $p$-adic de Rham
+comparison theorem~\cite[Theorem~1.10]{Scholze2013}, or combine
+Tsuji's semistable comparison theorem~\cite[Theorem~0.2]{Tsuji1999} with
+de Jong's semistable alterations~\cite[Theorem~6.5]{deJong1996} and
+trace-map splitting
+(and, for integrality of the Hodge--Tate weights alone, Faltings's
+$p$-adic Hodge--Tate comparison theorem~\cite[Theorem~8]{Faltings1988}), together
+with stability of de Rham representations under tensor operations,
+subquotients, and finite base-field descent.  This argument only uses
+the pure graded piece.
+
+Fix a finite sum $B$ of Artin--Tate coefficient systems.  We may
+include $\Q(-1)$, since the connected kernel for the enlarged sum
+maps into the original connected kernel.  Put
+\[
+ U=V\oplus B,\qquad G=G_U,\qquad N=\ker(G\to G_B)^\circ .
+\]
+Enlarge $E$ so that the joint arithmetic image has connected Zariski
+closure and the Artin actions on the graded pieces are trivial.
+Write $\chi_{\mathrm{cyc}}$ for the character on $\Q_2(1)$, the
+inverse of the character on $\Q_2(-1)$.  This is a character of
+$G_B$ and by pullback of $G$.  Its image is $\Gm$ since the
+cyclotomic image is infinite.  Its kernel in $G_B$ acts trivially on
+every graded piece of $B$, hence is unipotent.  In particular $G_B$
+is connected solvable, and every algebraic character of $G_B$ over
+an algebraic closure is an integral power of $\chi_{\mathrm{cyc}}$.
+
+Suppose that $e n\Omega_V v$ is constant on $N(\C)$, with nonzero
+value $c$.  Put $y=\Omega_V v$ and form the spaces of rows
+\[
+ W_{\mathrm{span}}=\Span_\C\{e n:n\in N(\C)\},
+ \qquad W_0=\{\lambda\in W_{\mathrm{span}}:\lambda y=0\}.
+\]
+For $\lambda=\sum_j a_j e n_j$ and $h\in N(\C)$ one has
+\[
+ (\lambda h)y=c\sum_j a_j=\lambda y .
+\]
+Thus evaluation at $y$ is an invariant nonzero functional, and
+$W_{\mathrm{span}}/W_0\cong\C$ with trivial $N$-action.  Passing
+from the right action on rows to the contragredient action by
+inversion and dualizing shows that the trivial module occurs as an
+$N$-composition factor of $V_\Betti\otimes_\Q\C$.
+
+Take a composition series of $V_\Betti\otimes_\Q\Qbar$ as a
+$(G_U)_{\Qbar}$-module, with simple factors $S_i$.  Simplicity over an
+algebraically closed field persists on extension to $\C$.  By
+refining the restricted series, some $S_i|_N$ has a trivial
+composition factor over $\C$.  Clifford's theorem for the normal
+subgroup $N$ makes this restriction semisimple.  Indeed, the
+$G$-translates of any simple $N$-submodule are simple $N$-submodules
+whose sum is a nonzero $G$-submodule, hence the whole simple factor.
+It follows that $S_i^N\ne 0$.  Normality makes $S_i^N$ a
+$G$-submodule, so $N$ acts trivially on $S_i$.  The conclusion
+descends to $\Qbar$ by scalar extension of invariants.
+
+The map $G/N\to G_B$ is surjective with finite kernel.  This kernel
+is central since $G/N$ is connected and conjugation on a finite group
+has finite image.  Thus $G/N$ is connected solvable.  Lie--Kolchin
+gives a stable line in $S_i$, which by simplicity is all of $S_i$.
+Write $\chi_{S_i}$ for its character.  A positive power kills the
+finite kernel and descends to $G_B$, so for some $b>0$ and $a\in\Z$
+\[
+                  \chi_{S_i}^{\,b}=\chi_{\mathrm{cyc}}^{\,a}.
+\]
+At this stage we must still exclude a nonintegral exponent $a/b$.
+
+Choose an embedding $\Qbar\hookrightarrow\overline{\Q}_2$.  The
+composition series, its factors, and the character identity involve
+only finitely many algebraic entries and therefore descend to a finite
+coefficient extension $F/\Q_2$ (distinct from the base number field
+$E$ above).  Restriction along $\rho_U$ realizes the line $S_i$ as a
+continuous $1$-dimensional $F$-subquotient of the geometric dyadic
+representation with extended coefficients; viewing $F$ as a
+$\Q_2$-vector space shows that the underlying $\Q_2$-representation is
+de Rham with integer Hodge--Tate weights.  For a good place
+$\mathfrak p\nmid 2$, set
+$\alpha=\chi_{S_i}(\rho_U(\Frob_{\mathfrak p}))$, using geometric
+Frobenius.  Then
+\[
+ \alpha^b=q_{\mathfrak p}^{-a},\qquad
+ q_{\mathfrak p}^{bw/2}=|\alpha|^b=q_{\mathfrak p}^{-a},
+ \qquad w=-2a/b .
+\]
+At a place above two the same line is de Rham.  With Hodge--Tate
+weight $-1$ for $\Q_2(1)$, each labelled weight $h$ of the line
+satisfies $bh=-a$ by the character identity.  Since $h\in\Z$, we have
+$a/b\in\Z$.  This makes $w$ even, a contradiction.
+
+We have proved nonconstancy for every finite $B$.  Lemma~\ref{lem:relative-orbit}
+and the finite nature of a polynomial relation finish the proof.
+\end{proof}
+
+In applications of Theorem~\ref{thm:odd-weight} together with
+Proposition~\ref{prop:complex-conj} (for instance, for causal boundary
+values $I_L(t\pm i0)$ at even $L$ or four-dimensional finite parts
+$F_4(t\pm i0)$), one simply takes $B=B_E\oplus{}^c B_E$ over the
+Galois closure $E/\Q$: since ${}^c B_E$ is again Artin--Tate,
+Theorem~\ref{thm:odd-weight} gives nonconstancy of the odd-weight cut
+on $N=\ker(G_{T_E\oplus B}\to G_B)^\circ(\C)$, and
+Proposition~\ref{prop:complex-conj} immediately transfers
+transcendence to both boundary values.

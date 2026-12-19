@@ -1,0 +1,157 @@
+% !TeX program = pdflatex
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.04cm,top=0.78cm,bottom=0.88cm,footskip=12pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{braket}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{accent}{RGB}{22,68,122}
+\definecolor{softbg}{RGB}{245,248,252}
+\definecolor{warnbg}{RGB}{255,248,238}
+\definecolor{warnfr}{RGB}{178,94,16}
+
+\newtcolorbox{resultbox}[1]{
+  enhanced,
+  breakable,
+  colback=softbg,
+  colframe=accent,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.65pt,
+  arc=2pt,
+  left=5pt,right=5pt,top=2.0pt,bottom=2.0pt,
+  before skip=1.5pt,after skip=1.5pt
+}
+
+\newtcolorbox{premisebox}[1]{
+  enhanced,
+  colback=warnbg,
+  colframe=warnfr,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.65pt,
+  arc=2pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt,
+  before skip=3pt,after skip=4pt
+}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\fD}{\mathfrak{D}}
+\newcommand{\fL}{\mathfrak{L}}
+\newcommand{\STAB}{\mathrm{STAB}}
+\newcommand{\CCZ}{\mathrm{CCZ}}
+\newcommand{\sF}{\mathsf{F}}
+\newcommand{\cvx}{\mathrm{cvx}}
+\newcommand{\iso}{\mathrm{iso}}
+\newcommand{\trd}{\mathrm{tr}}
+\newcommand{\phys}{\mathrm{phys}}
+\newcommand{\unif}{\mathrm{unif}}
+\newcommand{\AQFT}{\mathrm{AQFT}}
+\newcommand{\QFT}{\mathrm{QFT}}
+\newcommand{\E}{\mathbb{E}}
+
+\setlength{\parskip}{2.1pt}
+\setlength{\parindent}{0pt}
+\linespread{0.905}
+
+\begin{document}
+\small
+
+{\large\bfseries\color{accent} Research Summary: Universal Approximate Stabilizer Rank and a Complete Classification of Shallow-Circuit Clifford Complexity}\\[2pt]
+{\footnotesize\color{black!65} Format: Physical Review X (PRX) \quad|\quad Date: \today}\\[2pt]
+\rule{\linewidth}{0.6pt}
+
+\begin{premisebox}{Standing Conditional Assumptions and Logical Dependence Structure}
+Our main exponential lower bounds hold conditionally on a modular single-state overlap premise---{\bfseries Hypothesis~H}: there exist a fixed finite-qubit pure nonstabilizer state $\mu$ and constants $\alpha,b>0$ such that $F(y,\mu^{\otimes J})\le\chi(y)^\alpha 2^{-bJ}$ for all $J\ge 1$ and unit vectors $y$. Hypothesis~H is concretely instantiated via \mbox{OpenAI's} preprint \textit{Arithmetic tensor geometry} (\texttt{[ATG]}, Dec.~2026, \texttt{github.com/openai/math}; specifically \texttt{spatial:prop:spectral}, \texttt{modular:eq:modsum}, \texttt{spatial:thm:flatlaw}, \texttt{modular:eq:modwidth}, \texttt{modular:thm:flat}, \texttt{modular:thm:modular-hyper} at $G=0$, and \texttt{modular:thm:hyperedge}) through our coded $\CCZ$/$T$ witness (or alternatively via Labib and Russo's reported homogeneous exponent), while three specialized exponential results (Theorem~1(4), the $W_d^{\otimes h}$ overlap bound/counterexample, and matching exponential weak-rotation scaling) invoke \texttt{[ATG]} directly. With this upfront dependence structure fixed, all conditional statements below follow under Hypothesis~H / \texttt{[ATG]} without repeating parenthetical caveats, whereas every explicitly labeled {\bfseries unconditional} bound, converse, equivalence, and finite obstruction is proved self-contained from standard published foundations.
+\end{premisebox}
+
+\section*{1. Problem Context and Minimal Notation}
+Near-Clifford simulation represents quantum states and circuits as linear combinations of stabilizer states or Clifford unitaries. Determining when a bounded-depth, bounded-arity quantum circuit or a noisy magic-state tensor power requires exponentially many terms at fixed positive approximation error $0<\delta<1$---and when it admits a subexponential decomposition even in the strongest operator and diamond norms---has remained open across heterogeneous states, isometric/adaptive encoders, and noisy mixed states.
+
+All logarithms are base $2$ except $\ln$, $h_2(p)=-p\log p-(1-p)\log(1-p)$ is binary entropy, and $D_2(x\|y)=x\log(x/y)+(1-x)\log((1-x)/(1-y))$ is binary relative entropy. For an $m$-qubit space ($d=2^m$), $\cP_m=\{I,X,Y,Z\}^{\otimes m}$, $r_P(\phi)=\langle\phi|P|\phi\rangle$ (extended to mixed states as $r_P(\rho)=\Tr(\rho P)$), $\cM(\phi)=1-d^{-1}\sum_{P\in\cP_m}r_P(\phi)^4$ is the linear Pauli fourth-moment magic defect, and $M_2(\phi)=-\log(1-\cM(\phi))\ge\cM(\phi)/\ln 2$. Write $\phi_\theta=(|0\rangle+e^{i\theta}|1\rangle)/\sqrt{2}$. For a unit vector $\phi$, $\chi(\phi)$ is its exact stabilizer rank, $\chi_\delta(\phi)=\min_{\|x-\phi\|\le\delta}\chi(x)$ (allowing unnormalized $x$), $F(x,\phi)=|\langle x|\phi\rangle|^2$ ($\|x\|=\|\phi\|=1$), and $\xi(x)=\inf\{(\sum_i|c_i|)^2:x=\sum_i c_i s_i,\ s_i\in\STAB\}$ is its stabilizer extent.
+
+For a rectangular map $V:\mathbb{C}^{2^k}\to\mathbb{C}^{2^n}$, $\|V\|_2=2^{-k/2}\|V\|_F$ ($k=0$ recovers Euclidean vector norm; $k=n$ gives $\|U\|_2=2^{-n/2}\|U\|_F$) and its normalized Choi vector is $J(V)=(I\otimes V)(2^{-k/2}\sum_{x\in\mathbb{F}_2^k}|x,x\rangle)$. For an $n$-qubit unitary $U$, $R_{2,\delta}(U)$ and $R_{\infty,\delta}(U)$ minimize complex Clifford-sum terms within $\|\cdot\|_2$ and operator norm $\|\cdot\|_\infty$, respectively; $R_{\diamond,\delta}(U)$ minimizes two-sided superoperator terms $\sum_{j=1}^r c_j C_j(\cdot)D_j^\dagger$ within full (unhalved) diamond norm $\delta$ (no CP/TP restriction). Isometric ranks $R^\iso_{2,\delta}(V),R^\iso_{\infty,\delta}(V),R^\iso_{\diamond,\delta}(V)$ replace Clifford unitaries by Clifford isometries $C(\cdot\otimes|0^{n-k}\rangle)$.
+
+For mixed states, $\cS_r=\operatorname{conv}\{|x\rangle\langle x|:\|x\|=1,\chi(x)\le r\}$ (unrestricted mixture size; $\cS_1$ is the stabilizer polytope), $D_\trd(\rho,\sigma)=\frac{1}{2}\|\rho-\sigma\|_1$, and $\chi_{\cvx,\delta}(\rho)=\min\{r:D_\trd(\rho,\cS_r)\le\delta\}$. Unless stated otherwise, $n\to\infty$ at fixed $w,d_c,0<\delta<1,w_0,\nu$ and mixed-state block size $k$ (whereas logical qubit count $0\le k\le n$ in isometric and LDPC encoders may scale with $n$ as stated), and ``exponential'' means $2^{\Omega(n)}$ along the full sequence.
+
+\section*{2. Main Results}
+
+\begin{resultbox}{Theorem 1 \& Proposition 1 (Universal Heterogeneous Overlap Engine, Coded Witness, and 4-Way Equivalence)}
+\textbf{(1) Unconditional fifth-moment extraction:} For a uniformly random non-identity Pauli $G\in\cP_m\setminus\{I\}$ and sign $s\in\{\pm 1\}$ (likelihood ratio $W_s=1+sr_G$, physical Born probability $W_s/2$, post-measurement $(m-1)$-qubit magic $\cM_s$ after Clifford decoding with $\cM_s:=0$ when $W_s=0$), the uniform reference average obeys $\E_\unif[W_s^5\cM_s]=\frac{(d+8)(d-2)}{d^2-1}\cM$; iterating down to $1$ qubit (final magic $\cM_f$) gives $\E_\phys[\cM_f]\ge\cM/18$ under the physical distribution independently of $m$.
+\textbf{(2) Unconditional heterogeneous overlap:} For any finite-qubit pure states $\phi_j$ ($\Phi=\bigotimes_j\phi_j$, $M=\sum_j\cM(\phi_j)$) and unit vector $x$ of rank $r=\chi(x)\ge 1$, $F(x,\Phi)\le 2^{2\sqrt{2r\log(2r)}-M_2(\Phi)/4}\le 2^{2\sqrt{2r\log(2r)}}e^{-M/4}$, giving $\chi_\delta(\Phi)=\Omega_\delta(M_2(\Phi)^2/\log(2+M_2(\Phi)))=\Omega_\delta(M^2/\log(2+M))$ ($0\le\delta<1$).
+\textbf{(3) Universal heterogeneous overlap law:} $F(x,\bigotimes_j\phi_j)\le\chi(x)^{1/2}2^{-c\sum_j\cM(\phi_j)}$ with $c=c(\mu,\alpha,b)\in(0,1]$ ($c=2^{-23}$ under (4) or Labib--Russo), yielding $\log\chi_\delta(\Phi)\ge 2c\sum_j\cM(\phi_j)+2\log(1-\delta^2)$ for every $0\le\delta<1$.
+\textbf{(4) Coded $\CCZ$/$T$ witness (Direct \texttt{[ATG]}):} For all $m\ge 1$, $B\in\{|T\rangle,|\CCZ\rangle\}$ ($|T\rangle=(|0\rangle+e^{i\pi/4}|1\rangle)/\sqrt{2}$, $|\CCZ\rangle=\CCZ|+\rangle^{\otimes 3}$), and $0\le\delta<1$, $\chi_\delta(B^{\otimes m})\ge(1-\delta^2)2^{e_B m}$ with $e_{\CCZ}=0.01779532$ and $e_T=0.00444883$ (28-leaf rational interval certificate, depth $13$, min gap $8.5246\times 10^{-9}$).
+\textbf{(5) Unconditional four-way equivalence (Prop.~1):} $\text{Hypothesis~H}\iff\text{heterogeneous overlap (3)}\iff\text{Theorem~2 unitary classification}\iff\text{Theorem~5 octahedron transition}$.
+\end{resultbox}
+
+\begin{resultbox}{Theorem 2 (Five-Way Shallow Unitary Classification)}
+Let $\{U_n\}$ be $n$-qubit unitary circuits of bounded gate arity $w=O(1)$ and bounded depth $d_c=O(1)$, and set $A_P=UPU^\dagger$, $a_{P,Q}=2^{-n}\Tr(QA_P)$, $D_P=1-\sum_Q a_{P,Q}^4$, and $\fD(U)=\sum_{j=1}^n(D_{X_j}+D_{Z_j})$. For every fixed $0<\delta<1$:
+\[
+\fD(U)=\Omega(n) \iff \chi_\delta(J(U))=2^{\Omega(n)} \iff R_{2,\delta}(U)=2^{\Omega(n)} \iff R_{\infty,\delta}(U)=2^{\Omega(n)} \iff R_{\diamond,\delta}(U)=2^{\Omega(n)}.
+\]
+\textbf{Unconditionally:} $\fD(U)\ge\kappa n$ (fixed $\kappa>0$) implies $\Omega_{\delta,\kappa,w,d_c}(n^2/\log n)$ across all four ranks ($0\le\delta<1$); $\fD(U)=o(n)$ yields an exact Clifford expansion $U=C_0 V$ ($C_0$ Clifford) with Pauli $\ell_1$ sum $\|C_0^\dagger U\|_{\cP,1}=L=2^{o(n)}$ and subexponential counts in $\|\cdot\|_2,\|\cdot\|_\infty,\|\cdot\|_\diamond$ for every fixed $0<\delta<1$; and the local-to-global $M_2$ bound (Lemma~5) gives $\fD(U)=\Omega(n)\iff M_2(J(U))=\Omega(n)\iff\log\xi(J(U))=\Omega(n)$. \textbf{Depth sharpness (unconditional):} for any $\ell\to\infty$ ($\ell\le n$), arity-$2$ circuits of minimum depth $\Theta(\log\ell)$ attain $\fD(U)=n/2$ with exact Clifford rank $\le 2^{\lceil n/\ell\rceil}$.
+\end{resultbox}
+
+\begin{resultbox}{Theorem 3 (Static Isometric and Adaptive Subspace-Code Encoders)}
+\textbf{(a) Static shallow isometric encoders.} For $V|\psi\rangle=U(|\psi\rangle|0^{n-k}\rangle)$ ($0\le k\le n$, bounded $w,d_c$), let $W$ prepare $\Phi=J(V)$ from $|0^N\rangle$ ($N=n+k$, including Bell preparation), let $R_i$ be input $i$'s forward cone in $W$, $\rho_i=\Tr_{R_i^c}|\Phi\rangle\langle\Phi|$, $\Delta_i=\max_{P\in\cP(R_i)}r_P^2(1-r_P^2)$, and $\fL(V)=\sum_{i=1}^N\Delta_i$. For every fixed $0<\delta<1$, $\fL(V)=\Omega(n)\iff\chi_\delta(J(V))=2^{\Omega(n)}\iff R^\iso_{2,\delta}(V)=2^{\Omega(n)}\iff R^\iso_{\infty,\delta}(V)=2^{\Omega(n)}\iff R^\iso_{\diamond,\delta}(V)=2^{\Omega(n)}$. \textbf{Unconditionally:} Lemma~5 gives $M_2(J(V))=\Omega_{w,d_c}(\fL(V))$, yielding $\Omega_{\delta,w,d_c}(\fL(V)^2/\log(2+\fL(V)))$ (in particular $\Omega_{\delta,\kappa,w,d_c}(n^2/\log n)$ when $\fL(V)\ge\kappa n$) across all four isometric ranks ($0\le\delta<1$); $\fL(V)=o(n)$ yields $V=\sum_z\alpha_z Q_z C_0$ (output Paulis $Q_z$, single Clifford isometry $C_0$, $\sum_z|\alpha_z|=2^{o(n)}$), subexponential counts in $\|\cdot\|_2,\|\cdot\|_\infty,\|\cdot\|_\diamond$ ($0<\delta<1$), and $\fL(V)=\Omega(n)\iff M_2(J(V))=\Omega(n)\iff\log\xi(J(V))=\Omega(n)$. Static subspace stabilizer codes ($k>0$, no gauge qubits) obey $d_{\mathrm{code}}\le w^{d_c}$, while any fixed stabilizer code image $V=EU_L$ (Clifford encoder $E$, logical unitary $U_L$) obeys $\chi_\delta(J(EU_L))=\chi_\delta(J(U_L))\le 4^k$.
+
+\textbf{(b) Idealized adaptive encoders} (noiseless Pauli check measurements, unrestricted classical decoding, instantaneous feedforward; excluding hook/readout errors). Local output defects fail in both directions (biased cat: linear local defect with $\chi\le 2$; hidden-phase pair $\Psi_T,\Psi_+$: identical sublinear marginals separating $2^{\Omega(n)}$ [unconditional $\Omega_\delta(n^2/\log n)$] from $\chi=1$). For subspace stabilizer LDPC codes (independent generators $S_j$, bounded weight $w_0$, incidence $\nu$), two deformed-image regimes admit complete five-way classifications:
+\textbf{Classification~A} ($V=UE$, $d_{\mathrm{code}}\to\infty$, shallow unitary $U$): governed by physical check-cone defect $\fL_{\mathrm{code}}(UE)=\sum_{j=1}^{n-k}\Delta_j$ on $R_j=\operatorname{Forw}_U(\operatorname{supp}S_j)$, giving the five-way law at low rate $k=o(n)$ while the forward implications ($\chi_\delta(J(V))=2^{\Omega(n)}$ under Hypothesis~H, plus unconditional $M_2(J(V))=\Omega_{w,d_c,w_0,\nu}(\fL_{\mathrm{code}})$ and $\Omega_{\delta,w,d_c,w_0,\nu}(\fL_{\mathrm{code}}^2/\log(2+\fL_{\mathrm{code}}))$) hold at \emph{arbitrary} rate $0\le k\le n$ (with low-rate unconditional converse and $\fL_{\mathrm{code}}=\Omega(n)\iff M_2(J(V))=\Omega(n)\iff\log\xi(J(V))=\Omega(n)$); \textbf{Classification~B} ($V=DE$, arbitrary rate and distance, systematic single-round encoder $E$ after local Hadamards putting check $X$-rows in full rank, plus shallow local-coordinate diagonal circuit $D$ of arity $q$ and site incidence $d_0$): selecting pivot sites $B$ ($|B|=n-k$) where the check $X$-submatrix $A_B$ is invertible and ordering sites as $(B,I)$ ($I=[n]\setminus B$), the global Clifford $K|t,y\rangle=g^t|0^{n-k},y\rangle_{B,I}$ (for checks $g_i$) renders $K^\dagger DK$ shallow, yielding the five-way law via $\fL(V')$ for $V'=K^\dagger DK(|+\rangle^{\otimes(n-k)}\otimes\cdot)$ (unconditional converse, $\Omega_{\delta,w_0,\nu,q,d_0}(\fL(V')^2/\log(2+\fL(V')))$ forward bound, and $\fL(V')=\Omega(n)\iff M_2(J(V))=\Omega(n)\iff\log\xi(J(V))=\Omega(n)$).
+\end{resultbox}
+
+\begin{resultbox}{Theorem 4 \& Proposition 2 (Canonical Circuit Families, Weak Rotations, and Parallel Synthesis)}
+For every fixed $0<\delta<1$ (with unconditional $\Omega_\delta(n^2/\log n)$ counterparts and converses):
+(i) \textbf{$\QFT/\AQFT$:} Retaining the leading $k$ fractional binary digits of each phase in turns, $\AQFT_{n,k}$ is Clifford for $k=1$, has stabilizer basis outputs ($\chi_0=1$) yet exponential Choi/operator ranks for $k=2$, and has exponential basis-output rank (except $e^{-\Omega(n)}$ fraction) plus exponential Choi/operator ranks for $k\ge 3$ and exact $F_n$.
+(ii) \textbf{Bounded-degree IQP:} for diagonal phase circuits $U_f|x\rangle=f(x)|x\rangle$ whose supports are cliques in a bounded-degree graph, the summed single-bit Walsh derivative defect $D(f)=\sum_v(1-\sum_s|\widehat{g}_{e_v}(s)|^4)$ ($g_u(x)=f(x\oplus u)\overline{f(x)}$, $\widehat{g}_u(s)=2^{-n}\sum_x(-1)^{s\cdot x}g_u(x)$) obeys $D(f)=\Omega(n)\iff$ exponential output rank $\chi_\delta(U_f|+\rangle^{\otimes n})$ and exponential complexity across all four operator ranks; complete-graph and $\CCZ$-star examples show degree control is sharp.
+(iii) \textbf{Brickwork \& one-layer QAOA:} fixed-depth nearest-neighbor lattice brickwork in fixed dimension $D_g$ with independent Haar two-qubit gates on a fixed schedule, single-qubit product stabilizer input, and $\Omega(n)$ participating sites has exponential rank with probability $1-e^{-\Omega(n)}$. On any bounded-degree simple graph, one-layer QAOA $\Phi=(\bigotimes_v U_v)\exp[-i(\sum_{uv}\gamma_{uv}Z_u Z_v+\sum_v h_v Z_v)]|+\rangle^{\otimes n}$ with arbitrary edge angles $\gamma_{uv}$, fields $h_v$, and terminal single-qubit unitaries $U_v$ obeys the exact local criterion $\sum_i\max_{P\in\cP(R_i)}r_P^2(1-r_P^2)=\Omega(n)\iff\chi_\delta(\Phi)=2^{\Omega(n)}$ on preparation cones $R_i$ (Theorem~3(a)); in particular, a \emph{fixed} common Ising angle $\gamma\notin(\pi/4)\mathbb{Z}$ (independent of $n$) on $\Omega(n)$ nonisolated vertices guarantees exponential rank under arbitrary $Z$-fields and $U_v$; at Clifford $\gamma\in\pi/4+(\pi/2)\mathbb{Z}$ (zero fields, $X$ mixers $e^{-i\beta_v X_v}$), after applying Hadamards to all qubits, with $L=\operatorname{diag}(\deg)+A_G$ over $\mathbb{F}_2$, $S_i=\operatorname{supp}(Le_i)$, premixer affine support $\mathcal{A}=a+\operatorname{im}L$ projecting onto $S_i$ as $a_i+U_i$ (translation space $U_i\subseteq\mathbb{F}_2^{S_i}$), $m_i=\max_{[b]\in\mathbb{F}_2^{S_i}/U_i^\perp}|\E_{x\in\mathcal{A}}[(-1)^{b\cdot x}e^{-2i\sum_{v\in S_i}\beta_v(-1)^{x_v}}]|^2$, and $\mathcal{D}_\beta(G)=\sum_i(1-m_i)$, we have for arbitrary nullity $\chi_\delta(\Phi)=2^{\Omega(n)}\iff\mathcal{D}_\beta(G)=\Omega(n)$ and $\chi_0(\Phi)=1\iff\forall i,\,m_i=1$.
+(iv) \textbf{Weak rotations \& $W_d^{\otimes h}$ symmetry delimitation:} Equatorial products $\bigotimes_j\phi_{\theta_j}$ obey $\log\chi_\delta\ge(c/2)S+2\log(1-\delta^2)$ in $S=\sum_j\sin^2(2\theta_j)$ (unconditionally $\chi_\delta=\Omega_\delta(S^2/\log(2+S))$), while uniform $O(S)$ log-rank upper bounds fail unconditionally even as $S\to\infty$ (vanishing homogeneous angles). For $\Phi_{n,p}=(\sqrt{1-p}|0\rangle+\sqrt{p}|1\rangle)^{\otimes n}$ ($p\to 0$, $np\to\infty$) and $W_d=d^{-1/2}\sum_{i=1}^d|e_i\rangle$, exact affine fidelity $\max_{s\in\STAB_{dh}}F(s,W_d^{\otimes h})=(9/(4d))^h$ ($d\ge 3,h\ge 1$) yields \textbf{unconditionally} $\chi_\delta(\Phi_{n,p})=\Omega_\delta([np\log(1/p)]^2/\log[2+np\log(1/p)])$ (activating via Chernoff MGF at $M=\lfloor\log_4(1/p)\rfloor\ge 2$, $d=4^M\ge 16$, $p\le 1/16$, $B=\lfloor n/d\rfloor\ge 1$). Under direct \texttt{[ATG]}, the non-asymptotic bound $F(x,W_{4^M}^{\otimes h})\le\chi(x)2^{-Mh/9000}$ holds for all integers $M,h\ge 1$ and closes the logarithmic gap to $\log\chi_\delta(\Phi_{n,p})=\Theta(np\log(1/p))$ (sufficient threshold $M\ge 40{,}000$ once $B\ge B_0(\delta):=\max\{60,\lceil\log(2/(1-\delta))/D_2(1/6\|3/16)\rceil\}$ via $h_2(k/B)$ at $k=\lceil B/6\rceil$; asymptotically positive for $M\ge 35{,}102$). Separately, for any fixed $M\ge 180{,}000$ ($d=4^M$) and $p=1/(100d)$, there exist pairwise distinct $0<p_i<2p$ sufficiently close to $p$ such that the heterogeneous arbitrarily weak product $\widetilde{\Phi}=\bigotimes_{i=1}^d(\sqrt{1-p_i}|0\rangle+\sqrt{p_i}|1\rangle)$ attains fixed-error asymptotic rank rate $\liminf_{h\to\infty}h^{-1}\log\chi_\delta(\widetilde{\Phi}^{\otimes h})\ge 0.153$ per block while $F(|0^d\rangle,\widetilde{\Phi})>0.989>2^{-0.153/2}$, showing Clifford symmetry cannot be dropped to pass from a fixed-error rank rate to an overlap decay rate of the same (or even half the) exponent.
+(v) \textbf{Unconditional Proposition~2 (parallel Clifford+$T$ synthesis, Appendix~F):} In the adaptive Clifford+$T$ model permitting Clifford gates, clean stabilizer workspace, intermediate Pauli measurements with classical feedforward, and at most $t$ $T$ gates per branch ($T^\dagger=S^\dagger T$ at unit cost), for any fixed non-Clifford $k$-qubit unitary $U$ and $0<\delta<1$: achieving squared Choi fidelity $F>0$ (e.g., full diamond error $\delta<1$ gives $F\ge 1-\delta/2$, or operator error $<1$ up to global phase) requires $t\ge\nu(J(U))n - \frac{2\nu(J(U))\log(1/F)}{-\log((1+s_U)/2)}$, where $\nu(J(U))=2k-\log|\mathrm{Stab}(J(U))|>0$ is unitary stabilizer nullity and $s_U=\max_{P\neq I}|r_P(\omega)|<1$ is the max absolute non-identity Pauli expectation of the stabilizer-decoded core $\omega$ of $J(U)$ (for $U=T$ this matches the optimal leading slope $1$, $n-O_\delta(1)\le t\le n$; for $\CCZ$, Minkowski/extent yields $t\ge\frac{\log(16/9)}{\log\sec^2(\pi/8)}n-\frac{\log(1/F)}{\log\sec^2(\pi/8)}\approx 3.63356n-\frac{\log(1/F)}{\log\sec^2(\pi/8)}$, strictly exceeding $3n$ for any fixed $F_0\in(0,1)$ with $F\ge F_0$ and large $n$), while signed-weight phasing approximates $U^{\otimes n}$ within diamond error $\delta$ or operator error $\delta$ (up to global phase) using $O_U(n+\log(n+2)\operatorname{polylog}(\log(n+2)/\delta))$ $T$ gates with exact $|0\rangle$ workspace return even under nondiagonal single-qubit errors.
+\end{resultbox}
+
+\begin{resultbox}{Theorems 5--6 \& Proposition 3 (Octahedron Phase Transition, $m\le 8$ Closure, \textnormal{(G1)} Rigidity, and Multiqubit Mixed States)}
+\textbf{(1) Complete single-qubit phase transition (Theorem~5(1)):} For every fixed single-qubit state $\rho=(I+r\cdot(X,Y,Z))/2$ and fixed $0\le\delta<1$, $\chi_{\cvx,\delta}(\rho^{\otimes n})=1$ if $\|r\|_1\le 1$ and $2^{\Omega_{\rho,\delta}(n)}$ if $\|r\|_1>1$, proved without assuming distillability. Letting $|\sF\rangle$ be the $+1$ eigenstate of $(X+Y+Z)/\sqrt{3}$ and $H_{\sF}=\sum_{i=1}^n(I-|\sF\rangle\langle\sF|)_i$ (stabilizer ground density $p_*=(1-1/\sqrt{3})/2$), for any fixed $0\le e<p_*$, every pure state with $\langle H_{\sF}\rangle\le en$ has $\chi(x)\ge 2^{\gamma_e n}$ for all $n\ge\lceil 18000\ln 2/\Delta^2\rceil$ with explicit polynomial exponent $\gamma_e=\frac{\Delta^2}{18000\ln 2}>0$ (where $A=\sqrt{3}(1-2e)>1$, $\kappa=\min(1,A^2-1)$, $d=A^2-1-\kappa/2$, $\mu_0=(\sqrt{1+d/2}-1)^2/24$, $\Delta=\frac{d\kappa}{8}(2^{c\mu_0}-1)$, narrow window $\theta=\Delta/4$, $s=\Delta/450$), closing the face-ray interval $r=(t,t,t)$ with $1/3<t\le 1/\sqrt{7}$. Under independent output depolarization of fixed visibility $v\in[0,1]$, the edge transition at $v=1/\sqrt{2}$ extends to typical noisy $\QFT$ basis outputs.
+\textbf{(2) Unconditional $m\le 8$ distillation closure (Theorem~6, computer-assisted):} The polytope $K=\operatorname{conv}(\{\pm e_X,\pm e_Y,\pm e_Z\}\cup\{(\pm 1/\sqrt{7},\pm 1/\sqrt{7},\pm 1/\sqrt{7})\})$ is closed under every positive-probability postselected branch of every single-output stabilizer protocol on $m\le 8$ independent single-qubit inputs in $K$ ($585$ connected local-complementation (LC) classes, $273{,}579{,}568$ post-$\beta$-elimination configurations, $0$ violations; $24$ equality cases solely for the $m=5$ six-vertex wheel). Hence no finite tree of single-output stabilizer nodes (fan-in $\le 8$) on fresh independent leaves can distill any state in $K$ (in particular, the face ray $r=(t,t,t)$ for $0\le t\le 1/\sqrt{7}$) to a pure magic state, even in the limit of unbounded tree depth.
+\textbf{(3) \textnormal{(G1)} sufficiency and unconditional rigidity (Proposition~3, Appendix~G):} Call a $k$-qubit Hermitian $W$ a \textnormal{(G1)} witness if $\operatorname{vec}(I\pm iW)$ are scalar stabilizer vectors and $|\Tr(W\rho)|>\max_{\sigma\in\cS_1}|\Tr(W\sigma)|$; every state admitting a \textnormal{(G1)} witness obeys $\chi_{\cvx,\delta}(\rho^{\otimes n})=2^{\Omega_{\rho,\delta}(n)}$ for every fixed $0\le\delta<1$ (conditional on Hypothesis~H). Unconditionally, every nonscalar Hermitian $W$ with $\operatorname{vec}(I+iW)$ a scalar stabilizer vector is either $W=\pm P$ (which cannot satisfy strict separation) or Clifford-conjugate to $(X+Y+Z)\otimes I^{\otimes(k-1)}$; consequently $\rho=\frac{1}{4}|0\rangle\langle 0|\otimes|\sF\rangle\langle\sF|+\frac{3}{4}|1\rangle\langle 1|\otimes(I/2)$ admits no \textnormal{(G1)} witness on $\rho^{\otimes t}$ for any finite $t\ge 1$, though a non-\textnormal{(G1)} traceless witness $W_{\mathrm{tr}}$ separates $\rho^{\otimes 2}$ from $\cS_1$.
+\textbf{(4) Unconditional multiqubit bound \& face/energy equivalence (Theorem~5(2)):} Three statements are equivalent: (a) for every fixed $0\le p<p_*$, $\exists\,\delta_p\in(0,1)$ with $\chi_{\cvx,\delta_p}((\rho_p^{\sF})^{\otimes n})=2^{\Omega(n)}$ ($\rho_p^{\sF}=(1-p)|\sF\rangle\langle\sF|+p(I-|\sF\rangle\langle\sF|)$); (b) exponential exact rank for pure states with $\langle H_{\sF}\rangle\le\epsilon n$ ($0\le\epsilon<p_*$); and (c) condition (a) at \emph{every} fixed $0\le\delta<1$. Via an independent proof of $\log\xi(x)\le 2\sqrt{2r\log(2r)}$, every fixed $k$-qubit mixed state $\rho\notin\cS_1$ satisfies $\chi_{\cvx,\delta}(\rho^{\otimes n})=\Omega_{\rho,\delta}(n^2/\log n)$ for every fixed $0\le\delta<1$.
+\end{resultbox}
+
+\section*{3. Core Physical Intuition and Comparison with Prior / Concurrent Work}
+Four structural mechanisms drive these results: (i) \emph{exact Pauli-moment conservation} ($\E_\unif[W_s^5\cM_s]\propto\cM$) extracts single-qubit magic without dimension-dependent loss, turning any single-state homogeneous overlap bound into a universal heterogeneous decay law; (ii) \emph{light-cone collar decoupling} in $\Phi\otimes\bar\Phi$ converts local Pauli defects into independent pure magic blocks for Hypothesis~H lower bounds while the unconditional local-to-global $M_2$ bound (Lemma~5) bypasses collar postselection to give linear-$M_2$ lower bounds, and bounded-dependence R\'enyi-$1/2$ control plus reference-free symplectic completion upgrade sublinear defect into $\ell_1$-bounded Clifford expansions in operator/diamond norms and unconditional $M_2$/$\log\xi$ equivalences; (iii) \emph{non-asymptotic affine-subspace geometry} of $W_d^{\otimes h}$ yields the unconditional $M\ge 2$ ($p\le 1/16$) logarithmically enhanced near-quadratic bound, while the direct-\texttt{[ATG]} $W_d^{\otimes h}$ overlap bound closes the exponential logarithmic gap in the vanishing-angle regime; and (iv) \emph{finite narrow-window two-copy extremal-moment bootstrapping} exploits the dual Clifford-vectorizable/positive-projector decompositions of $bI+(X+Y+Z)^{\otimes 2}+\kappa S_{\mathrm{swap}}$ to establish polynomial-exponent exponential mixed-state rank across the face interval $1/3<t\le 1/\sqrt{7}$ enclosed in the $m\le 8$ closed polytope $K$.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.185\textwidth} >{\raggedright\arraybackslash}p{0.215\textwidth} >{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.265\textwidth} @{}}
+\toprule
+Work & Setting / Premise & Main Bound / Scale & Relation to Present Work \\
+\midrule
+Mehraban--Tahmasbi (2024) & Pure $|T\rangle^{\otimes n}$ (unconditional) & Nearly quadratic $\chi_\delta$ & Generalized here to heterogeneous products, shallow circuits, and mixed states \\
+Sinha--Lovitz (Oct 2026) & Pure states (unconditional, preprint) & $\log\xi=O(\sqrt{r\log r})$, $\Omega(n^2/\log n)$ on fixed single-qubit pure nonstabilizer $\psi^{\otimes n}$ & Independent $2\sqrt{2}$-constant proof; extended to arbitrary mixed $\rho\notin\cS_1$, circuits, and weak rotations \\
+Liu--Zhou (Dec 2026); Ryan (Nov 2026) & Exact $\delta=0$ (preprint) & Exponential $\chi_0$ on pure nonstabilizer products (Ryan: fixed $1$-qubit powers) & Insensitive to small angles; does not control fixed positive error $\delta>0$ \\
+Labib--Russo; Lu--Ding (Dec 2026) & Homogeneous $|T\rangle^{\otimes n}$, $|\CCZ\rangle^{\otimes n}$ (\texttt{[ATG]}) & $e_T\in[0.003403,0.003453]$ & Our coded 6-to-4 witness gives $e_T=0.00444883$ ($+28.9\%$ to $+30.7\%$), plus universal engine \& circuits \\
+Gaggioli--Mare\v{c}ek (Oct 2026) & Near-pure $p\to 0$ distillation order $d$ (preprint) & Reduction to single code; $d=2$ for $|T\rangle$ needs $m\ge 9$ & Complementary to our global large-noise $K$ closure at $t_0=1/\sqrt{7}$ ($m\le 8$) \\
+\textbf{Present work} & \textbf{Unconditional / Hypothesis~H / \texttt{[ATG]}} & \textbf{Five-way shallow/isometric/LDPC, $\Theta(np\log(1/p))$, octahedron phase transition} & \textbf{Unconditional four-way equivalence + $\Omega(n^2/\log n)$ mixed/circuit bounds + $m\le 8$ closure} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{4. Verification Status, Scope Boundaries, and Outlook}
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+\item \textbf{Peer review and computational verification:} Validated through independent peer-level mathematical review and standalone computational certification. Bundled programs \texttt{scripts/verify\_paperA.py} (Python~3.9+ standard library, $16/16$ passing) and \texttt{scripts/verify\_distill\_m8.cpp} (GCC/Clang-compatible C++17 with \texttt{\_\_int128\_t} and \texttt{\_\_builtin\_*}) certify finite inequalities via exact integer, rational, $\mathbb{Z}[\sqrt{7}]$, and outward-interval arithmetic: all $28$ interval leaves, $10$ analytic rectangle endpoints, exact signed fifth-moment identities through $4$ qubits and $1/18$ products through $39$ qubits, exhaustive $W_d^{\otimes h}$ affine subspaces ($51$, $307$, and $26{,}387$ cases) plus $M\ge 2$ and $h_2$ intervals, narrow-window $\gamma_e$ intervals, $|\CCZ\rangle$ Pauli and $3.633560\dots$ slope intervals, $W_{\mathrm{tr}}$ across $36{,}720$ four-qubit stabilizers, and $585$ LC classes ($273{,}579{,}568$ configurations, $0$ violations). They also perform forward $A_{Z_i}$ Walsh checks and floating-point checks ($200$ random states, $4$-qubit Lemma~5, and $1{,}099$ graphs across $3$ angle sets; all $16$ suites are cataloged in Appendix~J). Lean~4 formalization: Not enabled.
+\item \textbf{Scope boundaries and sparse-fault conditions:} All lower bounds govern linear stabilizer/Clifford expansions and unrestricted convex mixtures $\cS_r$; they imply no general barrier against MPS, PEPS, or arbitrary classical samplers (computational-basis QFT product outputs have bond dimension~$1$). Adaptive LDPC classifications assume noiseless check readout and instantaneous feedforward. For unitary circuits whose pure ideal output satisfies $F(x,\Phi)\le\chi(x)^a 2^{-bn}$ with fixed constants $a,b>0$ (independent of $n$) under $N\le\lambda n$ independent Pauli fault locations at fixed $q\ge 1,\lambda>0,L\ge 1,p\in[0,1]$ (each active with probability $p$, choosing among at most $q$ Pauli types, propagated support $\le L$), exponential convex rank holds unconditionally whenever $\lambda[h_2(p)+p\log q+2aLp]<b$ or $\lambda(\log q+2aL)<b$, and whenever $\lambda[h_2(p)+p\log q]<b$ for output Pauli faults (representation bounds in Appendix~F, not fault-tolerance thresholds).
+\item \textbf{Open directions:} (1) Proving Hypothesis~H unconditionally for a single Clifford-symmetric magic state (such as $|T\rangle$ or $|\CCZ\rangle$), which via Clifford-symmetry amplification and Proposition~1 would immediately elevate all Hypothesis~H--conditional theorems to unconditional results; and (2) extending exponential mixed-state lower bounds beyond \textnormal{(G1)} witnesses to arbitrary fixed multiqubit mixed states $\rho\notin\cS_1$.
+\end{itemize}
+
+\end{document}

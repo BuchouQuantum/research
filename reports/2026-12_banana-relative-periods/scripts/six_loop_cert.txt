@@ -1,0 +1,16 @@
+S_7: chi by cycle count {1: 0, 2: 2, 3: -6, 4: 14, 5: -30, 6: 62, 7: -126}, sign Euler = -6  [PASS]
+6-loop Fourier polynomial P_7(K) = -K**7 + 6*K**5*q - 10*K**3*q**2 + 4*K*q**3, correction = q**5 - 13*q**4 + 61*q**3 - 129*q**2 + 121*q - 41  [PASS]
+Brute-force septic Mobius sanity check over F_5 (t=2): -44 == DP == Kloosterman  [PASS]
+p=17, q=  17, t==13 mod 17: N3=18, N5=3930, N7=948514, a_q=-1162  [DP == Kloosterman PASS]
+p=17, q= 289, t==13 mod 17: N3=282, N5=23715330, N7=1967660374274, a_q=-2815130  [DP == Kloosterman PASS]
+p=17, q=4913, t==13 mod 17: N3=4818, N5=118465201050, N7=2858347148792991394, a_q=-1371370666  [DP == Kloosterman PASS]
+f_17(X) = X**6 + 1162*X**5 + 2082687*X**4 + 2354211340*X**3 + 2957117715759*X**2 + 2342584912321738*X + 2862423051509815793  [PASS]
+h(Y) = Y**3 + 1162*Y**2 - 2176884*Y - 945536328  [PASS]
+2-adic irreducibility: h(8z+2)/512 == z^3+z+1 (mod 2), Nm(Y^2-4*17^5) = -37706916546574188544 (v_2 = 15, odd)  [PASS]
+17-adic root valuations of f_17: [0, 1, 2, 3, 4, 5]  [PASS]
+Global Galois group Gal(f_17/Q) = W(C_3) (order 48) certified by ell=11 (h=(1,2), f=(1,1,4)) & ell=23 (h=(3), f=(6))  [PASS]
+Explicit 6-loop sequence (j=1..6): p = [11, 727, 46549, 2979173, 190667119, 12202695647], t_1 = 721/11  [PASS]
+Explicit 3-loop sequence (j=1..6): p = [5, 89, 1523, 25903, 440371, 7486309], t_1 = 86/5  [PASS]
+3-loop quadratic character eps_{86/5}^{(3)} = chi_11 (bad at p=11; verified at p=7,13,17)  [PASS]
+
+ALL SIX-LOOP CERTIFICATE & THREE-LOOP SEQUENCE CHECKS PASSED!

@@ -1,0 +1,11 @@
+S_4: chi by cycle count {1: 0, 2: 2, 3: -6, 4: 14}, sign Euler 3
+S_5: chi by cycle count {1: 0, 2: 2, 3: -6, 4: 14, 5: -30}, sign Euler -4
+Inverse Fourier correction = q**3 - 9*q**2 + 25*q - 19
+t=27, p=7: [1, 12, -98, 4116, 117649], discriminant sum and extension counts checked
+Root valuations: ['0', '3/2', '3/2', '3']
+t=27, p=19: [1, 12, 1558, 82308, 47045881], discriminant sum and extension counts checked
+Root valuations: ['0', '1', '2', '3']
+v2(3280)=4, odd unit mod 8 = 5
+v2(148176)=4, odd unit mod 8 = 5
+p=19: f(5)=47498496, f'(5)=99288, v2 = 8, 3
+Dyadic irreducibility, Hensel and slope checks passed.

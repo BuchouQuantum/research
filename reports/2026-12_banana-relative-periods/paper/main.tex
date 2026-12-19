@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!70!black]{hyperref}
+\usepackage{bookmark}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Standing Hypothesis}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Unified macros (one symbol per object across all section files)
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Frob}{\mathrm{Frob}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\Betti}{\mathrm{B}}
+\newcommand{\et}{\mathrm{\acute{e}t}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\geom}{\mathrm{geom}}
+\newcommand{\arith}{\mathrm{arith}}
+\newcommand{\Zar}{\mathrm{Zar}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\ren}{\mathrm{ren}}
+\newcommand{\cut}{\mathrm{cut}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\AT}{\mathrm{AT}}
+\newcommand{\ellp}{\mathrm{ell}}
+\newcommand{\MZV}{\mathrm{MZV}}
+\newcommand{\Per}{\operatorname{Per}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Cone}{\operatorname{Cone}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\divop}{\operatorname{div}}
+\newcommand{\CritVal}{\operatorname{CritVal}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\OO}{\mathrm{O}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bF}{\mathbf{F}}
+
+\newtheorem{leadtheorem}{Theorem}
+\renewcommand{\theleadtheorem}{\Alph{leadtheorem}}
+
+\title[Relative periods and independence in the banana family]{Relative periods and algebraic independence across loop orders in the equal-mass banana family}
+
+% === ARCHIVE:META:BEGIN ===
+\author{Shuaifan Cao}
+\address{State Key Laboratory of Surface Physics, Institute of Nanoelectronics and Quantum Computing, and Department of Physics, Fudan University, Shanghai 200433, China}
+\address{Shanghai Buchou Quantum Technology Co., Ltd}
+\date{December 2026}
+% === ARCHIVE:META:END ===
+\raggedbottom
+
+\begin{document}
+
+\begin{abstract}
+We establish the functional and arithmetic independence of equal-mass banana Feynman amplitudes at all loop orders $L\ge 2$ in two and four dimensions.  All geometric models, monodromy and differential Galois theorems, $2$-adic arithmetic-group certifications, and four-dimensional differential identities are proved unconditionally; all numerical transcendence and algebraic independence results follow under the standing external hypothesis of OpenAI's period orbit bound \cite{OpenAI-Monodromy}.  Over $\overline{\C(t)}$, we compute the Picard--Vessiot groups and exact relation ideals of all two- and four-dimensional cut and causal master integrals, and prove that $\{2,3\}$ is the unique pair of distinct loop orders admitting a cross-loop curve-pullback correspondence among banana pure cut systems, excluding five versus four loops despite $\Spin_5\cong\Sp_4$.  Numerically, on dense joint Hilbert sets above threshold, the causal integral and its first $L-1$ derivatives at $r$ rational points give $rL$ algebraically independent values over mixed Tate, lower-loop banana, and arbitrary fixed-weight pure geometric periods.  Coupling tame specialization at infinity with single-prime Frobenius maximal-torus certificates and global determinant characters eliminates Hilbert quantifiers through seven loops, including Calabi--Yau sixfolds, yielding a universal simultaneous sequence across $2\le L\le 7$.  Finally, an all-loop $D=4-2\epsilon$ dimensional shift with explicit left inverse and nowhere-vanishing closed-form jet determinant transfers the hierarchy and even-loop and three-loop transcendence at all real algebraic parameters above threshold to physical four-dimensional renormalized amplitudes in fixed-mass $\overline{\mathrm{MS}}$ and covariant local scalar schemes with mixed-Tate counterterms.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sec1_intro}
+\input{sec2_framework}
+\input{sec3_geometry}
+\input{sec4_monodromy}
+\input{sec5_explicit}
+\input{sec6_hierarchy}
+\input{causal_extension}
+\input{sec7_4d}
+\input{appendix_code}
+
+% === ARCHIVE:ACK:BEGIN ===
+\section*{Acknowledgments}
+% ARCHIVE:ACK_TEXT
+During the preparation of this work, the authors used AI-assisted reasoning and coding tools (Google Gemini and OpenAI Codex) to assist with proof exploration, auxiliary symbolic and numerical verification scripts, and LaTeX editing. All mathematical statements, proofs, references, and verification code were independently reviewed and verified by the authors, who take full responsibility for the content of the manuscript.
+% === ARCHIVE:ACK:END ===
+\input{references}
+
+\end{document}

@@ -1,0 +1,212 @@
+\section{Proof of Theorem~D: Explicit Congruence Families, Height Density~\texorpdfstring{$1$}{1}, Exact \texorpdfstring{$27$}{27}-Dimensional Motivic Galois Groups, and \texorpdfstring{$4$}{4}-Loop Banana Separation}
+\label{sec:hierarchy}
+
+\subsection{Certified Frobenius polynomials at \texorpdfstring{$x = 1/2$}{x = 1/2} and the dual congruence families \texorpdfstring{$\mathcal{V}_{\mathrm{all}}(221) \cup \mathcal{V}_{\mathrm{all}}(1309)$}{V\_all(221) U V\_all(1309)}}
+\label{subsec:xhalf-certs}
+
+At the physical rational velocity $x = 1/2$ ($\gamma = 5/4$, $v/c = 3/5$), the four sector moduli are
+\[
+m = \frac{1}{9}, \qquad z_A = \frac{1}{4}\;\big(K_{1/2} = \Q(\sqrt{-119})\big), \qquad t = \frac{1}{16}, \qquad W = -\frac{576}{49},\quad D = \frac{7}{16}.
+\]
+Evaluating~\eqref{eq:tr-1sf}--\eqref{eq:tr-2sf} over $\F_{p^r}$ ($r = 1, 2$, with $b = (a^2 - \Tr(\Frob_{p^2}))/2$, twisting the $2\SF$ Hadamard trace by $\chi_p(D)^r = \chi_p(7)^r$) gives the certified Frobenius characteristic polynomials $P_p(X) = X^4 - a X^3 + b X^2 - p^3 a X + p^6$ in Table~\ref{tab:frob-certs}, every one satisfying the Weil bounds and Mazur divisibility $p \mid b$.
+
+\begin{table}[ht]
+\centering
+\caption{Certified Frobenius polynomials and local $\Q_2$-invariants at $x = 1/2$ ($\gamma = 5/4$, $v/c = 3/5$). Local square classes in $\Q_2^\times / \Q_2^{\times 2}$ are represented by $\{1, 2, 3, 5, 6, 7, 10, 14\}$. Pairing $p = 13$ with $p = 17$ certifies both CY3 sectors simultaneously (modulus $221 = 13\cdot 17$, density $1/252$); pairing $(7, 17)$ and $(11, 17)$ gives the independent modulus $1309 = 7\cdot 11\cdot 17$ (density $1/1728$).}
+\label{tab:frob-certs}
+\renewcommand{\arraystretch}{1.18}
+\small
+\begin{tabular}{@{}lrrrrllll@{}}
+\toprule
+Sector & $p$ & $a$ & $b$ & $d_1$ & $d_3$ & $\Gal(P/\Q)$ & $B(P)$ & $\mathcal{C}(P)$ \\
+\midrule
+$5\PM$-$1\SF$ & $7$ & $-16$ & $238$ & $2^{11}$ & $502544$ & $D_8$ & $[2]$ & $\{[1], [2]\}$ \\
+$5\PM$-$1\SF$ & $13$ & $12$ & $78$ & $2^{10}\!\cdot\!17$ & $2^8\!\cdot\!13^2\!\cdot\!433$ & $D_8$ & $[1]$ & $\{[1]\}$ \\
+$5\PM$-$1\SF$ & $17$ & $36$ & $-3162$ & $2^{12}\!\cdot\!13$ & $4352^2$ & $V_4$ ($\Q_2$-irred.) & $[5]$ & $\{[3], [7]\}$ \\
+$5\PM$-$1\SF$ (backup) & $97$ & $452$ & $-11834$ & $2^{14}\!\cdot\!461$ & $2^{18}\!\cdot\!97^2\!\cdot\!1031$ & $D_8$ (local $D_8$) & $[5]$ & $\varnothing$ \\
+\midrule
+$5\PM$-$2\SF$ & $11$ & $24$ & $2486$ & $2^8\!\cdot\!5$ & $23435280$ & $D_8$ & $[5]$ & $\{[1], [5]\}$ \\
+$5\PM$-$2\SF$ & $13$ & $-20$ & $910$ & $2^{11}\!\cdot\!7$ & $2^8\!\cdot\!13^2\!\cdot\!569$ & $D_8$ & $[14]$ & $\{[1], [14]\}$ \\
+$5\PM$-$2\SF$ & $17$ & $-124$ & $8806$ & $2^{10}\!\cdot\!19$ & $44982272$ & $D_8$ (local $D_8$) & $[3]$ & $\varnothing$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four features of Table~\ref{tab:frob-certs} can be checked directly by hand:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \textbf{Minimal two-prime joint certificate $(13, 17)$ (modulus $M = 221$):} At $p = 13$, both $1\SF$ and $2\SF$ have good reduction and global Galois group $D_8$. Pairing $p = 13$ with $p = 17$ gives $B_{13} = [1] \ne [5] = B_{17}$, $\mathcal{C}_{13} \cap \mathcal{C}_{17} = \{[1]\} \cap \{[3],[7]\} = \varnothing$ for $1\SF$, and $B_{13} = [14] \ne [3] = B_{17}$, $\mathcal{C}_{17} = \varnothing$ for $2\SF$. Combined with $p = 17$ separation, the two primes $(13, 17)$ alone certify $G_2(V_{x^4}^{1\SF} \oplus V_x^{2\SF})^\circ = \GSp_4 \times_\mu \GSp_4$ across $\mathcal{V}_{\mathrm{all}}(221)$. This congruence family has height natural density $\frac{1}{(13+1)(17+1)} = \frac{1}{252}$---a factor of $\frac{48}{7} \approx 6.86$ larger than $\frac{1}{1728}$ for $\mathcal{V}_{\mathrm{all}}(1309)$---and includes explicit witnesses such as $x = 1/223 \notin \mathcal{V}_{\mathrm{all}}(1309)$.
+\item \textbf{Explicit roots and Newton polygon of $P_{17}^{(1)}$:} The roots of $X^4 - 36 X^3 - 3162 X^2 - 176868 X + 24137569$ are $9 + 16\sqrt{13} \pm i(36 - 4\sqrt{13})$ and $9 - 16\sqrt{13} \pm i(36 + 4\sqrt{13})$, generating the abelian biquadratic field $\Q(i, \sqrt{13})$ ($\Q_2$-irreducible $V_4$). Its $17$-adic coefficient valuations $(6,3,1,0,0)$ yield four distinct $17$-adic root valuations $\{0,1,2,3\}$, certifying power-regularity directly.
+\item \textbf{Field-theoretic separation at $p = 17$:} Every root $\alpha$ of $P_{17}^{(1)}$ lies in the abelian field $\Q(i, \sqrt{13})$, whereas every root $\beta$ of $P_{17}^{(2)}$ generates a non-normal quartic field ($\Gal = D_8$). Hence $\alpha/\beta \in \mu_\infty$ is impossible (as $\beta$ would lie in an abelian extension). Independently, $\Res_Y(P_{17}^{(2)}(Y), P_{17}^{(1)}(TY))$ passes all $35$ cyclotomic gcd checks ($\varphi(n) \mid 64$).
+\item \textbf{Double-$D_8$ backup certificate $(7, 97)$ at $x = 1/2$:} Pairing $p = 7$ ($D_8$, $B = [2]$) with $p = 97$ ($D_8$, $B = [5]$, $\mathcal{C} = \varnothing$) independently certifies $G_2(V_{1/16}^{1\SF})^\circ = \GSp_4$ using two $D_8$ primes alone.
+\end{enumerate}
+
+\subsection{Height natural density~\texorpdfstring{$1$}{1} and exact \texorpdfstring{$27$}{27}-dimensional Nori motivic Galois groups}
+\label{subsec:density-one}
+
+Because Theorem~\ref{thm:apery-all-rational} handles the $4\PM$ and Ap\'ery sectors for \emph{every} rational $x \in (0,1)\cap\Q$, upgrading the full $27$-dimensional group to a height natural density~$1$ subset of $(0,1)\cap\Q$ requires only a global lisse $\Q_2$-sheaf for the $\Q$-defined Calabi--Yau threefold pair $V_{x^4}^{1\SF} \oplus V_x^{2\SF}$.
+
+\begin{proposition}[Open $2$-adic generic image and Frattini--Hilbert thin exceptional set]
+\label{prop:frattini-hilbert}
+Let $U := \A^1_{x,\Q} \setminus V\big(x(x^4 - 1)(x^4 - 6x^2 + 1)\big)$ (excluding $x = \infty$), and let $\mathcal{V}_{\mathrm{CY3}} := V_{x^4}^{1\SF} \oplus V_x^{2\SF}$ be the lisse rank-$8$ $\Q_2$-sheaf on $U$, with representation
+\[
+\rho_{\mathrm{CY3}} : \pi_1^{\et}(U, \bar{\eta}) \longrightarrow H(\Q_2), \qquad
+H := \GSp_4 \times_\mu \GSp_4 = \{(u,v) \in \GSp_4^2 : \mu(u) = \mu(v)\}.
+\]
+Set $\Gamma := \rho_{\mathrm{CY3}}(\pi_1^{\et}(U, \bar{\eta})) \subseteq H(\Q_2)$. Unconditionally:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item $\Gamma$ is an open compact subgroup of $H(\Q_2)$.
+\item There exists an open normal pro-$2$ subgroup $P_m \triangleleft \Gamma$ with Frattini subgroup $K := \Phi(P_m) = P_{m+1} \triangleleft \Gamma$ such that for any $x \in U(\Q)$ with specialization image $\Gamma_x := \rho_{\mathrm{CY3}}(s_x(G_\Q))$ (well-defined up to conjugacy), $\Gamma_x$ surjects onto $G_{\mathrm{fin}} := \Gamma / K$ if and only if $\Gamma_x = \Gamma$.
+\item Consequently, $\mathcal{E}_{\mathrm{CY3}} := \{x \in U(\Q) : \Gamma_x \ne \Gamma\}$ is contained in a fixed thin subset $\mathcal{E} \subset \PP^1(\Q)$, and for every $x \in U(\Q) \setminus \mathcal{E}$ we have $G_2(V_{x^4}^{1\SF} \oplus V_x^{2\SF})^\circ = H$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Upgrading full monodromy from the single certified point $x_0 = 1/2$ to a height natural density~$1$ locus requires showing first that the generic arithmetic image $\Gamma \subset H(\Q_2)$ is open, and second that surjectivity onto a single finite quotient $G_{\mathrm{fin}} = \Gamma/K$ forces full specialization image $\Gamma_x = \Gamma$. We establish openness via Cartan's theorem from the Zariski density at $x_0 = 1/2$ and the cyclotomic similitude, construct $K$ explicitly as the Frattini subgroup of a saturated exponential congruence subgroup $P_m = \exp(2^m L)$ so Burnside's basis theorem applies, and cover the failure locus by the rational-point images of finitely many nontrivial finite \'etale covers.
+
+On $U_t := \PP^1_t \setminus \{0,1,\infty\}$ and $U_W := \PP^1_W \setminus \{0,1,\infty\}$ over $\Q$, the relative parabolic cohomology construction of Section~\ref{sec:hadamard-baikov} produces lisse rank-$4$ $\Q_2$-sheaves $V^{1\SF}_{\Q_2}$ and $V^{\Had}_{\Q_2}$ commuting with specialization. On $U$, $t(x) = x^4$ avoids $\{0,1,\infty\}$, $D(x) = -(x^4-6x^2+1)/(4x^2)$ is invertible, and $1 - W(x) = (1+x^2)^4/(x^4-6x^2+1)^2$ avoids $\{0,1,\infty\}$; hence $\mathcal{V}_{\mathrm{CY3}} = t^* V^{1\SF}_{\Q_2} \oplus (\mathcal{L}_{D(x)} \otimes W^* V^{\Had}_{\Q_2})$ is lisse of rank~$8$ on $U$ with common similitude $\chi_{\cyc}^{-3}$.
+
+(1) $H$ is connected reductive of dimension~$21$ with Lie algebra $\mathfrak{h} = \mathfrak{z} \oplus \mathfrak{sp}_4 \oplus \mathfrak{sp}_4$ ($\dim\mathfrak{z} = 1$). Specialization at $x_0 = 1/2 \in U(\Q)$ embeds $\Gamma_{1/2}$ into $\Gamma$; since Table~\ref{tab:frob-certs} and Theorem~C give $\overline{\Gamma_{1/2}}^{\Zar} = H$, we have $\overline{\Gamma}^{\Zar} = H$. Being compact and closed in $H(\Q_2)$, $\Gamma$ is a $2$-adic Lie subgroup (Cartan's theorem~\cite[Ch.~III, \S 8.2]{Bou98}) whose Lie algebra $\mathfrak{g} := \Lie(\Gamma) \subseteq \mathfrak{h}$ is $\Ad(\Gamma)$-stable and hence $\Ad(H)$-stable (an ideal of $\mathfrak{h}$). If either simple factor $\mathfrak{sp}_4$ were absent from $\mathfrak{g}$, the composite projection $\Gamma \to \GSp_4(\Q_2) \to \PGSp_4(\Q_2)$ would have open kernel and finite image, contradicting Zariski density in $\GSp_4$. Moreover, $\mu(\Gamma) \supseteq \chi_{\cyc}^{-3}(G_\Q) = (\Z_2^\times)^3 = \Z_2^\times$, so $d\mu(\mathfrak{g}) = \Q_2$, forcing $\mathfrak{g} = \mathfrak{h}$; thus $\Gamma$ is open in $H(\Q_2)$.
+
+(2) Choose a $\Gamma$-stable $\Z_2$-lattice $\Lambda = \Lambda_1 \oplus \Lambda_2 \subset \Q_2^4 \oplus \Q_2^4$, set $A := \End_{\Z_2}(\Lambda)$, and let $L := \mathfrak{h} \cap A$ (saturated of rank~$21$, $\Ad(\Gamma)$-stable, $[L,L] \subseteq L$). For $X, Z \in 2^m A$ ($m \ge 2$), $v_2(X^n/n!) \ge (m-1)n + 1$ and $v_2(Z^n/n) \ge (m-1)n + 1$, so $\exp$ and $\log$ give mutually inverse bijections $2^m A \leftrightarrow 1 + 2^m A$. In $\operatorname{BCH}(X,Y) = \sum_{k\ge 1} \frac{(-1)^{k+1}}{k}(\exp X \exp Y - 1)^k$, any homogeneous term of total degree $n \ge 2$ from a $k$-fold product of degrees $n_1+\cdots+n_k = n$ has $2$-adic valuation at least $mn - \sum_i(n_i - 1) - (k-1) = (m-1)n + 1 \ge m+1$. By saturation of $L$ in $\mathfrak{h}$, $\operatorname{BCH}(X,Y) \equiv X + Y \pmod{2^{m+1} L}$ for all $X, Y \in 2^m L$. Choosing $m \ge 2$ large enough that $P_m := \exp(2^m L) \subseteq \Gamma$ yields an open normal pro-$2$ subgroup with $P_m / P_{m+1} \simeq (\F_2)^{21}$, $[P_m, P_m] \subseteq P_{m+1}$, and $\{g^2 : g \in P_m\} = P_{m+1}$, so $\Phi(P_m) = \overline{P_m^2 [P_m, P_m]} = P_{m+1}$~\cite{DDMS99}.
+
+Setting $K := P_{m+1} \triangleleft_{\mathrm{open}} \Gamma$, $G_{\mathrm{fin}} := \Gamma / K$, and $D_x := \im(\Gamma_x \to G_{\mathrm{fin}})$, if $D_x = G_{\mathrm{fin}}$, then $\Gamma_x K = \Gamma$, hence $(\Gamma_x \cap P_m)\Phi(P_m) = P_m$. Since $\Gamma_x \cap P_m$ is closed in the pro-$2$ group $P_m$, Burnside's basis theorem gives $\Gamma_x \cap P_m = P_m$, hence $K \subseteq \Gamma_x$ and $\Gamma_x = \Gamma$.
+
+(3) Let $Y \to U$ be the connected finite \'etale Galois cover for $\pi_1^{\et}(U, \bar{\eta}) \twoheadrightarrow G_{\mathrm{fin}}$, and let $N := \im(\pi_1^{\et}(U_{\Qbar}) \to G_{\mathrm{fin}}) \triangleleft G_{\mathrm{fin}}$, so $G_{\mathrm{fin}}/N \simeq \Gal(F_0/\Q)$ where $F_0$ is the relative algebraic closure of $\Q$ in $\Q(Y)$. For every $x \in U(\Q)$, the section $s_x$ forces $D_x N = G_{\mathrm{fin}}$, so $D_x \ne G_{\mathrm{fin}}$ iff $D_x$ lies in a maximal proper subgroup $H_0 \subsetneq G_{\mathrm{fin}}$ with $H_0 N = G_{\mathrm{fin}}$. For each such $H_0$, $N$ acts transitively on $G_{\mathrm{fin}}/H_0$, so $\pi_{H_0} : Y/H_0 \to U$ is a geometrically connected finite \'etale cover over $\Q$ of degree $[G_{\mathrm{fin}}:H_0] \ge 2$, and $x \in \pi_{H_0}((Y/H_0)(\Q))$ iff $D_x$ lies in a conjugate of $H_0$. Taking conjugacy-class representatives $\mathcal{H}$ and adjoining the finitely many points of $(\PP^1 \setminus U)(\Q)$ yields a fixed thin subset $\mathcal{E} \subset \PP^1(\Q)$ outside which $\Gamma_x = \Gamma$ and $G_2(V_{x^4}^{1\SF} \oplus V_x^{2\SF})^\circ = H$.
+\end{proof}
+
+We include the classical $O_{\mathcal{E}}(B)$ naive-height bound for thin subsets of $\PP^1(\Q)$ (cf.\ Serre~\cite[\S 9.7]{Ser97}; compare the general large-sieve $O(B^{3/2}\log B)$ estimate of~\cite{Coh81,Ser08}) for completeness.
+
+\begin{lemma}[Sharp $O(B)$ height count for thin subsets of $\PP^1(\Q)$]
+\label{lem:thin-height-O-B}
+For $x = a/b \in \Q$ in lowest terms, set $H(x) := \max(|a|, |b|)$. For every fixed thin subset $\mathcal{E} \subset \PP^1(\Q)$, $\#\{x \in \mathcal{E} : H(x) \le B\} = O_{\mathcal{E}}(B)$, while $N(B) := \#\{x \in (0,1)\cap\Q : H(x) \le B\} = \frac{3}{\pi^2} B^2 + O(B\log B)$. Hence
+\[
+\frac{\#\{x \in (0,1)\cap\Q \setminus \mathcal{E} : H(x) \le B\}}{N(B)} = 1 - O_{\mathcal{E}}(B^{-1}) \longrightarrow 1 \qquad (B \to \infty).
+\]
+\end{lemma}
+
+\begin{proof}
+Type~I subsets are finite ($O(1)$). For each Type~II component $\pi_0 : C_0 \to \PP^1$, absorbing the finitely many images of singular points into the Type~I set and passing to the smooth projective normalization yields a smooth geometrically integral curve $C/\Q$ and finite map $\pi : C \to \PP^1$ of degree $d \ge 2$. By genus trichotomy~\cite[\S 9.7]{Ser97}: if $g(C) = 0$ and $C(\Q) \ne \varnothing$, $C \simeq \PP^1_\Q$ and $h(\pi(P)) = d\,h(P) + O_\pi(1)$ gives $\#\pi(C(\Q))_{H\le B} \ll_\pi B^{2/d} \le B$; if $g(C) = 1$ and $C(\Q) \ne \varnothing$, comparing $h\circ\pi$ with the positive-definite N\'eron--Tate height gives $\#C(\Q)_{H\circ\pi\le B} \ll_\pi (1 + \log B)^{r/2} = O_\pi(B)$; if $g(C) \ge 2$, Faltings's theorem~\cite{Fal83} gives $\#C(\Q) = O_C(1)$. Finally, $2 N(B) + 1 = \sum_{d \le B} \mu(d)\lfloor B/d \rfloor^2 = \frac{6}{\pi^2} B^2 + O(B\log B)$, giving $N(B) = \frac{3}{\pi^2} B^2 + O(B\log B)$.
+\end{proof}
+
+\begin{proposition}[Unconditional $27$-dimensional Nori motivic Galois group]
+\label{prop:nori-gmot-27}
+For any $x \in (0,1) \cap \Q$ at which $G_2(M_{\PM}(x))^\circ = \mathscr{G}_{\Q_2}$, we have unconditionally
+\[
+\Gmot(M_{\PM}(x)) = \Gmot(M_{\PM}(x))^\circ = \mathscr{G}, \qquad
+G_2(M_{\PM}(x))^\circ = \Gmot(M_{\PM}(x))^\circ_{\Q_2} = \mathscr{G}_{\Q_2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Each summand of $M_{\PM}(x) = H^1(\mathcal{E}_m) \oplus \Sym^2 H^1(E_{x^2}^{\Ap}) \oplus V_{x^4}^{1\SF} \oplus V_x^{2\SF}$ lies in $\MMNori(K_x)$ and carries a motivic polarization into $\Q(-w_i)$ with $(w_1, w_2, w_3, w_4) = (1, 2, 3, 3)$ (Proposition~\ref{prop:hadamard-m4}(3), Theorem~\ref{thm:baikov-eta}(4), Proposition~\ref{prop:apery-model}(3)), together with motivic determinant identifications $\det H^1(\mathcal{E}_m) = \Q(-1)$ and $\det\Sym^2 H^1(E_{x^2}^{\Ap}) = \Q(-3)$. Since all four Tate twists share the single generator $\Q(-1)$, $\Gmot(M_{\PM}(x)) \subseteq \mathscr{G}$. Combining with~\eqref{eq:G2-in-Gmot} gives
+\[
+\mathscr{G}_{\Q_2} = G_2(M_{\PM}(x))^\circ \subseteq \Gmot(M_{\PM}(x))^\circ_{\Q_2} \subseteq \Gmot(M_{\PM}(x))_{\Q_2} \subseteq \mathscr{G}_{\Q_2},
+\]
+so all inclusions are equalities, and faithfully flat descent from $\Q_2$ to $\Q$ gives $\Gmot(M_{\PM}(x)) = \mathscr{G}$.
+\end{proof}
+
+\begin{remark}[Mumford--Tate equality under Anchor~\textup{(ii)} (classical Nori GPC)]
+\label{rem:mt-gpc}
+Unconditionally, $\MTgrp(M_{\PM}(x))_{\Q_2} \subseteq \Gmot(M_{\PM}(x))^\circ_{\Q_2} = G_2(M_{\PM}(x))^\circ = \mathscr{G}_{\Q_2}$. Under Anchor~\textup{(ii)} of Standing Hypothesis~\ref{hyp:B} (Conjecture~\ref{conj:nori-gpc}, the classical Grothendieck Period Conjecture for mixed Nori motives), every $\Qbar$-polynomial vanishing at $P_{M_{\PM}(x)}$ vanishes on the full complex orbit $\mathscr{G}(\C)\cdot P_{M_{\PM}(x)}$, which implies $\MTgrp(M_{\PM}(x)) = \Gmot(M_{\PM}(x)) = \mathscr{G}$. Indeed, for any weight-$0$ rational Hodge tensor $t$ in a tensor construction (allowing duals) on $M_{\PM}(x)_\Betti$, clearing $(\det P)^N$ expresses the condition $P^{-1} t \in F^0_\dR$ as $\Qbar$-polynomial equations in the entries of $P$, which therefore persist across the orbit $P^{-1} g^{-1} t \in F^0_\dR$ for all $g \in \mathscr{G}(\C)$.
+
+The $\Q$-subspace $W_t := \operatorname{span}_\Q(\mathscr{G}(\Q)\cdot t)$ thus satisfies $W_t \otimes_\Q \C \subseteq P F^0_\dR$; being defined over $\Q$ and pure of weight~$0$, $W_t \otimes_\Q \C$ is invariant under complex conjugation and hence lies in $P F^0_\dR \cap \overline{P F^0_\dR} = H^{0,0}$. Consequently, for every $g \in \mathscr{G}(\Q)$ and $h \in \MTgrp(M_{\PM}(x))(\Qbar)$, we have $g^{-1}t \in W_t$, hence $h(g^{-1}t) = g^{-1}t$ and $(g h g^{-1})(t) = t$. Since this holds for every weight-$0$ rational Hodge tensor $t$ and $\mathscr{G}(\Q)$ is Zariski-dense in $\mathscr{G}$, $\MTgrp(M_{\PM}(x))$ is normal in $\mathscr{G}$. As the Hodge cocharacter projects non-trivially to all four simple adjoint factors of $\mathscr{G}$ and surjectively onto the common Tate quotient, its normal closure in $\mathscr{G}$ is all of $\mathscr{G}$.
+\end{remark}
+
+\subsection{The alternating four-loop QFT banana motive \texorpdfstring{$V_{\ban}(27)$}{V\_ban(27)}}
+\label{subsec:banana-motive}
+
+The toric geometry of the $4$-loop equal-mass banana family $X_t \subset P(A_4)$ (including its $30$ boundary nodes, Hodge number $h^{2,1} = 5$, Picard--Fuchs operator, and elliptic boundary contribution) was studied in~\cite{Ver96,HV05,BDFKN22}. To make our cross-theory separation completely self-contained inside $\MMNori(\Q)$, we give a first-principles $S_5$-equivariant proof isolating the exact rank-$4$ sign-isotypic multiplicity motive $V_{\ban}(27) := \Hom_{S_5}(\sgn_{S_5}, H^3(\widehat{X}_{27}))$ (canonically isomorphic in $\MMNori(\Q)$, upon forgetting the $S_5$-action, to $e_{\sgn} H^3(\widehat{X}_{27}) = H^3(\widehat{X}_{27})^{A_5}$) inside the $12$-dimensional cohomology $H^3(\widehat{X}_{27})$ (while $H^3(\widehat{X}_{27})^{S_5} = 0$).
+
+\begin{proposition}[The alternating four-loop banana motive $V_{\ban}(27)$]
+\label{prop:banana-motive}
+Let $P := P(A_4)$ be the smooth projective permutohedral toric fourfold of the $A_4$ Weyl fan~\cite{HV05,CLS11}, for $t \ne 0$ let $X_t \subset P$ be the anticanonical closure of
+\begin{align*}
+X_t^\circ &:= \left\{(x_1,\dots,x_5) \in \Gm^5 : \sum_{i=1}^5 x_i = 1,\; \sum_{i=1}^5 x_i^{-1} = t\right\} \\
+&\;\simeq\; \left\{F(y) := \left(\sum_{i=1}^5 y_i\right)\!\left(\sum_{i=1}^5 y_i^{-1}\right) = t\right\} \subset \Gm^5/\Gm,
+\end{align*}
+and at $t = 27$ let $f : \widehat{X}_{27} \to X_{27}$ be the $S_5$-equivariant smooth projective blow-up of its $30$ boundary ordinary double points (each with exceptional quadric $Q_i \simeq \PP^1 \times \PP^1$). Unconditionally:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Small-resolution comparison and $S_5 \times G_\Q$ Nori decomposition.} For any projective small resolution $\widetilde{X}_{27} \to X_{27}$ (replacing each node by $L_i \simeq \PP^1$), the blow-up formula along $\bigsqcup_{i=1}^{30} L_i$~\cite[\S 6.7]{Ful98} yields a canonical isomorphism $\pi^* : H^3(\widetilde{X}_{27}) \xrightarrow{\sim} H^3(\widehat{X}_{27})$. We have $H^1(\widehat{X}_{27}) = H^5(\widehat{X}_{27}) = 0$, $h^{2,1}(\widehat{X}_{27}) = 5$, $\dim H^3_{\prim}(\widehat{X}_{27}) = \dim H^3(\widehat{X}_{27}) = 12$, $H^3(\widehat{X}_{27})^{S_5} = 0$, and an $S_5$-equivariant decomposition in $\MMNori(\Q)$:
+\begin{equation}\label{eq:banana-S5-decomp}
+H^3(\widehat{X}_{27}) \;\simeq\; \big(\sgn_{S_5} \otimes V_{\ban}(27)\big) \;\oplus\; \big((\Std_{S_5} \otimes \sgn_{S_5}) \otimes H^1(\overline{C}_{27})(-1)\big),
+\end{equation}
+where $\overline{C}_{27} : (u+v+w)(uv+vw+wu) - 27 uvw = 0 \subset \PP^2$ is a smooth elliptic curve over $\Q$ (good outside $\{2,3,13\}$) and $V_{\ban}(27) := \Hom_{S_5}(\sgn_{S_5}, H^3(\widehat{X}_{27}))$ (canonically isomorphic in $\MMNori(\Q)$, upon forgetting the $S_5$-action, to $e_{\sgn} H^3(\widehat{X}_{27}) = H^3(\widehat{X}_{27})^{A_5}$, where $e_{\sgn} := \frac{1}{120}\sum_{\sigma\in S_5}\sgn(\sigma)\sigma^*$). Thus $V_{\ban}(27)$ is a rank-$4$ pure weight-$3$ Nori motive and compatibly presented system over $\Q$ with Hodge numbers $(1,1,1,1)$ carrying a motivic alternating polarization $V_{\ban}(27)^{\otimes 2} \to \Q(-3)$.
+
+\item \emph{Exact finite-field trace formula.} For every prime $p \nmid 78$ and $q = p^r$, writing $N_5(q) := \#X_{27}^\circ(\F_q)$ and $N_3(q) := \#\{(u,v,w) \in \Gm^3(\F_q) : u+v+w=1,\, u^{-1}+v^{-1}+w^{-1}=27\}$, we have $\#\overline{C}_{27}(\F_q) = N_3(q) + 6$, $\#\widehat{X}_{27}(\F_q) = N_5(q) + 80q^2 + 70q + 20$, $\Tr(\Frob_q \mid H^3(\widehat{X}_{27})) = q^3 - 5q^2 + 5q - 19 - N_5(q)$, and subtracting $4q\,a_q(\overline{C}_{27}) = 4q(q - 5 - N_3(q))$ gives
+\begin{equation}\label{eq:banana-trace}
+a_q\big(V_{\ban}(27)\big) := \Tr\big(\Frob_q \mid V_{\ban}(27)_\ell\big) = q^3 - 9q^2 + 25q - 19 - N_5(q) + 4q N_3(q).
+\end{equation}
+
+\item \emph{Irreducible Picard--Fuchs operator, rational Betti $3$-cycle, and rational de Rham basis at $z = 1/27$.} Set $z := 1/t$, $\theta := z\frac{d}{dz}$. The residue $3$-form $\Omega_{\ban} := \operatorname{Res}_{P_z=0}\big(\frac{dx}{P_z(x)} \wedge d\log u \wedge d\log v \wedge d\log w\big)$ (with $(y_1,\dots,y_5) = (u,v,w,x,1)$, $P_z(x) = x - z(1+u+v+w+x)(1+u^{-1}+v^{-1}+w^{-1}+x^{-1})x$) satisfies $e_{\sgn}\Omega_{\ban} = \Omega_{\ban}$, and its normalized integral over the Rouch\'e rational Betti $3$-cycle $\gamma_0(z) \subset \widehat{X}_{1/z}$ ($0 < |z| < 1/25$) is
+\begin{align*}
+\varpi_0^{\ban}(z) &= \frac{1}{(2\pi i)^3}\int_{\gamma_0(z)} \Omega_{\ban} = \sum_{n=0}^\infty A_n^{\ban} z^n = 1 + 5z + 45z^2 + 545z^3 + \cdots, \\
+A_n^{\ban} &:= \sum_{n_1+\cdots+n_5=n}\binom{n}{n_1,\dots,n_5}^2.
+\end{align*}
+Its minimal Picard--Fuchs operator is the irreducible, formally self-adjoint fourth-order operator
+\begin{equation}\label{eq:Lban-PF}
+\mathcal{L}_{\ban}^{(4)} = \theta^2 D_{\ban}(z)\theta^2 + \theta B_{\ban}(z)\theta + C_{\ban}(z),
+\end{equation}
+where $D_{\ban}(z) = (1-z)(1-9z)(1-25z)$, $B_{\ban}(z) = -28z + 544z^2 - 900z^3$, and $C_{\ban}(z) = -5z + 285z^2 - 900z^3$. At $z = 1/27 < 1/25$, $D_{\ban}(1/27) = 104/2187 \ne 0$, $0 \ne e_{\sgn,*}\gamma_0(1/27) \in V_{\ban}(27)_\Betti^\vee$, and $(\nabla_\theta^j \Omega_{\ban})_{j=0}^3$ is a $\Q$-basis of $V_{\ban}(27)_\dR$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+To isolate the rank-$4$ banana motive $V_{\ban}(27)$ cleanly without relying on unproved small-resolution comparisons, we blow up all $30$ boundary ordinary double points $S_5$-equivariantly inside the smooth permutohedral fourfold $P(A_4)$ and determine $H^3(\widehat{X}_{27})$ directly via toric deformation theory and the $\langle(12)\rangle$-quotient. We then establish $H^2(P(A_4)) \xrightarrow{\sim} H^2(X_{\mathrm{sm}})$ by an explicit $120$-cone localization intersection matrix to derive the exact $\F_q$-trace formula, and verify the minimal Picard--Fuchs operator and rational de Rham basis via Frobenius series and formal self-adjointness.
+
+(1) Inside $\Gm^5/\Gm$, critical points of $F(y) = t \ne 0$ have all $y_i^2$ equal, yielding non-zero critical values $t \in \{1, 9, 25\}$. Toric boundary strata of $P(A_4)$ correspond to ordered partitions $[5] = I_1 \sqcup \cdots \sqcup I_r$. In a $(2,1,2)$ chart $y = (1, u_2, s_1, s_1 s_2 v_4, s_1 s_2)$, clearing denominators writes $F - t = 0$ as
+\[
+\big(1 + u_2 + s_1 + s_1 s_2(v_4 + 1)\big)\big(v_4^{-1} + 1 + s_2 + s_1 s_2(1 + u_2^{-1})\big) - t s_1 s_2 = 0.
+\]
+At $u_2 = v_4 = -1, s_1 = s_2 = 0$, the two factors define local analytic coordinates $a, b$ (with Jacobian determinant $-1$ in the ordering $(u_2, v_4) \mapsto (a, b)$), putting the equation in the split ordinary double point form $ab - t s_1 s_2 = 0$. Checking all other ordered partitions shows singularities occur only for $r \ge 3$ with $|I_1|, |I_r| \ge 2$, uniquely selecting $(2,1,2)$ partitions and yielding $\binom{5}{2}\binom{3}{1} = 30$ split $\Q$-rational ODPs $Z_{\mathrm{nod}}$ (valid over $\F_p$ whenever $p \nmid 27(27-1)(27-9)(27-25)$, i.e.\ $p \nmid 78$). Their $S_5$-equivariant blow-up $f : \widehat{X}_{27} \to X_{27}$ is smooth projective over $\Q$ with $K_{\widehat{X}} = E := \sum_{i=1}^{30} Q_i$ and $N_{Q_i/\widehat{X}} \simeq \mathcal{O}_{Q_i}(-1,-1)$.
+
+For $h^{1,0}, h^{2,0}, h^{2,1}$ and the $S_5$-action, first consider the structure sheaf: from $0 \to K_P \to \mathcal{O}_P \to \mathcal{O}_X \to 0$, smooth complete toric vanishing $H^{>0}(P, \mathcal{O}_P) = 0$, and Serre duality, we get $h^1(\mathcal{O}_X) = h^2(\mathcal{O}_X) = 0$ and $h^3(\mathcal{O}_X) = 1$. Since ODPs are rational singularities, $H^{>0}(Q_i, \mathcal{O}_{Q_i}(k,k)) = 0$ for all $k \ge 0$, so $R^q f_* \mathcal{O}_{\widehat{X}} = 0$ for $q > 0$ by the theorem on formal functions~\cite[Theorem~III.11.1]{Har77}, giving $h^{1,0}(\widehat{X}) = h^{2,0}(\widehat{X}) = 0$ and $h^{3,0}(\widehat{X}) = 1$.
+
+Next, the $30$ rays $v_I = \sum_{i\in I} e_i \pmod{\Z\mathbf{1}}$ ($\varnothing \subsetneq I \subsetneq [5]$) give $b_2(P) = 26$. For every boundary divisor $D_I$ and every $m \in M \setminus \{0\}$, the subcomplex of rays with $\langle m, v_J \rangle < -a_J$ is non-empty and connected in the poset of proper subsets of $[5]$, so character-polytope verification~\cite[Theorem~9.1.3]{CLS11} shows $H^0(P, \mathcal{O}_P(D_I)) = \Q$ and $H^1(P, \mathcal{O}_P(D_I)) = 0$. The dual toric Euler sequence $0 \to \mathcal{O}_P^{\oplus 26} \to \bigoplus_I \mathcal{O}_P(D_I) \to T_P \to 0$ therefore yields $H^0(P, T_P) \simeq \Q^4$ and $H^1(P, T_P) = 0$~\cite[Theorem~8.1.6]{CLS11}. Since $-K_P$ is nef and big, $H^i(P, \mathcal{O}_P(K_P)) = 0$ for $i < 4$~\cite[Theorem~9.2.7]{CLS11}, while Serre duality and $0 \to \mathcal{O}_P(-D_I) \to \mathcal{O}_P \to \mathcal{O}_{D_I} \to 0$ give $H^i(P, \mathcal{O}_P(D_I + K_P)) = 0$ for all $i$. Hence $H^1(P, T_P(K_P)) = H^2(P, T_P(K_P)) = 0$, so $H^0(X, T_P|_X) \simeq \Q^4$ and $H^1(X, T_P|_X) = 0$.
+
+On the nodal hypersurface $X = X_{27}$, the exact sequence $0 \to T_X \to T_P|_X \to \mathcal{I}_{Z_{\mathrm{nod}}/X}(-K_P) \to 0$ computes $H^1(X, T_X)$: an anticanonical section $c_0 + \sum_{i\ne j} c_{ij} y_i/y_j \in H^0(P, \mathcal{O}_P(-K_P))$ (dim~$21$) vanishes at all $30$ nodes iff $c_{ik} - c_{il} - c_{jk} + c_{jl} = 0$ for distinct $i,j,k,l$, i.e.\ $c_{ij} = r_i + s_j$ (dim~$9$, plus $c_0$, modulo $\Q(F-27)$ and the $4$-dimensional torus image $c_{ij} = \lambda_i - \lambda_j$), giving $H^1(X, T_X) \simeq \mathbf{1} \oplus \Std_{S_5}$ of dimension~$5$.
+
+At each node in characteristic~$0$, derivations preserve $\mathfrak{m}_{p_i}$ and lift uniquely to $\operatorname{Bl}_{p_i} X$, so $f_* T_{\widehat{X}} = T_X$. Twisting $0 \to T_{Q_i} \to T_{\widehat{X}}|_{Q_i} \to \mathcal{O}_{Q_i}(-1,-1) \to 0$ by $\mathcal{O}_{Q_i}(k,k)$ ($k \ge 0$) gives vanishing $H^1$ for every $k \ge 0$, so $R^1 f_* T_{\widehat{X}} = 0$~\cite[Theorem~III.11.1]{Har77} and $H^1(\widehat{X}, T_{\widehat{X}}) \xrightarrow{\sim} H^1(X, T_X)$; twisting by $\mathcal{O}_{Q_i}(-1,-1)$ gives vanishing $H^0$ and $H^1$, so $H^1(\widehat{X}, T_{\widehat{X}}) \xrightarrow{\sim} H^1(\widehat{X}, T_{\widehat{X}}(E))$. Contraction with the nowhere-vanishing $\sgn_{S_5}$-eigenform $\Omega_{\ban} \in H^0(\widehat{X}, \Omega_{\widehat{X}}^3(-E))$ gives $H^{2,1}(\widehat{X}_{27}) = H^1(\widehat{X}, \Omega_{\widehat{X}}^2) \simeq \sgn \otimes (\mathbf{1} \oplus \Std)$, whence $b_3(\widehat{X}_{27}) = 12$ and $H^3(\widehat{X}_{27}) \simeq \sgn^{\oplus 4} \oplus (\Std \otimes \sgn)^{\oplus 2}$ as $S_5$-modules, forcing $H^3(\widehat{X}_{27})^{S_5} = 0$ and $e_{\sgn} H^3(\widehat{X}_{27}) = H^3(\widehat{X}_{27})^{A_5}$ of dimension~$4$ with Hodge numbers $(1,1,1,1)$.
+
+For the elliptic factor, let $\tau = (12)$, $(u,v,w) = (x_3,x_4,x_5)$, $a = 1-u-v-w$, $b = 27-u^{-1}-v^{-1}-w^{-1}$, and $p = x_1 x_2$. Then $X_{27}^\circ/\langle\tau\rangle \simeq Y^\circ := \{a = pb\} \subset \Gm^3 \times \Gm$, and projection to $\Gm^3$ identifies $Y^\circ \simeq \operatorname{Bl}_Z \Gm^3 \setminus (D_a' \cup D_b')$, where $Z = \{a = b = 0\} = \overline{C}_{27} \cap \Gm^3$ is the affine open of the smooth cubic $\overline{C}_{27} : (u+v+w)(uv+vw+wu) = 27uvw$ (whose $6$ boundary points in $\PP^2$ are $\Q$-rational, giving $\#\overline{C}_{27}(\F_q) = N_3(q) + 6$). Inside $\operatorname{Bl}_Z \Gm^3$, $D_a'$ and $D_b'$ are disjoint copies of $\PP^2 \setminus \{\text{4 lines}\}$, whose $H^1$ is pure of weight~$2$ and whose $H^2$ has weights at least~$2$, so $H^1(D_a'\sqcup D_b')(-1)$ and $H^2(D_a'\sqcup D_b')(-1)$ have weights at least~$4$ and contribute zero to $W_3$ in the Gysin sequence.
+
+By the blow-up formula on $\operatorname{Bl}_Z \Gm^3$ and weight strictness~\cite{Del71,Del74}, we obtain $H^1(\overline{C}_{27})(-1) \xrightarrow{\sim} W_3 H^3(\operatorname{Bl}_Z \Gm^3) \xrightarrow{\sim} W_3 H^3(Y^\circ)$ in $\MMNori(\Q)$. Composing with restriction and quotient maps yields a morphism $H^3(\widehat{X}_{27})^{\langle\tau\rangle} \to H^1(\overline{C}_{27})(-1)$ in $\MMNori(\Q)$ whose Betti realization is a surjection between $2$-dimensional spaces (as $\dim(\Std\otimes\sgn)^{\langle\tau\rangle} = 1$, $\sgn^{\langle\tau\rangle} = 0$), hence an isomorphism in $\MMNori(\Q)$, proving~\eqref{eq:banana-S5-decomp}. Since $H^1(\widehat{X}_{27}) = H^5(\widehat{X}_{27}) = 0$, the $S_5$-invariant Poincar\'e pairing restricts non-degenerately to $e_{\sgn} H^3(\widehat{X}_{27})$, giving the motivic alternating polarization $V_{\ban}(27)^{\otimes 2} \to \Q(-3)$.
+
+(2) The anticanonical polytope $\Delta = \operatorname{conv}\{e_i - e_j : i \ne j\}$ ($21$ lattice points = $20$ vertices + origin) and its polar reflexive polytope $\Delta^* = \operatorname{conv}\{v_I\}$ ($31$ lattice points = $30$ vertices + origin) have zero non-vertex boundary lattice points, and $P(A_4)$ is a smooth projective MPCP crepant resolution of $P_{\Delta^*}$. By Batyrev's reflexive-polytope formulas~\cite[\S 4, Theorems~4.4.2 and~4.4.3]{Bat94}, a general smooth anticanonical hypersurface $X_{\mathrm{sm}} \subset P$ satisfies $h^{1,1}(X_{\mathrm{sm}}) = \ell(\Delta^*) - 5 = 26 = b_2(P)$ and $h^{2,1}(X_{\mathrm{sm}}) = \ell(\Delta) - 5 = 16$.
+
+To prove rigorously that the restriction $H^2(P) \to H^2(X_{\mathrm{sm}})$ is injective (hence an isomorphism, since both spaces have dimension~$26$), we compute the symmetric $30 \times 30$ intersection pairing $G_{IJ} := \int_P (-K_P)^2 D_I D_J = \int_{X_{\mathrm{sm}}} (-K_P|_{X_{\mathrm{sm}}}) (D_I|_{X_{\mathrm{sm}}}) (D_J|_{X_{\mathrm{sm}}})$ directly by toric localization over the $120$ maximal cones of $P(A_4)$. Each cone is indexed by a permutation $\pi \in S_5$ with cone rays $I_k = \{\pi(1),\dots,\pi(k)\}$, dual tangent weights $u_k = t_{\pi(k)} - t_{\pi(k+1)}$, and $(-K_P)|_\pi = \sum_{k=1}^4 u_k$. Exact rational summation produces an integer matrix $G$ of exact rank~$26$ whose $26 \times 26$ principal minor obtained by deleting the four singletons $\{1\},\{2\},\{3\},\{4\}$ equals $-4{,}657{,}835{,}508{,}480 \ne 0$. Any class in $\ker(H^2(P) \to H^2(X_{\mathrm{sm}}))$ lies in $\ker G$, which has dimension $30 - 26 = 4$ (precisely the $4$-dimensional space of principal divisor relations), proving $H^2(P) \xrightarrow{\sim} H^2(X_{\mathrm{sm}})$.
+
+Thus $\chi(X_{\mathrm{sm}}) = 2(26 - 16) = 20$ and $\chi(\widehat{X}_{27}) = 20 + 30 \cdot 4 = 140$, giving $b_2(\widehat{X}_{27}) = 75$. Because nodal vanishing cohomology sits purely in degree~$3$, $H^2(P) \xrightarrow{\sim} H^2(X_{27})$, and the blow-up exact sequence $0 \to H^2(X_{27}) \to H^2(\widehat{X}_{27}) \to \bigoplus_{i=1}^{30} H^2(Q_i)$ (with each $Q_i \simeq \PP^1_\Q \times \PP^1_\Q$ split over $\Q$) proves $H^2(\widehat{X}_{27})^{\mathrm{ss}} \simeq \Q_\ell(-1)^{75}$, giving $\Tr(\Frob_q \mid H^2) = 75q$ and $\Tr(\Frob_q \mid H^4) = 75q^2$. Summing boundary strata over ordered partitions of $[5]$ using $M_k(q) := ((q-1)^k + (-1)^k(q-1))/(q(q-1))$ yields contributions $50q^2 - 150q + 130$, $160q - 230$, $120$, and $0$ for $r = 2, 3, 4, 5$, totaling $50q^2 + 10q + 20$ boundary points on $X_{27}(\F_q)$, and blowing up the $30$ split nodes adds $30((q+1)^2 - 1) = 30(q^2 + 2q)$, giving $\#\widehat{X}_{27}(\F_q) = N_5(q) + 80q^2 + 70q + 20$. Grothendieck--Lefschetz gives $\Tr(\Frob_q \mid H^3(\widehat{X}_{27})) = q^3 - 5q^2 + 5q - 19 - N_5(q)$, and subtracting $4q\,a_q(\overline{C}_{27})$ via~\eqref{eq:banana-S5-decomp} establishes~\eqref{eq:banana-trace}.
+
+(3) Setting $f(z) := \sum_{n\ge 0} z^n/(n!)^2$ ($\theta^2 f = zf$) gives $f(z)^5 = \sum_{n\ge 0} \frac{A_n^{\ban}}{(n!)^2} z^n$. Defining $R_0 = 1$, $R_1 = \theta$, $R_{k+1} = \theta R_k - k(6-k)z R_{k-1}$ gives $R_k(f^5) = \frac{5!}{(5-k)!} f^{5-k}(\theta f)^k$, hence $R_6(f^5) = 0$. Termwise multiplication by $(n!)^2$ yields $\theta^2 \mathcal{L}_{\ban}^{(4)} \varpi_0^{\ban} = 0$, and zero constant term gives $\mathcal{L}_{\ban}^{(4)} \varpi_0^{\ban} = 0$. For $0 < |z| < 1/25$ and $|u|=|v|=|w|=|x|=1$, $|z(1+u+v+w+x)(1+u^{-1}+v^{-1}+w^{-1}+x^{-1})| \le 25|z| < 1$, so by Rouch\'e's theorem $P_z(x)$ has a unique simple root $x_-(u,v,w;z)$ inside $|x| < 1$; the graph $\gamma_0(z) = \{(u,v,w,x_-,1)\} \subset \widehat{X}_{1/z}$ extends smoothly across $x_- = 0$ ($\partial_x P_z(0) = 1 - z \ne 0$) inside the smooth locus of $\widehat{X}_{1/z}$, yielding $\frac{1}{(2\pi i)^3}\int_{\gamma_0(z)}\Omega_{\ban} = \varpi_0^{\ban}(z) > 0$ at $z = 1/27$, hence $0 \ne e_{\sgn,*}\gamma_0(1/27) \in V_{\ban}(27)_\Betti^\vee$.
+
+Formal self-adjointness~\eqref{eq:Lban-PF} equips $\operatorname{Sol}(\mathcal{L}_{\ban}^{(4)})$ with a non-degenerate alternating monodromy-invariant pairing $\mathcal{B}_{\ban}$. At $z = 0$, the exponents $(0,0,0,0)$ give a single $4\times 4$ nilpotent Jordan block $N = \log T_0$ with $\ker N = \C\varpi_0^{\ban}$ and $\ker N^3 = (\C\varpi_0^{\ban})^\perp$. Since $25^n/\binom{n+4}{4} \le A_n^{\ban} \le 25^n$, Pringsheim's theorem makes $z_c = 1/25$ singular for $\varpi_0^{\ban}$; the indicial polynomial at $z_c$ is $r(r-1)^2(r-2)$ (with non-vanishing leading Taylor recurrence from order~$3$ onward, giving three independent holomorphic solutions), so $T_c$ is a rank-$1$ symplectic transvection $T_c v = v + \lambda\mathcal{B}_{\ban}(v,\delta)\delta$ with $\mathcal{B}_{\ban}(\varpi_0^{\ban}, \delta) \ne 0$. Any non-zero proper $T_0$- and $T_c$-invariant subspace $W$ satisfies $\C\varpi_0^{\ban} \subset W \subset \ker N^3 = (\C\varpi_0^{\ban})^\perp$ and contains $(T_c - I)\varpi_0^{\ban} \in \C^\times\delta$, contradicting $\mathcal{B}_{\ban}(\varpi_0^{\ban}, \delta) \ne 0$. Thus $\mathcal{L}_{\ban}^{(4)}$ is irreducible, $\operatorname{Sol}(\mathcal{L}_{\ban}^{(4)}) \simeq V_{\ban,\Betti}^\vee$, and Abel's identity $W_\theta(z) = C / D_{\ban}(z)^2$ ($C \ne 0$) is non-zero at $z = 1/27$, proving that $(\nabla_\theta^j \Omega_{\ban})_{j=0}^3$ is a $\Q$-basis of $V_{\ban}(27)_\dR$.
+\end{proof}
+
+\subsection{Assembly of Theorem~D}
+\label{subsec:proof-thmD}
+
+\begin{proof}[Proof of Theorem~D]
+Theorem~D assembles our four sector-specific ingredients---Serre's open-image theorem at $4\PM$, all-rational Ap\'ery rigidity, the two-prime $\GSp_4$ certificates on $\mathcal{V}_{\mathrm{expl}}$, and the Frattini--Hilbert sieve outside the thin exceptional set $\mathcal{E}$---into the joint $27$-dimensional group $G_2(M_{\PM}(x))^\circ = \mathscr{G}_{\Q_2}$ and $\Gmot(M_{\PM}(x)) = \mathscr{G}$ via Theorem~C.2 and Proposition~\ref{prop:nori-gmot-27}. Under Standing Hypothesis~\ref{hyp:B}, simultaneous algebraic independence of the $12$ canonical periods---and, separately, of the $10$ period, mirror, and Yukawa invariants---then follows from Proposition~\ref{prop:dual-orbit} and the factorwise $\SL_2 \times \SO_3 \times \Sp_4 \times \Sp_4$ orbit geometry of Sections~\ref{sec:4pm} and~\ref{sec:apery-orbits}, while the same cyclotomic-ratio machinery at $p = 11$ and $p = 43$ separates the $4$-loop banana motive and builds the $5$-velocity $(\Sp_4)^{10}$ tower.
+
+Each congruence family $\mathcal{V}_{\mathrm{all}}(M)$ ($M \in \{221, 1309\}$) is dense in $(0,1)$: for any $x_0 \in (0,1)$ and arbitrarily large $b \equiv 1 \pmod M$, choosing $a \equiv (M+1)/2 \pmod M$ approximating $b x_0$ within $M$ and reducing to lowest terms preserves $\gcd(b', M) = 1$ and $2a' \equiv b' \pmod M$.
+
+(1) Let $x \in \mathcal{V}_{\mathrm{expl}} \cup (((0,1)\cap\Q) \setminus \mathcal{E})$, where $\mathcal{E}$ is the thin set of Proposition~\ref{prop:frattini-hilbert} satisfying $\#\{x \in \mathcal{E} : H(x) \le B\} = O_{\mathcal{E}}(B)$ by Lemma~\ref{lem:thin-height-O-B}. By Lemma~\ref{lem:Kx-quadratic} and Theorem~\ref{thm:apery-all-rational}, $K_x$ is quadratic, $G_2(\Sym^2 H^1(E_{x^2}^{\Ap}))^\circ = \GSO_{3,\Q_2}$, and $E_{x^2}^{\Ap} \not\sim_{\Qbar} \mathcal{E}_{m(\gamma)}$. Since $x \in (0,1)\cap\Q$, $m \in \Q^{\times 2}$ implies $m \ne 1/2$, so Proposition~\ref{prop:unique-cm} and Serre~\cite{Ser72} give $G_2(H^1(\mathcal{E}_m))^\circ = \GL_{2,\Q_2}$. On $\mathcal{V}_{\mathrm{all}}(221)$, $2a \equiv b \pmod{13\cdot 17}$ preserves the certified reductions of Table~\ref{tab:frob-certs} at $p \in \{13, 17\}$ and separation at $p = 17$; on $\mathcal{V}_{\mathrm{all}}(1309)$, $2a \equiv b \pmod{7\cdot 11\cdot 17}$ preserves $(7, 17)$ for $1\SF$, $(11, 17)$ for $2\SF$, and separation at $p = 17$; on $((0,1)\cap\Q)\setminus\mathcal{E}$, Proposition~\ref{prop:frattini-hilbert}(3) gives $G_2(V_{x^4}^{1\SF} \oplus V_x^{2\SF})^\circ = \GSp_4 \times_\mu \GSp_4$ directly. Because finite base change to $K_x$ preserves $G_2^\circ$, Theorem~C.2 yields $G_2(M_{\PM}(x))^\circ = \mathscr{G}_{\Q_2}$ (dimension~$27$, derived subgroup $\mathscr{G}^\der = \SL_2 \times \SO_3 \times \Sp_4 \times \Sp_4$ of dimension~$26$), and Proposition~\ref{prop:nori-gmot-27} yields $\Gmot(M_{\PM}(x)) = \mathscr{G}$.
+
+(2) Working under Standing Hypothesis~\ref{hyp:B}:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+\item Left multiplication by $\mathscr{G}^\der(\C)$ is free on $P_{M_{\PM}(x)}$, so Proposition~\ref{prop:dual-orbit}(a) yields $\trdeg_{\Fbg}\allowbreak\Fbg(P_{M_{\PM}(x)}) \ge 26$. Over $\Qbar$, the full $27$-dimensional group $\mathscr{G}(\C)$ acts freely on $P_{M_{\PM}(x)}$ (equivalently, $\det P_m = 8\pi i$ gives $\pi \in \Qbar(P_{M_{\PM}(x)})$ with $\Qbar(\pi) \subset \Fbg$), whence $\trdeg_{\Qbar}\allowbreak\Qbar(P_{M_{\PM}(x)}) \ge 27$. Matching upper bounds $26$ and $27$ follow from the four polarization torsor equations $P_i^T J_i P_i = \allowbreak (2\pi i)^{w_i} Q_{i,\dR}$ ($3 + 3 + 10 + 10 = 26$ over $\Fbg$, plus $1$ for $2\pi i$ over $\Qbar$). Equality $\MTgrp(M_{\PM}(x)) = \mathscr{G}$ under Anchor~\textup{(ii)} (classical Nori GPC) is proved in Remark~\ref{rem:mt-gpc}.
+\item On the $12$ canonical holomorphic period values~\eqref{eq:12-periods} (with $2\SF$ continued along $\rho \in (-\infty, 0)$ via Theorem~\ref{thm:betti-3cycles}(2)), $\mathscr{G}^\der(\C)$ acts factorwise with Zariski-dense orbit image in $\A^{2+2+4+4} = \A^{12}$ by Propositions~\ref{prop:sp4-orbits}(1) and~\ref{prop:so3-orbit}(3), proving simultaneous algebraic independence over $\Fbg$ and~\eqref{eq:hierarchy-headline}, while the Ap\'ery triple obeys~\eqref{eq:apery-griffiths} and has sharp transcendence degree~$2$.
+\item By Proposition~\ref{prop:sp4-orbits}(2)--(3), $A W_z \ne 0$ in both CY3 sectors (unconditionally on $(0,1)$ for $1\SF$), and the $10$ invariants~\eqref{eq:10-invariants} have Zariski-dense orbit image in $\A^{2+2+3+3} = \A^{10}$, proving simultaneous algebraic independence over $\Fbg$.
+\end{enumerate}
+
+(3) For the multiplicity motive $V_{\ban}(27) = \Hom_{S_5}(\sgn_{S_5}, H^3(\widehat{X}_{27}))$ (identified with $e_{\sgn} H^3(\widehat{X}_{27})$ in $\MMNori(\Q)$ after forgetting the $S_5$-action) of Proposition~\ref{prop:banana-motive}, independent $O(q^2)$ point-counting via~\eqref{eq:banana-trace} at $p = 11$ and $p = 19$ yields
+\begin{align*}
+P_{11}^{\ban}(X) &= X^4 - 32 X^3 + 22 X^2 - 42592 X + 1771561 \quad\big(D_8,\; B_{11} = [5],\; \mathcal{C}_{11} = \{[1],[5]\}\big), \\
+P_{19}^{\ban}(X) &= X^4 + 12 X^3 + 1558 X^2 + 82308 X + 47045881 \quad\big(D_8,\; B_{19} = [1],\; \mathcal{C}_{19} = \varnothing\big).
+\end{align*}
+The full $12$-dimensional characteristic polynomials of $H^3(\widehat{X}_{27})$ are $P_{11}^{\ban}(X)(X^2 + 1331)^4$ and $P_{19}^{\ban}(X)(X^2 - 38X + 6859)^4$, with $a_{11}(\overline{C}_{27}) = 0$ and $a_{19}(\overline{C}_{27}) = 2$. Theorem~C.1 unconditionally certifies $G_2(V_{\ban}(27))^\circ = \Gmot(V_{\ban}(27))^\circ_{\Q_2} = \GSp_{4,\Q_2}$.
+
+At $x = 1/2$, $p = 11$, comparing $P_{11}^{\ban}$ with $P_{11}^{(1)}(X) = X^4 + 8 X^3 + 1078 X^2 + 10648 X + 1771561$ (for $1\SF$) and $P_{11}^{(2)}(X) = X^4 - 24 X^3 + 2486 X^2 - 31944 X + 1771561$ (Table~\ref{tab:frob-certs}, for $2\SF$), both ratio resultants $\Res_Y(P_{11}^{\ban}(Y), P_{11}^{(i)}(TY))$ ($i = 1, 2$) are coprime to all $35$ cyclotomic polynomials $\Phi_n$ ($\varphi(n) \mid 64$), so Theorem~C.2 unconditionally yields derived monodromy $(\Sp_4)^3$ (dim~$30$, full Nori motivic Galois group dim~$31$). Completing $0 \ne e_{\sgn,*}\gamma_0(1/27) \in V_{\ban}(27)_\Betti^\vee$ to a rational symplectic basis puts $(\theta_z^j \varpi_0^{\ban}(1/27))_{j=0}^3$ as the first row of $P_{\ban}/(2\pi i)^3$; under Standing Hypothesis~\ref{hyp:B}, Proposition~\ref{prop:dual-orbit}(a) and Proposition~\ref{prop:sp4-orbits}(1) therefore prove simultaneous algebraic independence over $\Fbg$ of the $12$ gravity+QFT canonical holomorphic CY3 periods $(\theta_{z_1}^j \varpi_0^{1\SF}(1/4096))_{j=0}^3$, $((\theta_{z_2}^j \varpi_0^{2\SF})(-9/16384))_{j=0}^3$, and $(\theta_z^j \varpi_0^{\ban}(1/27))_{j=0}^3$.
+
+Finally, along the five velocities $x_1 = \frac{1}{2}, x_2 = \frac{1}{3929}, x_3 = \frac{1}{7856}, x_4 = \frac{1}{10474}, x_5 = \frac{1}{13092}$ in $\mathcal{V}_{\mathrm{all}}(1309)$, all ten threefolds have connected monodromy $\GSp_4$ by Part~(1) and good reduction at $p = 43$, and all $\binom{10}{2} = 45$ pairs pass the $35$-order cyclotomic-ratio separation test at $p = 43$. Theorem~C.2 unconditionally gives derived monodromy $(\Sp_4)^{10}$ (dim~$100$); under Standing Hypothesis~\ref{hyp:B}, Proposition~\ref{prop:dual-orbit}(a) and Proposition~\ref{prop:sp4-orbits}(1) (using Theorem~\ref{thm:betti-3cycles}(2) for $x_2,\dots,x_5 < \sqrt{2}-1$) yield $40$ simultaneously algebraically independent $5\PM$ CY3 canonical holomorphic periods over $\Fbg$.
+\end{proof}

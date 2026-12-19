@@ -1,0 +1,22 @@
+S_6: chi by cycle count {1: 0, 2: 2, 3: -6, 4: 14, 5: -30, 6: 62}, sign Euler = 5  [PASS]
+5-loop Fourier polynomial P_6(K) = K**6 - 5*K**4*q + 6*K**2*q**2 - q**3, correction = -q**4 + 11*q**3 - 41*q**2 + 61*q - 29  [PASS]
+p=7, q=  7, t==6 mod 7: N2=0, N4=8, N6=560, a_q=41  [DP == 2D-indep PASS]
+p=7, q= 49, t==6 mod 7: N2=2, N4=2414, N6=5125262, a_q=-3499  [DP == 2D-indep PASS]
+p=7, q=343, t==6 mod 7: N2=0, N4=116072, N6=13601394800, a_q=131081  [DP == 2D-indep PASS]
+Brute-force sextic Mobius sum over F_7: a_7 = 41  [PASS]
+f_7(X) = (X - 49)*(X**4 + 8*X**3 + 2982*X**2 + 19208*X + 5764801)  [PASS]
+2-adic irreducibility: disc_Y = 7344 = 2^4*459 (459==3 mod 8), Nm(Y^2-4*7^4) = 59976000 = 2^6*937125 (937125==5 mod 8)  [PASS]
+7-adic root valuations of f_7: [0, 1, 2, 3, 4]  [PASS]
+5-loop Abel-Wronskian Q_5 = (5/2)(t P_5' - P_5) and Z[1/30]-section f(6) = 3600  [PASS]
+  t=458/11, p= 7 (tbar=6): a=(41, -3499, 131081), e2=2590, eps=+1 == leg, lambda(Frob_7)=343  [DP == Kloosterman PASS]
+  t=41    , p=11 (tbar=8): a=(-157, 12725, -3225997), e2=5962, eps=-1 == leg, lambda(Frob_11)=-1331  [DP == Kloosterman PASS]
+  t=458/11, p=13 (tbar=5): a=(-57, 74021, 11704503), e2=-35386, eps=-1 == leg, lambda(Frob_13)=-2197  [DP == Kloosterman PASS]
+  t=458/11, p=17 (tbar=3): a=(323, 6341, -56254717), e2=48994, eps=-1 == leg, lambda(Frob_17)=-4913  [DP == Kloosterman PASS]
+4-prime Legendre elimination over d | +-30: unique survivor d = +1 => eps_t = chi_{t(t-4)(t-16)(t-36)}  [PASS]
+Explicit 5-loop sequence (j=1..6): p = [11, 461, 18911, 775361, 31789819, 1303382603], t_1 = 458/11  [PASS]
+Local monodromy Jordan types verified:
+  W_4 at s=0: {1: [2, 2]}  =>  wedge^2_0 W_4(1) at s=0 has unipotent type [3, 1, 1]
+  W_5 at t=0: {-1: [1], 1: [2, 2]}; at t in {4,16,36}: {1: [1,1,1,1], -1: [1]} (order-2 reflections)
+  [3, 1, 1] never occurs on W_5 => algebraic correspondence obstruction  [PASS]
+
+ALL FIVE-LOOP CERTIFICATE, QUADRATIC CHARACTER & LOCAL MONODROMY CHECKS PASSED!

@@ -1,0 +1,194 @@
+% !TeX program = pdflatex
+% English Executive Summary PDF (strictly 1-3 pages, zero proofs, self-contained, all hypotheses preserved)
+\documentclass[8pt,a4paper]{extarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=0.82cm,bottom=0.98cm,left=0.98cm,right=0.98cm,footskip=11pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\titlespacing*{\section}{0pt}{3.6pt}{1.4pt}
+\titleformat*{\section}{\small\bfseries\color{accent}}
+
+\definecolor{accent}{RGB}{24,74,132}
+\definecolor{softbg}{RGB}{245,248,252}
+\definecolor{warnframe}{RGB}{158,82,18}
+\definecolor{warnbg}{RGB}{255,249,240}
+
+\newtcolorbox{resultbox}[1]{
+  enhanced,
+  breakable,
+  colback=softbg,
+  colframe=accent,
+  fonttitle=\bfseries\footnotesize,
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  left=4.5pt,right=4.5pt,top=1.8pt,bottom=1.8pt,
+  before skip=1.8pt,after skip=1.8pt
+}
+
+\newtcolorbox{hypbox}[1]{
+  enhanced,
+  breakable,
+  colback=warnbg,
+  colframe=warnframe,
+  fonttitle=\bfseries\footnotesize,
+  title={#1},
+  boxrule=0.65pt,
+  arc=2pt,
+  left=4.5pt,right=4.5pt,top=1.8pt,bottom=1.8pt,
+  before skip=1.8pt,after skip=1.8pt
+}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\AT}{\mathrm{AT}}
+\newcommand{\ren}{\mathrm{ren}}
+
+\setlength{\parskip}{0.95pt}
+\setlength{\parindent}{0pt}
+\linespread{0.96}
+\setlength{\emergencystretch}{1.5em}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.35pt,topsep=0.6pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=0.35pt,topsep=0.6pt,parsep=0pt}
+
+\begin{document}
+\abovedisplayskip=2.0pt plus 0.8pt minus 0.6pt
+\belowdisplayskip=2.0pt plus 0.8pt minus 0.6pt
+\abovedisplayshortskip=1.2pt
+\belowdisplayshortskip=1.2pt
+
+{\large\bfseries\color{accent} Executive Summary: Relative Periods and Algebraic Independence Across Loop Orders in the Equal-Mass Banana Family}\\[1.5pt]
+{\footnotesize\color{black!70}
+Title: \emph{Relative periods and algebraic independence across loop orders in the equal-mass banana family} \quad|\quad
+Target Journal: \emph{Commun.\ Math.\ Phys.}}\\[1pt]
+\rule{\linewidth}{0.55pt}
+
+\section*{1. Problem Statement and Minimal Notation}
+
+The equal-mass $L$-loop banana Feynman integral $I_L(t)$ ($n=L+1$ unit-mass propagators, kinematic invariant $t=p^2/m^2$) is the standard benchmark family for higher-loop Calabi--Yau Feynman amplitudes. Prior work systematically characterized its Picard--Fuchs equations, function-level relations, and partial low-loop arithmetic properties, but lacked cross-loop algebraic independence theorems for \textbf{numerical physical periods at arbitrary loop order $L\ge 2$} (especially causal master integrals and their derivatives, as well as physical four-dimensional $D=4-2\epsilon$ renormalized amplitudes), and also lacked explicit higher-loop full arithmetic monodromy certificates free of existential Hilbert-irreducibility quantifiers.
+
+\textbf{Minimal notation:} For $L\ge 2$ set $n=L+1$, singular locus $\Sigma_n=\{0\}\cup\{(n-2k)^2:0\le k<n/2\}$, smooth base $\mathcal{S}_L=\mathbb{P}^1\setminus(\Sigma_n\cup\{\infty\})$, and threshold $t>(L+1)^2$. Let $A_L(t)$ denote the positive real phase-space cut above threshold, and $I_L(t\pm i0)$ the two-dimensional causal boundary values satisfying $I_L(t+i0)-I_L(t-i0)=2\pi i A_L(t)$. Let $\mathcal{B}_L^{(4)}(t,\epsilon)=e^{L\gamma_E\epsilon}I_L^{(4-2\epsilon)}(t)$ ($m=\mu=1$, Euclidean measure $d^Dk/\pi^{D/2}$) be the normalized $D=4-2\epsilon$ amplitude, with finite part $F_L(t)=[\epsilon^0]\mathcal{B}_L^{(4)}(t,\epsilon)$. Write the $L$-tuple derivative columns $\bA_L(t)=(\partial_t^a A_L(t))_{0\le a<L}$, $\bI_L(t)=(\partial_t^a I_L(t+i0))_{0\le a<L}$, and $\bF_L(t)=(\partial_t^a F_L(t+i0))_{0\le a<L}$ (at a general algebraic point $t\in\mathcal{S}_L(\Qbar)$, evaluated on the same fixed analytic continuation branch). Geometrically, $W_{L,t}$ is the rank-$L$ pure cut summand (weight $L-1$, duality pairing symplectic for even $L$ and symmetric for odd $L$), $M_{L,t}$ is the rank-$(L+1)$ relative extension $0\to\Q(0)\to M_{L,t}\to R_{L,t}\to 0$ (where $R_{L,t}=W_{L,t}(-1)$), $G_U^{\mathrm{ar}}:=(\overline{\rho_U(G_E)}^{\,\mathrm{Zar}})^\circ\subseteq\GL(U_{\text{\'et}})$ is the connected $2$-adic arithmetic monodromy group over $\Q_2$, and $\tau\colon G_\Q\to\Z_2^\times$ is the character of $\Q_2(-1)$. All period fields contain $\Qbar$ and are generated by all comparison-matrix entries of compatible representation systems over number fields in rational Betti and algebraic de Rham bases: $\cP_{\MT}$ (mixed Tate periods, containing $2\pi i$ and all convergent multiple zeta values; $\cP_{\AT}=\cP_{\MT}$), $\cP_{\mathrm{pure}}$ (periods of compatible geometric systems over number fields whose generating systems are each pure of some fixed integer weight), $\cP_{\mathrm{ell}}$ (periods and quasi-periods of $H^1(E)$ for all elliptic curves over $\Qbar$), $\cP_{\mathrm{banana},k}$ (periods of $k$-loop banana systems $H^{k-1}(\overline{X}_{k,s}),H^k(Y_{k,s},D_{k,s}),W_{k,s},M_{k,s}$ at smooth algebraic parameters $s\in\Qbar\setminus\Sigma_{k+1}$, together with their finite direct sums, tensor products, duals, and compatible subquotients), $\cB_{\le 3}=\cP_{\MT}\cdot\cP_{\mathrm{ell}}\cdot\cP_{\mathrm{banana},3}$, $\cB_{<L}=\cP_{\MT}(\bigcup_{2\le k<L}\cP_{\mathrm{banana},k})$ ($\cB_{<2}=\cP_{\MT}$), $K_0=\cP_{\MT}\cdot\cP_{\mathrm{pure}}$, and $K_L=\cB_{<L}\cdot\cP_{\mathrm{pure}}$.
+
+\section*{2. Main Results (Zero Proofs; All Hypotheses Preserved)}
+
+\begin{hypbox}{Standing Hypothesis (External Conditional Input) and Unconditional Boundary}
+All \textbf{numerical period transcendence and algebraic independence conclusions} in the manuscript rely on a single external conditional premise: \textbf{Theorem 2.1 (Period Orbit Bound)}---the period-orbit theorem for compatible geometric systems stated in the December 2026 public preprint (OpenAI, \emph{Monodromy and algebraic relations among periods}, \S7 \texttt{thm:period-orbit} and \S\texttt{sec:M1} \texttt{lem:Msmooth}, not yet formally published): for a compatible representation system $U$ over a number-field point, the connected Zariski closure of its $2$-adic arithmetic monodromy group descends to $\Q$ in the rational Betti marking (denoted $G_U$), and any $\Qbar$-polynomial vanishing on the comparison matrix $\Omega_U$ vanishes identically on the orbit $G_U(\C)\Omega_U$.\\
+\textbf{Strictly unconditional part (relying only on standard published literature):} all toric blow-ups and classical three-realization relative geometry theorems (the classical three-realization parts of Theorems 2.3 and 3.4 and all remaining theorems of Sections 3--4), all-loop Picard--Fuchs minimality and big monodromy groups, Picard--Vessiot functional algebraic independence, cross-loop correspondence classification (Theorems 4.5, 4.6, Corollary 4.7), $2$-adic group separation theorems (Proposition 6.4, Theorem 6.8), all finite-field Frobenius certificates and explicit $2$-adic full affine arithmetic group computations ($2\le L\le 7$, including exact global determinant characters at $3$ and $5$ loops), and all $D=4-2\epsilon$ dimensional-shift formulas, explicit left inverse, nowhere-vanishing global closed-form jet determinant $\det T_L(t)$, and local renormalization scheme invariance (Proposition 7.3).
+\end{hypbox}
+
+\begin{resultbox}{Theorem A and Pointwise / Pure-Cut Main Theorems (Theorem A, Theorems 1.1--1.5, and Corollaries 6.10--6.11)}
+Under the Standing Hypothesis:
+\begin{enumerate}
+\item \textbf{All-loop causal hierarchy and cross-loop joint independence:} For every loop order $L\ge 2$ and every integer $r\ge 1$, there exists a joint Hilbert set of pairwise distinct rationals (dense in $((L+1)^2,\infty)^r$) on which
+\[
+ \trdeg_{K_L} K_L\bigl(\bI_L(t_1),\ldots,\bI_L(t_r)\bigr)=rL.
+\]
+In particular, at rational points in any nonempty open interval above threshold, causal values have infinite transcendence degree over $K_L$; at $L=3$, even though all cuts satisfy $\bA_3(t)\in\cB_{<3}^3\subset K_3^3$ at every real algebraic point $t>16$, the causal columns still achieve full transcendence degree $3r$ on the joint Hilbert set. On a common joint Hilbert set, the joint transcendence degree of the cut and causal columns over $K$ (taking $K=\cP_{\MT}$ for any $L\ge 2$, $K=\cB_{<L}$ for $L\in\{2,4\}\cup\{L\ge 6\}$, or $K=\cB_{\le 3}$ for $L\ge 4$) is $2rL$ (even $L$) and $r(2L-1)$ (odd $L$), and $3r$ for $L=3$ over $\cB_{<3}$; at every loop order, both causal boundary columns jointly or the real-part column alone have transcendence degree $rL$ over $K_L$. For odd-$L$ pure cut columns $\bA_L(t)$, the relation ideal over $K$ is generated by a single polarized quadratic relation, and the $L-1$ entries of any rank-$(L-1)$ linear projection $C\in M_{L-1,L}(K)$ are algebraically independent over $K$ (in particular, the first $L-1$ cut master integrals are independent). Moreover, for any $N\ge 2$, there is a dense joint Hilbert set in $((N+1)^2,\infty)^r$ satisfying
+\[
+ \trdeg_{K_0} K_0\bigl(\bI_L(t_j)\mid 2\le L\le N,\ 1\le j\le r\bigr)=r\left(\tfrac{N(N+1)}{2}-1\right),
+\]
+and one may choose a countable family inside prespecified open intervals above each loop threshold whose entries across all $L\ge 2$ are jointly algebraically independent over $K_0$.
+\item \textbf{All real algebraic parameters, integer point $t=27$, three-loop prime pure-cut sequence, and unconditional sharpness boundaries (Theorems 1.1--1.3, 1.5, 5.1--5.2, Proposition 5.3, and Corollary 6.7):} For all even $L\ge 2$ and for $L=3$, at \emph{every} real algebraic point $t\in\Qbar\cap((L+1)^2,\infty)$, the values $A_L(t), I_L(t\pm i0), F_L(t\pm i0)$ are transcendental over $\cP_{\MT}$. For three-loop pure cuts (Theorem 5.2), the prime-parameter family $\{A_3(p):p\text{ prime},\ p\ge 17\}$ is algebraically independent over $\cP_{\MT}$. At the four-loop integer point $t=27$ (and the dense family $t=27+133a/b>25$, $a,b\in\Z, b>0, \gcd(b,133)=1$), the $p=7,19$ certificates unconditionally yield $G_{W_{4,t}}^{\mathrm{ar}}=\GSp_{4,\Q_2}$, so the $4$ entries of each of $\bA_4(t),\bI_4(t),\bF_4(t)$ are separately algebraically independent over $\cB_{\le 3}$. Conversely, unconditionally: the non-CM three-loop point $t=20$ satisfies $A_3(20)\in\cP_{\mathrm{ell}}\cap\cB_{<3}$ ($j(-9)=488095744/125$); and at two loops, the $X_0(18)$ isogeny correspondence yields infinitely many distinct rational pairs above threshold (such as $A_2(72/7)=7A_2(126)$) whose cuts are algebraically dependent over $\Qbar$.
+\end{enumerate}
+\end{resultbox}
+
+\begin{resultbox}{Theorem B (Hilbert-Free Explicit 3--7-Loop Monodromy Certificates, Odd-Loop Determinant Sheaves, and Universal 2--7-Loop Sequence; Theorem B, Theorem 5.6, Propositions 5.5, 5.7--5.9, and Remark 5.10)}
+Denote the even-$L$ similitude character by $\nu_{R_{L,t}}\circ\rho_{R_{L,t}}=\tau^{L+1}$ and the odd-$L$ ($L=2k+1$) connected character by $\lambda(g):=\det(g)/\nu(g)^k$ ($\lambda^2=\nu$, $\ker\lambda=\SO(R_{L,t})$). All finite-field certificates and determinant-sheaf identifications below hold \textbf{unconditionally} (not restricted to the above-threshold locus $t>(L+1)^2$):
+\begin{itemize}
+\item \textbf{Odd-loop determinant sheaves and exact 3/5-loop global characters (Propositions 5.5, 5.7(iii), and Remark 5.10):} For all odd $L\ge 3$, on $\mathcal{S}_{L,\Qbar}$ the geometric quadratic determinant sheaf satisfies $\det(\mathcal{W}_L)(L(L-1)/2)\simeq\mathcal{K}_{h_L^{(L)}}$ ($L\equiv 3\pmod 4$) or $\mathcal{K}_{t h_L^{(L)}}$ ($L\equiv 1\pmod 4$). Over the integral base one has exact identifications $\det(\mathcal{W}_3)(3)\simeq\mathcal{K}_{(t-4)(t-16)}$ on $U_3=\mathrm{Spec}\,\Z[1/6][t,(t(t-4)(t-16))^{-1}]$ and $\det(\mathcal{W}_5)(10)\simeq\mathcal{K}_{t(t-4)(t-16)(t-36)}$ on $U_5=\mathrm{Spec}\,\Z[1/30][t,(t(t-4)(t-16)(t-36))^{-1}]$; hence on all of $G_\Q$, $\lambda\circ\rho_{R_{3,t}}=\chi_{(t-4)(t-16)}\tau^2$ for every $t\in\mathcal{S}_3(\Q)$ ($\varepsilon_{86/5}^{(3)}=\chi_{11}$), and $\lambda\circ\rho_{R_{5,t}}=\chi_{t(t-4)(t-16)(t-36)}\tau^3$ for every $t\in\mathcal{S}_5(\Q)$ ($\varepsilon_{458/11}^{(5)}(\mathrm{Frob}_{13})=-1$). For $L=7$, the integral section $t=1$ restricts the arithmetic twist to $\det(\mathcal{W}_7)(21)\simeq\chi_d\otimes\mathcal{K}_{h_7^{(7)}}$ (a unique squarefree $d\mid\pm 210$); the $p=11,\bar{t}=7$ evidence is compatible with $d=+1$ but does not yet uniquely determine $d$.
+\item \textbf{5--7-loop finite-field trace formulas and single good-prime maximal-torus certificates (Propositions 5.7--5.9):} Let $a_q:=\mathrm{Tr}(\mathrm{Frob}_q\mid W_{L,t,\text{\'et}})$ and $N_m:=\#\{x\in(\mathbb{F}_q^\times)^m:\sum_{i=1}^m x_i=1,\,\sum_{i=1}^m x_i^{-1}=\bar{t}\}$. For every prime $p\ge 7$ ($L=5$), $p>7$ ($L=6$), or $p>8$ ($L=7$), any good-reduction $t\in\Z_{(p)}$ ($\bar{t}\notin\Sigma_{L+1}\bmod p$), and \emph{every} $q=p^k$ ($k\ge 1$), exact trace formulas hold: $a_q=N_6-5qN_4+6q^2N_2-q^4+11q^3-41q^2+61q-29$ ($L=5$); $a_q=-N_7+6qN_5-10q^2N_3+q^5-13q^4+61q^3-129q^2+121q-41$ ($L=6$); $a_q=N_8-7qN_6+15q^2N_4-10q^3N_2-q^6+15q^5-85q^4+231q^3-319q^2+211q-55$ ($L=7$). For every rational fiber satisfying good reduction and the congruence below (for $L=7$ this also includes $t=7,p=11$): (a) $L=5,p=7,t\equiv 6\pmod 7$ has $(a_7,a_{49},a_{343})=(41,-3499,131081)$ and characteristic polynomial $f_7(X)=(X-49)(X^4+8X^3+2982X^2+19208X+5764801)$ (quartic factor $\Q_2$-irreducible, $7$-adic slopes $0,1,2,3,4$), giving a $3$-dimensional maximal torus of $\mathrm{GSO}_5$ and preserving for \emph{every} $m\ge 1$ a nondegenerate irreducible orthogonal $\Q_2[\mathrm{Frob}_7^m]$-module decomposition $W_{5,t,\text{\'et}}=L_1\oplus V_4$ ($L_1$ eigenvalue $49^m$); (b) $L=6,p=17,t\equiv 13\pmod{17}$ has $(a_{17},a_{289},a_{4913})=(-1162,-2815130,-1371370666)$ and $f_{17}(X)=X^3 h(X+17^5/X)$ ($h(Y)=Y^3+1162Y^2-2176884Y-945536328$, $\Q_2$-irreducible, $17$-adic slopes $0,1,2,3,4,5$, $\mathrm{Gal}(f_{17}/\Q)=W(C_3)$ of order $48$), giving a $4$-dimensional maximal torus of $\GSp_6$ with $\Q_2[\mathrm{Frob}_{17}^m]=\Q_2[\mathrm{Frob}_{17}]$ the same sextic field for \emph{every} $m\ge 1$; (c) $L=7,p=11,t\equiv 7\pmod{11}$ has $(a_{11},a_{121},a_{1331},a_{14641})=(2043,3106783,3040000563,-891429457673)$ and $f_{11}(X)=(X+1331)g_{11}(X)$, where $g_{11}(X)=X^3 h_{11}(X+11^6/X)$ and $h_{11}(Y)=Y^3-3374Y^2-290356Y+6006164120$ ($g_{11}$ is $\Q_2$-irreducible with $g_{11}(-1331)\ne 0$, $11$-adic slopes $0,1,2,3,4,5,6$, $\mathrm{Gal}(g_{11}/\Q)=W(B_3)$ of order $48$), giving a $4$-dimensional maximal torus of $\mathrm{GSO}_7$ (excluding the rank-$2$ subgroup $G_2\subset\SO_7$) and preserving for \emph{every} $m\ge 1$ a nondegenerate irreducible orthogonal $\Q_2[\mathrm{Frob}_{11}^m]$-module decomposition $W_{7,t,\text{\'et}}=L_1\oplus V_6$ ($L_1$ eigenvalue $(-1331)^m$).
+\end{itemize}
+Combining tame specialization at infinity (via denominator primes) with these single good-prime certificates ($p=7$ at $L=4$; Tankeev--Andr\'e at $L=3$; Serre's open-image theorem at $L=2$), every family and explicit recursive sequence below (with integers $a,b$, $b>0$, $p$ running over primes in each recurrence, and single-point dense families corresponding to $r=1$) \textbf{unconditionally} attains the full connected affine arithmetic group ($G_{M_{L,t}}^{\mathrm{ar}}\cong\Ga^L\rtimes\GSp_L$ for even $L$, or $\Ga^L\rtimes\mathrm{GSO}_L$ for odd $L$; for $T_r^{(L)}=\bigoplus_{j=1}^r M_{L,t_j}$, the exact fiber product defined by $\nu_1=\cdots=\nu_r$ for even $L$ or $\lambda_1=\cdots=\lambda_r$ for odd $L$), and under the Standing Hypothesis yields exact joint 2D and 4D transcendence degrees:
+\begin{enumerate}
+\item \textbf{$L=3$:} $t=a/b>16$, $\gcd(a,b)=1$, with some prime $p\ge 5$ dividing $b$ (e.g.\ $86/5$; dense in $(16,\infty)$); sequence $p_1=5, p_{j+1}=\min\{p>17p_j+1\}, t_j=17+1/p_j$ gives $\dim G_{T_r^{(3)}}^{\mathrm{ar}}=6r+1$ and $\trdeg_{K_3}K_3(\bI_3(t_j)\mid 1\le j\le r)=\trdeg_{K_3}K_3(\bF_3(t_j)\mid 1\le j\le r)=3r$.
+\item \textbf{$L=4$:} $t=27+7a/b>25$, $\gcd(a,b)=\gcd(b,7)=1$, with some prime $\ell>5$ dividing $b$ (e.g.\ $304/11$); sequence $p_1=11, p_{j+1}=\min\{p>27p_j+7\}, t_j=27+7/p_j$ gives $\dim=14r+1$, joint transcendence degree $8r$ for $(\bA_4,\bI_4)$ and $(\bA_4,\bF_4)$ over $\cB_{\le 3}$, and $4r$ for $\bI_4$ or $\bF_4$ alone over $K_4$.
+\item \textbf{$L=5$:} $t=41+7a/b>36$, $\gcd(a,b)=\gcd(b,7)=1$, with some prime $\ell>6$ dividing $b$ (e.g.\ $458/11$); sequence $p_1=11, p_{j+1}=\min\{p>41p_j+7\}, t_j=41+7/p_j$ gives $\dim=15r+1$, joint transcendence degree $9r$ for $(\bA_5,\bI_5)$ and $(\bA_5,\bF_5)$ over $\cB_{\le 3}$, and $5r$ for $\bI_5$ or $\bF_5$ alone over $K_5$.
+\item \textbf{$L=6$:} $t=64+17a/b>49$, $\gcd(a,b)=\gcd(b,17)=1$, with some prime $\ell>7$ dividing $b$ (e.g.\ $721/11$); sequence $p_1=11, p_{j+1}=\min\{p>64p_j+17\}, t_j=64+17/p_j$ gives $\dim=27r+1$, joint transcendence degree $12r$ for $(\bA_6,\bI_6)$ and $(\bA_6,\bF_6)$ over $\cB_{<6}$, and $6r$ for $\bI_6$ or $\bF_6$ alone over $K_6$.
+\item \textbf{$L=7$ (CY sixfold, excluding $G_2$):} $t=73+11a/b>64$, $\gcd(a,b)=\gcd(b,11)=1$, with some prime $\ell>8$ dividing $b$ (e.g.\ $960/13$); sequence $p_1=13, p_{j+1}=\min\{p>73p_j+11\}, t_j=73+11/p_j$ gives $\dim=28r+1$, joint transcendence degree $13r$ for $(\bA_7,\bI_7)$ and $(\bA_7,\bF_7)$ over $\cB_{<7}$, and $7r$ for $\bI_7$ or $\bF_7$ alone over $K_7$.
+\item \textbf{Universal 2--7-loop Chinese Remainder sequence:} Set $1309=7\cdot 11\cdot 17$, $p_1=13$, $p_{j+1}=\min\{p>370p_j+1309\}$, and $t_j=370+1309/p_j$ (first term $t_1=6119/13$). Simultaneously for all $L\in\{2,3,4,5,6,7\}$ and every $r\ge 1$, the full connected fiber product is realized (dimensions $5r+1, 6r+1, 14r+1, 15r+1, 27r+1, 28r+1$, respectively), yielding
+\[
+ \trdeg_{K_0}K_0\bigl(\bI_L(t_j)\mid 2\le L\le 7,\ 1\le j\le r\bigr)
+ =\trdeg_{K_0}K_0\bigl(\bF_L(t_j)\mid 2\le L\le 7,\ 1\le j\le r\bigr)=27r.
+\]
+\end{enumerate}
+\end{resultbox}
+
+\begin{resultbox}{Theorem C (All-Loop $D=4-2\epsilon$ Dimensional Shift, Closed-Form Jet Determinant, and Scheme Invariance; Theorem C, Proposition 7.3, Remark 7.4, and Corollary 7.5)}
+For any $L\ge 2$, let $m_L=\lceil(L+1)/2\rceil$, $\rho_{L+1}(u)=\prod_{0\le k<(L+1)/2}(1-(L+1-2k)^2u)$, $h_L^{(L)}(t)=t^{m_L}\rho_{L+1}(1/t)$, and let $\cH_L\in\Q[t]\langle\theta\rangle$ ($\theta=t\,d/dt$) be the normalized Picard--Fuchs operator.
+\begin{enumerate}
+\item \textbf{Unconditional exact dimensional shift and global jet determinant:} On the physical sheet and along the causal boundary above threshold (understood by continuity at $t=0$),
+\[
+ \cH_L I_L(t)=-(L+1)!\,t^{m_L-1},\qquad F_L(t)=D_L I_L(t)+P_L^{\mathrm{loc}}(t),
+\]
+where $0\ne D_L=\sum_{j=0}^{L-1}c_j^{(L)}(t)\theta^j\in\Q[t,t^{-1}]\langle\theta\rangle$, $P_L^{\mathrm{loc}}\in\Q[\zeta(2),\ldots,\zeta(L)][t]$ has degree $\le L-1$, $[\epsilon^{-L}]\mathcal{B}_L^{(4)}=(-1)^{L+1}(L+1)/2$, and $\operatorname{Im}F_L(t+i0)=\pi D_L A_L(t)>0$ for $t>(L+1)^2$. There exist an explicit order-$L$ reverse operator $\mathcal{G}_L\in\Q[t,t^{-1}]\langle\theta\rangle$ (leading coefficient $[\theta^L]\mathcal{G}_L=h_L^{(L)}(t)$) and an explicit order-$L$ left inverse $E_L\in\Q[t,t^{-1}]\langle\theta\rangle$ (constructed via Bessel integration by parts) such that $D_L\colon\ker\cH_L\xrightarrow{\sim}\ker\mathcal{G}_L$ and $E_L\colon\ker\mathcal{G}_L\xrightarrow{\sim}\ker\cH_L$ are mutual inverses across the entire smooth complex base $\mathcal{S}_L(\C)=\C\setminus\Sigma_{L+1}$, and the linear part $T_L(t)\in M_L(\Q(t))$ of the affine jet map relating $(\theta^a I_L)_{0\le a<L}$ to $(\theta^a F_L)_{0\le a<L}$ has the nowhere-vanishing closed-form determinant
+\[
+ \det T_L(t)=\frac{(-1)^{L(L-1)/2}}{\prod_{j=1}^L j!(j+1)!}\,t^{L(L+1)/2}\rho_{L+1}(1/t)^L\ne 0\quad(\forall\,t\in\mathcal{S}_L(\C)).
+\]
+Hence at every algebraic point $t\in\mathcal{S}_L(\Qbar)$ (on the same fixed branch) and for every field $K\supseteq\cP_{\MT}$, $K(\bF_L(t))=K(\bI_L(t))$. In particular (Corollary 7.5(i)--(ii)), for the position-space Bessel finite part $J_{L+1}(t)=\mathrm{FP}\int_0^\infty x\,{}_0F_1(;2;tx)H(x)^{L+1}\,dx$ (defined first for $|t|<(L+1)^2$ and analytically continued to the physical sheet and causal boundary; $H(x)=2K_1(2\sqrt{x})/\sqrt{x}$, where $\mathrm{FP}$ extracts the coefficient of $\delta^0(\log\delta+2\gamma_E)^0$ in $\int_\delta^\infty$ as $\delta\to 0^+$, satisfying $J_{L+1}=D_L I_L+Q_L$), two loops give explicitly $h_2^{(2)}=(t-1)(t-9)$, $\cH_2=h_2^{(2)}\theta^2+2t(t-5)\theta+t(t-3)$ ($\cH_2 I_2=-6t$), $D_2=\frac{h_2^{(2)}}{12}+\frac{h_2^{(2)}(t+3)}{12t}\theta$, $Q_2(t)=\frac54 t-\frac32$, $P_2^{\mathrm{loc}}(t)=\frac{13}{8}t-9-\frac32\zeta(2)$, $\mathcal{G}_2=h_2^{(2)}\theta^2+(9-t^2)\theta+4t$, $E_2=\frac{t-7}{6}\theta^2-\frac{t+3}{6}\theta+\frac23$, and $\det T_2(t)=-\frac{(t-1)^2(t-9)^2}{24t}$, with exact rational closed forms for all $3\le L\le 7$ (e.g.\ $\det T_4(27)=28561/270$ and $\det T_7(t)=-(t-64)^7(t-36)^7(t-16)^7(t-4)^7/634153008009974906880000000$).
+\item \textbf{4D transcendence hierarchy and renormalization scheme invariance:} Under the Standing Hypothesis, for all even $L\ge 2$ and every real algebraic point $t\in\Qbar\cap((L+1)^2,\infty)$, $F_L(t\pm i0)$ is transcendental over $\cP_{\AT}=\cP_{\MT}$; all hierarchies and explicit sequence counts of Theorem A, Corollary 6.11 (including the countable cross-loop family across all $L\ge 2$), and Theorem B transfer verbatim to $\bF_L(t)$. Unconditionally, for fixed positive algebraic scale ratio $\mu/m\in\Qbar\cap\R_{>0}$ under the $e^{L\gamma_E\epsilon}$ normalization, every Euclidean/Lorentz-covariant local scalar renormalization scheme whose local counterterm Laurent coefficients contributing to the finite part lie in $\cP_{\MT}$ (including fixed-mass $\overline{\mathrm{MS}}$ at all loop orders, arbitrary $\cP_{\MT}$-valued local finite adjustments, and single-graph on-shell subtraction of value and first derivative at $t=1$ for $L=2$, where $F_2(1)=-\frac{59}{8}-\frac32\zeta(2)$ and $F_2'(1)=-\frac38$) satisfies $I_{L,\ren}^{(4)}(t)-F_L(t)\in\cP_{\MT}[t]$, leaving all transcendence and independence conclusions invariant (and preserving $\operatorname{Im}I_{L,\ren}^{(4)}(t+i0)>0$ whenever the counterterms are real at real kinematics).
+\end{enumerate}
+\end{resultbox}
+
+\begin{resultbox}{Unconditional Core Structure Theorems (Picard--Vessiot Functional Independence and Cross-Loop Correspondence Classification; Theorems 4.5, 4.6, and Corollary 4.7)}
+\textbf{Strictly unconditional (independent of Theorem 2.1):} (1) Over $\overline{\C(t)}$, for every $N\ge 2$, the 2D and 4D cut and causal master-integral derivative columns $(\bA_L,\bI_L)_{2\le L\le N}$ and $(\bA_L,\bF_L)_{2\le L\le N}$ share the exact transcendence degree $\sum_{L=2}^N(2L-\mathbf{1}_{L\text{ odd}})$, and their algebraic relation ideal is generated solely by the single polarized quadratic relation at each odd loop order (in particular, across all $L\ge 2$, the causal derivative families $\{\partial_t^a I_L(t):L\ge 2,\,0\le a<L\}$ and $\{\partial_t^a F_L(t):L\ge 2,\,0\le a<L\}$ are each algebraically independent over $\overline{\C(t)}(\partial_t^a A_L(t):L\ge 2,\,0\le a<L)$, unchanged by adding any polynomial in $\C[t]$ to $F_L$). (2) For any smooth irreducible complex algebraic curve $C$, any finite set of loop orders $S\subset\{2,3,4,\ldots\}$ not containing both $2$ and $3$, and nonconstant morphisms $\pi_L\colon C\to\mathbb{P}^1$ ($L\in S$), on a common nonempty Zariski-open smooth locus $U\subset C$ one has direct-product equalities $G_{\mathrm{geom}}^\circ(\bigoplus_{L\in S}\pi_L^*W_L)=\prod_{L\in S}\mathbf{S}_L$ and $G_{\mathrm{geom}}^\circ(\bigoplus_{L\in S}\pi_L^*M_L)=\prod_{L\in S}(\Ga^L\rtimes\mathbf{S}_L)$ ($\mathbf{S}_L=\Sp_L$ for even $L$, $\SO_L$ for odd $L$). Thus $\{2,3\}$ is the unique pair of distinct loop orders admitting a nontrivial cross-loop algebraic curve-pullback correspondence among banana pure cut systems---in particular, despite $\Spin_5\cong\Sp_4$, no algebraic curve-pullback correspondence exists between $5$-loop and $4$-loop pure cuts (the unipotent Jordan type $[3,1,1]$ of $\bigwedge^2_0 W_4(1)$ at $t=0$ occurs at no singularity of $W_5$). For any smooth irreducible complex algebraic curve $C$, any nonconstant morphism $\pi_5\colon C\to\mathbb{P}^1$, and finitely many nonconstant morphisms $\pi_{k,i}\colon C\to\mathbb{P}^1$ ($2\le k\le 4$), fixing an algebraic closure of the field of meromorphic germs $\mathscr{M}(D)$ on a simply connected disk $D\subset U'$ in a common nonempty smooth Zariski-open subset $U'\subset C$ and setting $K_C:=\overline{\C(C)}(\bA_k(\pi_{k,i}),\bI_k(\pi_{k,i}),\bF_k(\pi_{k,i}))_{k,i}$, one unconditionally has $\trdeg_{K_C}K_C(\bA_5(\pi_5))=4$.
+\end{resultbox}
+
+\section*{3. Core Structural Mechanisms and Comparison with Prior Work}
+
+Four structural mechanisms connect the geometry all the way to four-dimensional physical amplitudes: first, coupling tame specialization of the all-loop relative cohomology sheaf at $t=\infty$ (denominator primes $p>L+1$ producing a single Jordan nilpotent block $J_{L+1}(0)$) with a single good-prime Frobenius maximal-torus certificate locks in the full $2$-adic affine group in one step via a weight-graph Borel--de Siebenthal criterion (excluding the exceptional subgroup $G_2$ at $L=7$), eliminating Hilbert existential quantifiers completely; second, in the $2$-adic Lie algebra of the relative extension, the translation subgroup carries pure Frobenius weight $-(L+1)$, lying strictly outside the weight spectrum of $\operatorname{End}(B_i)$ for any fixed-weight pure system (weight $0$) and all lower-loop relative systems (weights $\ge -L$), bypassing Hodge--Tate span obstructions of pure cuts (such as $3$-loop cut degeneration or $5$-loop spin-span overlap); third, Bessel position-space integration by parts constructs the equal-order reverse operator $\mathcal{G}_L$ and explicit left inverse $E_L$ directly, while reflection averaging of matching polynomials evaluates the Abel--Wronskian subleading terms of $\cH_L,\mathcal{G}_L$ and the Mellin asymptotic constant, yielding the nowhere-vanishing closed-form $\det T_L(t)$; fourth, a forest recursion contracting 1PI subgraphs of the banana graph into tadpole bouquets bounds $\overline{\mathrm{MS}}$ and covariant local counterterms as pure $\cP_{\MT}[t]$ shifts of the finite part.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{6.3cm}@{}}
+\toprule
+Work & Scope \& Standing Assumptions & Main Conclusions & Substantive Difference \& Advance in This Work \\
+\midrule
+BKV / BFKNS / PWW (2015--2023) & 2--4 loops and general $L$ loops; analytic / differential structure & CY motivic extensions, PF equations, $\epsilon$-factorization, low-loop modular forms & Focuses on analytic and differential forms; does not establish cross-loop numerical period independence or 4D closed-form jet invertibility \\
+Vanhove (2026) & $D=4-2\epsilon$, explicit through $L=4$ & Dimensional-shift formula and explicit 3/4-loop coefficient tables & Extended here to all $L\ge 2$, with explicit left inverse $E_L$, nowhere-vanishing closed-form $\det T_L(t)$, and exact scheme boundary \\
+Maennel--Vanhove / Brunello et al.\ (2026) & Arbitrary $L$ loops (equal-mass vs.\ generic-mass) & Equal-mass PF minimality; generic-mass banana $D$-module structure & Independently establishes via monodromy and local systems full all-loop 2D+4D functional PV independence and cross-loop correspondence classification \\
+Long (2026) & $L=2$ only (sunrise graph); Nori motivic period theorem & Transcendence and arithmetic properties of 2-loop sunrise integrals and derivatives & Extends to arbitrary $L\ge 2$ cross-loop hierarchy, Hilbert-free 3--7-loop and universal 2--7-loop sequences, and all-loop 4D renormalized amplitudes \\
+\textbf{This work (Theorems A--C)} & All $L\ge 2$ (numerical conclusions conditional on Standing Hypothesis Theorem 2.1) & All-loop $rL$ causal hierarchy; Hilbert-free 2--7-loop affine groups and universal $27r$ sequence; all-loop 4D closed-form $\det T_L$ and $\overline{\mathrm{MS}}$ invariance & First simultaneous realization of all-loop cross-order numerical period independence, explicit certificates through CY sixfolds ($L=7$), and global 2D$\leftrightarrow$4D jet equivalence \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{4. Verification Status, Scope Limits, and Outlook}
+
+\begin{itemize}
+\item \textbf{Mathematical review and computational verification status:} All geometric, monodromy, finite-field certificate, and four-dimensional jet proofs have been audited line-by-line across multiple rounds of independent mathematical peer review (unconditional structural results rely solely on standard published literature; numerical transcendence and independence conclusions depend explicitly on the external period-orbit premise Theorem 2.1). All bundled scripts (\texttt{scripts/}, comprising 10 core scripts and 4 independent cross-check scripts, including \texttt{verify\_new\_results.py}) pass independently: core certificates for finite-field counts, polynomial irreducibility, Picard--Fuchs operators, global characters, and 2--7-loop jet determinants (including the $3$-loop global character, $7$-loop $p=11$ dual-algorithm trace check and $2$-Eisenstein/$W(B_3)$ certificate, universal 2--7-loop sequence, and $7\times 7$ matrix $\det T_7(t)$) are verified by exact integer/rational arithmetic, while 5 auxiliary checks on phase-space cuts and low-order moments use high-precision non-interval floating-point tolerances. Formal proof assistant verification: Not enabled (Lean 4 formalization: Not enabled).
+\item \textbf{Scope limits and explicit exclusions:} (i) All numerical transcendence and independence conclusions depend conditionally on the external preprint period-orbit theorem Theorem 2.1 (OpenAI 2026); if that external theorem requires revision, the corresponding numerical corollaries must be reassessed, without affecting any unconditional geometric, monodromy, $2$-adic group, or 4D jet theorem. (ii) Proposition 7.3 and Remark 7.4 make no universal invariance claim for raw MS without the $e^{L\gamma_E\epsilon}$ factor (which introduces $\gamma_E$), on-shell mass/wavefunction renormalization at $L\ge 3$, Euclidean MOM / subthreshold subtractions or non-$\cP_{\MT}$ finite counterterms, momentum-dependent scales $\mu(t)$, or multi-graph / unequal-mass renormalization.
+\item \textbf{Outlook:} (i) Resolve at the single-point arithmetic level whether accidental isogeny overlaps can occur between $5$-loop and $4$-loop pure-cut fibers (overcoming the $\Spin_5\cong\Sp_4$ Hodge--Tate span overlap); (ii) push single good-prime Frobenius maximal-torus certificates to $L\ge 8$ and interface with higher-loop Calabi--Yau local mirror symmetry.
+\end{itemize}
+
+\end{document}

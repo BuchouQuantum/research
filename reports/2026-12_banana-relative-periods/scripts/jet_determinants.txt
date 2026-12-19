@@ -1,0 +1,27 @@
+L = 2  inhom RHS = -6*t, Q_2 in Q[t] (deg<=1), Abel-Wronskian=0, G_2D_2=0 (mod H_2), E_2D_2=1 (mod H_2), D_2E_2=1 (mod G_2), [eps^-2]Delta=-3/2  [PASS]
+L = 2  explicit H_2, D_2, Q_2, P_2, G_2, E_2 & on-shell F_2(1), F_2'(1) match  [PASS]
+L = 2  det T_2(t) = -(t - 9)**2*(t - 1)**2/(24*t)
+L = 3  inhom RHS = -24*t, Q_3 in Q[t] (deg<=2), Abel-Wronskian=0, G_3D_3=0 (mod H_3), E_3D_3=1 (mod H_3), D_3E_3=1 (mod G_3), [eps^-3]Delta=2  [PASS]
+L = 3  det T_3(t) = -(t - 16)**3*(t - 4)**3/3456
+L = 3  det T_3(27) = -16194277/3456
+L=3: ordinary derivative residuals [0, 0, 0], local residual 0, pole residuals [0, 0, 0]
+L=4: ordinary derivative residuals [0, 0, 0, 0], local residual 0, pole residuals [0, 0, 0, 0]
+L = 3  ordinary-derivative det agrees: det(27) = -16194277/3456
+L = 4  inhom RHS = -120*t**2, Q_4 in Q[t] (deg<=3), Abel-Wronskian=0, G_4D_4=0 (mod H_4), E_4D_4=1 (mod H_4), D_4E_4=1 (mod G_4), [eps^-4]Delta=-5/2  [PASS]
+L = 4  det T_4(t) = (t - 25)**4*(t - 9)**4*(t - 1)**4/(9953280*t**2)
+L = 4  det T_4(27) = 28561/270
+L=3: ordinary derivative residuals [0, 0, 0], local residual 0, pole residuals [0, 0, 0]
+L=4: ordinary derivative residuals [0, 0, 0, 0], local residual 0, pole residuals [0, 0, 0, 0]
+L = 4  ordinary-derivative det agrees: det(27) = 28561/270
+L = 5  inhom RHS = -720*t**2, Q_5 in Q[t] (deg<=4), Abel-Wronskian=0, G_5D_5=0 (mod H_5), E_5D_5=1 (mod H_5), D_5E_5=1 (mod G_5), [eps^-5]Delta=3  [PASS]
+L = 5  det T_5(t) = (t - 36)**5*(t - 16)**5*(t - 4)**5/859963392000
+L = 6  inhom RHS = -5040*t**3, Q_6 in Q[t] (deg<=5), Abel-Wronskian=0, G_6D_6=0 (mod H_6), E_6D_6=1 (mod H_6), D_6E_6=1 (mod G_6)  [PASS]
+L = 6  det T_6(t) = -(t - 49)**6*(t - 25)**6*(t - 9)**6*(t - 1)**6/(3120635156889600000*t**3)
+
+Single-prime 4-loop sequence (Theorem B) (j=1..6): p = [11, 307, 8297, 224027, 6048743, 163316089]  [ALL CONDITIONS PASS]
+  First point t_1 = 304/11
+
+Two-prime 4-loop subfamily (mod 133) (j=1..6): p = [11, 431, 11777, 318127, 8589563, 231918353]  [ALL CONDITIONS PASS]
+  First point t_1 = 430/11
+
+ALL THEOREM B & THEOREM C SYMBOLIC CHECKS PASSED!

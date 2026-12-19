@@ -1,0 +1,319 @@
+\section{Proof of Theorem~B: Smooth Hadamard Realizations, Degree-\texorpdfstring{$4$}{4} Baikov Identification, Global Continuation, and Hidden \texorpdfstring{$2\SF$}{2SF} Involution}
+\label{sec:hadamard-baikov}
+
+\subsection{Smooth Hadamard fiber products and Nori motivic polarizations}
+\label{subsec:hadamard-m4}
+
+We realize both $5\PM$ Calabi--Yau threefolds via Schoen-type~\cite{Sch88} fiber products of rational elliptic surfaces over a $4$-punctured projective line $S$:
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{$5\PM$-$1\SF$ Legendre Hadamard family ($t \in \Q \setminus \{0,1\}$, $t = x^4 = 256 z_1$):} Let $S_t := \PP^1_u \setminus \{0, 1, t, \infty\}$, $E_u^{\Leg} : y_1^2 = x_1(x_1 - 1)(x_1 - u)$, and $E_{t/u}^{\Leg} : y_2^2 = x_2(x_2 - 1)(x_2 - t/u)$. Define the smooth quasi-projective threefold
+\[
+\mathcal{Y}_t^{1\SF} := E_u^{\Leg} \times_{S_t} E_{t/u}^{\Leg} \xrightarrow{\;\pi\;} S_t, \qquad
+\Omega_t^{1\SF} := \frac{du}{u} \wedge \frac{dx_1}{2y_1} \wedge \frac{dx_2}{2y_2}.
+\]
+\item \textbf{$5\PM$-$2\SF$ Hadamard family ($W \in \Q \setminus \{0,1\}$, $W = 4096 w = \frac{4\rho}{(1+\rho)^2}$):} Let $S_W := \PP^1_s \setminus \{0, 1, W, \infty\}$ and define the rational elliptic families over $\Q(s)$ and $\Q(v)$:
+\begin{align}
+A_s &: y_1^2 = x_1(x_1^2 + 2x_1 + 1 - s), \label{eq:As-def}\\
+B_v &: y_2^2 = (1-v)\,x_2\big(x_2^2 + 2(1-v)x_2 + 1 - v\big). \label{eq:Bv-def}
+\end{align}
+The $\Q(v)$-isomorphism $x_2 = (1-v)\tilde{x}_2$, $y_2 = (1-v)^2 \tilde{y}_2$ identifies $B_v \simeq_{\Q(v)} A_{v/(v-1)}$ (without quadratic twist), pulling back $\frac{dx_2}{2y_2} = \frac{1}{1-v}\frac{d\tilde{x}_2}{2\tilde{y}_2}$. Define
+\[
+\mathcal{Y}_W^{2\SF,\Had} := A_s \times_{S_W} B_{W/s} \xrightarrow{\;\pi\;} S_W, \qquad
+\Omega_W^{\Had} := \frac{ds}{s} \wedge \frac{dx_1}{2y_1} \wedge \frac{dx_2}{2y_2}.
+\]
+\end{itemize}
+In each case, $G_0 := (\Z/2)^2 = \langle \sigma_1, \sigma_2 \rangle$ acts fiberwise by negating each elliptic fiber, with rational projector $e_{--} := \frac{1}{4}(1-\sigma_1^*)(1-\sigma_2^*)$.
+
+\begin{proposition}[Equivariant compactification, purity, rank, Hodge numbers, and Nori motivic polarization]
+\label{prop:hadamard-m4}
+In either model ($1\SF$ or $2\SF$ Hadamard), set $\mathcal{F} := \mathcal{H}_1 \otimes \mathcal{H}_2 = e_{--} R^2\pi_* \Q$ on $S \subset \PP^1$ (with inclusion $j : S \hookrightarrow \PP^1$).
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item There exists a $G_0$-equivariant smooth projective compactification $\iota : \mathcal{Y} \hookrightarrow \overline{\mathcal{Y}}$ over $\Q$. It may be constructed by taking the closure of the diagonal embedding $y \mapsto (g y)_{g \in G_0}$ into $\prod_{g \in G_0}\PP^N$ and applying functorial characteristic-zero resolution of singularities leaving $\mathcal{Y}$ untouched.
+\item The subspace
+\[
+V := \im\!\left(\iota^* : e_{--} H^3(\overline{\mathcal{Y}}) \longrightarrow e_{--} H^3(\mathcal{Y})\right)
+\]
+is both a pure weight-$3$ Nori motive in $\MMNori(\Q)$ and a compatibly presented system over $\Q$.
+\item We have $e_{--} H^1(\overline{\mathcal{Y}}) = 0$ and $e_{--} H^3(\overline{\mathcal{Y}}) \subseteq H^3_{\prim}(\overline{\mathcal{Y}})$ with respect to any $G_0$-invariant ample class $L$ on $\overline{\mathcal{Y}}$. Setting $K := \ker(\iota^* : e_{--} H^3(\overline{\mathcal{Y}}) \to e_{--} H^3(\mathcal{Y}))$, the Poincar\'e pairing $b(\alpha, \beta) = -\int_{\overline{\mathcal{Y}}} \alpha \smile \beta : e_{--} H^3(\overline{\mathcal{Y}})^{\otimes 2} \to \Q(-3)$ is a Hodge--Riemann polarization in the Betti realization and a morphism in $\MMNori(\Q)$, yielding $e_{--} H^3(\overline{\mathcal{Y}}) = K \oplus K^\perp$ in $\MMNori(\Q)$ and a motivic alternating polarization $V \otimes V \to \Q(-3)$ (similitude $\chi_{\cyc}^{-3}$). By Deligne's lowest-weight theorem~\cite[Corollary~3.2.17]{Del71},
+\[
+V = W_3 H^1(S, \mathcal{F}) = H^1_!(S, \mathcal{F}) = H^1(\PP^1, j_* \mathcal{F}),
+\]
+matching Zucker's parabolic $L_2$ polarization~\cite[\S 7, Theorem~7.12]{Zuc79}.
+\item The local monodromy invariants $\dim \mathcal{F}^{I_a}$ at $(0, 1, t\text{ or }W, \infty)$ are $(0, 2, 2, 0)$ for $1\SF$ and $(2, 2, 0, 0)$ for $2\SF$ Hadamard, giving $\chi_c(S, \mathcal{F}) = -8$, $\chi(\PP^1, j_* \mathcal{F}) = -4$, $H^0 = H^2 = 0$, and $\dim V = 4$.
+\item Near every cusp, the fiberwise Hodge $L^2$-density of $\Omega \wedge \overline{\Omega}$ relative to $r\,dr\,d\phi$ is locally integrable: setting $L := 1 + |\log r|$, the densities are $(r^{-1}L^2, L, L, r^{-1}L^2)$ for $1\SF$ and $(L^2, L, r^{-3/2}, r^{-3/2}L)$ for $2\SF$ Hadamard, whereas multiplying by $r^{-2}$ destroys integrability at every cusp. Hence $\Omega$ extends holomorphically to $\overline{\mathcal{Y}}$, spans $V^{3,0}$, and yields Hodge numbers $(1, 1, 1, 1)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Parts~(1), (2), and~(4) follow from functorial equivariant compactification, Nori's realization framework, and the Euler--Poincar\'e characteristic of $j_*\mathcal{F}$; the two main steps are upgrading the Betti Hodge--Riemann pairing to a motivic polarization on $V$ in $\MMNori(\Q)$ and verifying $h^{3,0}(V) = 1$ in~(5). To obtain the motivic polarization, we show that $e_{--}$ kills $H^1(\overline{\mathcal{Y}})$, forcing $e_{--}H^3(\overline{\mathcal{Y}})$ into the primitive subspace where the Poincar\'e pairing splits off $\ker(\iota^*)$ inside $\MMNori(\Q)$; to control $h^{3,0}$, we test fiberwise $L^2$-integrability of $\phi(s)\Omega$ near all four cusps.
+
+For~(3), let $\partial\mathcal{Y} := \overline{\mathcal{Y}} \setminus \mathcal{Y}$ ($\dim_\C \partial\mathcal{Y} \le 2$). By duality for cohomology with supports on the smooth projective threefold $\overline{\mathcal{Y}}$, $H^1_{\partial\mathcal{Y}}(\overline{\mathcal{Y}}, \Q) = 0$, so $H^1(\overline{\mathcal{Y}}) \hookrightarrow H^1(\mathcal{Y})$. In the Leray five-term sequence $0 \to H^1(S) \to H^1(\mathcal{Y}) \to H^0(S, R^1\pi_*\Q) \to 0$, $G_0$ acts trivially on $S$ and decomposes $R^1\pi_*\Q = \mathcal{H}_1 \oplus \mathcal{H}_2$ into $(-,+)$ and $(+,-)$ eigenspaces; thus $e_{--}$ annihilates both ends, giving $e_{--} H^1(\overline{\mathcal{Y}}) = 0$. Choosing a $G_0$-invariant ample class $L \in H^2(\overline{\mathcal{Y}})(1)$, the Lefschetz decomposition $H^3(\overline{\mathcal{Y}}) = H^3_{\prim}(\overline{\mathcal{Y}}) \oplus L H^1(\overline{\mathcal{Y}})$ yields $e_{--} H^3(\overline{\mathcal{Y}}) \subseteq H^3_{\prim}(\overline{\mathcal{Y}})$.
+
+By the Hodge--Riemann bilinear relations, $b(\alpha,\beta) = -\int_{\overline{\mathcal{Y}}} \alpha \smile \beta$ polarizes $e_{--} H^3(\overline{\mathcal{Y}})_\Betti$, so its restriction to the pure sub-Hodge structure $K_\Betti$ is non-degenerate and $K_\Betti \cap K_\Betti^\perp = 0$. Since $b$ and $\iota^*$ are morphisms in $\MMNori(\Q)$ and $\omega_\Betti$ is faithful and exact~\cite{HMS17}, $K \oplus K^\perp \xrightarrow{\sim} e_{--} H^3(\overline{\mathcal{Y}})$ in $\MMNori(\Q)$, endowing $V \simeq K^\perp$ with the motivic alternating polarization $V \otimes V \to \Q(-3)$. By duality of $H^3_c(\mathcal{Y})$ and $H^3(\mathcal{Y})$, $K^\perp = \im(e_{--} H^3_c(\mathcal{Y}) \to e_{--} H^3(\overline{\mathcal{Y}}))$, so $V = e_{--} H^3_!(\mathcal{Y}) \simeq H^1_!(S, \mathcal{F}) = W_3 H^1(S, \mathcal{F})$ by~\cite[Corollary~3.2.17]{Del71} (with the K\"unneth Koszul sign canceling the primitive minus sign).
+
+For~(5), $A_s$ has $c_4(A_s) = 16(1 + 3s)$ and $\Delta(A_s) = 64 s(1-s)^2$, with multiplicative nodes at $s = 0, 1$ (fiberwise norm squared $\sim L$) and quartic inertia at $s = \infty$ (norm squared $\sim |s|^{-1/2}$). Pulling back along $B_v \simeq_{\Q(v)} A_{v/(v-1)}$ with differential factor $(1-v)^{-1}$ yields the stated cusp densities $(L^2, L, r^{-3/2}, r^{-3/2}L)$ at $(0, 1, W, \infty)$. Any holomorphic $3$-form in $e_{--}H^{3,0}(\overline{\mathcal{Y}})$ restricts on $\mathcal{Y}$ to $\phi(s)\,\Omega$ for a rational function $\phi \in \C(S)$ (since the fibers are compact connected elliptic products); non-integrability upon multiplying by $r^{-2}$ excludes any pole of $\phi$ on $\PP^1$, forcing $\phi \in \C$ and $h^{3,0}(V) = 1$. Since $\dim V = 4$ and $V$ is pure of weight~$3$, Hodge symmetry forces $h^{3,0} = h^{2,1} = h^{1,2} = h^{0,3} = 1$.
+\end{proof}
+
+\subsection{Picard--Fuchs operators, irreducibility, and Frobenius convolution traces}
+\label{subsec:traces}
+
+Integrating $\Omega$ over the Hadamard torus cycle $|u| = \varepsilon$ (resp.\ $|s| = \varepsilon$) produces the Cauchy--Hadamard series:
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{$1\SF$:} $\varpi_0^{1\SF}(z_1) = \sum_{n \ge 0} \binom{2n}{n}^4 z_1^n = {}_4F_3(\frac{1}{2},\frac{1}{2},\frac{1}{2},\frac{1}{2}; 1,1,1; t)$ ($t = 256 z_1 = x^4$), annihilated by
+\begin{equation}\label{eq:L1-PF}
+\mathcal{L}_1^{(4)} = \theta_t^4 - t\!\left(\theta_t + \tfrac{1}{2}\right)^4 \qquad (t = 256 z_1 = x^4),
+\end{equation}
+matching $\varpi_{\phys}(x) = x\,\varpi_0^{1\SF}(x^4/256)$ of~\cite{DJKMNPSU25} via $[(\theta_x - 1)^4 - x^4(\theta_x + 1)^4](x\,\varpi_0^{1\SF}(t/256)) = 4^4 x\,\mathcal{L}_1^{(4)}\,\varpi_0^{1\SF}(t/256)$.
+\item \textbf{$2\SF$ Hadamard:} $A_s$ has period $\pi\sum_{n\ge 0} e_n s^n$ ($e_n = \binom{4n}{2n}\binom{2n}{n} 64^{-n}$) and $B_v$ has period $\pi\sum_{n\ge 0} g_n v^n$ ($g_n = \sum_{m=0}^n (-1)^m \binom{n}{m} e_m$), satisfying $n^2 g_n = (2(n-1)^2 + 2(n-1) + \frac{13}{16}) g_{n-1} - (n-1)^2 g_{n-2}$. Their Hadamard product $\varpi_0^{\Had}(W) = \sum_{n \ge 0} e_n g_n W^n$ is annihilated by case~2.33~\cite{AESZ,KNSP24}:
+\begin{equation}\label{eq:LHad-PF}
+\begin{aligned}
+\mathcal{L}_{\Had}^{(4)} &= \theta_W^4 - W\!\left(\theta_W + \tfrac{1}{4}\right)\!\left(\theta_W + \tfrac{3}{4}\right)\!\left(2\theta_W^2 + 2\theta_W + \tfrac{13}{16}\right) \\
+&\quad + W^2\!\left(\theta_W + \tfrac{1}{4}\right)\!\left(\theta_W + \tfrac{3}{4}\right)\!\left(\theta_W + \tfrac{5}{4}\right)\!\left(\theta_W + \tfrac{7}{4}\right).
+\end{aligned}
+\end{equation}
+Under $W = \frac{4\rho}{(1+\rho)^2}$ ($\rho = 1024 z_2$, $D = 1+\rho$), conjugation by $D^{-1/2}$ satisfies identically
+\begin{equation}\label{eq:L2-LHad-conj}
+D^{1/2}\,\mathcal{L}_2^{(4)}\!\left[D^{-1/2}\,f(W)\right] = (1-\rho)^3\,\big(\mathcal{L}_{\Had}^{(4)} f\big)(W),
+\end{equation}
+where $\mathcal{L}_2^{(4)} = \theta_\rho^4 - \frac{\rho}{64} P(\theta_\rho) + \frac{\rho^2}{64} Q(\theta_\rho) - \rho^3(\theta_\rho + \frac{1}{2})^4$, with $P(T) = 192T^4 + 128T^3 + 112T^2 + 48T + 7$ and $Q(T) = 192T^4 + 256T^3 + 208T^2 + 64T + 7$, is the $5\PM$-$2\SF$ operator of~\cite{FMW24,KNSP24}.
+\end{itemize}
+
+\begin{proposition}[Irreducibility of $\mathcal{L}_1^{(4)}$, $\mathcal{L}_{\Had}^{(4)}$, and $\mathcal{L}_2^{(4)}$, and rational de Rham basis]
+\label{prop:pf-irreducible}
+The operators $\mathcal{L}_1^{(4)}$, $\mathcal{L}_{\Had}^{(4)}$, and $\mathcal{L}_2^{(4)}$ are irreducible over $\C(t)$, $\C(W)$, and $\C(\rho)$, respectively. At every ordinary rational parameter where the geometric model is defined---namely $t \in \Q \setminus \{0,1\}$, $W \in \Q \setminus \{0,1\}$, and $\rho \in \Q \setminus \{0,1,-1\}$ for the Kummer--Hadamard model, while at the ordinary point $\rho = -1$ the algebraic fiber is realized by the $5$-cusp Baikov model $S'_{-1}$ of Theorem~\ref{thm:baikov-eta}---the tuple $(\Omega, \nabla_\theta\Omega, \nabla_\theta^2\Omega, \nabla_\theta^3\Omega)$ is a rational algebraic de Rham basis of $V_\dR$, and the period map identifies $\operatorname{Sol}(\mathcal{L})$ with $V_\Betti^\vee$.
+\end{proposition}
+
+\begin{proof}
+To certify irreducibility of $\mathcal{L}_1^{(4)}$ and $\mathcal{L}_{\Had}^{(4)}$ directly from their Riemann schemes, we test any putative $k$-dimensional monodromy-invariant solution subspace ($k \in \{1,2,3\}$) by summing local exponent lower bounds for its $k$-fold Wronskian $W_{k,t}$ over $\{0,1,\infty\}$ and contradicting $\deg(\operatorname{div} W_{k,t}^N) = 0$. Passing to the twisted degree-$2$ pullback $\mathcal{L}_2^{(4)}$ preserves irreducibility because a maximal unipotent Jordan block $J_4$ persists inside the resulting normal monodromy subgroup of index at most~$2$, and irreducibility together with Abel's Wronskian identity then yields the rational de Rham basis.
+
+The local Riemann exponents at $(0, 1, \infty)$ are $(0,0,0,0)$, $(0,1,1,2)$, $(\frac12,\frac12,\frac12,\frac12)$ for $\mathcal{L}_1^{(4)}$ and $(0,0,0,0)$, $(0,\frac14,\frac34,1)$, $(\frac14,\frac34,\frac54,\frac74)$ for $\mathcal{L}_{\Had}^{(4)}$. For any $k$-dimensional ($k \in \{1,2,3\}$) monodromy-invariant solution subspace with ordinary-derivative Wronskian $W_{k,t}$, finite-order determinant character implies $W_{k,t}^N \in \C(t)^\times$ is regular outside $\{0,1,\infty\}$. Letting $s_a(k)$ denote the sum of the $k$ smallest local exponents at $a \in \{0,1,\infty\}$ and setting $c := \binom{k}{2}$, any $k$ linearly independent local Frobenius solutions have $k$ local exponents (counted with multiplicity); at each finite singularity $a \in \{0,1\}$, differentiating $0, 1, \dots, k-1$ times shifts the Wronskian order by $-c$, giving $\ord_a(W_{k,t}) \ge s_a(k) - c$. At $a = \infty$, setting $u = 1/t$ gives $\frac{d}{dt} = -u^2\frac{d}{du}$ and hence (by elementary row operations eliminating lower-order derivatives) $W_{k,t} = (-u^2)^c W_{k,u}$, yielding $\ord_\infty(W_{k,t}) = 2c + \ord_{u=0}(W_{k,u}) \ge 2c + (s_\infty(k) - c) = s_\infty(k) + c$. Summing over $a \in \{0,1,\infty\}$ gives $\sum_a \ord_a(W_{k,t}) \ge s_0(k) + s_1(k) + s_\infty(k) - \binom{k}{2}$, which evaluates for $k=1,2,3$ to $(\frac12, 1, \frac12)$ for $\mathcal{L}_1^{(4)}$ and $(\frac14, \frac14, \frac14)$ for $\mathcal{L}_{\Had}^{(4)}$---all strictly positive, contradicting $\sum_a \ord_a(W_{k,t}^N) = 0$. Hence $\mathcal{L}_1^{(4)}$ and $\mathcal{L}_{\Had}^{(4)}$ are irreducible (cf.~\cite{BH89,Kat90}).
+
+The degree-$2$ pullback $W = 4\rho/(1+\rho)^2$ corresponds to a normal subgroup $H \triangleleft \Gamma$ of index at most~$2$ in the monodromy group $\Gamma$ of $\mathcal{L}_{\Had}^{(4)}$ still containing a maximal unipotent element $T_0$ (single Jordan block $J_4$). Because $J_4$ has a unique invariant subspace of each dimension $k \in \{1,2,3\}$, any $H$-invariant proper subspace is stabilized by all of $\Gamma$, contradicting irreducibility of $\mathcal{L}_{\Had}^{(4)}$; thus $\mathcal{L}_2^{(4)}$ is irreducible. Finally, analytic continuations of the non-zero period $\varpi_0$ span the $4$-dimensional space $\operatorname{Sol}(\mathcal{L})$ inside the rank-$4$ dual local system $V_\Betti^\vee$, so $\operatorname{Sol}(\mathcal{L}) \simeq V_\Betti^\vee$, and Abel's identity guarantees non-vanishing $4\times 4$ Wronskian at every ordinary point, proving that $(\nabla_\theta^j \Omega)_{j=0}^3$ is a $\Q$-basis of $V_\dR$.
+\end{proof}
+
+\begin{proposition}[Exact Frobenius trace formulas~\eqref{eq:tr-1sf}--\eqref{eq:tr-2sf}]
+\label{prop:frob-traces}
+For every odd prime $p$ at which the four cusps of $S$ remain distinct in $\PP^1(\F_p)$, for $\ell = 2$ (and for every prime $\ell \ne p$ whenever $p \ge 5$), and for every $q = p^r$, the geometric Frobenius traces on $V_{t,\ell}^{1\SF}$ and $V_{W,\ell}^{2\SF,\Had}$ are given exactly by~\eqref{eq:tr-1sf} and~\eqref{eq:tr-2sf}.
+\end{proposition}
+
+\begin{proof}
+Deriving exact Frobenius traces from the smooth Hadamard models requires first establishing smooth specialization (base change) from characteristic~$0$ to $\F_p$, and then evaluating the local boundary invariants on the special fiber via the Grothendieck--Lefschetz trace formula. At $\ell = 2$ (covering all odd primes including $p = 3$), base change follows from the mod-$2$ constant-filtration proof in Theorem~\ref{thm:baikov-eta}(3); for $p \ge 5$ and arbitrary $\ell \ne p$, every horizontal degeneration is tame and falls under Deligne's tame local acyclicity.
+
+For $\ell = 2$---the sole coefficient prime used in our arithmetic monodromy proofs---the mod-$2$ constant-filtration base-change and relative Poincar\'e--Verdier duality proof of Theorem~\ref{thm:baikov-eta}(3) applies verbatim over $\Spec\Z[\frac{1}{2}, \lambda, (\lambda(1-\lambda))^{-1}]$ ($\lambda = t$ or $W$), proving unconditionally that $V_{\lambda,2} = \im(R^1\pi_!\mathcal{F}_{\Q_2} \to R^1\pi_*\mathcal{F}_{\Q_2})$ is lisse and commutes with arbitrary base change at every odd prime $p$ where the four cusps remain distinct in $\PP^1(\F_p)$. For general $\ell \ne p$ with $p \ge 5$, every horizontal elliptic degeneration along the finite \'etale boundary divisor becomes semistable or smooth after a local Kummer cover of degree dividing~$4$ (coprime to $p$); thus the \emph{semisimple} part of each local inertia image has order dividing~$4$, while the multiplicative-reduction unipotent part factors through the pro-$\ell$ tame inertia quotient (of infinite order in characteristic~$0$), so wild inertia acts trivially throughout. Specialization from characteristic~$0$ to $\F_p$ therefore follows from Deligne's tame local acyclicity and base change for tame lisse $\Q_\ell$-sheaves on a smooth relative curve~\cite[Th.\ finitude, Appendix]{Del77} (with relative Poincar\'e--Verdier duality~\cite[Expos\'e~XVIII, Th\'eor\`eme~3.2.5]{SGA4} for $R^1\pi_*$).
+
+On the special fiber over $\F_q$, by the Grothendieck--Lefschetz trace formula for $j_* \mathcal{F}$ on $\PP^1_{\F_q}$ and $H^0 = H^2 = 0$, $\Tr(\Frob_q \mid V_\ell) = -\sum_{u \in S(\F_q)} a_q(E_{1,u}) a_q(E_{2,u}) - \sum_{a \notin S} \Tr(\Frob_q \mid \mathcal{F}^{I_a})$. For $1\SF$, at $u = 0, \infty$ the local monodromy is $J_2 \otimes (-J_2)$ (zero invariants), while at $u = 1, t$ one factor has split multiplicative reduction ($+1$ eigenvalue) and the other is $E_t^{\Leg}$, giving $-2 a_q(E_t^{\Leg})$ (agreeing with Greene's finite-field hypergeometric sum $-q^3\,{}_4F_3(\phi^4;\varepsilon^3;t)_q$~\cite{Gre87}, independently cross-checked across all $218$ evaluations in our verification suite). For $2\SF$ Hadamard, $A_0$ has nodal eigenvalue $\chi_q(-1)$, $A_1$ has $\chi_q(2)$, $A_\infty$ has quartic inertia, and $B_v \simeq_{\Q(v)} A_{v/(v-1)}$ is untwisted; hence $\mathcal{F}^{I_W} = \mathcal{F}^{I_\infty} = 0$, $\Tr(\Frob_q \mid \mathcal{F}^{I_1}) = \chi_q(2) a_q(B_W)$, and at $s = 0$ the double-multiplicative kernel $\ker(N_1\otimes 1 + 1\otimes N_2)$ has eigenvalues $\chi_q(-2)$ and $q\chi_q(-2)$, giving trace $\chi_q(-2)(1+q)$.
+\end{proof}
+
+\subsection{Degree-\texorpdfstring{$4$}{4} Baikov correspondence and mod-\texorpdfstring{$2$}{2}-filtered proof of \texorpdfstring{$\eta = 1$}{eta = 1}}
+\label{subsec:baikov-eta}
+
+Frellesvig, Morales, and Wilhelm~\cite{FMW24} obtained the $5\PM$-$2\SF$ Calabi--Yau threefold in local Baikov coordinates $(p,q,y) := (t_1,t_2,t_3)$ (confined to this subsection and distinct from primes $p$, prime powers $q = p^r$, and the $4\PM$ modulus $m$) as the singular octic double cover
+\begin{equation}\label{eq:FMW-octic}
+U^2 = P_8(p, q, y) := (1+p)^2(1+q)^2(pq+y^2)^2(1-x^2)^2 + 64 p^2 q^2 (1+p+q) y^2 x^2.
+\end{equation}
+Setting $\widetilde{U} := U / (2x)$ descends~\eqref{eq:FMW-octic} to an algebraic family over $\Q(\rho)$, defined for every general rational parameter $\rho \in \Q \setminus \{0,1\}$ and specializing to physical velocities at $\rho = 1 - \gamma^2 = -(1-x^2)^2/(4x^2) < 0$:
+\[
+\widetilde{U}^2 = -\rho (1+p)^2(1+q)^2(pq+y^2)^2 + 16 p^2 q^2 (1+p+q) y^2.
+\]
+
+\begin{theorem}[Explicit Baikov transformation, degree-$4$ correspondence, and $\eta = 1$]
+\label{thm:baikov-eta}
+Let $\rho \in \Q \setminus \{0, 1\}$, and let $S'_\rho := \PP^1_v \setminus \{0, 1, \infty, v_+, v_-\}$ where $v_\pm := \frac{1 \pm \sqrt{1-\rho}}{2}$ are the roots of $R(v) := \frac{\rho}{4v(1-v)} = 1$. Whenever $\rho \ne -1$, set $D := 1 + \rho$ and $W := \frac{4\rho}{D^2}$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Bidirectional transformation and generically $4$-to-$1$ unramified genus-$1$ correspondence.} The $\Q(\rho)$-rational change of coordinates~\eqref{eq:baikov-sub} below identifies the function field of~\eqref{eq:FMW-octic} with the $\tau$-invariant subfield of $E_1' \times_{S'_\rho} C_v$, where $E_1' : a^2 = -v L_v(m)$, $C_v$ is a smooth genus-$1$ degree-$8$ cover of $\PP^1_X$ mapping via a generically $4$-to-$1$ unramified morphism onto $E_2' : Z^2 = -v(1-v) L_{R(v)}(X)$, and $\Omega' := dv \wedge \frac{dm}{2a} \wedge \frac{dX}{2Z} = -\frac{1}{2}\,\Omega_{\mathrm{Jac}}$. Taking the $(-,-)$-projector and lowest-weight parabolic image isolates the $4$-dimensional transcendental subquotient (defined for every $\rho \in \Q \setminus \{0,1\}$, including the ordinary point $\rho = -1$):
+\[
+V_{\Baikov}^{(4)}(\rho) \;\simeq\; H^1_!\!\left(S'_\rho,\; \mathcal{L}_{1-v} \otimes \mathcal{H}_v^{\Leg} \otimes \mathcal{H}_{R(v)}^{\Leg}\right).
+\]
+\item \emph{$5$-cusp Hodge numbers, trace formula, and Picard--Fuchs identification.} For every $\rho \in \Q \setminus \{0,1\}$, $V_{\Baikov}^{(4)}(\rho)$ has dimension~$4$ and Hodge numbers $(1,1,1,1)$ with $F^3 = \C\Omega'$. On the punctured disk $0 < |\rho| < 1$, its normalized torus period $f'(\rho) = \sum_{n\ge 0} c_n b_n \rho^n$ is annihilated identically by $\mathcal{L}_2^{(4)}$ and equals $D^{-1/2}\varpi_0^{\Had}(W)$, continuing analytically along paths in $\C \setminus \{0,1,-1\}$ (and across the ordinary point $\rho = -1$ via the $5$-cusp model $S'_{-1}$), so $V_{\Baikov}^{(4)}$ is geometrically isomorphic to $V'' := \mathcal{L}_D \otimes W^* V_{\Had}$ over $\C \setminus \{0, 1, -1\}$. At every good odd prime $p$ ($\ell = 2$, or $\ell \ne p$ for $p \ge 5$) and $q = p^r$, its Frobenius trace is
+\begin{equation}\label{eq:baikov-trace}
+\begin{aligned}
+T'_q(\rho) &= -\sum_{v \in S'_\rho(\F_q)} \chi_q(1-v)\,a_q(E_v^{\Leg})\,a_q(E_{R(v)}^{\Leg}) \\
+&\quad - \chi_q(-\rho)(1+q) - \chi_q(-1)(1+q) - \sum_{\substack{v \in \F_q \\ R(v)=1}} \chi_q(1-v)\,a_q(E_v^{\Leg}).
+\end{aligned}
+\end{equation}
+\item \emph{Mod-$2$ constant-filtration base change over $\mathscr{B}'$ and $\mathscr{B}$ (including $\rho = -1$ and $p = 3$) and $\eta = 1$.} Over the larger base $\mathscr{B}' := \Spec\Z[\frac{1}{2}, \rho, (\rho(1-\rho))^{-1}]$ (which includes $\rho = -1$), $V_{\Baikov,2}^{(4)}$ extends to a lisse $\Q_2$-sheaf commuting with arbitrary base change at every odd prime $p$ (and similarly for $\ell \ne p$ whenever $p \ge 5$ by Deligne's tame local acyclicity). Restricting to the common base $\mathscr{B} := \Spec\Z[\frac{1}{2}, \rho, (\rho(1-\rho^2))^{-1}] \subset \mathscr{B}'$, both $V_{\Baikov,2}^{(4)}$ and $V''_2$ extend to lisse $\Q_2$-sheaves commuting with arbitrary base change at every odd prime (including $p = 3$), and the constant quadratic discrepancy $\eta : G_\Q \to \{\pm 1\}$ in $V_{\Baikov,2}^{(4)} \simeq V''_2 \otimes \eta$ equals~$1$.
+\item \emph{Compatible three-realization isomorphism over $\Q$.} For every general rational parameter $\rho \in \Q \setminus \{0, 1, -1\}$, there is a compatible Betti, algebraic de Rham, and $2$-adic \'etale isomorphism $V_{\Baikov}^{(4)}(\rho) \simeq \mathcal{L}_D \otimes W^* V_{\Had}$ over $\Q$ sending $\Omega' \mapsto e \otimes \Omega_{\Had}$. Specializing to physical velocities $\rho = 1 - \gamma^2 < 0$ ($x \in (0,1) \setminus \{\sqrt{2}-1\}$, $\gamma \ne \sqrt{2}$) identifies $V_{\Baikov}^{(4)}(\rho)$ with $V_x^{2\SF} := \mathcal{L}_{1+\rho} \otimes V_{W(\rho)}^{2\SF,\Had}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The central obstacle in relating the singular octic Baikov double cover~\eqref{eq:FMW-octic} to the smooth Hadamard threefold $V_{\Had}$ is resolving the fiberwise $A_1$-quotient singularities without polluting the weight-$3$ motive while pinning down the residual Galois twist $\eta$ at all primes including $p = 3$. We first construct an explicit degree-$4$ unramified correspondence to a $5$-cusp Legendre fiber product whose $(-1)$-eigenprojector $e_- = \frac{1}{2}(1 - \bar{\sigma}^*)$ annihilates the entire $16$-sheeted exceptional cohomology summand $H^1(\Sigma)(-1)$, certify the Picard--Fuchs operator and $L^2$ Hodge numbers, and then establish mod-$2$ base change over $\mathscr{B}'$ to compare $2$-adic traces at $\rho = 2$ and force $\eta = 1$.
+
+(1) On the dense open locus of~\eqref{eq:FMW-octic}, define local coordinates over $\Q(\rho)$ by
+\begin{equation}\label{eq:baikov-sub}
+\begin{aligned}
+m &= \frac{p}{1+p}, & v &= \frac{pq}{(1+p)(1+q)}, & X &= \frac{4pq y^2}{(pq+y^2)^2}, \\
+h &= \frac{pq - y^2}{pq + y^2}, & r &= \frac{2 v m y}{pq + y^2}, & g &= \frac{\widetilde{U}}{(1+p)(1+q)(pq+y^2)},
+\end{aligned}
+\end{equation}
+with rational inverse $p = \frac{m}{1-m}$, $q = \frac{v}{m-v}$, $y = \frac{r}{(1-m)(m-v)(1+h)}$, and $\widetilde{U} = g(1+p)(1+q)(pq+y^2)$. Direct substitution yields
+\[
+h^2 = 1 - X, \qquad r^2 = -v L_v(m) X, \qquad g^2 = 4v(1-v)(X - R(v))
+\]
+($L_\lambda(u) := u(u-1)(u-\lambda)$), and the lower-triangular $3$-form Jacobian identity
+\[
+\Omega_{\mathrm{Jac}} := \frac{4\,dp \wedge dq \wedge dy}{\widetilde{U}} = \frac{8x\,dp \wedge dq \wedge dy}{U} = \frac{dm \wedge dv \wedge dX}{r h g} = \frac{dm \wedge dv \wedge dX}{2v\,\delta},
+\]
+where $\delta := \frac{rhg}{2v}$ satisfies $\delta^2 = (1-v) L_v(m) L_{R(v)}(X)$. Over $S'_\rho$, let $E_1' : a^2 = -v L_v(m)$, let $C_v$ be the smooth genus-$1$ curve $\{b^2 = X,\, h^2 = 1-X,\, g^2 = 4v(1-v)(X - R(v))\}$ (a geometrically connected degree-$8$ cover of $\PP^1_X$ branched to index~$2$ over $\{0,1,R(v),\infty\}$, so $2g(C_v)-2 = 8(-2)+16 = 0$), and let $E_2' : Z^2 = -v(1-v) L_{R(v)}(X)$. Then $Z = bhg/2$ defines a degree-$4$ unramified morphism $C_v \to E_2'$, hence an isomorphism $H^1(E_2') \xrightarrow{\sim} H^1(C_v)$ over $\Q$. Since $aZ = v\delta$, setting
+\begin{equation}\label{eq:Omega-prime-norm}
+\Omega' := dv \wedge \frac{dm}{2a} \wedge \frac{dX}{2Z} = -\frac{1}{2}\,\Omega_{\mathrm{Jac}}
+\end{equation}
+fixes the $3$-form normalization.
+
+The Baikov function field is the invariant subfield of $E_1' \times_{S'_\rho} C_v$ under $\tau(a, b, h, g) = (-a, -b, h, g)$ (with $r = ab$), where $\tau = \sigma_1 \sigma_2$ is the product of the fiberwise involutions $\sigma_1(a,b,h,g) = (-a,b,h,g)$ and $\sigma_2(a,b,h,g) = (a,-b,h,g)$ acting by $-1$ on $H^1(E_1')$ and $H^1(C_v)$ respectively. On $E_1'$, $\sigma_1$ fixes the four $2$-torsion sections $\{m \in \{0,1,v,\infty\}\}$; on $C_v$, $\sigma_2$ fixes the four geometric points above $X = 0$ ($b = 0$, $h = \pm 1$, $g = \pm\sqrt{-\rho}$). Above $X = \infty$, local coordinates $u = 1/b$, $H = h/b$, $G = g/b$ satisfy $H^2 = u^2 - 1$ and $G^2 = 4v(1-v)(1 - R(v)u^2)$, so $\sigma_2(u,H,G) = (-u,-H,-G)$ cannot fix $u = 0$ since $H^2 = -1 \ne 0$, in agreement with Riemann--Hurwitz for the degree-$2$ map $C_v \to \PP^1$. Thus $\sigma_2$ has no fixed points above $X = \infty$, and $\tau$ fixes a $16$-sheeted finite \'etale multisection $\Sigma \to S'_\rho$ splitting into $16$ sections over $\Q(\sqrt{-\rho})$.
+
+Along $\Sigma$, in local fiber coordinates with $\sigma_1(z_1) = -z_1$ and $\sigma_2(z_2) = -z_2$, the quotient $(E_1' \times_{S'_\rho} C_v)/\langle\tau\rangle$ acquires fiberwise $A_1$-quotient singularities $UV = W^2$, where $U = z_1^2$, $V = z_2^2$, and $W = z_1 z_2$. Blowing up $\Sigma$ introduces an exceptional $\PP^1$-bundle $E_{\mathrm{exc}} \to \Sigma$ contributing $H^1(\Sigma)(-1)$ to $H^3$. On the quotient and its blow-up, $\sigma_1$ and $\sigma_2$ descend to a single involution $\bar{\sigma}$ fixing $\Sigma$ pointwise and acting on each $A_1$-ring as $(U,V,W) \mapsto (U,V,-W)$, hence on each exceptional $\PP^1$ fiber by $[s:t] \mapsto [s:-t]$ (where $(U,W,V) = (s^2,st,t^2)$). Because $[s:t] \mapsto [s:-t]$ acts as $+1$ on $H^0(\PP^1)$ and $H^2(\PP^1)$, $\bar{\sigma}^*$ acts as $+1$ on the entire exceptional summand $H^1(\Sigma)(-1)$, whereas it acts as $-1$ on $H^1(E_1') \otimes H^1(C_v)$. Taking the $(-1)$-eigenspace projector $e_- := \frac{1}{2}(1 - \bar{\sigma}^*)$ (pulling back to $e_{--}$ on $E_1' \times_{S'_\rho} C_v$) and the lowest-weight parabolic image therefore annihilates all $16$ exceptional classes and isolates $V_{\Baikov}^{(4)}(\rho) \simeq H^1_!(S'_\rho, \mathcal{L}_{1-v} \otimes \mathcal{H}_v^{\Leg} \otimes \mathcal{H}_{R(v)}^{\Leg})$, since $(-v)(-v(1-v)) = v^2(1-v)$.
+
+(2) Local boundary analysis on $S'_\rho$ yields $\dim(\mathcal{F}')^{I_a} = (0, 2, 2, 2, 2)$ at $(0, 1, \infty, v_+, v_-)$, with $\Frob_q$-traces $(0,\, \chi_q(-\rho)(1+q),\, \chi_q(-1)(1+q))$ at $(0, 1, \infty)$ and $\chi_q(1-v_\pm)a_q(E_{v_\pm}^{\Leg})$ at each $v_\pm \in \F_q$. When $1 - \rho \notin \F_q^{\times 2}$, as occurs for $p = q = 3$ and $\rho = -1$, $\Frob_q$ interchanges $v_+$ and $v_-$ and contributes trace~$0$ to the $\F_q$-sum. This gives $\chi(\PP^1, j'_*\mathcal{F}') = -4$, $\dim V_{\Baikov}^{(4)}(\rho) = 4$, and~\eqref{eq:baikov-trace} via Grothendieck--Lefschetz once base change is established in~(3). Writing $\Omega' = \frac{dv}{v\sqrt{1-v}} \wedge \omega_v^{\Leg} \wedge \omega_{R(v)}^{\Leg}$ on the smooth compactification, the fiberwise $L^2$-densities of $\Omega' \wedge \overline{\Omega'}$ against $r\,dr\,d\phi$ at the five cusps $(0, 1, \infty, v_+, v_-)$ are $(r^{-1}L^2, L^2, L^2, L, L)$ ($L := 1 + |\log r|$), all locally integrable and all rendered non-integrable upon multiplication by $r^{-2}$; hence $\Omega'$ spans $F^3 V_{\Baikov}^{(4)}(\rho)$ and $V_{\Baikov}^{(4)}(\rho)$ has Hodge numbers $(1,1,1,1)$ for all $\rho \in \Q \setminus \{0,1\}$.
+
+Choosing $\sqrt{-v}\sqrt{-v(1-v)} = v\sqrt{1-v}$, for $0 < |\rho| < 1$ the normalized torus period of $\Omega'$ is given by the convergent series $f'(\rho) = [v^0]\frac{F(v)}{\sqrt{1-v}} F(R(v))$ where $F(v) = {}_2F_1(\frac12,\frac12;1;v) = \sum_{n\ge 0} c_n v^n$ ($c_n = \binom{2n}{n}^2 16^{-n}$). Setting $\xi := 4v(1-v)$ and $H(\xi) := \frac{\sqrt{1-v}}{1-2v} F(v) = \sum_{n\ge 0} b_n \xi^n$ (convergent on $|\xi| < 1$), we have $f'(\rho) = \sum_{n\ge 0} a_n \rho^n$ ($a_n := c_n b_n$) on $|\rho| < 1$. Writing $T := \theta_\xi = \frac{v(1-v)}{1-2v}\frac{d}{dv}$ and eliminating $F''(v)$ via the Legendre Picard--Fuchs equation $v(1-v)F'' + (1-2v)F' - \frac{1}{4}F = 0$, induction on $k \ge 0$ gives
+\[
+T^k H(\xi) = \frac{\sqrt{1-v}}{(1-2v)^{2k+1}}\big(n_{k,0}(v)\,F(v) + n_{k,1}(v)\,F'(v)\big), \qquad (n_{0,0}, n_{0,1}) = (1, 0),
+\]
+with explicit polynomial recurrence ($m_k := 2k + 1$)
+\begin{align*}
+n_{k+1,0}(v) &= v(1-v)(1-2v)\,n'_{k,0} + \Big(2 m_k v(1-v) - \tfrac{1}{2}v(1-2v)\Big) n_{k,0} + \tfrac{1}{4}(1-2v)\,n_{k,1}, \\
+n_{k+1,1}(v) &= v(1-v)(1-2v)\big(n'_{k,1} + n_{k,0}\big) \\
+             &\quad + \Big(2 m_k v(1-v) - \tfrac{1}{2}v(1-2v) - (1-2v)^2\Big) n_{k,1}.
+\end{align*}
+Clearing the common denominator $(1-2v)^{13}$ yields two explicit polynomial identities in $\Q[v]$ (coefficients of $F(v)$ and $F'(v)$) that vanish identically, proving the $6$th-order equation:
+\begin{align*}
+0 &= \Big[T^2\!\left(T-\tfrac{1}{2}\right)^2\!\left(T-\tfrac{3}{2}\right)^2 - \frac{\xi}{64}\!\left(T-\tfrac{1}{2}\right)^2 P(T) \\
+  &\qquad + \frac{\xi^2}{64}(T+1)^2 Q(T) - \xi^3\!\left(T+\tfrac{1}{2}\right)^2(T+1)^2(T+2)^2\Big] H.
+\end{align*}
+
+Substituting $b_m = a_m / c_m$ via $c_n/c_{n-1} = (n-\frac12)^2/n^2$ cancels the non-vanishing factor $(n-\frac12)^2(n-\frac32)^2$ together with $(n-1)^2(n-2)^2$ for all $n \ge 3$, yielding the exact $\mathcal{L}_2^{(4)}$ recurrence for $a_n$ ($n \ge 3$). For $n = 0, 1, 2$, direct expansion gives $b_0 = 1$, $b_1 = \frac{7}{16}$, $b_2 = \frac{329}{1024}$, hence $a_0 = 1$, $a_1 = \frac{7}{64}$, $a_2 = \frac{2961}{65536}$, which satisfy $1^4 a_1 - \frac{P(0)}{64}a_0 = 0$ and $2^4 a_2 - \frac{P(1)}{64}a_1 + \frac{Q(0)}{64}a_0 = 0$. Therefore $\mathcal{L}_2^{(4)} f'(\rho) = 0$ identically on $|\rho| < 1$, so $f'(\rho) = D^{-1/2} \varpi_0^{\Had}(W)$ on $0 < |\rho| < 1$ by~\eqref{eq:L2-LHad-conj} and along analytic continuations on $\C \setminus \{0,1,-1\}$. By Proposition~\ref{prop:pf-irreducible}, the rank-$4$ geometric local systems $V_{\Baikov}^{(4)}$ and $V'' := \mathcal{L}_D \otimes W^* V_{\Had}$ are absolutely irreducible and geometrically isomorphic over $\C \setminus \{0, 1, -1\}$, while at $\rho = -1$ the $5$-cusp Baikov model $S'_{-1}$ remains smooth and realizes the ordinary extension across the $W = \infty$ degeneration.
+
+(3) Set $\Lambda_m := \Z/2^m\Z$. First work for the $5$-cusp Baikov model over the larger base $\mathscr{B}' := \Spec\Z[\frac{1}{2}, \rho, (\rho(1-\rho))^{-1}]$ (which includes $\rho = -1$ and every odd residue characteristic with $\rho \equiv -1 \pmod p$). On $\mathscr{B}'$, the $5$-cusp horizontal boundary divisor $\{0, 1, \infty\} \cup \{v^2 - v + \rho/4 = 0\} \subset \PP^1_{\mathscr{B}'}$ is finite \'etale since $v^2 - v + \rho/4 = 0$ has discriminant $1 - \rho \in \mathcal{O}(\mathscr{B}')^\times$ and $v = 0, 1$ give $\rho/4 \in \mathcal{O}(\mathscr{B}')^\times$; every horizontal elliptic degeneration of $\mathcal{F}' = \mathcal{L}_{1-v}\otimes\mathcal{H}_v^{\Leg}\otimes\mathcal{H}_{R(v)}^{\Leg}$ becomes semistable after a degree-$\mid 4$ Kummer cover in every odd residue characteristic. For $\ell \ne p$ with $p \ge 5$, wild inertia therefore acts trivially (the semisimple part has order dividing~$4$ and the multiplicative-reduction unipotent part factors through the pro-$\ell$ tame quotient), so Deligne's tame local acyclicity and relative Poincar\'e--Verdier duality~\cite[Th.\ finitude, Appendix]{Del77}, \cite[Expos\'e~XVIII, Th\'eor\`eme~3.2.5]{SGA4} establish base change for $V_{\Baikov,\ell}^{(4)}$ over $\mathscr{B}'[\frac{1}{6\ell}]$ (yielding~\eqref{eq:baikov-trace} for all $p \ge 5$ and $\ell \ne p$, including $\rho = -1$).
+
+For $\ell = 2$ (covering all odd primes including $p = 3$), we run the mod-$2$ constant-filtration argument both for the $5$-cusp Baikov model over $\mathscr{B}'$ and, after restricting to $\mathscr{B} := \Spec\Z[\frac{1}{2}, \rho, (\rho(1-\rho^2))^{-1}] \subset \mathscr{B}'$, for the Hadamard model $V''_2$ as well. On $\mathscr{B}$, the Hadamard boundary divisor is also finite \'etale ($1 - W = (1-\rho)^2/(1+\rho)^2$), and every horizontal elliptic degeneration becomes semistable or smooth after a degree-$2$ or degree-$4$ Kummer cover in all odd residue characteristics. Specifically, at $s = \infty$ on $A_s$, setting $s = r^{-4}$, $x_1 = r^{-2}X_1$, and $y_1 = r^{-3}Y_1$ gives $Y_1^2 = X_1^3 + 2r^2 X_1^2 + (r^4-1)X_1$, whose discriminant $\Delta' = 64(r^4-1)^2$ is invertible at $r = 0$ in every odd characteristic, including characteristic~$3$.
+
+Because every elliptic factor ($E_u^{\Leg}$, $A_s$, $B_v$) admits the global rational $2$-torsion point $(0,0)$ and $\F_2^\times = \{1\}$, each mod-$2$ elliptic local system has a trivial invariant line with trivial quotient, and Kummer/Tate twists are trivial modulo~$2$. Tensor-product filtrations and successive $2$-adic quotients $2^j\mathcal{F}_m / 2^{j+1}\mathcal{F}_m \simeq \mathcal{F}_1$ yield finite filtrations of $\mathcal{F}_m$ and $\mathcal{F}_m^\vee(1)$ whose successive quotients are all $\underline{\F}_2$. On $\pi : \mathcal{S} \to S_0$ ($S_0 = \mathscr{B}'$ for the $5$-cusp model, and $S_0 = \mathscr{B}$ for the Hadamard model) with finite \'etale boundary $d : \Delta_\partial \to S_0$, proper base change~\cite[Expos\'e~XII, Th\'eor\`eme~5.1; Expos\'e~XVII]{SGA4} and $0 \to j_!\underline{\F}_2 \to \underline{\F}_2 \to i_*\underline{\F}_2 \to 0$ show that $R^0\pi_!\underline{\F}_2 = 0$, $R^1\pi_!\underline{\F}_2 = \coker(\underline{\F}_2 \to d_*\underline{\F}_2)$, and $R^2\pi_!\underline{\F}_2 = \underline{\F}_2(-1)$ are finite locally constant and commute with arbitrary base change. Closure of finite locally constant sheaves under kernels, cokernels, and extensions proves by induction along the filtration that $R^i\pi_! \mathcal{F}_m$ and $R^i\pi_!(\mathcal{F}_m^\vee(1))$ are finite locally constant and commute with arbitrary base change for all $i, m$.
+
+By relative Poincar\'e--Verdier duality for the smooth relative curve $\pi$~\cite[Expos\'e~XVIII, Th\'eor\`eme~3.2.5]{SGA4} and self-injectivity of the Artin ring $\Lambda_m$ ($\operatorname{Ext}^a_{\Lambda_m}(M, \Lambda_m) = 0$ for $a > 0$),
+\[
+R^i\pi_* \mathcal{F}_m \;\simeq\; \mathcal{H}om_{\Lambda_m}\!\big(R^{2-i}\pi_!(\mathcal{F}_m^\vee(1)),\, \Lambda_m\big),
+\]
+so $R^i\pi_* \mathcal{F}_m$ is likewise finite locally constant and commutes with arbitrary base change. At a geometric base point $\bar{b}$ of $S_0$, the finite stalks $M_{\epsilon,m}^i := H^i_\epsilon(\mathcal{S}_{\bar{b}}, \mathcal{F}_m)$ ($\epsilon \in \{c, \varnothing\}$) satisfy Mittag--Leffler ($\varprojlim^1_m = 0$), yielding universal-coefficient sequences
+\[
+0 \longrightarrow M_\epsilon^i / 2^m M_\epsilon^i \longrightarrow M_{\epsilon,m}^i \longrightarrow M_\epsilon^{i+1}[2^m] \longrightarrow 0 \qquad (M_\epsilon^i := \varprojlim_m M_{\epsilon,m}^i).
+\]
+By topological Nakayama's lemma, each $M_\epsilon^i$ is a finitely generated $\Z_2$-module (even though $M_c^2$ carries non-zero $2$-torsion in the $5$-cusp model), so its torsion has bounded exponent and vanishes upon inverting~$2$. Passing to continuous $\pi_1(S_0, \bar{b})$-representations~\cite[\S 1.1]{Del80}, both $R^1\pi_! \mathcal{F}_{\Q_2}$ and $R^1\pi_* \mathcal{F}_{\Q_2}$ are lisse $\Q_2$-sheaves commuting with arbitrary base change, hence so is their parabolic image $V_{\Q_2} := \im(R^1\pi_! \mathcal{F}_{\Q_2} \to R^1\pi_* \mathcal{F}_{\Q_2})$ (giving~\eqref{eq:baikov-trace} for $\ell = 2$ over all of $\mathscr{B}'$, including $\rho = -1$ and $p = 3$).
+
+Restricting to the common base $\mathscr{B} \subset \mathscr{B}'$, geometric Schur's lemma gives $V_{\Baikov,2}^{(4)} \simeq V''_2 \otimes \eta$ for a constant $2$-adic character $\eta : G_\Q \to \Q_2^\times$; comparing alternating polarizations of common similitude $\chi_{\cyc}^{-3}$ forces $\eta^2 = 1$. For every odd prime $p$ (including $p = 3$), lifting a point $\bar{\rho} \in k_K \setminus \{0,1,-1\}$ of an unramified extension $K/\Q_p$ ($k_K = \F_9$ for $p = 3$) to $\Spec\mathcal{O}_K \to \mathscr{B}$ gives $\eta|_{I_{\Q_p}} = \eta|_{I_K} = 1$, forcing $\eta \in \{1, \chi_{-1}, \chi_2, \chi_{-2}\}$. Direct evaluation at $\rho = 2$ ($D = 3$) gives
+\[
+T'_5(2) = -4 = \chi_5(3)\,T_5^{\Had}(2), \qquad T'_7(2) = 16 = \chi_7(3)\,T_7^{\Had}(4)
+\]
+(cross-checked at $p = 11$: $-64$, and $p = 13$: $-52$). Because $\{1, \chi_{-1}, \chi_2, \chi_{-2}\}$ take the four distinct sign pairs $(+,+),(+,-),(-,+),(-,-)$ at $(5,7)$, we conclude $\eta = 1$.
+
+(4) Define the weight-$0$ Artin Nori motive $\mathcal{L}_D := H^0(\Spec\Q(\rho)[u]/(u^2 - D))^-$ via $\sigma(u) = -u$, with algebraic de Rham generator $e := u^{-1} = u/D$ ($\nabla e = -\frac{1}{2} d\log D\, e$), flat section $e_{\mathrm{flat}} := D^{+1/2} e$, and rational Betti $0$-cycle $\delta_D := \frac{1}{2}([+\sqrt{D}] - [-\sqrt{D}])$. Choosing the branch $\sqrt{D} \to 1$ as $\rho \to 0$ ensures $\langle \delta_D, e \rangle = D^{-1/2}$ and $\langle \delta_D, e_{\mathrm{flat}} \rangle = 1$. Sending $\Omega' \mapsto e \otimes \Omega_{\Had}$ and propagating via $(\nabla_{\theta_\rho}^k)_{k=0}^3$ yields a horizontal, Hodge-flag-preserving algebraic de Rham isomorphism, whose triangular transition matrix to $(e \otimes \nabla_{\theta_W}^j \Omega_{\Had})_{j=0}^3$ has determinant $((1-\rho)/(1+\rho))^6 \ne 0$, and $D^{-2}((1-\rho)/(1+\rho))^6$ in the flat trivialization.
+
+On the rational torus cycles, $\frac{1}{(2\pi i)\pi^2}\int_{\delta_D \otimes \gamma_0^{\Had}} e \otimes \Omega_{\Had} = D^{-1/2}\varpi_0^{\Had}(W) = f'(\rho)$. This matches the Wang-lifted rational $3$-cycle of the $5$-cusp model, since under the degree-$4$ unramified cover $\pi_v : C_v \to E'_2$ the normalized inverse transfer $\frac{1}{4}\Tr_{\pi_v}$ satisfies $\frac{1}{4}\Tr_{\pi_v} \circ \pi_v^* = \mathrm{id}$ on $H^1(E'_2)$ and preserves $\Q$-Betti rationality. Monodromy translates of this cycle span $V_\Betti^\vee$ (Proposition~\ref{prop:pf-irreducible}), preserving $\Q$-Betti structures, and $\eta = 1$ forces trivial $G_\Q$-action on the $1$-dimensional $\Hom$-line, establishing the compatible three-realization isomorphism $V_{\Baikov}^{(4)}(\rho) \simeq \mathcal{L}_D \otimes W^* V_{\Had}$.
+\end{proof}
+
+\begin{remark}
+Part~(4) yields a compatible three-realization isomorphism over $\Q$, matching Theorem~\ref{thm:oai-period-orbit}; our Nori motivic Galois theorems in Section~\ref{sec:hierarchy} work directly with $V_x^{2\SF} := \mathcal{L}_D \otimes V_{W(x)}^{2\SF,\Had} \in \MMNori(\Q)$ carrying the tensor product of the motivic polarizations $\mathcal{L}_D^{\otimes 2} \simeq \Q(0)$ and $V_{W(x)}^{2\SF,\Had,\otimes 2} \to \Q(-3)$, without lifting the Baikov--Hadamard comparison to a Chow correspondence. For completeness, on the $5\PM$-$1\SF$ complete intersection $x_j^2 + y_j^2 = 2\psi x_{j+1} y_{j+1} \subset \PP^7$ ($j \in \Z/4\Z$) of~\cite{KNSP24}, setting $a_j = 2 x_j y_j/(x_j^2+y_j^2)$, $b_j = (x_j^2-y_j^2)/(x_j^2+y_j^2)$, $u = a_1^2 a_2^2$, $X_1 = a_1^2$, $X_2 = a_3^2$, $t = \psi^{-8}$, and $Y = -X_1 X_2 b_1 b_2 b_3 b_4$ yields an explicit finite rational cover onto the Kummer quotient $Y^2 = L_u(X_1) L_{t/u}(X_2)$ of $\mathcal{Y}_t^{1\SF}$.
+\end{remark}
+
+\subsection{Constructive rational Betti \texorpdfstring{$3$}{3}-cycles and global continuation across \texorpdfstring{$\rho = -1$}{rho = -1}}
+\label{subsec:betti-3cycles}
+
+Establishing algebraic independence of mirror coordinates $t_{\mathrm{mir}} = \varpi_1/(2\pi i\,\varpi_0)$ and Yukawa couplings requires verifying that $\varpi_1/(2\pi i)$ is an exact rational Betti period (free of transcendental offsets) and continuing these rational cycles from the small MUM disk across $|W| > 1$ (already occurring at $x = 1/2$, where $W = -576/49$) and across $\rho = -1$ into the high-energy region $x \in (0, \sqrt{2}-1)$ ($|\rho| > 1, D < 0$).
+
+\begin{theorem}[Constructive rational Betti $3$-cycles and global parallel transport across $\rho = -1$]
+\label{thm:betti-3cycles}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Local Wang-sequence construction.} For $V_t^{1\SF}$ with $t = 256 z_1$ and $0 < |t| \ll 1$, and for $V_x^{2\SF} = \allowbreak \mathcal{L}_{1+\rho} \otimes W^* V_{\Had}$ with $W = 4096 w$, $\rho = 1024 z_2$, and $0 < -\rho \ll 1$---taking $\sqrt{1+\rho} > 0$ and $\log z_2 = \log|z_2| + i\pi$---there exist rational Betti classes $\bar{\gamma}_0, \bar{\gamma}_1 \in V_\Betti^\vee$ spanning a $2$-dimensional isotropic subspace under the Betti symplectic pairing whose normalized periods along $\Omega$ are exactly
+\[
+\frac{1}{(2\pi i)\pi^2} \int_{\bar{\gamma}_0} \Omega = \varpi_0(z), \qquad
+\frac{1}{(2\pi i)\pi^2} \int_{\bar{\gamma}_1} \Omega = \frac{\varpi_1(z)}{2\pi i},
+\]
+where $\varpi_0(z) = 1 + O(z)$ and $\varpi_1(z) = \varpi_0(z)\log z + \Sigma_1(z)$ ($\Sigma_1(0) = 0$) are the canonical Frobenius solutions in $z = z_1$ (for $1\SF$) and $z = z_2$ (for $2\SF$).
+\item \emph{Global rational parallel transport across $\rho = -1$.} The leading coefficient of $\mathcal{L}_2^{(4)}$ in $d/d\rho$ is $\rho^4(1 - \rho)^3$, evaluating to $8 \ne 0$ at $\rho = -1$. Hence $\rho = -1$ is an ordinary point of $\mathcal{L}_2^{(4)}$, the square $T_\infty^2$ of the $W = \infty$ Hadamard monodromy equals $-I_4$ (canceling the Kummer sign $-1$), and $V_\Betti^{2\SF}$ extends uniquely as a rational symplectic local system over $\C \setminus \{0, 1\}$. Parallel transport of $(\bar{\gamma}_0, \bar{\gamma}_1)$ (and any rational symplectic completion) from $0 < -\rho \ll 1$ along the contractible negative real axis $\rho \in (-\infty, 0)$ (fixing $\log z_2 = \log|z_2| + i\pi$) is path-independent across $\rho = -1$, preserves $\Q$-Betti rationality and symplectic isotropy, and realizes the analytic continuations of $\varpi_0^{2\SF}(z_2)$ and $\varpi_1^{2\SF}(z_2)/(2\pi i)$ (and all Euler derivatives) at every physical velocity $x \in (0, 1) \setminus \{\sqrt{2} - 1\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+To construct rational Betti $3$-cycles with zero transcendental offset in $\varpi_1/(2\pi i)$, we combine the zero-balanced hypergeometric connection formulas on each elliptic factor so that the exact digamma shifts $c_1 + c_2$ match the natural MUM rescalings $256$ and $4096$, and lift the resulting monodromy-invariant tensor $2$-cycles via the Wang exact sequence. To continue these cycles globally across $\rho = -1$, we verify that $\rho = -1$ is an ordinary point of $\mathcal{L}_2^{(4)}$, forcing $T_\infty^2 = -I_4$ on the Hadamard factor to cancel the Kummer sign $-1$ and yielding path-independent rational parallel transport along $(-\infty, 0)$.
+
+(1) Let $F_a(s) := {}_2F_1(a, 1-a; 1; s)$ for $a \in \{\frac{1}{2}, \frac{1}{4}\}$. The classical zero-balanced hypergeometric connection formula reads
+\[
+\frac{\pi}{\sin(\pi a)} F_a(1-s) = -F_a(s)\log s + c_a F_a(s) + H_a(s), \qquad H_a(0) = 0,
+\]
+with digamma constants $c_a = 2\psi(1) - \psi(a) - \psi(1-a)$: $c_{1/2} = 4\log 2$, $c_{1/4} = 6\log 2$. Near $s = 0$, the nodal residue gives $\int_{a_1}\omega_1 = \pi F_a(s)$, while the rational $1$-cycle $b_1$ vanishing at $s = 1$ (where the geometric residue on $A_1$ carries the factor $1/\sqrt{2} = \sin(\pi/4)$) satisfies $\int_{b_1}\omega_1 = \frac{\pi}{2\pi i}(F_a(s)(\log s - c_a) + H_a^*(s))$ with $H_a^*(0) = 0$. Pulling back along $B_v \simeq_{\Q(v)} A_{v/(v-1)}$ yields rational cycles $a_2, b_2$ on $B_v$ (absorbing the $\pm\pi i$ difference between $\log(-v)$ and $\log v$ via $\pm\frac{1}{2}a_2 \in H_1(B_v, \Q)$).
+
+Over a small circle $S^1 = \{|u| = \varepsilon\}$, $a_i \mapsto a_i$, $b_1 \mapsto b_1 + a_1$, and $b_2 \mapsto b_2 - a_2$, so $\alpha_0 := a_1 \otimes a_2$ and $\alpha_1 := b_1 \otimes a_2 + a_1 \otimes b_2$ are monodromy-invariant around $S^1$. By the Wang exact sequence (with $e_{--}H_3(E_1 \times E_2, \Q) = 0$), $\alpha_0, \alpha_1$ lift to rational $3$-cycles $\gamma_0, \gamma_1 \in H_3(\mathcal{Y}, \Q)^{(-,-)}$ whose projections $\bar{\gamma}_0, \bar{\gamma}_1 \in V_\Betti^\vee$ satisfy (writing $\zeta := t$ in $1\SF$ and $\zeta := W$ in $2\SF$ Hadamard, and $z = \zeta e^{-(c_1+c_2)}$)
+\[
+\frac{1}{(2\pi i)\pi^2} \int_{\bar{\gamma}_0} \Omega = \varpi_0(z), \qquad
+\frac{1}{(2\pi i)\pi^2} \int_{\bar{\gamma}_1} \Omega = \frac{1}{2\pi i}\Big(\varpi_0(z)\log\big(\zeta\,e^{-(c_1+c_2)}\big) + \Sigma_1(z)\Big) \quad (\Sigma_1(0) = 0).
+\]
+
+For $1\SF$, $c_1 + c_2 = 8\log 2 = \log 256$ gives $t e^{-(c_1+c_2)} = z_1$. For $2\SF$ Hadamard, $c_1 + c_2 = 12\log 2 = \log 4096$ gives $W e^{-(c_1+c_2)} = w$; substituting $w = z_2/(1+1024z_2)^2$ yields $\log w = \log z_2 - 2\log(1+1024z_2)$, where $-2\log(1+1024z_2) = O(z_2)$ is analytic with zero constant term, preserving $\varpi_1(z_2) = \varpi_0(z_2)\log z_2 + O(z_2)$. On the $4$-dimensional symplectic space $V_\Betti^\vee$, the MUM monodromy weight filtration satisfies $W_0 = \langle \bar{\gamma}_0 \rangle \subset W_2 = \langle \bar{\gamma}_0, \bar{\gamma}_1 \rangle = W_2^\perp$, forcing $\langle \bar{\gamma}_0, \bar{\gamma}_1 \rangle = 0$.
+
+(2) In $\mathcal{L}_2^{(4)}$, the coefficient of $\theta_\rho^4$ is $1 - 3\rho + 3\rho^2 - \rho^3 = (1 - \rho)^3$, so the coefficient of $d^4/d\rho^4$ is $\rho^4(1-\rho)^3$, equal to $8 \ne 0$ at $\rho = -1$. Thus $\rho = -1$ is an ordinary point, and its local monodromy in $\operatorname{Sol}(\mathcal{L}_2^{(4)}) \simeq \mathcal{L}_{D,\C} \otimes W^*\operatorname{Sol}(\mathcal{L}_{\Had}^{(4)})$ is $I_4$. Since $W = 4\rho/(1+\rho)^2$ winds a small loop around $\rho = -1$ twice around $W = \infty$ while $\mathcal{L}_{D,\C}$ has monodromy $-1$, we get $T_\infty^2 = -I_4$ (ruling out logarithmic Jordan blocks at $W = \infty$). Hence the rational monodromy of $V_\Betti^{2\SF}$ around $\rho = -1$ is $I_4$, so $V_\Betti^{2\SF}$ and its symplectic pairing extend uniquely across $\rho = -1$ to $\C \setminus \{0, 1\}$ (independently realized algebraically at $\rho = -1$ by the $5$-cusp Baikov model $S'_{-1}$ of Theorem~\ref{thm:baikov-eta}). Parallel transport along the contractible negative real axis $(-\infty, 0)$ (onto which $\rho(x) = -(1-x^2)^2/(4x^2)$ maps $x \in (0,1)$ bijectively) is therefore unique, preserves $\Q$-rationality and isotropy, and analytically continues the exact period identities; switching $\log z_2$ from $+i\pi$ to $-i\pi$ merely shifts $\bar{\gamma}_1 \mapsto \bar{\gamma}_1 - \bar{\gamma}_0$, leaving the isotropic plane unchanged.
+\end{proof}
+
+\subsection{Hidden \texorpdfstring{$5\PM$-$2\SF$}{5PM-2SF} involution and exact bilinear period identity}
+\label{subsec:2sf-involution}
+
+Paralleling the Landen $2$-isogeny chain at $4\PM$, distinct rational physical velocities need not yield independent $5\PM$-$2\SF$ Calabi--Yau threefolds: a hidden rational involution couples pairs of velocities by a quadratic twist and imposes an exact bilinear identity on their eight canonical periods.
+
+\begin{theorem}[Hidden $5\PM$-$2\SF$ involution and exact bilinear period identity]
+\label{thm:2sf-involution}
+Define the rational velocity involution $I(x) := \frac{1-x}{1+x}$ on $(0,1)\cap\Q$; it has no rational fixed point, while its continuous extension to the real interval $(0,1)$ has the unique irrational fixed point $x = \sqrt{2} - 1$ ($\gamma = \sqrt{2}$, $\rho = -1$).
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Nori motivic quadratic twist (unconditional).} For every $x \in (0,1)\cap\Q$, setting $y := I(x)$ yields $\gamma(y) = 1/v(x)$,
+\[
+\rho(y) = \frac{1}{\rho(x)}, \qquad W(y) = W(x), \qquad \frac{D(y)}{D(x)} = \frac{1}{\rho(x)} = -\left(\frac{2x}{1-x^2}\right)^2 \in [-1]\,\Q^{\times 2},
+\]
+and hence an isomorphism $V_y^{2\SF} \simeq \mathcal{L}_{-1} \otimes V_x^{2\SF}$ in $\MMNori(\Q)$ (untwisted over $\Q(i)$). At every good odd prime $p$, $P_{p,y}(X) = P_{p,x}(\chi_p(-1) X)$, and whenever $G_2(V_x^{2\SF})^\circ = \GSp_4$ (e.g.\ at $x = 1/2, y = 1/3$, where $W = -576/49$, $D(1/2) = 7/16$, $D(1/3) = -7/9$), the joint connected monodromy of $V_x^{2\SF} \oplus V_y^{2\SF}$ is diagonal $\GSp_4$ (dimension~$11$, derived $\Sp_4$).
+
+\item \emph{Exact Lagrange bilinear identity (unconditional).} Write $r := \rho < 0$, $\theta := r\frac{d}{dr}$, let $f(r) := \varpi_0^{2\SF}(r/1024)$ be the canonical holomorphic solution continued along $(-\infty, 0)$, and set $g(r) := (-r)^{-1/2} f(1/r)$. Then $\mathcal{L}_2^{(4)} g = 0$; with $A(r) := 1 - r$ and $B(r) := \frac{r(2r-3)}{4(1-r)}$, the operator $(1-r)^{-2}\mathcal{L}_2^{(4)}$ is formally self-adjoint,
+\[
+(1 - r)^{-2} \mathcal{L}_2^{(4)} = \theta^2 A \theta^2 + \theta B \theta + C(r), \qquad C(r) = -\frac{r(4r^2 - 7r + 7)}{64(1-r)^2},
+\]
+and its alternating bilinear differential invariant
+\[
+\mathcal{B}(f, g) := f\,\theta(A\theta^2 g) - (\theta f) A\theta^2 g + B f\theta g - g\,\theta(A\theta^2 f) + (\theta g) A\theta^2 f - B g\theta f
+\]
+is constant on $(-\infty, 0)$ with exact value
+\begin{equation}\label{eq:2sf-lagrange-exact}
+\mathcal{B}(f, g) = -\frac{1}{2\pi^3}.
+\end{equation}
+Writing $\mathbf{J}(r) := (f(r), \theta f(r), \theta^2 f(r), \theta^3 f(r))$, substituting $\theta^j g(r) = (-r)^{-1/2}(-\theta_s - \frac{1}{2})^j f(s)|_{s=1/r}$ into~\eqref{eq:2sf-lagrange-exact} yields a non-trivial quadratic relation over $\Qbar(\pi, r, \sqrt{-r})$, forcing unconditionally for every algebraic $r \in \Qbar \cap (-\infty, 0)$ (and every $x \in (0,1)\cap\Q$, $y = I(x)$)
+\[
+\trdeg_{\Qbar(\pi)} \Qbar(\pi)\big(\mathbf{J}(\rho(x)),\, \mathbf{J}(\rho(y))\big) \;\le\; 7.
+\]
+
+\item \emph{Exact transcendence degrees $7$ over $\Fbg$ and $8$ over $\Qbar$.}
+At every rational $x \in (0,1)\cap\Q$ with $G_2(V_x^{2\SF})^\circ = \GSp_4$ (in particular $x = 1/2, y = 1/3$), under Standing Hypothesis~\ref{hyp:B},
+\[
+\trdeg_{\Fbg} \Fbg\big(\mathbf{J}(\rho(x)),\, \mathbf{J}(\rho(y))\big) = 7, \qquad
+\trdeg_{\Qbar} \Qbar\big(\mathbf{J}(\rho(x)),\, \mathbf{J}(\rho(y))\big) = 8.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The velocity involution $I(x)$ preserves the Hadamard modulus $W(x)$ while multiplying $D(x)$ by $\rho(x)^{-1} \in [-1]\Q^{\times 2}$, directly inducing the quadratic twist $V_y^{2\SF} \simeq \mathcal{L}_{-1}\otimes V_x^{2\SF}$. To pin down the exact Lagrange bilinear constant $\mathcal{B}(f,g) = -1/(2\pi^3)$ and the resulting transcendence degrees $7$ over $\Fbg$ and $8$ over $\Qbar$, we evaluate the constant via a Beta-integral $R \to +\infty$ asymptotic of $f(-R)$ and apply the $\Sp_4(\C)$ orbit action on the paired period rows.
+
+(1) Direct substitution in~\eqref{eq:mod-2sf} confirms $\rho(I(x)) = 1/\rho(x)$, $W(I(x)) = W(x)$, and $D(I(x))/D(x) = 1/\rho(x) \in [-1]\Q^{\times 2}$, giving $\mathcal{L}_{D(y)} \simeq \mathcal{L}_{-1} \otimes \mathcal{L}_{D(x)}$ and $V_y^{2\SF} \simeq \mathcal{L}_{-1} \otimes V_x^{2\SF}$ in $\MMNori(\Q)$.
+
+(2) The identity $P(-T - \frac12) = Q(T)$ implies $\mathcal{L}_2^{(4)} g = 0$ via $\theta_r^k g(r) = (-r)^{-1/2}(-\theta_s - \frac12)^k f(s)|_{s=1/r}$. Direct expansion verifies $(1-r)^{-2}\mathcal{L}_2^{(4)} = \theta^2 A\theta^2 + \theta B\theta + C(r)$, so $\theta\mathcal{B}(f,g) = (1-r)^{-2}(f \mathcal{L}_2^{(4)} g - g \mathcal{L}_2^{(4)} f) = 0$ and $\mathcal{B}(f,g)$ is constant on $(-\infty, 0)$.
+
+To evaluate the constant, recall from the proof of Theorem~\ref{thm:baikov-eta}(2) that on $0 < |r| < 1$, $f(r) = \sum_{n\ge 0} c_n b_n r^n$ with $c_n = \binom{2n}{n}^2 16^{-n}$ and $H(\xi) = \sum_{n\ge 0} b_n \xi^n = \frac{\sqrt{1-v}}{1-2v} F(v)$ ($\xi = 4v(1-v)$, $|\xi| < 1$). Using the Beta integral $c_n = \frac{1}{\pi^2}\int_0^1 \int_0^1 \frac{(uv)^n\,du\,dv}{\sqrt{u(1-u)v(1-v)}}$ for $0 < R < 1$ and analytically continuing the convergent integral representation in $R$ along $(0, \infty)$ (where $H(-Ruv)$ is real-analytic and positive via the Pfaff formula below),
+\begin{equation}\label{eq:2sf-beta-pos}
+f(-R) = \frac{1}{\pi^2} \int_0^1 \int_0^1 \frac{H(-Ruv)}{\sqrt{u(1-u)v(1-v)}}\,du\,dv > 0 \qquad (R > 0).
+\end{equation}
+
+Via $v(-s) = \frac{1 - \sqrt{1+s}}{2}$ and Pfaff's transformation ${}_2F_1(\frac12,\frac12;1;v) = (1-v)^{-1/2}{}_2F_1(\frac12,\frac12;1;\frac{v}{v-1})$, we obtain $H(-s) = \frac{1}{\sqrt{1+s}} F\!\big(1 - \frac{2}{1+\sqrt{1+s}}\big) > 0$. By the standard asymptotic ${}_2F_1(\frac12,\frac12;1;1-\varepsilon) = \frac{1}{\pi}\log(16/\varepsilon) + O(\varepsilon\log\varepsilon)$, we have $H(-s) = \frac{\log s}{2\pi\sqrt{s}} + O(s^{-1/2})$ as $s \to +\infty$. Writing $L := \log R$ ($R \ge e$), $u = e^{-a}$, $v = e^{-b}$, and $h(a) := (1-e^{-a})^{-1/2} - 1 \in L^1(0,\infty)$ ($\|h\|_1 = 2\log 2$), the main region $a,b \ge 0, a+b \le L$ contributes
+\[
+\frac{1}{2\pi^3\sqrt{R}} \iint_{\substack{a,b \ge 0 \\ a+b \le L}} (L - a - b)\,da\,db = \frac{L^3}{12\pi^3\sqrt{R}},
+\]
+while all remainder terms---arising from $h(a)$, $h(b)$, the $O(s^{-1/2})$ error on $a+b \le L$, and the bounded tail $H(-s) = O(1)$ on $a+b > L$---are bounded uniformly by $O(R^{-1/2} L^2)$. Thus $\sqrt{R}\,f(-R) = \frac{\log^3 R}{12\pi^3} + O(\log^2 R)$ as $R \to +\infty$, giving $g(r) = \frac{(-\log(-r))^3}{12\pi^3} + O(\log^2(-r))$ as $r \to 0^-$. By the Frobenius expansion at the regular singular point $r = 0$, $\lim_{r\to 0^-} \theta^3 g(r) = -\frac{1}{2\pi^3}$, while $f(0) = 1$, $\theta^j f(0) = 0$ ($j \ge 1$), $A(0) = 1$, and $B(0) = 0$. Letting $r \to 0^-$ in $\mathcal{B}(f,g)$ proves~\eqref{eq:2sf-lagrange-exact}.
+
+(3) Because $\mathcal{B}(f,g) \ne 0$, $f$ and $g$ are linearly independent solutions of $\mathcal{L}_2^{(4)}$. Both $\mathcal{B}$ and the Betti symplectic pairing define non-zero monodromy-invariant alternating forms on the irreducible local system $\operatorname{Sol}(\mathcal{L}_2^{(4)})$ and therefore agree up to a non-zero constant scalar. Under $V_y^{2\SF} \simeq \mathcal{L}_{-1} \otimes V_x^{2\SF}$, the vectors $\mathbf{J}(r)$ and $\mathbf{J}(1/r)$ correspond (up to invertible $\Qbar$-linear column transformation and algebraic factor $i\sqrt{-r}$) to two linearly independent rows $v_1, v_2$ of the normalized period matrix of $V_x^{2\SF}$ whose symplectic pairing $\langle v_1, v_2 \rangle$ is fixed to a non-zero $\Qbar$-multiple of $\pi^{-3}$ by~\eqref{eq:2sf-lagrange-exact}. By Witt's extension theorem, $\Sp_4(\C)$ acts transitively on pairs $(v_1, v_2) \in (\C^4)^2$ with fixed non-zero symplectic pairing, sweeping an irreducible hypersurface of dimension $4 + 4 - 1 = 7$. Proposition~\ref{prop:dual-orbit}(a) with $L = \Sp_4$ gives $\trdeg_{\Fbg}\Fbg(\mathbf{J}(r), \mathbf{J}(1/r)) \ge 7$, matching the upper bound~$7$ from~\eqref{eq:2sf-lagrange-exact}.
+
+Over $\Qbar$, the bilinear identity~\eqref{eq:2sf-lagrange-exact} recovers $\pi^{-3}$ rationally from $(\mathbf{J}(r), \mathbf{J}(1/r))$ over $\Qbar$, so adjoining $\pi$ is an algebraic extension. Since $\Qbar(\pi) \subset \Fbg$ and $\pi$ is transcendental over $\Qbar$, $\trdeg_{\Qbar}\Qbar(\mathbf{J}(r), \mathbf{J}(1/r)) = 1 + \trdeg_{\Qbar(\pi)}\Qbar(\pi)(\mathbf{J}(r), \mathbf{J}(1/r)) \ge 1 + 7 = 8$, giving exact equality~$8$.
+\end{proof}

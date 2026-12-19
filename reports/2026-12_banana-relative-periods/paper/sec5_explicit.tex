@@ -1,0 +1,1470 @@
+\section{Explicit Three-Loop Sequences and Four- to Seven-Loop Frobenius Certification}\label{sec:explicit}
+
+We first separate the Hodge circle of a K3 surface from the mixed Tate
+periods.  To separate one K3 surface from another we shall use inertia
+at a prime chosen at each step.  A second construction, for the cuts,
+uses the elliptic curves underlying the three-loop differential equation.
+At four, five, six, and seven loops we determine the arithmetic group of
+special fibers from finite-field Frobenius data (cf.\
+\cite{Dieulefait2002,GuralnickKedlaya2017,Pink1998} for general
+Frobenius and cocharacter criteria).  For the geometry and modularity of
+the four-loop Hulek--Verrill Calabi--Yau threefold family, see
+\cite{HulekVerrill2005,HulekVerrill2006,Candelas2019,XW2026}.
+
+\subsection{The Hodge circle at three loops}\label{subsec:three-loop-k3}
+
+Write $X_t=\overline{X}_{3,t}$ and
+$T_t=H^3(Y_t,D_t)$.  The full relative group is convenient here since
+we will have to fix both causal contours.  We include $\Q(-1)$ in each
+finite base system $B_E$ over a finite Galois extension $E/\Q$ and
+pass to the conjugate-symmetric system $B=B_E\oplus{}^c B_E$ as in
+Proposition~\ref{prop:complex-conj}, so that complex conjugation
+$F_\infty$ normalizes the connected kernel over $B$ without requiring
+presentations at non-conjugate embeddings.
+
+Note first that for every smooth algebraic parameter
+$t\in\mathcal{S}_3(\Qbar)$ with $K:=\Q(t)$, the smooth projective
+surface $X_t=\overline{X}_{3,t}$ is a K3 surface over $K$: by
+Theorem~\ref{thm:permutohedral-res}, the divisor of
+$f_3^*\bigl(\Omega/(\Phi_4-t)\bigr)$ on $\widehat{P}_{3,K}$ is $-X_t$, so
+adjunction gives $K_{X_t}\cong\cO_{X_t}$, and in
+\[
+  0\longrightarrow K_{\widehat{P}_{3,K}}\longrightarrow
+  \cO_{\widehat{P}_{3,K}}\longrightarrow\cO_{X_t}\longrightarrow0
+\]
+the higher cohomology of the rational threefold $\widehat{P}_{3,K}$ vanishes;
+Serre duality therefore yields $H^0(\cO_{X_t})=K$ and $H^1(\cO_{X_t})=0$.
+
+\begin{theorem}\label{thm:three-loop-all-t}
+For every real algebraic $t\in\Qbar\cap(16,\infty)$, each of $A_3(t)$,
+$I_3(t+i0)$, and $I_3(t-i0)$ is transcendental over $\cP_{\MT}$.
+\end{theorem}
+
+\begin{proof}
+For every real algebraic \(t>16\), the fiber \(X_t\) is a smooth
+projective K3 surface whose connected \(2\)-adic arithmetic group equals
+its Mumford--Tate group by Tankeev--Andr\'e, hence is reductive and
+contains the Hodge circle \(h(S^1)\).  Because fixing any finite mixed
+Tate base leaves only a solvable quotient whose Tate character is
+already detected on \(V_t\) via the polarization class, the Hodge circle
+survives in the connected kernel \(N(\C)\) and moves the nonzero
+\((2,0)\)-cut period nontrivially; complex conjugation descent then
+transfers transcendence to both boundary values \(I_3(t\pm i0)\).
+
+Set $K:=\Q(t)\subset\R$.  By Proposition~\ref{prop:crit-vals} and
+Theorem~\ref{thm:permutohedral-res}, the only finite singular values are
+$0,4,16$, so $X_t$ is a smooth projective K3 surface over the real
+number field $K$ by the preceding paragraph, and
+Theorem~\ref{thm:relative-ext} supplies compatible presentations over $K$
+for $V_t:=H^2(X_t)\oplus\Q(-1)$ and $T_t:=H^3(Y_t,D_t)$.
+
+The K3 Mumford--Tate theorem of Tankeev and Andr\'e \cite{Tankeev1990},
+\cite[Theorem~1.6.1]{Andre1996} (which holds over any number field $K$)
+gives
+\[
+  (G_{V_t})_{\Q_2}=\MT(V_t)_{\Q_2}.
+\]
+Here $\MT(V_t)$ denotes the Mumford--Tate group.  The Tate summand
+is already realized by a polarization class.  In the Betti marking of
+Theorem~\ref{thm:period-orbit} \cite{OpenAI-Monodromy}, the equality
+descends to $\Q$ by faithful flatness.  In particular $G_{V_t}$ is reductive.
+
+Let $B_E$ be a finite mixed Tate base system containing $\Q(-1)$,
+defined over a finite Galois extension $E/\Q$ containing $K$, and pass
+to the conjugate-symmetric system $B=B_E\oplus{}^c B_E$ over $E$ as in
+Proposition~\ref{prop:complex-conj}.  Set
+\[
+ U=(T_t\oplus V_t)_E\oplus B,\qquad
+ N=\ker(G_U\longrightarrow G_B)^\circ,\qquad
+ K_{\mathrm{im}}=\operatorname{im}(N\longrightarrow G_{V_t}).
+\]
+We claim that $K_{\mathrm{im}}$ contains the connected kernel of the Tate character
+$\chi$ on $G_{V_t}$.  To see this, let $J$ be the image of $G_U$ in
+$G_{V_t}\times G_B$ and $K'=\{g:(g,1)\in J\}$.  Thus $(K')^\circ=K_{\mathrm{im}}$.
+Both projections are surjective, so $G_{V_t}/K'$ is a quotient of $G_B$,
+with paired elements of $J$ having the same image.  This reductive
+quotient kills the unipotent radical of $G_B$.  The latter is precisely
+$\ker(\chi|_{G_B})$, since the graded pieces are Tate and the Tate
+line is present.  If $\chi(g)=1$ and $(g,b)\in J$, then $\chi(b)=1$.
+Consequently $g\in K'$, proving the claim.
+
+The Hodge circle $h(S^1)$ acts trivially on the Tate line and hence
+lies in $K_{\mathrm{im}}(\C)$.  On the line $H^{2,0}(X_t)$ it has character $z^2$
+up to inversion.  With $e$ the cut row, the values of
+$e g\Omega_{V_t}\overline{\eta}_3$ on this circle thus include
+$z^2 A_3(t)$ for all $|z|=1$.  This is a nonconstant family by
+Proposition~\ref{prop:cut-contours}.  The argument applies also at
+Picard number $20$, where the transcendental Hodge structure has
+complex multiplication.
+
+On the $N$-orbit the two contour coordinates $f_\pm$ and the cut
+coordinate $f_{\cut}$ satisfy
+\[
+                   f_+-f_-=2\pi i f_{\cut}.
+\]
+Indeed the tube map is compatible with comparison and $N$ fixes the
+Tate line.  By Proposition~\ref{prop:complex-conj} (applied over the
+real number field $K\subset E\cap\R$), constancy of either $f_+$ or
+$f_-$ would imply constancy of the other, and hence of $f_{\cut}$.
+Thus $f_+$, $f_-$, and $f_{\cut}$ are all nonconstant on $N(\C)$.
+Lemma~\ref{lem:relative-orbit} proves transcendence of $A_3(t)$,
+$I_3(t+i0)$, and $I_3(t-i0)$ over the periods of $B$.  Every proposed
+algebraic relation uses only finitely many mixed Tate periods, which
+proves the theorem.
+\end{proof}
+
+For every even $L\ge2$, the class $\overline{\eta}_L$ has odd weight
+$L-1$ in the pure cohomology of the smooth fiber over $K:=\Q(t)\subset\R$,
+and its cut period is positive.  Theorem~\ref{thm:odd-weight} and the
+same conjugation descent (Proposition~\ref{prop:complex-conj}) apply at
+every real algebraic $t\in\Qbar\cap((L+1)^2,\infty)$.  Together with
+Theorem~\ref{thm:three-loop-all-t} this proves the all-parameter
+assertion of Theorem~\ref{thm:all-param-MT}.  Its sequence assertion
+will follow below.
+
+\subsection{The elliptic comparison on the double cover}\label{subsec:three-loop}
+
+We compare period matrices, keeping track of the constant relating
+two bases of solutions.  We use the identification of $W_{3,t}$
+with the sign summand of $H^2(X_t)$, proved for all loop
+orders in Proposition~\ref{prop:all-loop-alt-trace} below.  In particular
+this summand has a rational de Rham realization.  Put
+\[
+  t=\tau_{\mathrm{cov}}(s)=10-s-\frac9s,\qquad b(s)=s(s-1)(s-9),
+  \qquad \widetilde{\cL}_2 y=(b y')'+(s-3)y.
+\]
+The two-loop curve $E_s$ has
+the quartic model
+\[
+ w^2=f(u,s)=\bigl(u^2+(3-s)u+1\bigr)^2-4u(u+1)^2 .
+\]
+Indeed, eliminating $v$ from
+$(u+v+1)(uv+u+v)-suv=0$ gives this discriminant, and the residue
+is $du/w$ up to sign.  We take a point at infinity as origin on the
+smooth completion.  Since $W_{2,s}$ has rank two it is all of
+$H^1(E_s)$.  The two-loop periods solve $\widetilde{\cL}_2 y=0$, as is
+also seen from the identity
+\[
+ \widetilde{\cL}_2\left(\frac{du}{\sqrt f}\right)
+ =d_u\left(\frac{u(u^2-1)
+    \bigl((3-s)(u^2+1)+(s^2+3)u\bigr)}{f^{3/2}}\right).
+\]
+For later use the elliptic invariant is
+\[
+ j(s)=\frac{(s^4-12s^3+30s^2-12s+9)^3}{s^2(s-1)^3(s-9)}.
+\]
+For example, writing $f=u^4+c_1u^3+c_2u^2+c_1u+1$, substitution of
+$I=12-3c_1^2+c_2^2$ and
+$J=72c_2+9c_1^2c_2-54c_1^2-2c_2^3$ into
+$6912I^3/(4I^3-J^2)$ gives this expression.
+
+With $\theta=t\,d/dt$, the gauge-shifted three-loop operator
+$\widetilde{\cL}_3=\cL_3\circ m_t$ of Theorem~\ref{thm:pf-exact-rank}
+annihilating the unscaled period $A_3(t)$ has the normalization
+\[
+ \widetilde{\cL}_3=\frac{(t-16)(t-4)}{t}\theta^3
+       +3(t-10)\theta^2+3(t-6)\theta+t-4 .
+\]
+Set $D=d/dt$ and
+\[
+ P=\frac{2(t^2-15t+32)}{t(t-4)(t-16)},\qquad
+ Q=\frac{t-8}{4t(t-4)(t-16)}.
+\]
+Expansion gives
+\[
+ \frac{\widetilde{\cL}_3}{t^2(t-4)(t-16)}
+ =D^3+3PD^2+(DP+2P^2+4Q)D+2DQ+4PQ,
+\]
+where $DP,DQ$ in the coefficients denote derivatives.  This is the
+symmetric square of $D^2+PD+Q$, as one sees by differentiating a
+product of two solutions.  In the pullback put
+$R=P(\tau_{\mathrm{cov}})\tau_{\mathrm{cov}}'-\tau_{\mathrm{cov}}''/\tau_{\mathrm{cov}}'$.
+The two identities
+\[
+ R+\frac1s=\frac{b'}b,\qquad
+ Q(\tau_{\mathrm{cov}})(\tau_{\mathrm{cov}}')^2+\frac{R}{2s}-\frac1{4s^2}=\frac{s-3}{b}
+\]
+show that $Y(\tau_{\mathrm{cov}}(s))=\sqrt{-s}\,y(s)$ solves the second-order equation
+whenever $\widetilde{\cL}_2y=0$.  In particular, with $D=(\tau_{\mathrm{cov}}')^{-1}d/ds$,
+\[
+                 \boxed{\widetilde{\cL}_3[-s\,y(s)^2]=0}.
+\]
+Polarization gives the three independent solutions
+$-s y_1^2,-s y_1y_2,-s y_2^2$ for any solution basis $y_1,y_2$.
+
+Here is the arithmetic normalization of this calculation.  Work off the
+singular and branch values.  In rational Betti bases let $p_3$ be the
+column of periods of $\overline{\eta}_3$ and $p_2$ the column of periods
+of $du/w$.  The periods span the solution spaces by
+Theorems~\ref{thm:pf-exact-rank} and~\ref{thm:big-monodromy}.
+Thus $p_3(\tau_{\mathrm{cov}}(s))$ and $-s\,\Sym^2 p_2(s)$ differ by an invertible
+constant complex matrix, with the symmetric square written in monomial
+coordinates.  This matrix intertwines rational monodromy representations.
+Passing to the double cover preserves the connected geometric group,
+and $\Sym^2$ of the standard $\SL_2$ is absolutely irreducible.
+The intertwining equations are rational and their solution space is
+one-dimensional by Schur's lemma.  We obtain
+\[
+               p_3(\tau_{\mathrm{cov}}(s))=\lambda R_0\,(-s\,\Sym^2 p_2(s)),
+       \qquad R_0\in\GL_3(\Q),\quad \lambda\in\C^\times .
+\]
+
+To determine the nature of $\lambda$, adjoin to both columns their
+first two $t$-derivatives.  The resulting matrices satisfy
+$\Pi_3=\lambda R_0\Pi_{\mathrm{sym}}$, where $\Pi_{\mathrm{sym}}$
+has first column $-s\,\Sym^2 p_2(s)$.
+These are period matrices in algebraic de Rham bases
+at algebraic ordinary points.  Indeed on the right the columns arise
+from $-s(du/w)^2$ in the symmetric square and its covariant derivatives,
+and both determinants are nonzero by uniqueness for the scalar
+equation.  The Betti forms satisfy
+$R_0^{\mathsf T}B_3R_0=c B_{\mathrm{sym}}$ with $c\in\Q^\times$,
+again by irreducibility.  Comparing $\Pi^{\mathsf T}B\Pi$ on the two
+sides cancels the common Tate factor $(2\pi i)^2$ and gives
+\[
+              H_3=\lambda^2 c H_{\mathrm{sym}}
+\]
+for the nondegenerate de Rham forms.  Evaluation at one algebraic
+ordinary point proves $\lambda^2\in\Qbar^\times$.  It follows at
+every such point that
+\[
+ \Qbar(\Omega_{W_{3,\tau_{\mathrm{cov}}(s)}})\subseteq\Qbar(\Omega_{W_{2,s}}).
+\]
+Moreover $R_0$ identifies the rational Hodge structures
+$\Sym^2 H^1(E_s)$ and $W_{3,\tau_{\mathrm{cov}}(s)}$.  It identifies their top lines
+and hence their orthogonal complements, which are the respective
+$F^1$.  This last conclusion concerns Hodge structures and requires
+no inference about Galois representations from a differential equation.
+
+In particular, for \emph{every} real algebraic $t>16$, set
+\[
+ s=\tfrac12\bigl(10-t-\sqrt{(t-4)(t-16)}\bigr).
+\]
+Then $s<-3$ is a smooth algebraic two-loop parameter, $\tau_{\mathrm{cov}}(s)=t$,
+and $\tau_{\mathrm{cov}}'(s)=-1+9/s^2\ne 0$.  The preceding comparison, including
+derivatives, proves
+\begin{equation}\label{eq:all-three-cuts}
+ \bA_3(t)\in\cB_{<3}^{\,3}.
+\end{equation}
+For the underlying modular description see \cite{BKV2015,BDM2021}.
+The explicit point below also exhibits non-CM reduction to elliptic periods.
+
+\subsection{Two sequences and a special fiber}
+
+\begin{theorem}\label{thm:three-loop-seq}
+Define
+\[
+ p_1=5,\qquad p_{j+1}=\min\{p\ \text{prime}:p>17p_j+1\},
+ \qquad t_j=17+\frac1{p_j}.
+\]
+The numbers $I_3(t_j+i0)$, $j\ge1$, are algebraically independent
+over $\cP_{\MT}$.  The numbers $A_3(p)$, with $p$ running over all
+primes at least $17$, are also algebraically independent over
+$\cP_{\MT}$.
+\end{theorem}
+
+\begin{proof}
+For the causal sequence \(t_j=17+1/p_j\), the recursion chooses a fresh
+prime \(p_j\) at which every earlier fiber has good reduction (making
+its relative cohomology unramified) while the new fiber degenerates to a
+strictly semistable K3 surface at infinity with spherical dual complex
+\(\Delta\cong S^2\); Rapoport--Zink monodromy produces a nilpotent
+monodromy logarithm \(N\) with \(N^2\ne 0\) (generating a nontrivial
+one-parameter unipotent inertia subgroup) that forces the derived K3
+group to be \(\SO_3\) and survives in the kernel fixing all earlier
+fibers and mixed Tate periods.  For the prime cut sequence \(A_3(p)\),
+the elliptic double cover sends \(p\) to a curve \(E_{s_p}\) whose
+\(j\)-invariant has denominator supported solely above \(p\), so Serre's
+open image theorem and Faltings's isogeny theorem yield a full product
+of \(\SL_2\)-factors moving the quadratic cut periods independently.
+
+\smallskip
+\noindent\emph{Good reduction of the earlier systems.}
+Fix $j$ and write $p=p_j$.  For $i<j$ the three integers
+\[
+                   17p_i+1,\qquad13p_i+1,\qquad p_i+1
+\]
+are strictly between $0$ and $p$, and $p_i$ is a unit at $p$.
+Thus $t_i,t_i-4,t_i-16$ are units.  The construction of
+Theorem~\ref{thm:permutohedral-res} works over $\Z_p$ in these
+fibers.  In a permutation chart the two numerator factors along a
+boundary stratum are sums on the first and last blocks, respectively,
+after inversion on one block.  Their zeros are smooth and transverse
+over $\Z_p$ since the two sets of variables are disjoint and the
+nonempty hyperplane sections have unit partial derivatives in block
+coordinates.  The blowups separating numerator and denominator are
+therefore blowups of relative coordinate intersections.  In the torus
+the critical point calculation is unchanged since $p=p_j\ge 5>n=4$.
+
+This gives smooth proper models of $X_{t_i}$ and a relative normal
+crossings compactification of each pair $(Y_{t_i},D_{t_i})$.
+In particular
+\[
+                   T_{t_i}\oplus H^2(X_{t_i})
+\]
+is unramified at $p$ in its $2$-adic realization.  For the relative
+term, one can apply smooth proper base change
+\cite[Exp.~XII--XIII, XVI]{SGA4} on all closed strata,
+then purity for the removed divisors and the alternating restriction
+complex for the relative boundary.  These operations give base change
+for the pair over the trait, including its extension data.  This is
+why the earlier \emph{integrals} can be fixed.
+
+\smallskip
+\noindent\emph{A strictly semistable surface.}
+The parameter at infinity is
+\[
+                  q=t_j^{-1}=\frac{p}{17p+1},\qquad v_p(q)=1.
+\]
+Pull back $\pi_3:\widehat{P}_3\to\PP^1$ along this $\Z_p$-point.
+In the integral charts just described, $1/\pi_3$ is locally a unit
+times $z_1\cdots z_r$ near the pole fiber.  Absorbing units into one
+coordinate gives the strict semistable equation $z_1\cdots z_r=p$.
+The pullback is regular and proper with generic fiber $X_{t_j}$.
+Each blowup separating a zero from a pole creates an exceptional
+divisor of order zero.  The old polar strata survive by strict
+transform, with their generic points unchanged.  Thus, as in
+Theorem~\ref{thm:permutohedral-res}, the dual complex $\Delta$ is the
+spherical complex of the complete three-dimensional braid fan,
+$\Delta\cong S^2$.
+
+Write $N$ for the logarithm of monodromy on
+$H^2_{\et}(X_{t_j,\Qbar},\Q_2)$, with a choice of local embedding.
+In the Rapoport--Zink weight spectral sequence \cite{RapoportZink} for
+the strictly semistable surface over $\Z_p$, the extreme weight-zero
+and weight-four $E_1$-rows compute respectively the cellular cochain
+and chain complexes of the triangulation $\Delta\cong S^2$, giving
+$\Gr^W_0 H^2\simeq H^2(\Delta,\Q_2)\cong\Q_2$ and
+$\Gr^W_4 H^2\simeq H_2(\Delta,\Q_2)(-2)\cong\Q_2(-2)$.  On the
+$E_1$-terms indexed by triple intersections (the $2$-simplices of
+$\Delta$), $N^2$ induces the canonical self-pairing; evaluating on the
+oriented fundamental $2$-cycle of $\Delta$ yields the nonzero count of
+$2$-simplices, and because the distinct $E_2$-rows carry distinct pure
+Frobenius weights over the finite residue field, all higher
+differentials vanish and the induced map
+\[
+ N^2:\Gr^W_4 H^2\xrightarrow{\ \sim\ }\Gr^W_0 H^2(-2)
+\]
+between these one-dimensional $E_2$-graded pieces is nonzero, hence an
+isomorphism (see also \cite[Satz~2.13]{RapoportZink}).  Independently,
+Lemma~\ref{lem:tame-spec-inf} below for $L=3$, $p_j\ge 5$, and $e=1$
+directly yields $N^2\ne 0$ on $W_{3,t_j}$ from the single Jordan block
+$T\sim J_4(1)$ and the relative monodromy logarithm
+$N_{\mathrm{rel}}:=\log T\sim J_4(0)$ on $M_{3,t_j}$.  In particular
+$N^2\ne 0$, and the connected Zariski closure of the inertia image
+contains a nontrivial one-parameter unipotent group.
+
+\smallskip
+\noindent\emph{The new simple factor.}
+The rank-three summand $W_{3,t_j}$ contains $H^{2,0}$.
+One may see the Hodge and comparison compatibility of this summand
+directly from the sign projection computed below, or from
+Lemma~\ref{lem:ht-weights}.  Its orthogonal complement is rational
+of type $(1,1)$ and consists of divisor classes by Lefschetz's
+$(1,1)$ theorem.  These classes are Tate after finite extension, so
+$N^2$ is nonzero on $W_{3,t_j}$.  In fact there is no further
+algebraic summand in it, since a nilpotent on a space of dimension at
+most two has square zero.  Thus the transcendental part of $H^2(X_{t_j})$ is exactly
+$W_{3,t_j}$ and the Picard number is $19$.
+
+Tankeev--Andr\'e gives reductivity on this summand.  The connected
+group acts by orthogonal similitudes, and its image modulo scalars
+contains a nontrivial unipotent.  Over an algebraic closure a proper
+connected reductive subgroup of $\SO_3$ is at most a torus, as follows
+from $\mathfrak{so}_3\simeq\mathfrak{sl}_2$.  Hence
+\[
+             G_{W_{3,t_j}}^{\der}=\SO(W_{3,t_j})=\SO_3
+\]
+with the orthogonal group understood in the given polarization.
+
+\smallskip
+\noindent\emph{The kernel fixing the previous periods.}
+Let
+\[
+ B_{j-1}=\Q(-1)\oplus
+       \bigoplus_{i<j}\bigl(T_{t_i}\oplus H^2(X_{t_i})\bigr).
+\]
+In the joint group for $B_{j-1}$ and the new system
+$T_{t_j}\oplus V_{t_j}$, the connected kernel over $B_{j-1}$ contains
+the connected inertia image constructed above.  Its projection on the new
+$W_{3,t_j}$ is normal, preserves the form and contains a nontrivial
+unipotent.  It is therefore all of $\SO_3$.  After adjoining a
+finite mixed Tate system, the kernel fixing the earlier systems
+still surjects onto this group.  Its derived group still surjects
+and iteration of the derived group eventually kills the solvable
+mixed Tate image.  Thus the simultaneous kernel retains $\SO_3$.
+
+For a nonzero vector $v$ in this standard representation the differences
+$(g-1)v$ span it, by irreducibility.  The nonzero cut row therefore
+has a nonconstant orbit on $\Omega_{W_{3,t_j}}\overline{\eta}_3$.
+Proposition~\ref{prop:complex-conj} and Lemma~\ref{lem:relative-orbit}
+now give transcendence of $I_3(t_j+i0)$ over
+\[
+                \cP_{\MT}\bigl(I_3(t_i+i0):i<j\bigr).
+\]
+Induction proves the first assertion and completes
+Theorem~\ref{thm:all-param-MT}.
+
+\smallskip
+\noindent\emph{The prime sequence of cuts.}
+For $t=p\ge17$ prime, choose either root $s_p$ of
+$s^2+(p-10)s+9=0$.  To locate all denominators of $j(s_p)$, write
+$J_1=j(s)$, $J_2=j(9/s)$.  Substitution of $s+9/s=10-t$ gives
+\begin{align*}
+ J_1+J_2
+ &=\frac{(t-4)^3}{t^3}
+   (t^6-24t^5+114t^4+232t^3+736t^2+1920t+4096),\\
+ J_1J_2
+ &=\frac{(t-4)^3}{t^4}(t^3-12t^2+240t-64)^3 .
+\end{align*}
+At $p$ the valuations are $-3,-4$, since the numerator constants
+are $-2^{18},2^{24}$.  Away from $p$ both coefficients are integral.
+The Newton polygon of the monic quadratic for the two invariants
+has vertices $(0,-4),(1,-3),(2,0)$, giving root valuations $-1,-3$.
+Thus the denominator support of either branch lies precisely over
+$p$.  In particular $E_{s_p}$ has no CM, since a CM invariant is
+integral.  The curves for distinct primes are geometrically
+nonisogenous, since potential good reduction is equivalent to
+integrality of $j$ and is invariant under isogeny.
+
+Work over a common number field for any finite list of these curves.
+By Serre's open image theorem \cite[Th\'eor\`eme~2]{Serre1972} each connected derived
+group on $H^1$ is $\SL_2$.  Their joint derived group is the full
+product.  Indeed a proper subdirect semisimple Lie algebra would
+identify two simple factors diagonally, by decomposition into simple
+ideals.  All automorphisms of $\mathfrak{sl}_2$ over the algebraic
+closure are inner.  Hence the two standard representations would
+agree on the derived group.  The connected center acts by scalars
+with the same square on both, by equality of determinants.  They
+therefore agree on the connected group.  The resulting nonzero
+intertwiner descends as a nonzero solution of linear equations over
+$\Q_2$ and is Galois equivariant after finite extension.  Faltings's
+isogeny theorem \cite[Satz~4]{Faltings1983} contradicts the reduction test.
+
+The comparison above expresses each $A_3(p)$, on the chosen branch,
+as a homogeneous quadratic with algebraic coefficients in the two
+periods of $du/w$ on $E_{s_p}$---equivalently, as a linear matrix
+coefficient of the compatibly presented symmetric square
+$\Sym^2 H^1(E_{s_p})$.  It is nonzero by positivity.
+The product of the $\SL_2$'s survives in the kernel fixing any finite
+mixed Tate system, by the derived-group argument used for the causal
+sequence above.
+Each factor moves its period column through $\C^2\setminus\{0\}$,
+where a nonzero homogeneous quadratic of degree two is nonconstant.
+The joint values are Zariski dense in the product of affine lines.
+Applying Lemma~\ref{lem:relative-orbit} to the direct sum of the
+systems $\Sym^2 H^1(E_{s_p})$ (or directly to polynomial functions
+of the comparison entries of $\bigoplus_p H^1(E_{s_p})$) gives the
+second assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:t20-counterexample}
+At $t=20$ the connected derived arithmetic group on $W_{3,20}$ is
+$G_{W_{3,20}}^{\mathrm{ar},\der}=\SO_3$, yet
+\[
+ \Qbar(\Omega_{W_{3,20}})\subseteq\Qbar(\Omega_{W_{2,-9}}),\qquad
+ \trdeg_{\cB_{<3}}\cB_{<3}\bigl(A_3(20),A_3'(20),A_3''(20)\bigr)=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+At $s=-9$ one has $\tau_{\mathrm{cov}}(s)=20$, $\tau_{\mathrm{cov}}'(s)\ne0$ and
+$j(-9)=488095744/125$.  This nonintegral invariant excludes CM.
+The identity $\widetilde{\cL}_3[-s\,y(s)^2]=0$ and the comparison of polarizations
+above give the period inclusion and the rational Hodge isomorphism
+with $\Sym^2 H^1(E_{-9})$.  The Hodge group of the non-CM curve is
+$\SL_2$, whose symmetric square has image $\SO_3$.  The K3
+Mumford--Tate theorem transfers this derived group to $W_{3,20}$.
+All three cut coordinates are periods in the derivative basis, and
+the lower-loop field includes the pure two-loop periods at $-9$.
+This proves the displayed equality.
+\end{proof}
+
+\subsection{All-loop alternating cohomology and explicit three- to seven-loop Frobenius certificates}
+
+We first record the all-loop alternating rank identification and
+good-reduction base change, which uniformly supply the exact
+cohomological input for our three- through seven-loop Frobenius trace
+formulas, exact determinant characters, and Lemma~\ref{lem:tame-spec-inf}.
+
+\begin{proposition}[All-loop alternating cohomology and good-reduction trace identification]\label{prop:all-loop-alt-trace}
+Let $L\ge 2$, $n=L+1$, and $d=L-1$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+\item For every smooth parameter $t\in\mathcal{S}_L$,
+\begin{align*}
+ H^i(\overline{X}_{L,t})^{\sgn}&=0\quad(i\ne d),\qquad
+ H^d(\overline{X}_{L,t})^{\sgn}=W_{L,t}\quad(\dim=L),\\
+ H^L(Y_{L,t},D_{L,t})^{\sgn}&=M_{L,t}\quad(\dim=L+1).
+\end{align*}
+\item Let $p>n$ be a prime and let $t\in\Z_{(p)}$ satisfy
+$\bar{t}:=t\bmod p\notin\Sigma_n\bmod p$.  Then the permutohedral model
+$\overline{X}_{L,t}$ has smooth proper reduction over $\Z_{(p)}$ with
+relative strict normal crossings boundary $Z_t=\overline{X}_{L,t}\cap\widehat{B}$,
+and in $2$-adic \'{e}tale cohomology one has $G_{\F_p}$-equivariant
+isomorphisms
+\[
+ H_c^i(X_{L,\bar{t},\overline{\F}_p},\Q_2)^{\sgn}
+ \xrightarrow{\ \sim\ }
+ H^i(\overline{X}_{L,\bar{t},\overline{\F}_p},\Q_2)^{\sgn}
+ \simeq
+ \begin{cases}
+  W_{L,t,\et},& i=d,\\
+  0,& i\ne d.
+ \end{cases}
+\]
+More generally, over the smooth integral base
+$U_L:=\Spec\Z[1/n!][t,\prod_{c\in\Sigma_n}(t-c)^{-1}]$ (where $2$ is
+invertible since $n\ge 3$), the alternating summand
+$\mathcal{W}_L:=(R^d(\pi_L|_{U_L})_*\Q_2)^{\sgn}$ is a lisse rank-$L$
+$\Q_2$-sheaf (with $(R^i(\pi_L|_{U_L})_*\Q_2)^{\sgn}=0$ for $i\ne d$),
+carrying a nondegenerate $(-1)^d$-symmetric cup-product pairing valued
+in $\Q_2(-d)$, whose geometric stalk at any $t\in U_L(\Z_{(p)})$
+identifies with $W_{L,t,\et}$ and satisfies the displayed
+$G_{\F_p}$-equivariant isomorphisms.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Vanishing of $H_c^*(Z_t)^{\sgn}$ together with affine duality
+concentrates $H^*(\overline{X}_{L,t})^{\sgn}$ in middle degree $d$, so
+computing the $S_n$-alternating compactly supported Euler characteristic
+via the fixed-point count over cycle types determines its exact rank $L$
+and identifies it with $W_{L,t}$.  For every good prime $p>n$, the
+permutohedral resolution remains smooth and proper with relative normal
+crossings boundary over $\Z_{(p)}$, allowing $S_n$-equivariant smooth
+proper base change to transfer these identifications to $\overline{\F}_p$
+and globally over $U_L$.
+
+\smallskip
+\noindent\emph{Part (i).}
+By the proof of Theorem~\ref{thm:relative-ext} in
+Section~\ref{sec:geometry}, $H_c^*(Z_t)^{\sgn}=0$ and therefore
+$H_c^i(X_{L,t})^{\sgn}\xrightarrow{\sim}H^i(\overline{X}_{L,t})^{\sgn}$
+in every degree $i$.  Since $X_{L,t}$ is smooth affine of dimension
+$d=n-2$, Artin vanishing and Poincar\'e duality give $H_c^i(X_{L,t})=0$
+for $i<d$, and Poincar\'e duality on the smooth projective variety
+$\overline{X}_{L,t}$ (with self-dual sign character) yields
+$H^i(\overline{X}_{L,t})^{\sgn}=0$ for all $i\ne d$.  Fix any real
+$t>n^2$.  If a point $[x_1:\cdots:x_n]\in X_{L,t}(\C)\subset(\Gm^n)/\Gm$
+is fixed by a permutation $\sigma\in S_n$ with projective multiplier
+$\zeta\in\C^\times$, i.e.\ $x_{\sigma(i)}=\zeta x_i$ for all $i$, then
+$\zeta^{\ell}=1$ on every cycle of length $\ell$; if $\zeta\ne 1$, the
+coordinate sum along every cycle vanishes, forcing $\sum_{i=1}^n x_i=0$
+and hence $\Phi_n(x)=0\ne t$.  Thus $\zeta=1$, so $x$ is constant on
+each cycle of $\sigma$; normalizing $\sum x_i=1$, a permutation
+$\sigma\in S_n$ with $m=m(\sigma)$ cycles of lengths $a_1,\ldots,a_m$
+(so $\sum a_i=n$) has fixed locus the weighted fiber with sums
+$\sum a_i x_i=1$ and $\sum a_i x_i^{-1}=t$.  For arbitrary positive weights $a_1,\ldots,a_m$
+and $t>(\sum a_i)^2$, let $c_m$ denote the compactly supported Euler
+characteristic of this fiber.  Writing $A,B'$ for the first $m-1$
+weighted sums and $a=a_m$, the last coordinate $v$ satisfies
+$aB'v^2+(AB'+a^2-t)v+aA=0$ over the $(m-2)$-torus of the remaining
+variables modulo scaling.  Starting with two roots, subtracting one on
+each of $A=0$ and $B'=0$ (and two on their intersection) and one on each
+branch $AB'=(\sqrt{t}\pm a)^2$ (both above the remaining threshold), and
+using $\chi_c(H_k)=(-1)^{k-2}$ ($k\ge 2$) and $\chi_c(\Gm^{m-2})=0$
+($m\ge 3$) gives $c_1=0$, $c_2=2$, and
+$c_m=-2(-1)^{m-3}-2c_{m-1}=(-1)^m(2^m-2)$ for all $m\ge 3$.  By the
+finite-group Euler fixed-point formula and
+$\sum_{\sigma\in S_n}x^{m(\sigma)}=x(x+1)\cdots(x+n-1)$,
+\[
+ \chi_c^{\sgn}(X_{L,t})
+  =\frac{1}{n!}\sum_{\sigma\in S_n}(-1)^{n-m(\sigma)}c_{m(\sigma)}
+  =\frac{(-1)^n}{n!}\sum_{\sigma\in S_n}(2^{m(\sigma)}-2)
+  =(-1)^n(n-1).
+\]
+Since $(-1)^d=(-1)^n$ and cohomology is concentrated in degree $d$,
+$\dim H^d(\overline{X}_{L,t})^{\sgn}=n-1=L$ at every real $t>n^2$, and
+hence at every smooth parameter $t\in\mathcal{S}_L$ because the
+alternating summand of the smooth proper family has locally constant
+rank on the connected base $\mathcal{S}_L(\C)$.  Because
+$W_{L,t}\subseteq H^d(\overline{X}_{L,t})^{\sgn}$ already has dimension
+$L$ (Theorem~\ref{thm:pf-exact-rank}), we obtain
+$H^d(\overline{X}_{L,t})^{\sgn}=W_{L,t}$, and hence
+$H^L(Y_{L,t},D_{L,t})^{\sgn}=M_{L,t}$ of dimension $L+1$ by
+Theorem~\ref{thm:relative-ext}.
+
+\smallskip
+\noindent\emph{Part (ii).}
+Let $p>n$.  Then $p\ge 5$ is odd, and the nonzero critical values
+$(n-2k)^2$ are pairwise distinct modulo $p$ because
+$4(j-i)(n-i-j)\equiv 0\pmod p$ forces $i=j$.  Over an algebraically
+closed field of characteristic $p>n$, setting $a=\sum x_i$,
+$b=\sum x_i^{-1}$, $x_n=1$, the logarithmic derivatives
+$x_i b-a/x_i$ sum to $0$, so vanishing of the first $L$ forces $a=b$ and
+hence critical values in $\Sigma_n\bmod p$.  Along the boundary, by the
+proof of Theorem~\ref{thm:permutohedral-res} (working over $\Z_{(p)}$),
+each $a$-fold closed intersection of components of the reduced boundary
+$\widehat{B}$ meets $\overline{X}_{L,t}$ in a smooth proper scheme over
+$\Z_{(p)}$, so $\overline{X}_{L,t}$ is smooth and proper over $\Z_{(p)}$
+and $Z_t=\overline{X}_{L,t}\cap\widehat{B}$ is a relative strict normal
+crossings divisor over $\Z_{(p)}$.  Applying smooth and proper base
+change \cite[Exp.~XII--XIII, XVI]{SGA4} $S_n$-equivariantly to
+$\overline{X}_{L,t}$ and to every closed boundary intersection in the
+augmented alternating restriction complex of the closed cover of $Z_t$
+(yielding a finite $S_n$-equivariant spectral sequence commuting with
+base change) transfers both $H_c^*(Z_t)^{\sgn}=0$ and
+$H^i(\overline{X}_{L,t})^{\sgn}$ from characteristic~$0$ to
+$\overline{\F}_p$.  The localization sequence for
+$X_{L,\bar{t}}=\overline{X}_{L,\bar{t}}\setminus Z_{\bar{t}}$ over
+$\overline{\F}_p$ now yields the claimed $G_{\F_p}$-equivariant
+isomorphisms.  Globally over
+$U_L=\Spec\Z[1/n!][t,\prod_{c\in\Sigma_n}(t-c)^{-1}]$, every residue
+characteristic satisfies $p>n$ (so $2$ is invertible on $U_L$) and $t$
+avoids $\Sigma_n\bmod p$; the same Jacobian and boundary check shows that
+$\pi_L|_{U_L}\colon\overline{\mathcal{X}}_L|_{U_L}\to U_L$ is smooth and
+proper of relative dimension $d$ with $S_n$-action.  By smooth and
+proper base change \cite[Exp.~XII--XIII, XVI]{SGA4} with
+$\Z/2^s\Z$-coefficients ($s\ge 1$), passing to the inverse limit yields
+lisse $\Z_2$-sheaves $R^i(\pi_L|_{U_L})_*\Z_2$ commuting with arbitrary
+base change; tensoring with $\Q_2$ and applying the idempotent
+$(n!)^{-1}\sum_{\sigma\in S_n}\sgn(\sigma)\sigma\in\Q_2[S_n]$ cuts out
+the lisse $\Q_2$-sheaf $\mathcal{W}_L:=(R^d(\pi_L|_{U_L})_*\Q_2)^{\sgn}$
+of rank $L$ (with $(R^i(\pi_L|_{U_L})_*\Q_2)^{\sgn}=0$ for $i\ne d$ by
+part~(i)).  Since each $\sigma\in S_n$ is a $U_L$-automorphism of
+$\overline{\mathcal{X}}_L|_{U_L}$ preserving the relative trace map
+$R^{2d}(\pi_L|_{U_L})_*\Q_2(d)\xrightarrow{\sim}\Q_2$ and
+$\sgn(\sigma)^2=1$, relative Poincar\'e duality restricts to a
+nondegenerate $(-1)^d$-symmetric pairing
+$\mathcal{W}_L\otimes\mathcal{W}_L\to\Q_2(-d)$ over $U_L$.
+\end{proof}
+
+Before turning to four through seven loops, we record the exact global
+determinant character of the three-loop system $\mathcal{W}_3$.
+
+\begin{proposition}[Three-loop exact global determinant character]\label{prop:three-loop-char}
+Put $q_3(t):=(t-4)(t-16)$ and $U_3:=\Spec\Z[1/6][t,1/(t q_3)]$.
+Then the determinant of the lisse rank-$3$
+$\Q_2$-sheaf $\mathcal{W}_3$ satisfies
+$\det(\mathcal{W}_3)(3)\simeq\mathcal{K}_{q_3}$, the Kummer quadratic
+sheaf associated with $q_3$.  Consequently, for every
+$t\in\mathcal{S}_3(\Q)$, the quadratic character
+$\varepsilon_t^{(3)}:=\det(\rho_{W_{3,t}})\tau^{-3}\colon G_\Q\to\{\pm 1\}$
+equals $\chi_{(t-4)(t-16)}$, and on $R_{3,t}=W_{3,t}(-1)$ the character
+$\lambda(g):=\det(g)/\nu(g)$ satisfies on all of $G_\Q$:
+\[
+ \lambda\circ\rho_{R_{3,t}}=\chi_{(t-4)(t-16)}\,\tau^2.
+\]
+In particular, at $t=86/5$ one has $\varepsilon_{86/5}^{(3)}=\chi_{11}$.
+\end{proposition}
+
+\begin{proof}
+Abel's identity for the three-loop Picard--Fuchs operator matches the
+local geometric monodromy of the quadratic determinant sheaf
+$\mathcal{D}_3=\det(\mathcal{W}_3)(3)$ with the Kummer sheaf
+$\mathcal{K}_{(t-4)(t-16)}$ at every puncture, reducing their ratio via
+the integral section $t=8$ to a constant quadratic character of
+$\pi_1(\Spec\Z[1/6])$.  Evaluating the Frobenius traces at $t=86/5$ for
+$p\in\{7,13,17\}$ then eliminates all seven nontrivial characters
+$\chi_d$ ($d\mid\pm 6$) by an $\F_2$-rank-$3$ Legendre check.
+
+By Proposition~\ref{prop:all-loop-alt-trace}(ii) at $L=3$ ($n=4$,
+$n!=24$, so $\Z[1/n!]=\Z[1/6]$), $\mathcal{W}_3$ is a lisse rank-$3$
+$\Q_2$-sheaf on $U_3$ carrying a nondegenerate symmetric pairing valued
+in $\Q_2(-2)$, whence $\mathcal{D}_3:=\det(\mathcal{W}_3)(3)$ satisfies
+$\mathcal{D}_3^{\otimes 2}\simeq\Q_2$.  On $U_{3,\C}$, the three-loop
+Picard--Fuchs operator
+$\cH_3=h_3^{(3)}(t)\theta^3+h_2^{(3)}(t)\theta^2+\cdots$ has leading
+coefficients $h_3^{(3)}(t)=(t-4)(t-16)=q_3(t)$ and
+$h_2^{(3)}(t)=3t(t-10)=\frac32 t q_3'(t)$
+(Corollary~\ref{cor:finite-columns}(ii)), so Abel's identity yields the
+Euler Wronskian $\operatorname{Wr}_3(t)=C\,q_3(t)^{-3/2}$, matching the local geometric
+monodromy of $\mathcal{K}_{q_3}$ at every puncture of $\PP^1(\C)$
+(sign $-1$ at $t=4,16$ and $+1$ at $t=0,\infty$).  Thus
+$\mathcal{E}_3:=\mathcal{D}_3\otimes\mathcal{K}_{q_3}^{-1}$ is
+geometrically trivial on $U_{3,\Qbar}$.  Since
+$t(t-4)(t-16)|_{t=8}=-256=-2^8\in\Z[1/6]^\times$, the point $t=8$
+defines an integral section $\sigma\colon\Spec\Z[1/6]\to U_3$, forcing
+$\mathcal{E}_3\simeq\operatorname{pr}^*c$ for a quadratic character
+$c=\chi_d$ of $\pi_1(\Spec\Z[1/6])$ with squarefree $d\mid\pm 6$ ($8$
+choices).
+
+For any good prime $p>4$ and $\bar{t}\notin\{0,4,16\}\bmod p$, the
+Fourier--M\"obius method derived in the proof of
+Theorem~\ref{thm:cert-t27} below (with $a_q=\Tr(\Frob_q\mid W_{3,t,\et})$,
+$N_m$ the ordered $m$-tuple count, and the degree-$4$ reciprocal
+polynomial $\mathsf{P}_4(K)=K^4-3qK^2+q^2$ of $(1+Kh+qh^2)^{-1}$) gives
+$a_q=N_4-3qN_2-q^2+7q-11$; by weight-$2$ duality (similitude $p^2$ and
+determinant $\varepsilon p^3$), the second elementary symmetric function
+of the $\Frob_p$-eigenvalues satisfies
+$e_2=(a_p^2-a_{p^2})/2=\varepsilon p a_p$.  Evaluating at
+$t=86/5$ for the three good primes $p\in\{7,13,17\}$ (verified in
+Appendix~\ref{app:verification}) gives
+$(a_p,a_{p^2})=(-3,51),(13,507),(5,195)$ and hence
+$\varepsilon=+1,-1,-1$, matching
+$\left(\frac{(86/5-4)(86/5-16)}{p}\right)=\left(\frac{11}{p}\right)$
+at all three primes.  Thus $c(\Frob_p)=\left(\frac{d}{p}\right)=+1$ for
+$p\in\{7,13,17\}$; the Legendre signs of $(-1,2,3)$ at $(7,13,17)$ have
+$\F_2$-rank~$3$, eliminating all $7$ nontrivial divisors $d\mid\pm 6$
+and forcing $d=+1$.  Finally, on $R_{3,t}=W_{3,t}(-1)$ we have
+$\det(\rho_{R_{3,t}})=\tau^3\det(\rho_{W_{3,t}})=\varepsilon_t^{(3)}\tau^6$
+and $\nu_{R_{3,t}}=\tau^4$, giving
+$\lambda\circ\rho_{R_{3,t}}=\chi_{(t-4)(t-16)}\tau^2$; at $t=86/5$,
+$(86/5-4)(86/5-16)=396/25=11(6/5)^2$ yields $\varepsilon_{86/5}^{(3)}=\chi_{11}$.
+\end{proof}
+
+\begin{theorem}[Two-prime four-loop Frobenius certificate at $t=27$]\label{thm:cert-t27}
+Let $G$ denote the full Zariski closure of the $2$-adic Galois image
+on $W_{4,27}$.  Then
+\[
+          G=G^\circ=G_{W_{4,27}}^{\mathrm{ar}}=\GSp_{4,\Q_2}.
+\]
+\end{theorem}
+
+\begin{proof}
+We first express the Frobenius traces $a_q$ on $W_{4,t}$ via the
+polynomial M\"obius function and two-variable additive Fourier
+inversion, converting the alternating Lefschetz count into ordered-tuple
+counts $N_3,N_5$.  Evaluating these counts at $t=27$ for $p=7$ and
+$p=19$ yields two reciprocal quartic characteristic polynomials: $f_7$
+is $\Q_2$-irreducible with $7$-adic slopes ensuring that every positive
+power of $\Frob_7$ generates a maximal torus of $\GSp_4$ and acts
+$\Q_2$-irreducibly, while Hensel's lemma at $p=19$ supplies a
+$\Q_2$-rational eigenline collapsing the commutant of $G^\circ$ to
+$\Q_2$.  Absolute irreducibility kills the unipotent radical and forces
+all root spaces of $C_2$ into $\Lie G^\circ$, proving $G=G^\circ=\GSp_{4,\Q_2}$.
+
+Throughout the count $\Frob_q$ is geometric Frobenius, acting by $q$ on
+$\Q_2(-1)$.  At $L=4$ ($n=5$, $d=3$), cup product gives a perfect
+alternating form on $W_{4,t}$ valued in $\Q_2(-3)$.  For every prime
+$p>5$ and $t\in\Z_{(p)}$ with $\bar{t}\notin\Sigma_5\bmod p$ (in
+particular $t=27$ at $p=7,19$, reducing to $6,8\notin\Sigma_5\bmod p$),
+Proposition~\ref{prop:all-loop-alt-trace}(ii) identifies
+$H_c^i(X_{4,\bar{t},\overline{\F}_p},\Q_2)^{\sgn}$ with $W_{4,t,\et}$
+in degree $i=3$ and $0$ for $i\ne 3$.
+
+\smallskip
+\noindent\emph{A trace formula using ordered tuples.}
+Write $N_m=\#U_{m,t}(\F_q)$, or equivalently the number of ordered
+nonzero $m$-tuples with sums $\sum x_i=1$, $\sum x_i^{-1}=t$.
+Set $a_q=\Tr(\Frob_q\mid W_{4,t})$.  The sign average of the
+Lefschetz counts for Frobenius composed with permutations is $-a_q$,
+by concentration in odd degree $d=3$.  Group the geometric tuples by
+their Frobenius-stable multisets of roots.  For repeated roots the
+permutations matching a tuple to its Frobenius translate form a coset
+of a stabilizer containing a transposition, so their signs sum to
+zero.  For distinct roots the $5!$ orderings cancel the averaging
+denominator and the contribution is the sign of Frobenius on the
+roots.  On a squarefree monic quintic with $r$ irreducible factors
+this is $(-1)^{5-r}=-\mu$, where $\mu$ is polynomial M\"obius.
+Thus $a_q$ is the sum of $\mu$ over
+\[
+                X^5-X^4+aX^3+bX^2-tcX+c,\qquad c\ne0 .
+\]
+
+To evaluate this sum, write $s(F),r(F)$ for the root sum and inverse
+root sum of a monic polynomial with nonzero constant term.  For a
+nontrivial additive character $\psi$ of $\F_q$ put
+\[
+ \Psi(F)=\psi(us(F)+vr(F)),\qquad
+ K=K(u,v)=\sum_{x\in\F_q^\times}\psi(ux+v/x).
+\]
+Since the two sums are additive under multiplication,
+\[
+       \sum_F\mu(F)\Psi(F)h^{\deg F}
+             =\left(\sum_F\Psi(F)h^{\deg F}\right)^{-1}.
+\]
+For $uv\ne0$ the series in parentheses is $1+Kh+qh^2$.
+In degree two, summing over the linear coefficient of $X^2+bX+c$
+forces $u+v/c=0$ and contributes $q$.  From degree three on the
+two coefficients controlling the sums vary independently for fixed
+constant term.  The degree-five coefficient of the reciprocal is
+\[
+                     \mathsf{P}_5(K)=-K^5+4qK^3-3q^2K .
+\]
+Fourier inversion multiplies by $\psi(-u-vt)$ and sums over the
+plane with factor $q^{-2}$.  Inverting $\mathsf{P}_5(K)$ on the full plane gives
+$-N_5+4qN_3-3q^2N_1$, where $N_1=0$ since $t\ne1$.
+
+On either punctured axis $K=-1$ and the actual reciprocal is
+$1/(1-h)$.  At the origin $K=q-1$ and the reciprocal is
+$(1-qh)/(1-h)$ by counting all monic polynomials prime to $X$.
+Each punctured axis has total inversion weight $-1$ before division
+by $q^2$, since $t\ne0$.  The correction is therefore
+\[
+        \frac{1-q-\mathsf{P}_5(q-1)-2(1-\mathsf{P}_5(-1))}{q^2}
+                      =q^3-9q^2+25q-19 .
+\]
+This proves the exact formula
+\[
+              \boxed{a_q=q^3-9q^2+25q-19-N_5+4qN_3.}
+\]
+
+\smallskip
+\noindent\emph{Evaluation at $t=27$.}
+For reproducibility let $C_m(s,r)$ count tuples with sums $s,r$.
+Starting with $C_0(s,r)=\mathbf{1}_{(s,r)=(0,0)}$, use
+\[
+ C_{m+1}(s,r)=\sum_{x\in\F_q^\times}C_m(s-x,r-x^{-1}),\qquad
+ N_m=C_m(1,27).
+\]
+Only $C_m(1,b)$ and $C_m(0,0)$ need be stored.  Scaling and inversion
+give $C_m(s,r)=C_m(1,sr)$ when $(s,r)\ne(0,0)$, and
+$C_{m+1}(0,0)=(q-1)C_m(1,1)$.  In both quadratic extensions use
+$\F_p[u]/(u^2+1)$ since $p\equiv3\bmod4$.  The five iterations give
+\[
+\begin{array}{r|r r|r}
+ q & N_3 & N_5 & a_q\\ \hline
+ 7   &0   &70       &-12\\
+ 49  &54  &107490   &340\\
+ 19  &12  &4990     &-12\\
+ 361 &390 &46448130 &-2972
+\end{array}
+\]
+The multiplier is $p^3$, so with $a=a_p$ and
+$b=(a_p^2-a_{p^2})/2$ we have
+\[
+ f_p(X)=\det(X-\Frob_p)=X^4-aX^3+bX^2-ap^3X+p^6 .
+\]
+In particular $b=-98,1558$, respectively, and
+\begin{align*}
+ f_7(X)&=X^4+12X^3-98X^2+4116X+117649,\\
+ f_{19}(X)&=X^4+12X^3+1558X^2+82308X+47045881 .
+\end{align*}
+
+\smallskip
+\noindent\emph{Irreducibility and a maximal torus.}
+Put $H=G^\circ\subseteq\GSp_4$.  Some positive power of each Frobenius
+belongs to $H$.  We verify that the required information survives
+every such power.  For $p=7$ take $r=7^3$ and $Y=X+r/X$.  The
+quadratic $Y^2-aY+b-2r$ has discriminant $3280$.  In the field it
+defines the norm of $Y^2-4r$ is
+\[
+                       (b+2r)^2-4ra^2=148176 .
+\]
+Both rational integers have $2$-adic valuation four and odd part
+$5\bmod8$.  The first is a nonsquare in $\Q_2$ and the second
+precludes a square in the quadratic field.  Solving successively for
+$Y$ and $X$ thus proves that $f_7$ is irreducible over $\Q_2$.
+
+The lower Newton polygon at $7$ has vertices
+$(0,6),(1,3),(3,0),(4,0)$, giving slopes in the sense of root
+valuations $0,3/2,3/2,3$.  Label the roots
+$\alpha,r/\alpha,\beta,r/\beta$ with valuations $0,3,3/2,3/2$.
+If $\alpha^i\beta^j r^k$ is a root of unity, valuation gives
+$j+2k=0$.  The global Galois group is transitive by irreducibility,
+and respects the reciprocal pairs.  Sending $\alpha$ to $r/\alpha$
+therefore gives $3i+3j/2+3k=0$, so $i=0$.  Sending $\beta$ to
+$\alpha$ then gives $k=0$ and hence $j=0$.  No nontrivial character
+of the three-dimensional diagonal similitude torus is torsion on this
+element.  Indeed, in a symplectic eigenbasis the diagonal torus has
+coordinates $(x,y,\nu)$ and entries $x,\nu/x,y,\nu/y$, so the
+character test just proved uses all three coordinates.  The identity
+component of the closure of the powers is consequently a maximal
+torus in $\GSp_4$ contained in $H$.  In particular no two eigenvalues
+coincide on taking any positive power, and
+\[
+        \Q_2[\Frob_7^m]=\Q_2[\Frob_7]\qquad(m\ge1)
+\]
+is a quartic field.  This makes $H$ irreducible over $\Q_2$.
+
+\smallskip
+\noindent\emph{Absolute irreducibility.}
+For the second polynomial the strong Hensel test at $5$ gives
+\[
+ \begin{array}{ll}
+ f_{19}(5)=47498496, &v_2(f_{19}(5))=8,\\
+ f_{19}'(5)=99288,   &v_2(f_{19}'(5))=3 .
+ \end{array}
+\]
+Since $8>2\cdot3$, the initial value $5\in\Z_2$ lifts to a root
+$\xi$ with $v_2(\xi-5)\ge5$.  The coefficient valuations of
+$f_{19}$ in ascending order are $6,3,1,0,0$, giving $19$-adic
+root valuations $0,1,2,3$.  Every positive power of $\Frob_{19}$
+therefore retains the simple $\Q_2$-eigenline of $\xi$.
+The commutant of $H$ lies in the centralizer of a power of $\Frob_7$,
+the quartic field just found.  It is a field and acts on the rational
+eigenline of a power of $\Frob_{19}$ in $H$.  The resulting unital
+embedding into $\Q_2$ forces the commutant to equal $\Q_2$.
+Irreducibility and the density theorem now give absolute irreducibility.
+
+\smallskip
+\noindent\emph{Closure of the roots.}
+Over an algebraic closure the unipotent radical of $H$ fixes a
+nonzero vector.  Its fixed space is $H$-stable, so the radical is
+trivial.  Since $H$ is reductive and contains a maximal torus, its
+Lie algebra is the toral algebra together with root spaces from a
+symmetric subset of $C_2$ closed under sums that are roots.
+After removing the common central character the standard weights
+are $\pm e_1,\pm e_2$.  The long roots $\pm2e_i$ alone leave the two
+pairs disconnected, and a single pair of short roots alone also
+leaves two invariant pairs.  Either possibility contradicts
+irreducibility since $H$ is connected.  A pair of short roots and
+any pair of long roots generate the other short pair by brackets.
+The two short pairs $\pm(e_1+e_2),\pm(e_1-e_2)$ in turn generate both
+long pairs.  Thus all root spaces occur.  Equality of Lie algebras
+and connectedness yield $H=\GSp_{4,\Q_2}$, whence also $G=H$.
+\end{proof}
+
+We now derive the analogous five-loop Frobenius trace formula and
+one-good-prime ($p=7$) maximal-torus certificate, which will combine with
+tame specialization at infinity at a denominator prime
+(Lemma~\ref{lem:tame-spec-inf}) in Theorem~\ref{thm:explicit-4loop-ext}
+to certify the full affine five-loop group $\Ga^5\rtimes\mathrm{GSO}_5$
+without Hilbert irreducibility.
+
+\begin{proposition}[Five-loop Frobenius trace formula, $p=7$ maximal torus, and exact determinant character]\label{prop:five-loop-p7}
+Let $p\ge 7$ be a prime and let $t\in\Z_{(p)}$ satisfy
+$\bar{t}:=t\bmod p\notin\Sigma_6\bmod p$, where
+$\Sigma_6=\{0,4,16,36\}$.  Write $\tau:=\rho_{\Q_2(-1)}=\chi_{\mathrm{cyc},2}^{-1}$
+(so $\tau(\Frob_p^{\geom})=p$).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+\item For every power $q=p^k$, the trace
+$a_q:=\Tr(\Frob_q\mid W_{5,t,\et})$ is given by
+\[
+ \boxed{a_q=N_6-5qN_4+6q^2N_2-q^4+11q^3-41q^2+61q-29,}
+\]
+where $N_m=\#\{x\in(\F_q^\times)^m:\sum x_i=1,\,\sum x_i^{-1}=\bar{t}\}$.
+\item If $p=7$ and $t\equiv 6\pmod{7}$, then
+$(a_7,a_{49},a_{343})=(41,-3499,131081)$ and the characteristic
+polynomial of $\Frob_7$ on $W_{5,t,\et}$ is
+\[
+ f_7(X)=(X-49)\bigl(X^4+8X^3+2982X^2+19208X+5764801\bigr).
+\]
+Its quartic factor $g_7(X)$ is irreducible over $\Q_2$, and the $7$-adic
+root valuations of $f_7$ are $(0,1,2,3,4)$.  The connected closure
+$\overline{\langle\Frob_7\rangle}^{\,\Zar,\circ}$ is a maximal torus of
+dimension $3$ inside $\mathrm{GSO}(W_{5,t,\et})$, and for every $m\ge 1$
+the decomposition $W_{5,t,\et}=L_1\oplus V_4$ into the
+$\Frob_7^m$-eigenline $L_1$ (eigenvalue $49^m$) and its orthogonal
+complement $V_4$ is an orthogonal direct sum of nondegenerate,
+irreducible $\Q_2[\Frob_7^m]$-modules.
+\item Over $U:=\Spec\Z[1/30][t,1/f]$ with $f(t):=t(t-4)(t-16)(t-36)$,
+the determinant of the lisse $\Q_2$-sheaf $\mathcal{W}_5$ satisfies
+$\det(\mathcal{W}_5)(10)\simeq\mathcal{K}_f$, the Kummer quadratic sheaf
+associated with $f$.  Consequently, for every $t\in\mathcal{S}_5(\Q)$,
+the quadratic character
+$\varepsilon_t^{(5)}:=\det(\rho_{W_{5,t}})\tau^{-10}\colon G_\Q\to\{\pm 1\}$
+equals the quadratic character $\chi_{t(t-4)(t-16)(t-36)}$, and on
+$R_{5,t}=W_{5,t}(-1)$ the character $\lambda(g):=\det(g)/\nu(g)^2$
+satisfies on all of $G_\Q$:
+\[
+ \lambda\circ\rho_{R_{5,t}}=\chi_{t(t-4)(t-16)(t-36)}\,\tau^3.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Degree-$6$ Fourier--M\"obius inversion derives the exact five-loop trace
+formula, whose evaluation at $p=7$, $\bar{t}=6$ yields
+$f_7=(X-49)g_7$ with a $\Q_2$-irreducible quartic factor and pairwise
+distinct $7$-adic slopes $(0,1,2,3,4)$, certifying a $3$-dimensional
+maximal torus of $\mathrm{GSO}_5$ and an orthogonal
+$\Q_2[\Frob_7^m]$-splitting $L_1\oplus V_4$.  For the global determinant
+sheaf, matching local geometric monodromy with $\mathcal{K}_f$ reduces
+the discrepancy via the integral section $t=6$ to a character $\chi_d$
+($d\mid\pm 30$), which four good-prime trace evaluations
+($p\in\{7,11,13,17\}$) force to be trivial.
+
+\smallskip
+\noindent\emph{Part (i).}
+By Proposition~\ref{prop:all-loop-alt-trace}(ii) at $L=5$ ($n=6$,
+$d=4$), $H_c^i(X_{5,\bar{t},\overline{\F}_p},\Q_2)^{\sgn}$ is
+concentrated in even degree $d=4$ and equals $W_{5,t,\et}$.  Thus the
+Lefschetz sign average gives $+a_q$.  Repeated roots cancel as in
+Theorem~\ref{thm:cert-t27}, while a squarefree monic sextic
+$F(X)=X^6-X^5+c_4X^4+c_3X^3+c_2X^2-\bar{t}cX+c$ ($c\ne 0$) with $r$
+irreducible factors contributes $(-1)^{6-r}=(-1)^r=+\mu(F)$.  Expanding
+the reciprocal $(1+Kh+qh^2)^{-1}$ at degree six yields
+\[
+ \mathsf{P}_6(K)=K^6-5qK^4+6q^2K^2-q^3.
+\]
+Fourier inversion over the full plane gives $N_6-5qN_4+6q^2N_2$ (the
+constant $-q^3$ inverts to $0$ since the sum condition is $1\ne 0$).
+On each punctured axis ($K=-1$) the actual degree-$6$ reciprocal
+coefficient is $1$ (total weight $-1$ since $\bar{t}\ne 0$), and at
+the origin ($K=q-1$) it is $1-q$ (weight $+1$).  The boundary
+correction is therefore
+\[
+ \frac{1-q-\mathsf{P}_6(q-1)-2(1-\mathsf{P}_6(-1))}{q^2}
+ =-q^4+11q^3-41q^2+61q-29,
+\]
+proving~(i).
+
+\smallskip
+\noindent\emph{Part (ii).}
+At $p=7$, $\bar{t}=6\notin\{0,1,2,4\}=\Sigma_6\bmod 7$.  Running the
+exact tuple recurrence---independently cross-checked by full $2$D
+pair/triple convolution and, over $\F_7$, by direct sextic M\"obius
+enumeration in Appendix~\ref{app:verification}---gives
+\[
+\begin{array}{r|rrr|r}
+ q & N_2 & N_4 & N_6 & a_q\\ \hline
+ 7   & 0 & 8      & 560         & 41\\
+ 49  & 2 & 2414   & 5125262     & -3499\\
+ 343 & 0 & 116072 & 13601394800 & 131081
+\end{array}
+\]
+Newton's identities yield the first three elementary symmetric
+functions $e_1=41$, $e_2=(a_7^2-a_{49})/2=2590$, and
+$e_3=(a_7^3-3a_7a_{49}+2a_{343})/6=126910$.  Because $W_{5,t,\et}$
+carries a nondegenerate symmetric pairing valued in $\Q_2(-4)$,
+$\Frob_7$ lies in $\mathrm{GO}(W_{5,t,\et})$ with similitude $7^4$ and
+determinant $\varepsilon 7^{10}$ ($\varepsilon\in\{\pm 1\}$), so its
+characteristic polynomial satisfies
+$e_3=\varepsilon 7^2 e_2$, $e_4=\varepsilon 7^6 e_1$, and
+$e_5=\varepsilon 7^{10}$.  Since $e_2=2590\ne 0$ and
+$126910=+49\cdot 2590$, this uniquely fixes $\varepsilon=+1$, giving
+\[
+ f_7(X)=X^5-41X^4+2590X^3-126910X^2+4823609X-282475249
+ =(X-49)g_7(X),
+\]
+with $g_7(X)=X^4+8X^3+2982X^2+19208X+5764801$ ($5764801=7^8$).
+
+Set $r=7^4=2401$ and $Y=X+r/X$, so $g_7(X)/X^2=Y^2+8Y-1820$.  Its
+discriminant and the norm of $Y^2-4r$ in $\Q_2(Y)$ are
+\begin{align*}
+ \Delta_Y&=7344=2^4\cdot 459\quad (459\equiv 3\bmod 8),\\
+ \operatorname{Nm}(Y^2-4r)&=59976000=2^6\cdot 937125\quad (937125\equiv 5\bmod 8).
+\end{align*}
+Neither is a square in $\Q_2$ (whose unit squares are $\equiv 1\bmod 8$),
+so $Y^2+8Y-1820$ is irreducible over $\Q_2$ and $Y^2-4r$ is not a
+square in $\Q_2(Y)$; hence $g_7(X)$ is irreducible over $\Q_2$.  The
+$7$-adic valuations of the coefficients of $g_7$ in ascending order are
+$(8,4,1,0,0)$, whose lower convex hull has slopes $-4,-3,-1,0$, giving
+$7$-adic root valuations $(0,1,3,4)$ for $g_7$ and $(0,1,2,3,4)$ for
+$f_7$ (in particular $g_7(49)=20571768\ne 0$).
+
+In a split orthogonal eigenbasis of $\mathrm{GSO}_5$, write the
+eigenvalues of $\Frob_7$ as
+\[
+ (49,\ 49x,\ 49/x,\ 49y,\ 49/y),\qquad v_7(x)=-2,\quad v_7(y)=-1.
+\]  Suppose $49^k x^i y^j$ is a root of unity
+($i,j,k\in\Z$).  Since $g_7$ is irreducible over $\Q$, its global
+Galois group acts transitively on $\{x,x^{-1},y,y^{-1}\}$; averaging
+the $7$-adic valuation over all Galois conjugates cancels $x,y$ and
+gives $2k=0$, hence $k=0$.  Then $v_7(x^i y^j)=0$ gives $-2i-j=0$.
+Applying a Galois automorphism sending $x\mapsto y$ (and hence
+$y\mapsto x^{\pm 1}$ since reciprocal pairs are preserved) yields
+$-i\pm 2j=0$, forcing $i=j=0$.  Thus no nontrivial character of the
+$3$-dimensional diagonal torus of $\mathrm{GSO}_5$ is torsion on
+$\Frob_7$, so $\overline{\langle\Frob_7\rangle}^{\,\Zar,\circ}$ is a
+maximal torus of $\mathrm{GSO}(W_{5,t,\et})$.  Moreover, for every
+$m\ge 1$, the five eigenvalues of $\Frob_7^m$ have pairwise distinct
+$7$-adic valuations $(0,m,2m,3m,4m)$, so for any root $\alpha$ of $g_7$
+the four $\Q_2$-conjugates of $\alpha^m$ remain distinct and
+$\Q_2[\Frob_7^m|_{V_4}]=\Q_2[\Frob_7|_{V_4}]$ is a quartic field.
+Finally, for $v\in L_1$ and $w\in V_4$,
+$7^4 B(v,w)=B(\Frob_7 v,\Frob_7 w)=49 B(v,\Frob_7 w)$ gives
+$B(v,(\Frob_7-49)w)=0$; since $g_7(49)\ne 0$, $L_1\perp V_4$, so both
+$L_1$ and $V_4$ are nondegenerate for the symmetric pairing $B$.
+
+\smallskip
+\noindent\emph{Part (iii).}
+By Proposition~\ref{prop:all-loop-alt-trace}(ii), $\mathcal{W}_5$ is a
+lisse rank-$5$ $\Q_2$-sheaf on $U=\Spec\Z[1/30][t,1/f]$ carrying a
+nondegenerate symmetric pairing valued in $\Q_2(-4)$, so
+$\mathcal{L}:=\det(\mathcal{W}_5)(10)$ satisfies
+$\mathcal{L}^{\otimes 2}\simeq\Q_2$.  On $U_{\C}$, the singular-fiber
+analysis in the proof of Theorem~\ref{thm:five-loop-correspondence}
+computes the Euler Wronskian
+$D(t)=C(t/h_5^{(5)}(t))^{5/2}$ ($h_5^{(5)}(t)=(t-4)(t-16)(t-36)$), proving
+$\det T_{5,s}=-1$ at every $s\in\{0,4,16,36\}$ and $\det T_{5,\infty}=+1$.
+Because $f$ is invertible on $U$ (with $2$ invertible on $\Z[1/30]$), the
+Kummer quadratic sheaf $\mathcal{K}_f$ has the identical local geometric
+monodromy around every puncture of $\PP^1(\C)$; hence
+$\mathcal{E}:=\mathcal{L}\otimes\mathcal{K}_f^{-1}$ is trivial on
+$U_{\Qbar}$.  By the exact sequence
+$1\to\pi_1(U_{\Qbar})\to\pi_1(U_\Q)\to G_\Q\to 1$, $\mathcal{E}|_{U_\Q}$
+pulls back from a quadratic character $c_\Q$ of $G_\Q$.  Moreover,
+$f(6)=6\cdot 2\cdot(-10)\cdot(-30)=3600=2^4\cdot 3^2\cdot 5^2$ is a unit
+in $\Z[1/30]$, so $t=6$ defines an integral section
+$\sigma\colon S_0=\Spec\Z[1/30]\to U$; putting $c:=\sigma^*\mathcal{E}$ extends
+$c_\Q$ to $S_0$, and since $U$ is normal and integral,
+$\pi_1(U_\Q)\twoheadrightarrow\pi_1(U)$ forces
+$\mathcal{E}\simeq\operatorname{pr}^*c$ over $U$.
+
+Every quadratic character $c$ of $\pi_1(S_0)$ (unramified outside
+$\{2,3,5,\infty\}$) has the form $c=\chi_d$ for a squarefree divisor
+$d\mid\pm 30$ ($16$ choices).  Applying part~(i) at four good fibers yields the table below, where
+every entry $a_p,a_{p^2},a_{p^3}$ across all four rows is independently
+verified by both exact one-dimensional scaling DP and exact Kloosterman
+inversion in Appendix~\ref{app:verification}:
+\[
+\begin{array}{r r|rrr|rr|r|r}
+ p & \bar{t} & a_p & a_{p^2} & a_{p^3} & e_2 & e_3 & \varepsilon & \left(\frac{f(\bar{t})}{p}\right)\\ \hline
+ 7  & 6 & 41   & -3499  & 131081    & 2590   & 126910    & +1 & +1\\
+ 11 & 8 & -157 & 12725  & -3225997  & 5962   & -721402   & -1 & -1\\
+ 13 & 5 & -57  & 74021  & 11704503  & -35386 & 5980234   & -1 & -1\\
+ 17 & 3 & 323  & 6341   & -56254717 & 48994  & -14159266 & -1 & -1
+\end{array}
+\]
+Here $e_2\ne 0$ and $e_3=\varepsilon p^2 e_2$ uniquely determines
+$\varepsilon=\mathcal{L}(\Frob_p)$ in every row, giving
+$c(\Frob_p)=\left(\frac{d}{p}\right)=+1$ for all $p\in\{7,11,13,17\}$.
+The Legendre signs of $(-1,2,3,5)$ at $(7,11,13,17)$ form a matrix of
+$\F_2$-rank $4$, eliminating all $15$ nontrivial divisors $d\mid\pm 30$
+and forcing $d=+1$, i.e.\ $\mathcal{L}\simeq\mathcal{K}_f$.  Finally,
+on $R_{5,t}=W_{5,t}(-1)$ we have $\rho_{R_{5,t}}=\tau\rho_{W_{5,t}}$,
+so $\det(\rho_{R_{5,t}})=\tau^5\det(\rho_{W_{5,t}})=\varepsilon_t^{(5)}\tau^{15}$
+and $\nu_{R_{5,t}}=\tau^2\nu_{W_{5,t}}=\tau^6$, giving
+$\lambda\circ\rho_{R_{5,t}}=\det/\nu^2=\varepsilon_t^{(5)}\tau^3
+=\chi_{t(t-4)(t-16)(t-36)}\tau^3$ on all of $G_\Q$.
+\end{proof}
+
+We likewise establish the one-good-prime ($p=17$) Frobenius
+maximal-torus certificate at six loops ($L=6$, $n=7$, Calabi--Yau
+fivefold).
+
+\begin{proposition}[Six-loop Frobenius trace formula, $p=17$ maximal torus, and Galois group]\label{prop:six-loop-p17}
+Let $p>7$ be a prime and let $t\in\Z_{(p)}$ satisfy
+$\bar{t}:=t\bmod p\notin\Sigma_7\bmod p$, where
+$\Sigma_7=\{0,1,9,25,49\}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+\item For every power $q=p^k$, the trace
+$a_q:=\Tr(\Frob_q\mid W_{6,t,\et})$ is given by
+\[
+ \boxed{a_q=-N_7+6qN_5-10q^2N_3+q^5-13q^4+61q^3-129q^2+121q-41,}
+\]
+where $N_m=\#\{x\in(\F_q^\times)^m:\sum x_i=1,\,\sum x_i^{-1}=\bar{t}\}$.
+\item If $p=17$ and $t\equiv 13\pmod{17}$, then
+$(a_{17},a_{289},a_{4913})=(-1162,-2815130,-1371370666)$ and, with
+$Q:=17^5=1419857$, the characteristic polynomial of $\Frob_{17}$ on
+$W_{6,t,\et}$ is
+\begin{align*}
+ f_{17}(X)&=X^6+1162X^5+2082687X^4+2354211340X^3\\
+          &\quad+2957117715759X^2+2342584912321738X
+           +2862423051509815793\\
+          &=X^3\,h(X+Q/X),\qquad
+          h(Y)=Y^3+1162Y^2-2176884Y-945536328.
+\end{align*}
+The polynomial $f_{17}(X)$ is irreducible over $\Q_2$, has $17$-adic
+root valuations $(0,1,2,3,4,5)$, and has global Galois group
+$\Gal(f_{17}/\Q)=W(C_3)\cong(\Z/2)^3\rtimes S_3$ of order $48$.
+Consequently, $\overline{\langle\Frob_{17}\rangle}^{\,\Zar,\circ}$ is a
+$4$-dimensional maximal torus of $\GSp(W_{6,t,\et})$, and
+$\Q_2[\Frob_{17}^m]=\Q_2[\Frob_{17}]$ is a sextic field for every
+$m\ge 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Degree-$7$ Fourier--M\"obius inversion produces the six-loop trace
+formula, whose evaluation at $p=17$, $\bar{t}=13$ gives a reciprocal
+sextic characteristic polynomial $f_{17}(X)=X^3 h(X+17^5/X)$.  Showing
+that the rescaled shift $h(8z+2)/512$ is irreducible modulo~$2$ and that
+$\operatorname{Nm}(Y^2-4\cdot 17^5)$ has odd $2$-adic valuation proves
+$\Q_2$-irreducibility of $f_{17}$,
+while reductions modulo $\ell=11,23$ identify its global Galois group as
+the full Weyl group $W(C_3)$; pairing sign-flip automorphisms with the
+distinct $17$-adic slopes $(0,1,2,3,4,5)$ excludes every torsion torus
+character and certifies a $4$-dimensional maximal torus of $\GSp_6$.
+
+\smallskip
+\noindent\emph{Part (i).}
+By Proposition~\ref{prop:all-loop-alt-trace}(ii) at $L=6$ ($n=7$, $d=5$),
+$H_c^i(X_{6,\bar{t},\overline{\F}_p},\Q_2)^{\sgn}$ is concentrated in odd
+degree $d=5$ and equals $W_{6,t,\et}$ (carrying a nondegenerate
+alternating pairing valued in $\Q_2(-5)$).  Since $d=5$ is odd, the
+Lefschetz sign average gives $-a_q$; repeated roots cancel, while a
+squarefree monic septic
+$F(X)=X^7-X^6+c_5X^5+c_4X^4+c_3X^3+c_2X^2-\bar{t}cX+c$ ($c\ne 0$) with
+$r$ irreducible factors contributes $(-1)^{7-r}=-\mu(F)$, whence
+$a_q=+\sum_F\mu(F)$.  Expanding $(1+Kh+qh^2)^{-1}$ at degree seven yields
+\[
+ \mathsf{P}_7(K)=-K^7+6qK^5-10q^2K^3+4q^3K.
+\]
+Full-plane Fourier inversion gives $-N_7+6qN_5-10q^2N_3+4q^3N_1$ with
+$N_1=0$ (as $\bar{t}\ne 1$).  At the origin ($K=q-1$, weight $+1$) the
+actual degree-$7$ coefficient is $1-q$, and on each punctured axis
+($K=-1$, weight $-1$ as $\bar{t}\ne 0$) it is $1$.  The boundary
+correction is therefore
+\[
+ \frac{1-q-\mathsf{P}_7(q-1)-2(1-\mathsf{P}_7(-1))}{q^2}
+ =q^5-13q^4+61q^3-129q^2+121q-41,
+\]
+proving~(i).
+
+\smallskip
+\noindent\emph{Part (ii).}
+At $p=17$, $\Sigma_7\bmod 17=\{0,1,8,9,15\}$, so $\bar{t}=13$ is a good
+reduction fiber.  Computing the torus point counts $N_3,N_5,N_7$ and
+traces $a_q$ by one-dimensional scaling tuple recurrence, and
+independently confirming every trace $a_q$ by additive-character
+Kloosterman inversion (Appendix~\ref{app:verification}), gives
+\[
+\begin{array}{r|rrr|r}
+ q & N_3 & N_5 & N_7 & a_q\\ \hline
+ 17   & 18   & 3930         & 948514                & -1162\\
+ 289  & 282  & 23715330     & 1967660374274         & -2815130\\
+ 4913 & 4818 & 118465201050 & 2858347148792991394   & -1371370666
+\end{array}
+\]
+Newton's identities yield $e_1=-1162$, $e_2=(a_{17}^2-a_{289})/2=2082687$,
+and $e_3=(a_{17}^3-3a_{17}a_{289}+2a_{4913})/6=-2354211340$.  Symplectic
+similitude $Q=17^5$ fixes $e_4=Qe_2$, $e_5=Q^2e_1$, $e_6=Q^3$, giving the
+stated $f_{17}(X)$ and $h(Y)=Y^3-e_1Y^2+(e_2-3Q)Y-(e_3-2Qe_1)$.
+
+For $2$-adic irreducibility, direct substitution gives
+\[
+ \frac{h(8z+2)}{512}=z^3+146z^2-33941z-1855245\equiv z^3+z+1\pmod{2},
+\]
+which is irreducible over $\F_2$; hence $h$ is irreducible over $\Q_2$
+and $E_2:=\Q_2[Y]/(h)$ is the unramified cubic extension of $\Q_2$.
+The norm of $Y^2-4Q$ in $E_2/\Q_2$ equals
+\begin{align*}
+ \operatorname{Nm}_{E_2/\Q_2}(Y^2-4Q)
+ &=\operatorname{Res}_Y(h(Y),Y^2-4Q)\\
+ &=-37706916546574188544
+  =-2^{15}\cdot 1150723771562933,
+\end{align*}
+which has odd $2$-adic valuation $15$ and therefore cannot be a square
+in $\Q_2$; hence $Y^2-4Q$ is not a square in $E_2$, so $X^2-YX+Q$ is
+irreducible over $E_2$ and $f_{17}(X)$ is irreducible over $\Q_2$.
+The $17$-adic valuations of the coefficients of $f_{17}$ in ascending
+degree are $(15,10,6,3,1,0,0)$, whose lower convex hull has slopes
+$-5,-4,-3,-2,-1,0$, giving pairwise distinct $17$-adic root valuations
+$(0,1,2,3,4,5)$.  Thus for every $m\ge 1$, the six eigenvalues of
+$\Frob_{17}^m$ remain pairwise distinct, so for any root $\alpha$ of
+$f_{17}$ the six $\Q_2$-conjugates of $\alpha^m$ are distinct and
+$\Q_2[\Frob_{17}^m]=\Q_2[\Frob_{17}]$ is a sextic field.
+
+To determine $\mathcal{G}:=\Gal(f_{17}/\Q)\subseteq(\Z/2)^3\rtimes S_3
+=W(C_3)$, factor modulo the two unramified primes $\ell=11$ and $\ell=23$
+(verified in Appendix~\ref{app:verification}):
+\begin{align*}
+ h(Y)\bmod 11&=Y(Y^2+7Y+5),\\
+ f_{17}(X)\bmod 11&=(X-1)(X+1)(X^4+7X^3+3X^2+4X+1),\\
+ h(Y)\bmod 23&=Y^3+12Y^2+20Y+20\quad\text{(irreducible)},\\
+ f_{17}(X)\bmod 23&\quad\text{is irreducible of degree }6.
+\end{align*}
+The projections of $\sigma_{11}$ and $\sigma_{23}$ to $S_3$ are a
+transposition and a $3$-cycle, so $\mathcal{G}\twoheadrightarrow S_3$.
+In the sign-flip kernel $K=\ker(\mathcal{G}\to S_3)\subseteq(\Z/2)^3$,
+$\sigma_{11}^2$ has cycle type $(1,1,2,2)$ flipping two reciprocal pairs
+(weight $2$), while $\sigma_{23}^3$ flips all three pairs (weight $3$).
+Conjugating the weight-$2$ element by $S_3$ generates the even-weight
+subspace of $\F_2^3$, and adjoining $(1,1,1)$ gives all of $\F_2^3$,
+proving $\mathcal{G}=W(C_3)$ of order $48$.
+
+Finally, pick one root $\alpha_i$ from each reciprocal pair so that
+$v_{17}(\alpha_1,\alpha_2,\alpha_3)=(0,1,2)$.  Any character $\chi$ of
+the $4$-dimensional diagonal maximal torus of $\GSp_6$ evaluates on
+$\Frob_{17}$ as $\chi(\Frob_{17})=Q^k\alpha_1^{m_1}\alpha_2^{m_2}\alpha_3^{m_3}$
+($k,m_i\in\Z$).  Suppose $\chi(\Frob_{17})$ is a root of unity.  Since
+$\mathcal{G}=W(C_3)$, for each $i\in\{1,2,3\}$ there is a global Galois
+automorphism $\tau_i\in\mathcal{G}$ swapping $\alpha_i\leftrightarrow Q/\alpha_i$
+while fixing $\alpha_j$ for $j\ne i$.  Then
+\[
+ \frac{\chi(\Frob_{17})^2}{\tau_i(\chi(\Frob_{17})^2)}
+ =\left(\frac{\alpha_i^2}{Q}\right)^{2m_i}
+\]
+is a root of unity; taking $v_{17}$ gives $2m_i(2v_{17}(\alpha_i)-5)=0$.
+Since $2v_{17}(\alpha_i)-5\in\{-5,-3,-1\}$ is nonzero, $m_1=m_2=m_3=0$,
+and $Q^k=17^{5k}$ being a root of unity forces $k=0$.  Thus no nontrivial
+torus character is torsion on $\Frob_{17}$, proving that
+$\overline{\langle\Frob_{17}\rangle}^{\,\Zar,\circ}$ is a $4$-dimensional
+maximal torus of $\GSp(W_{6,t,\et})$.
+\end{proof}
+
+Finally, we push explicit finite-field certification to seven loops
+($L=7$, $n=8$, Calabi--Yau sixfolds), where the orthogonal group
+$\SO_7$ contains the exceptional simple subgroup $G_2$ acting
+irreducibly on the $7$-dimensional vector representation.  The
+following $p=11$ maximal-torus certificate rules out $G_2$ by rank
+($2<3$) and, once combined with the single-Jordan-block inertia at a
+denominator prime $\ell>8$ in
+Theorem~\ref{thm:explicit-4loop-ext}\textup{(v)} (which supplies
+absolute irreducibility), excludes every proper maximal-rank subgroup
+via Lemma~\ref{lem:reg-subgp-irred}.
+
+\begin{proposition}[Seven-loop Frobenius trace formula, $p=11$ maximal torus, and $W(B_3)$ Galois group]\label{prop:seven-loop-p11}
+Let $p>8$ be a prime (so $p\ge 11$) and let $t\in\Z_{(p)}$ satisfy
+$\bar{t}:=t\bmod p\notin\Sigma_8\bmod p$, where
+$\Sigma_8=\{0,4,16,36,64\}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+\item For every power $q=p^k$, the trace
+$a_q:=\Tr(\Frob_q\mid W_{7,t,\et})$ is given by
+\[
+ \boxed{a_q=N_8-7qN_6+15q^2N_4-10q^3N_2
+            -q^6+15q^5-85q^4+231q^3-319q^2+211q-55,}
+\]
+where $N_m=\#\{x\in(\F_q^\times)^m:\sum x_i=1,\,\sum x_i^{-1}=\bar{t}\}$.
+\item If $p=11$ and $t\equiv 7\pmod{11}$, then
+\[
+ (a_{11},a_{121},a_{1331},a_{14641})
+ =(2043,\ 3106783,\ 3040000563,\ -891429457673),
+\]
+and, with $Q:=11^6=1771561$, the characteristic polynomial of
+$\Frob_{11}$ on $W_{7,t,\et}$ is
+\[
+ f_{11}(X)=(X+1331)\,g_{11}(X),\qquad
+ g_{11}(X)=X^3\,h_{11}(X+Q/X),
+\]
+where
+\begin{align*}
+ h_{11}(Y)&=Y^3-3374Y^2-290356Y+6006164120,\\
+ g_{11}(X)&=X^6-3374X^5+5024327X^4-5948329508X^3\\
+          &\quad+8900901764447X^2-10589057343056654X
+           +5559917313492231481.
+\end{align*}
+The sextic factor $g_{11}(X)$ is irreducible over $\Q_2$ with
+$g_{11}(-1331)\ne 0$, the $11$-adic root valuations of $f_{11}$ are
+$(0,1,2,3,4,5,6)$, and $\Gal(g_{11}/\Q)=W(B_3)\cong(\Z/2)^3\rtimes S_3$
+of order $48$.  Consequently,
+$\overline{\langle\Frob_{11}\rangle}^{\,\Zar,\circ}$ is a
+$4$-dimensional maximal torus of $\mathrm{GSO}(W_{7,t,\et})$, and for
+every $m\ge 1$ the decomposition $W_{7,t,\et}=L_1\oplus V_6$ into the
+$\Frob_{11}^m$-eigenline $L_1$ (eigenvalue $(-1331)^m$) and its
+orthogonal complement $V_6$ is an orthogonal direct sum of
+nondegenerate, irreducible $\Q_2[\Frob_{11}^m]$-modules.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Degree-$8$ Fourier--M\"obius inversion yields the seven-loop trace
+formula, whose evaluation at $p=11$, $\bar{t}=7$ fixes $\varepsilon=-1$
+and factors $f_{11}(X)=(X+1331)g_{11}(X)$ with
+$g_{11}(X)=X^3 h_{11}(X+11^6/X)$.  A shifted $2$-Eisenstein criterion
+and an odd norm valuation establish $\Q_2$-irreducibility of $g_{11}$,
+while reductions modulo $\ell=17,23,29$ certify
+$\Gal(g_{11}/\Q)=W(B_3)$; combining single-pair flips with the pairwise
+distinct $11$-adic slopes $(0,1,2,3,4,5,6)$ certifies a $4$-dimensional
+maximal torus of $\mathrm{GSO}_7$ (in particular ruling out $G_2$) and
+preserves the nondegenerate orthogonal splitting $L_1\oplus V_6$.
+
+\smallskip
+\noindent\emph{Part (i).}
+By Proposition~\ref{prop:all-loop-alt-trace}(ii) at $L=7$ ($n=8$,
+$d=6$), $H_c^i(X_{7,\bar{t},\overline{\F}_p},\Q_2)^{\sgn}$ is
+concentrated in even degree $d=6$ and equals $W_{7,t,\et}$ (carrying a
+nondegenerate symmetric pairing valued in $\Q_2(-6)$).  Since $d=6$ is
+even, the Lefschetz sign average yields $+a_q$, repeated roots cancel,
+and a squarefree monic octic $F$ with $r$ irreducible factors
+contributes $(-1)^{8-r}=(-1)^r=+\mu(F)$.  Expanding
+$(1+Kh+qh^2)^{-1}$ at degree eight gives
+\[
+ \mathsf{P}_8(K)=K^8-7qK^6+15q^2K^4-10q^3K^2+q^4.
+\]
+Full-plane Fourier inversion gives $N_8-7qN_6+15q^2N_4-10q^3N_2$ (the
+constant $q^4$ inverts to $0$).  At the origin ($K=q-1$, weight $+1$)
+the actual degree-$8$ reciprocal coefficient is $1-q$, and on each
+punctured axis ($K=-1$, weight $-1$ as $\bar{t}\ne 0$) it is $1$.  The
+boundary correction is therefore
+\[
+ \frac{1-q-\mathsf{P}_8(q-1)-2(1-\mathsf{P}_8(-1))}{q^2}
+ =-q^6+15q^5-85q^4+231q^3-319q^2+211q-55,
+\]
+proving~(i).
+
+\smallskip
+\noindent\emph{Part (ii).}
+At $p=11$, $\Sigma_8\bmod 11=\{0,3,4,5,9\}$, so $\bar{t}=7$ is a good
+reduction fiber.  Computing the torus point counts $N_2,N_4,N_6,N_8$ and
+traces $a_q$ by meet-in-the-middle $1$D scaling recurrence via $5$-prime
+\texttt{int64} CRT with Frobenius orbit compression, and independently
+confirming all four traces $a_q$ by additive-character Kloosterman
+inversion (Appendix~\ref{app:verification}), yields
+\[
+{\small
+\begin{array}{r|rrrr|r}
+ q & N_2 & N_4 & N_6 & N_8 & a_q\\ \hline
+ 11    & 0 & 54        & 7230               & 789896                    & 2043\\
+ 121   & 2 & 14510     & 204085982          & 2936895678110             & 3106783\\
+ 1331  & 0 & 1758294   & 3124260695070      & 5526586829301762296       & 3040000563\\
+ 14641 & 2 & 214349774 & 45930905703599102  & 9844351962463808961178814 & -891429457673
+\end{array}
+}
+\]
+Newton's identities yield the first four elementary symmetric functions:
+\[
+ e_1=2043,\qquad e_2=533533,\qquad e_3=-739049729,\qquad
+ e_4=983675189299.
+\]
+Since $\Frob_{11}\in\mathrm{GO}(W_{7,t,\et})$ has similitude $Q=11^6$
+and determinant $\varepsilon 11^{21}$ ($\varepsilon\in\{\pm 1\}$), its
+characteristic polynomial satisfies
+$e_k=\varepsilon 11^{6k-21}e_{7-k}$, in particular
+$e_4=\varepsilon 11^3 e_3$.  As $e_3\ne 0$ and
+$e_4=-1331\,e_3=-11^3 e_3$, this uniquely fixes $\varepsilon=-1$,
+giving the fixed eigenvalue $-1331=-11^3$ and the stated factorization
+$f_{11}(X)=(X+1331)g_{11}(X)$ with $g_{11}(X)=X^3 h_{11}(X+Q/X)$ and
+$g_{11}(-1331)=84870735964348025472\ne 0$.
+
+For $2$-adic irreducibility of $g_{11}(X)$, direct substitution yields
+\[
+ \frac{h_{11}(4w+2)}{64}=w^3-842w^2-18990w+93837030.
+\]
+Every non-leading coefficient is even and $v_2(93837030)=1$, so this
+polynomial is $2$-Eisenstein; hence $h_{11}(Y)$ is irreducible over
+$\Q_2$ and $E_2:=\Q_2[Y]/(h_{11})$ is a totally ramified cubic extension
+of $\Q_2$.  The norm of $Y^2-4Q$ in $E_2/\Q_2$ equals
+\begin{align*}
+ \operatorname{Nm}_{E_2/\Q_2}(Y^2-4Q)
+ &=\operatorname{Res}_Y(h_{11}(Y),Y^2-4Q)
+  =h_{11}(2662)\,h_{11}(-2662)\\
+ &=-6760680698710794240
+  =-2^{13}\cdot 825278405604345,
+\end{align*}
+whose $2$-adic valuation $13$ is odd; therefore $Y^2-4Q$ is not a square
+in $E_2$, so $X^2-YX+Q$ is irreducible over $E_2$ and $g_{11}(X)$ is
+irreducible over $\Q_2$.  The $11$-adic valuations of the coefficients
+of $f_{11}(X)$ from leading term $X^7$ down to constant term are
+$(0,0,1,3,6,10,15,21)$, whose lower convex hull has consecutive slopes
+$(0,1,2,3,4,5,6)$; hence the seven eigenvalues of $\Frob_{11}$ have
+pairwise distinct $11$-adic valuations $(0,1,2,3,4,5,6)$, and for every
+$m\ge 1$ the six $\Q_2$-conjugates of $\alpha^m$ (for any root $\alpha$
+of $g_{11}$) remain distinct, so
+$\Q_2[\Frob_{11}^m|_{V_6}]=\Q_2[\Frob_{11}|_{V_6}]$ is a sextic field.
+
+To determine $\mathcal{G}:=\Gal(g_{11}/\Q)\subseteq(\Z/2)^3\rtimes S_3=W(B_3)$,
+reduce modulo the three unramified primes $\ell=17,23,29$ (all
+squarefree, verified in Appendix~\ref{app:verification}):
+\begin{align*}
+ h_{11}(Y)\bmod 17&=(Y+1)(Y^2+8Y-4),\\
+ h_{11}(Y)\bmod 23&=Y^3+7Y^2-4Y+10\quad\text{(irreducible)},\\
+ h_{11}(Y)\bmod 29&=(Y-1)(Y+9)(Y+11),\\
+ g_{11}(X)\bmod 29&=(X-12)(X-8)(X-5)(X+4)(X^2+11X+9).
+\end{align*}
+The projections of $\sigma_{17}$ and $\sigma_{23}$ to $S_3$ are a
+transposition and a $3$-cycle, so $\mathcal{G}\twoheadrightarrow S_3$.
+Modulo~$29$, $h_{11}$ splits completely while $g_{11}$ has cycle type
+$(1,1,1,1,2)$, so $\sigma_{29}\in\ker(\mathcal{G}\to S_3)$ swaps a
+single reciprocal root pair while fixing the other two.  Conjugating
+$\sigma_{29}$ by $S_3$ generates all three single-pair flips
+$\tau_1,\tau_2,\tau_3$ and hence all of $(\Z/2)^3$, proving
+$\mathcal{G}=W(B_3)$ of order $48$.
+
+Finally, pick one root $\alpha_i$ from each reciprocal pair of $g_{11}$
+so that $v_{11}(\alpha_1,\alpha_2,\alpha_3)=(0,1,2)$, while the fixed
+eigenvalue $-11^3$ has $11$-adic valuation $3$.  Any character $\chi$ of
+the $4$-dimensional diagonal maximal torus of $\mathrm{GSO}_7$
+evaluates on $\Frob_{11}$ as
+$\chi(\Frob_{11})=(-11^3)^k\prod_{i=1}^3(-\alpha_i/11^3)^{m_i}$
+($k,m_i\in\Z$).  If $\chi(\Frob_{11})$ is a root of unity, applying
+$\tau_i\in\mathcal{G}$ (which sends $-\alpha_i/11^3\mapsto(-\alpha_i/11^3)^{-1}$
+while fixing $-11^3$ and $\alpha_j$ for $j\ne i$) shows that
+$\chi(\Frob_{11})/\tau_i(\chi(\Frob_{11}))=(\alpha_i/11^3)^{2m_i}$ is
+a root of unity; taking $v_{11}$ yields $2m_i(v_{11}(\alpha_i)-3)=0$,
+and since $v_{11}(\alpha_i)-3\in\{-3,-2,-1\}$ is nonzero,
+$m_1=m_2=m_3=0$, whence $(-11^3)^k$ is a root of unity and $k=0$.
+Thus $\overline{\langle\Frob_{11}\rangle}^{\,\Zar,\circ}$ is a
+$4$-dimensional maximal torus of $\mathrm{GSO}(W_{7,t,\et})$.  Finally,
+for $v\in L_1$ and $w\in V_6$,
+$11^6 B(v,w)=B(\Frob_{11}v,\Frob_{11}w)=-11^3 B(v,\Frob_{11}w)$ gives
+$B(v,(\Frob_{11}+1331)w)=0$; since $g_{11}(-1331)\ne 0$, $L_1\perp V_6$
+and both summands are nondegenerate for the symmetric pairing $B$.
+\end{proof}
+
+\begin{remark}[General odd-loop geometric determinant sheaves]\label{rem:odd-loop-char}
+For every odd loop order $L=2k+1\ge 3$ ($n=2k+2$, $m_L=k+1$), the
+subleading-coefficient computation in the proof of
+Theorem~\ref{thm:all-loop-4d} yields
+$h_{L-1}^{(L)}/h_L^{(L)}=\frac{L}{2}\,t(h_L^{(L)})'/h_L^{(L)}-L(L-3)/4$,
+so Abel's identity yields Euler Wronskian
+$\operatorname{Wr}_L(t)=C\,t^{L(L-3)/4}\bigl(h_L^{(L)}(t)\bigr)^{-L/2}$.
+Thus the geometric quadratic sheaf $\det(\mathcal{W}_L)(L(L-1)/2)$ on
+$\mathcal{S}_{L,\Qbar}$ agrees with the Kummer sheaf $\mathcal{K}_{h_L^{(L)}}$
+when $L\equiv 3\pmod{4}$ and with $\mathcal{K}_{t h_L^{(L)}}$ when
+$L\equiv 1\pmod{4}$ (matching Propositions~\ref{prop:three-loop-char}
+and~\ref{prop:five-loop-p7}\textup{(iii)}).  At $L=7$, the integral
+section $t=1$ satisfies $1(-3)(-15)(-35)(-63)=3^4\cdot 5^2\cdot 7^2
+\in\Z[1/210]^\times$, restricting the global arithmetic twist to
+$\det(\mathcal{W}_7)(21)\simeq\chi_d\otimes\mathcal{K}_{h_7^{(7)}}$ for a
+unique squarefree $d\mid\pm 210$; at $p=11$, $\bar{t}=7$, we have
+$h_7^{(7)}(7)\equiv 7\pmod{11}$ and $\left(\frac{7}{11}\right)=-1=\varepsilon$,
+consistent with $d=+1$.
+\end{remark}
+
+The relative period consequences of these certifications will be proved
+in Subsections~\ref{subsec:proof-master} and~\ref{subsec:explicit-4loop-ext}.
