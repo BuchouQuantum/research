@@ -1,0 +1,1232 @@
+\subsection{Dyadic translation-kernel separation and causal master integrals at every loop order}
+\label{subsec:causal-all-orders}
+
+The weight-span obstruction at three and five loops concerns the
+pure quotient. For the relative period we can instead isolate the
+translation subgroup of its extension directly in the $2$-adic
+arithmetic group. A related weight argument for the two-loop sunrise
+over a Nori-motivic field appears in \cite[\S6]{Long2026}. We first
+establish the $2$-adic Lie-algebra separation theorem within the
+classical three-realization framework of Section~\ref{sec:framework},
+and then deduce Theorem~\ref{thm:causal-all-orders} via the period
+orbit bound.
+
+\begin{theorem}[$2$-adic translation-kernel separation]\label{thm:uncond-translation-sep}
+Let $L\ge 2$ and $r\ge 1$.  Let $t_1,\ldots,t_r\in\mathcal{S}_L(\Q)$ be
+any rational parameters such that the connected $2$-adic arithmetic
+group $A:=G_T^{\mathrm{ar}}$ of $T:=\bigoplus_{j=1}^r M_{L,t_j}$
+contains, for every $1\le j\le r$, the full block translation subgroup
+\[
+ U_j=\{1+X_j(u):u\in\Hom(R_{L,t_j},\Q_2(0))\},\qquad
+ R_{L,t_j}=W_{L,t_j}(-1),\qquad X_j(u)=\iota_j u p_j
+\]
+(acting trivially on all other blocks) together with a subgroup acting
+absolutely irreducibly on $R_{L,t_j}$ (in particular, this hypothesis
+holds on a dense joint Hilbert set in
+$((L+1)^2,\infty)^r$ by Lemma~\ref{lem:frattini-hilbert} and
+Theorem~\ref{thm:big-monodromy}).  Then, in the classical
+three-realization framework of Section~\ref{sec:framework} and
+Theorem~\ref{thm:snc-suspension}, for every finite direct sum
+$B=\bigoplus_i B_i$ over a number field $E$ whose summands $B_i$ are
+drawn from mixed Tate systems, individually pure geometric systems of
+arbitrary fixed integer weights, and full lower-loop relative systems
+$H^k(Y_{k,s},D_{k,s})$ ($2\le k<L$, $s\in\Qbar\setminus\Sigma_{k+1}$),
+the connected $2$-adic kernel
+$N^{\mathrm{ar}}:=\ker(G_{T\oplus B}^{\mathrm{ar}}\to G_B^{\mathrm{ar}})^\circ$
+over $\Q_2$ satisfies
+\[
+ \Lie N^{\mathrm{ar}}\supseteq\bigoplus_{j=1}^r(\Lie U_j,0),
+ \qquad
+ \operatorname{im}\bigl(N^{\mathrm{ar}}\longrightarrow G_T^{\mathrm{ar}}\bigr)
+ \supseteq\prod_{j=1}^r U_j\cong\Ga^{rL}.
+\]
+\end{theorem}
+
+\begin{proof}
+The separation rests on Frobenius weight exclusion in the $2$-adic Lie
+algebra at a common good place $\mathfrak p\nmid 2$: each block
+translation space $V_j=\Lie U_j=\Hom(R_{L,t_j},\Q_2(0))$ is a simple
+$L$-dimensional $J$-module of pure weight $-(L+1)$.  By contrast,
+$\Lie C\subseteq\bigoplus_i\End(B_i)$ has Frobenius weights in
+$[-L,L]$ (strictly above $-(L+1)$) on every lower-loop relative block
+($k<L$), weight~$0$ on every pure geometric block of fixed weight, and
+only $1$-dimensional composition factors on every mixed Tate block.
+Since $\mathfrak a/I$ is a $J$-equivariant quotient of $\Lie C$, no
+$V_j$ can appear in $\mathfrak a/I$, forcing every $V_j$ into the kernel
+ideal $I$ and hence
+$\operatorname{im}(N^{\mathrm{ar}}\to G_T^{\mathrm{ar}})\supseteq\prod_{j=1}^r U_j$.
+
+First verify that the hypothesis on $T=\bigoplus_{j=1}^r M_{L,t_j}$
+holds on a dense joint Hilbert set in $((L+1)^2,\infty)^r$: apply
+Lemma~\ref{lem:frattini-hilbert} on $\mathcal{S}_L^r$ to the $2$-adic
+system $\bigoplus_{j=1}^r\operatorname{pr}_j^* M_L$ with a stable
+$\Z_2$-lattice (shrinking the base if necessary).  Since each geometric
+factor acts separately, Theorem~\ref{thm:big-monodromy} shows that on
+the resulting dense joint Hilbert set, $A=G_T^{\mathrm{ar}}$ contains
+every $U_j$ and acts absolutely irreducibly on each $R_j:=R_{L,t_j}$.
+
+Now fix any tuple $(t_1,\ldots,t_r)$ satisfying the hypothesis and any
+finite direct sum $B=\bigoplus_i B_i$ as in the statement.  Put
+\[
+ A=G_T^{\mathrm{ar}},\qquad C=G_B^{\mathrm{ar}},\qquad
+ J=G_{T\oplus B}^{\mathrm{ar}}\subseteq A\times C
+\]
+over $\Q_2$; both projections are surjective.  Work after scalar
+extension to $\overline{\Q}_2$.  Enlarge the number field $E$ so that
+the joint Galois image lies in $J$ and is Zariski dense there,
+preserving all connected closures.  Choose a common good finite place
+$\mathfrak{p}\nmid 2$ for the finitely many smooth projective varieties
+and strata used below, and a single lift of geometric Frobenius there.
+For a pure geometric system of any fixed integer weight $w$, the
+reduction to smooth projective weights at the start of the proof of
+Theorem~\ref{thm:odd-weight} works in either parity (using only
+Deligne's Weil~I \cite{DeligneWeilI} and the classical three-realization
+part of Theorem~\ref{thm:snc-suspension}).
+
+For a full $k$-loop relative block $B_i=H^k(Y_{k,s},D_{k,s})$ ($2\le k<L$),
+let $C_a$ be the disjoint union of the $a$-fold intersections of the
+compact boundary, with $C_0=\widehat P_k$, and set
+$Z_a=C_a\cap\overline X_{k,s}$.  Theorem~\ref{thm:permutohedral-res}
+gives smooth projective $C_a,Z_a$, with $Z_a$ a smooth divisor where
+nonempty.  The augmented restriction complex of
+Theorem~\ref{thm:snc-suspension} and localization give
+\[
+ \begin{gathered}
+ E_1^{a,b}=H^b(C_a\setminus Z_a)
+       \ \Longrightarrow\ H^{a+b}(Y_{k,s},D_{k,s}),\\
+ H^b(C_a)\longrightarrow H^b(C_a\setminus Z_a)
+       \longrightarrow H^{b-1}(Z_a)(-1).
+ \end{gathered}
+\]
+The outer terms have Frobenius weights $b$ and $b+1$ when nonzero
+\cite{DeligneWeilI}.  Along $a+b=k$ all weights lie in $[0,k+1]$.  This
+persists on subquotients and finite filtrations, so all Frobenius
+eigenvalues on $\End(B_i)$ have weights in $[-k-1,k+1]$ (ratios of
+eigenvalues on $B_i$; no semisimplicity of Frobenius is required).
+
+The space $V_j=\Lie U_j$ is an $A$-submodule of $\Lie A$ for
+conjugation, hence a $J$-submodule by pullback along
+$J\twoheadrightarrow A$: $A$ acts blockwise and fixes the constant lines
+pointwise, so conjugation by $g\in A$ sends $X_j(u)$ to $X_j(u g_j^{-1})$,
+where $g_j$ is the induced action on $R_j$.  Absolute irreducibility on
+$R_j$ makes $V_j$ a simple $J$-module of dimension $L$.  Since
+$W_{L,t_j}$ has weight $L-1$, $R_j=W_{L,t_j}(-1)$ has weight $L+1$ and
+$V_j=\Hom(R_j,\Q_2(0))$ has weight $-(L+1)$.
+
+No $V_j$ is a simple subquotient of $\Lie C$.  Indeed
+$\Lie C\subseteq\bigoplus_i\End(B_i)$ equivariantly, because every
+coefficient block $B_i$ is individually stable, so any simple
+subquotient of $\Lie C$ occurs in some $\End(B_i)$.  For a lower-loop
+relative block ($k\le L-1$) the smallest weight on $\End(B_i)$ is at
+least $-k-1\ge -L>-(L+1)$, and for a pure block of fixed weight $w$ all
+weights on $\End(B_i)$ are $0$; in both cases the Frobenius spectra are
+disjoint from that of $V_j$.  For a mixed Tate block, refining its
+compatible filtration to one-dimensional successive quotients gives only
+one-dimensional simple factors in $\End(B_i)$, whereas
+$\dim V_j=L\ge 2$.  No inter-block $\Hom$ spaces appear.
+
+Put $\mathfrak j=\Lie J$, $\mathfrak a=\Lie A$, and
+$I=\{x\in\mathfrak a:(x,0)\in\mathfrak j\}$.  In characteristic zero
+both projection differentials are surjective, so lifting $y\in\Lie C$ to
+$(x,y)\in\mathfrak j$ and sending $y\mapsto x\bmod I$ defines a
+surjective $J$-equivariant linear map $\Lie C\twoheadrightarrow\mathfrak a/I$.
+If $V_j\not\subseteq I$, simplicity forces $V_j\cap I=0$, exhibiting
+$V_j$ as a simple subquotient of $\Lie C$, contradiction.  Hence
+$\mathfrak j\supseteq\bigoplus_{j=1}^r(V_j,0)$ over $\overline{\Q}_2$,
+and by Galois descent over $\Q_2$.  Since every $X=\sum_j X_j(u_j)$
+satisfies $X^2=0$, the connected subgroup
+$\exp(X,0)=(1+X,1)$ lies in $N^{\mathrm{ar}}$, giving
+$\operatorname{im}(N^{\mathrm{ar}}\to A)\supseteq\prod_{j=1}^r U_j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:causal-all-orders}]
+We combine the $2$-adic translation separation of
+Theorem~\ref{thm:uncond-translation-sep} with the period orbit bound:
+descending the independent translation spaces $\Lie U_j$ to $\Q$ in the
+Betti marking yields a connected kernel fixing any finite $K_L$-base
+whose orbit translates the $r$ causal columns freely across $\C^{rL}$,
+giving transcendence degree $rL$ by Lemma~\ref{lem:relative-orbit}.
+
+Choose a tuple
+$(t_1,\ldots,t_r)$ on the dense joint Hilbert set in
+$((L+1)^2,\infty)^r$ supplied by Theorem~\ref{thm:uncond-translation-sep}.
+Given any finite list of elements of $K_L$, their field over $\Qbar$ is
+contained in $\Qbar(\Omega_B)$ for a finite direct sum $B=\bigoplus_i B_i$
+as in Theorem~\ref{thm:uncond-translation-sep}, since sums, tensor
+products, duals, and compatible subquotients have comparison entries
+expressible rationally in those of the original generating blocks.
+By Theorem~\ref{thm:uncond-translation-sep},
+$\Lie\ker(G_{T\oplus B}^{\mathrm{ar}}\to G_B^{\mathrm{ar}})^\circ
+\supseteq\bigoplus_{j=1}^r(\Lie U_j,0)$ over $\Q_2$.  In the rational
+Betti marking of Theorem~\ref{thm:period-orbit}, compatibility of
+$\iota_j,p_j$ descends this inclusion to $\Q$.  Over $\C$, every
+$X=\sum_j X_j(u_j)$ satisfies $X^2=0$, so $(1+X,1)$ lies in the
+connected kernel fixing $B$, with independent $u_j\in\Hom(R_{j,\C},\C)$.
+
+By Theorem~\ref{thm:pf-exact-rank} and the derivative-basis argument
+in Section~\ref{subsec:proof-master}, the $L$ projected derivative
+classes form a basis of each $R_{j,\dR}$.  Let $P_j$ be the
+corresponding invertible comparison matrix.  By
+Theorem~\ref{thm:relative-ext}, the positive contour takes value $1$ on
+the constant generator, so $1+X_j(u_j)$ translates the row
+$\bI_L(t_j)^{\mathsf T}$ by $u_j P_j$.  These translations fill
+$\C^{rL}$ while fixing all entries of $\Omega_B$.
+Lemma~\ref{lem:relative-orbit} gives
+$\trdeg_{K_L}K_L(\bI_L(t_1),\ldots,\bI_L(t_r))=rL$, and keeping only
+zeroth derivatives for arbitrary $r$ in any nonempty open interval above
+threshold gives infinite transcendence degree.
+\end{proof}
+
+\begin{remark}
+Only one causal determination per point is needed. The difference
+between the two determinations and all its derivatives lies in $K_L$
+by the tube identity. The theorem leaves open the pointwise arithmetic
+separation of five-loop pure cuts from four-loop numerical periods
+(though Theorem~\ref{thm:five-loop-correspondence} rules out any global
+algebraic correspondence). A certificate for the pure arithmetic group
+alone does not imply the full extension specialization used here; across
+two through seven loops, Theorem~\ref{thm:explicit-4loop-ext}
+below supplies this full relative specialization explicitly by combining
+tame specialization at infinity (at a denominator prime) with Serre's
+open image theorem at two loops, Tankeev--Andr\'e at three loops, and
+one good-prime Frobenius certificate ($p=7$ at four and five loops,
+$p=17$ at six loops, and $p=11$ at seven loops) at four through seven
+loops.
+\end{remark}
+
+\begin{corollary}[Cut and causal columns at the same points]\label{cor:combined}
+For $K$ in the range of Theorem~\ref{thm:master-indep}, on a common
+joint Hilbert set as above, the two columns together have
+\[
+ \trdeg_K K\bigl(\bA_L(t_j),\bI_L(t_j)\mid 1\le j\le r\bigr)
+ =
+ \begin{cases}
+   2rL & L\text{ even},\\
+   r(2L-1)& L\text{ odd}.
+ \end{cases}
+\]
+For $L=3$ over $\cB_{<3}$ the corresponding count is $3r$.
+Over $K_L$ at any order, the two causal boundary columns together
+have transcendence degree $rL$, as does the column of real parts alone.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:frattini-hilbert} once to the direct sum of the
+full target systems in Section~\ref{subsec:proof-hierarchy}. Its
+projections give the hypotheses for each calculation. For the cuts,
+Proposition~\ref{prop:uncond-pure-sep} shows that the group fixing the
+coefficient blocks acts with a separate $\bS_L$ on each cut block. The
+resulting orbit contains the product of the single-column orbits in
+Section~\ref{subsec:proof-master}. The orbit bound and the individual
+quadratic relations give $rL$ in even order and $r(L-1)$ in odd order.
+A finite list of coefficients suffices for any proposed extra relation.
+Since $K(\bA_L(t_j)\mid 1\le j\le r)\subseteq K_L$, the tower formula
+adds $rL$ by Theorem~\ref{thm:causal-all-orders}. For the three-loop
+assertion use \eqref{eq:all-three-cuts} instead. The two causal columns
+differ by $2\pi i$ times the cut column, and the real parts are their
+average. This proves the final claim.
+\end{proof}
+
+\begin{corollary}[Different orders at common kinematics]\label{cor:across}
+For any $N\ge2$ and every $r\ge 1$, on a joint Hilbert set dense in $((N+1)^2,\infty)^r$,
+\[
+ \trdeg_{K_0} K_0\bigl(\bI_L(t_j)\mid
+           2\le L\le N,\ 1\le j\le r\bigr)
+      =r\left(\frac{N(N+1)}2-1\right).
+\]
+One can also choose a countable family of columns at each order
+$L\ge2$, in prescribed open intervals above its threshold, such that
+all entries across all orders are jointly independent over $K_0$.
+\end{corollary}
+\begin{proof}
+On the common parameter open apply Lemma~\ref{lem:frattini-hilbert}
+to the direct sum over the finitely many orders and points.
+Deleting a proper closed subset of a smooth normal base preserves
+connectedness of every finite \'{e}tale cover and therefore induces a
+surjection on \'{e}tale fundamental groups; hence projection to any
+single order preserves its full arithmetic image. Each order
+therefore satisfies Theorem~\ref{thm:causal-all-orders}. All earlier
+columns belong to $K_L$ at the next order, so the tower formula
+adds $rL$ at each step.
+
+For the countable assertion, fix an order and suppose $m$ columns
+have been chosen. Let $E$ be the field they generate over $K_L$.
+Choose $r=mL+1$ new points in the next prescribed interval by
+Theorem~\ref{thm:causal-all-orders}, avoiding the previous points.
+Over $E$ their columns together have transcendence degree at least
+$rL-mL>r(L-1)$. At least one column is independent over $E$.
+Iterate at each order and use the same tower argument on every finite
+subfamily. This uses no countable intersection of Hilbert sets.
+\end{proof}
+
+\subsection{Tame specialization at infinity, regular-subgroup irreducibility, and explicit full relative monodromy up to seven loops}
+\label{subsec:explicit-4loop-ext}
+
+We now prove Lemma~\ref{lem:tame-spec-inf},
+Lemma~\ref{lem:reg-subgp-irred}, and
+Theorem~\ref{thm:explicit-4loop-ext}, closing the relative
+specialization gap across two through seven loops on explicit dense
+families, explicit recursive sequences, and a single universal
+Chinese-remainder sequence without invoking Hilbert irreducibility.
+
+\begin{lemma}[All-loop lisse relative sheaf and tame specialization at infinity]\label{lem:tame-spec-inf}
+Let $L\ge 2$, $n=L+1$, $d=L-1$, and let $p>n$ be a prime (so $p\ge 5$ is odd).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+\item Over the base $\mathcal{S}_{L,\Z_{(p)}}:=\PP^1_{\Z_{(p)}}\setminus(\Sigma_n\cup\{\infty\})$,
+the $S_n$-alternating relative cohomology sheaf
+$\mathcal{M}_L:=\mathcal{H}^L(\mathcal{Y}_L,\mathcal{D}_L;\Q_2)^{\sgn}$
+is a lisse $\Q_2$-sheaf of rank $L+1$ whose fiber at any
+$t\in\mathcal{S}_{L,\Z_{(p)}}(\Z_{(p)})$ is canonically isomorphic as a
+$G_\Q$-representation to $M_{L,t,\et}=H^L(Y_{L,t},D_{L,t})^{\sgn}_{\et}$;
+in particular, $M_{L,t,\et}$ is unramified at $p$ for every
+$t\in\Z_{(p)}$ with $t\bmod p\notin\Sigma_n\bmod p$.
+\item Let $t\in\Q\setminus\Sigma_n$ satisfy $e:=v_p(1/t)\ge 1$
+(equivalently $v_p(t)=-e\le -1$).  For any embedding
+$\Qbar\hookrightarrow\Qbar_p$, there is a comparison isomorphism
+$c_p\colon M_{L,\Q_2}\xrightarrow{\sim}M_{L,t,\et}$ under which the
+image of the inertia group
+$I_p=\operatorname{Gal}(\Qbar_p/\Q_p^{\mathrm{ur}})$ on $M_{L,t,\et}$
+is topologically generated by $c_p T_\infty^e c_p^{-1}$, where
+$T_\infty\in\GL(M_{L,\Q_2})$ is the complex geometric monodromy around
+$t=\infty$ ($T_\infty\sim J_{L+1}(1)$).  Its Zariski closure in
+$\GL(M_{L,t,\et})$ equals the connected one-parameter unipotent subgroup
+$\exp(\Ga N_p)$, where $N_p:=c_p(e\log T_\infty)c_p^{-1}$ is nilpotent
+with a single Jordan block $J_{L+1}(0)$ ($N_p^L\ne 0$), and the induced
+nilpotent operator $\overline{N}_p$ on $R_{L,t,\et}=M_{L,t,\et}/\Q_2(0)$
+(equivalently on $W_{L,t,\et}$ since $p\ne 2$) has a single Jordan block
+$J_L(0)$ ($\overline{N}_p^{L-1}\ne 0$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In part~(i), smooth proper base change and relative cohomological purity
+on the closed boundary strata over $\Z_{(p)}$ ($p>n$) assemble via the
+finite augmented restriction spectral sequence into a lisse
+rank-$(L+1)$ $\Q_2$-sheaf $\mathcal{M}_L$ on $\mathcal{S}_{L,\Z_{(p)}}$.
+In part~(ii), over the punctured formal neighborhood
+$U=\Spec W(\overline{\F}_p)[[u]][1/u]$ of $t=\infty$, unipotence of
+$T_\infty\sim J_{L+1}(1)$ makes every finite-level inertia order a
+$2$-power (coprime to $p$), so Abhyankar's lemma and Zariski--Nagata
+purity force every level cover to be a pure Kummer cover $w^{d_m}=u$.
+Specializing along $u_0=1/t\in p^e W(\overline{\F}_p)^\times$ therefore
+identifies the arithmetic inertia image with $\overline{\langle T_\infty^e\rangle}$,
+producing the single-block nilpotent operator $N_p\sim J_{L+1}(0)$.
+
+\smallskip
+\noindent\emph{Part (i).}
+By Proposition~\ref{prop:all-loop-alt-trace}(i), for every
+$t\in\mathcal{S}_L$ one has $H^d(\overline{X}_{L,t})^{\sgn}=W_{L,t}$
+(rank $L$) and $H^L(Y_{L,t},D_{L,t})^{\sgn}=M_{L,t}$ (rank $L+1$).
+For $p>n$, as verified in Proposition~\ref{prop:all-loop-alt-trace}(ii)
+and Theorem~\ref{thm:permutohedral-res}, for every $a\ge 0$ the disjoint
+union $C_a$ of $a$-fold closed intersections of the reduced boundary
+$\widehat{B}$ is smooth and proper over $\Z_{(p)}$, and
+$Z_a:=\Gamma_{\pi_L|_{C_a}}\cap(C_a\times\mathcal{S}_{L,\Z_{(p)}})$ is a
+smooth relative Cartier divisor in $C_a\times\mathcal{S}_{L,\Z_{(p)}}$,
+smooth and proper over $\mathcal{S}_{L,\Z_{(p)}}$.
+
+For each $m\ge 1$, put $\Lambda_m=\Z/2^m\Z$ ($2$ is invertible on
+$\mathcal{S}_{L,\Z_{(p)}}$).  By smooth and proper base change
+\cite[Exp.~XII--XIII, XVI]{SGA4} on $C_a\times\mathcal{S}_{L,\Z_{(p)}}$
+and $Z_a$, together with relative cohomological purity
+\cite[Exp.~XVI, Th\'eor\`eme~3.7]{SGA4}
+$i_*\Lambda_m(-1)[-2]\to\Lambda_m\to Rj_*\Lambda_m\xrightarrow{+1}$ for
+the smooth relative divisor $Z_a$ (which commutes with arbitrary base
+change), the pushforwards $R^b f_{a,*}\Lambda_m$ for
+$f_a\colon(C_a\times\mathcal{S}_{L,\Z_{(p)}})\setminus Z_a\to\mathcal{S}_{L,\Z_{(p)}}$
+are finite locally constant $\Lambda_m$-module sheaves commuting with
+arbitrary base change.  Since kernels, images, cokernels, and extensions
+of finite locally constant $\Lambda_m$-sheaves remain finite locally
+constant and commute with base change, the finite augmented restriction
+spectral sequence
+$E_1^{a,b}=R^b f_{a,*}\Lambda_m\Rightarrow\mathcal{H}^{a+b}(\mathcal{Y}_L,\mathcal{D}_L;\Lambda_m)$
+yields a lisse $\Lambda_m$-sheaf
+$\mathcal{H}_m:=\mathcal{H}^L(\mathcal{Y}_L,\mathcal{D}_L;\Lambda_m)$
+on $\mathcal{S}_{L,\Z_{(p)}}$ commuting with arbitrary base change.
+Passing to the inverse limit $\varprojlim_m\mathcal{H}_m$ of continuous
+$\pi_1^{\et}(\mathcal{S}_{L,\Z_{(p)}},\bar\eta)$-representations on a
+fixed geometric fiber (the universal coefficient torsion
+$\varprojlim_m H^{L+1}(Y,D;\Z)[2^m]$ vanishes as transition maps are
+multiplication by $2$), modding out torsion, inverting $2$, and taking
+the $S_n$-alternating direct summand produces a lisse $\Q_2$-sheaf
+$\mathcal{M}_L=\mathcal{H}^L(\mathcal{Y}_L,\mathcal{D}_L;\Q_2)^{\sgn}$
+of rank $L+1$ on $\mathcal{S}_{L,\Z_{(p)}}$.  Intersecting the
+torsion-free integral lattice $\Lambda_H\subset\mathcal{H}^L(\mathcal{Y}_L,\mathcal{D}_L;\Q_2)$
+with $M_{L,\Q_2}$ gives a saturated, full-rank,
+$\pi_1^{\et}(\mathcal{S}_{L,\Z_{(p)}})$-stable $\Z_2$-lattice
+$\Lambda\subset M_{L,\Q_2}$, so $\mathcal{M}_L$ is represented by the
+projective system of lisse $\Lambda_m$-sheaves $\Lambda/2^m\Lambda$.
+Pulling back along any section
+$t\colon\operatorname{Spec}\Z_{(p)}\to\mathcal{S}_{L,\Z_{(p)}}$ shows
+that $M_{L,t,\et}$ is unramified at $p$.
+
+\smallskip
+\emph{Part (ii).}
+Set $R:=W(\overline{\mathbb{F}}_p)=\widehat{\Z_p^{\mathrm{ur}}}$
+(complete strictly Henselian discrete valuation ring of residue
+characteristic $p\ne 2$), $F:=\operatorname{Frac}(R)=\widehat{\Q_p^{\mathrm{ur}}}$
+(characteristic~$0$), and $A:=R[[u]]$, where $u=1/t$ is the coordinate
+at $\infty\in\PP^1_{\Z_{(p)}}$.  Then $A$ is a complete, excellent
+(hence Nagata), $2$-dimensional regular strictly Henselian local ring
+with maximal ideal $(p,u)$ and algebraically closed residue field
+$\overline{\mathbb{F}}_p$.  For every $c\in\Sigma_n$,
+$t-c=(1-cu)/u$ with $1-cu\in A^\times$, so $U:=\operatorname{Spec}A[1/u]$
+maps into $\mathcal{S}_{L,\Z_{(p)}}$.
+
+Fix $m\ge 1$, and let
+$\rho_m\colon\pi_1^{\et}(U,\bar\eta)\to\GL(\Lambda/2^m\Lambda)$ be the
+representation of $(\Lambda/2^m\Lambda)|_U$, trivialized by a connected
+finite \'etale Galois cover $W_m\to U$ with Galois group
+$G_m=\operatorname{im}(\rho_m)$.  At the height-$1$ prime
+$\mathfrak{q}=(u)\subset A$, the completion of the localization is
+$\widehat{A_{\mathfrak{q}}}\cong F[[u]]$ (residue field $F$ of
+characteristic~$0$).  Fixing a tangential geometric basepoint at $u=0$
+over $\overline{F}$ with compatible roots $u^{1/d}$, a compatible system
+of primitive $d$-th roots of unity $(\zeta_d)_{(d,p)=1}$ in $R^\times$
+matching $\exp(2\pi i/d)$ under a chosen embedding $\Qbar\hookrightarrow\overline{F}$,
+and a single comparison path for $\Lambda$, invariance of $\pi_1^{\et}$
+under extensions of algebraically closed fields of characteristic~$0$,
+Riemann's existence theorem, and Artin comparison identify the geometric
+inertia group $I_{\mathfrak{q}}\subseteq G_m$ with the cyclic group
+generated by the reduction $\bar{T}_m\in\GL(\Lambda/2^m\Lambda)$ of
+$T_\infty\sim J_{L+1}(1)$ (Theorem~\ref{thm:pf-exact-rank}); note that
+replacing $(\zeta_d)$ by another compatible system merely raises
+$T_\infty$ to a unit power in $\Z_2^\times$ (multiplying $N_p$ by a
+$2$-adic unit), leaving the closed inertia subgroup, the Lie algebra
+line $\Q_2 N_p$, and its Zariski closure $\exp(\Ga N_p)$ completely
+unchanged.  Since
+$D:=T_\infty-1$ satisfies $D^{L+1}=0$ on $\Lambda$, taking
+$2^s\ge L+1$ gives $T_\infty^{2^s}\equiv 1\pmod{2}$, and repeated
+squaring $(1+2^a B)^2\equiv 1\pmod{2^{a+1}}$ ($a\ge 1$) gives
+$T_\infty^{2^{s+m-1}}\equiv 1\pmod{2^m}$.  Hence
+$d_m:=|I_{\mathfrak{q}}|=\operatorname{ord}(\bar{T}_m)$ is a power of
+$2$, in particular coprime to $p$.
+
+Form the complete regular strictly Henselian local ring $A':=R[[w]]$
+with $w^{d_m}=u$.  Since $d_m\in R^\times$ and
+$\mu_{d_m}\subset R^\times$, $V:=\operatorname{Spec}A'[1/w]\to U$ is a
+connected finite \'etale Galois cover of degree $d_m$.  Take a connected
+component $W'$ of $W_m\times_U V$, and let
+$\widetilde{W}:=\operatorname{Spec}B$ be the normalization of $A'$ in
+$K(W')$.  Because $A'$ is complete Noetherian (hence Nagata), $B$ is a
+finite $A'$-module.  At every height-$1$ prime $\mathfrak{p}\ne(w)$ of
+$A'$ (including the vertical prime $(p)$), $w\in(A'_{\mathfrak{p}})^\times$,
+so $\widetilde{W}\to\operatorname{Spec}A'$ is finite \'etale at
+$\mathfrak{p}$ as a pullback of $W_m\to U$.  At the unique height-$1$
+prime $(w)$ containing $w$, passing to
+$\widehat{A_{\mathfrak{q}}}=F[[u]]\hookrightarrow F[[w]]$ eliminates the
+characteristic-$0$ ramification of index $d_m$ by Abhyankar's lemma
+\cite[Exp.~XIII, Prop.~5.2]{SGA1}; since $A'_{(w)}$ is an excellent DVR,
+finite normalization commutes with completion and finite \'etaleness
+descends from the faithfully flat completion $\widehat{A'_{(w)}}=F[[w]]$,
+so $\widetilde{W}\to\operatorname{Spec}A'$ is finite \'etale at $(w)$ as
+well.  By Zariski--Nagata purity of the branch
+locus \cite[Exp.~X, Thm.~3.1]{SGA1}, $\widetilde{W}\to\operatorname{Spec}A'$
+is finite \'etale everywhere, hence completely split because $A'$ is
+strictly Henselian with algebraically closed residue field.  Thus $V$
+dominates $W_m$, forcing
+$|G_m|\le d_m=|I_{\mathfrak{q}}|\le |G_m|$, so
+$G_m=I_{\mathfrak{q}}=\langle\bar{T}_m\rangle$ and
+$W_m\cong\operatorname{Spec}A[1/u][w]/(w^{d_m}-u)$.
+
+Consequently, every $\rho_m$ ($m\ge 1$) factors through the single
+Kummer quotient
+\[
+ \Pi_{\mathrm{Kum}}
+  :=\varprojlim_{(d,p)=1}\operatorname{Gal}\bigl(A[1/u][u^{1/d}]/A[1/u]\bigr)
+  =\varprojlim_{(d,p)=1}\mu_d(R)
+  =\widehat{\Z}^{(p')}(1).
+\]
+Now specialize along $u\mapsto u_0:=1/t\in pR\setminus\{0\}$.  Because
+$R=W(\overline{\mathbb{F}}_p)$ is $p$-adically complete, substitution
+defines a continuous local homomorphism $A=R[[u]]\to R$, inducing
+$s_{u_0}\colon\operatorname{Spec}F\to U$.  Fixing compatible algebraic
+closures inside $\C_p$, Krasner's lemma \cite[\S3.4.2]{BGR1984} (equivalence of finite separable
+extensions of the Henselian valued field $\Q_p^{\mathrm{ur}}$ and its
+completion $F$) identifies $G_F\xrightarrow{\sim}G_{\Q_p^{\mathrm{ur}}}=I_p$.
+Write $u_0=p^e\varepsilon$ with $\varepsilon\in\Z_p^\times\subset R^\times$.
+By Hensel's lemma choose compatible roots $\varepsilon^{1/d}\in R^\times$
+for all $(d,p)=1$, fix compatible roots $p^{1/d}\in\overline{F}$, and
+set $u_0^{1/d}:=p^{e/d}\varepsilon^{1/d}$.  Every $\sigma\in G_F\simeq I_p$
+acts by
+\[
+ \frac{\sigma(u_0^{1/d})}{u_0^{1/d}}
+  =\left(\frac{\sigma(p^{1/d})}{p^{1/d}}\right)^e .
+\]
+At level $d=d_m$, the specialized cover $z^d=p^e$ has $h=\gcd(d,e)$
+irreducible components of degree $d'=d/h$ with splitting-field Galois
+group $\mu_{d'}$, matching $\langle\bar{T}_m^e\rangle$.  Thus the
+canonical specialization map
+$I_p\twoheadrightarrow I_p^{\mathrm{tame}}\to\Pi_{\mathrm{Kum}}=\widehat{\Z}^{(p')}(1)$
+is multiplication by $e$ across all levels simultaneously.  Passing to
+$\varprojlim_m$ and inverting $2$ yields a transport isomorphism
+$c_p\colon M_{L,\Q_2}\xrightarrow{\sim}M_{L,t,\et}$ identifying
+$\rho_{M_{L,t}}(I_p)$ with $\overline{\langle c_p T_\infty^e c_p^{-1}\rangle}$.
+Since $T_\infty\sim J_{L+1}(1)$ is unipotent and $e\ge 1$,
+$N_p:=\log(c_p T_\infty^e c_p^{-1})=c_p(e\log T_\infty)c_p^{-1}$
+has a single nilpotent Jordan block $J_{L+1}(0)$ ($N_p^L\ne 0$), and the
+Zariski closure of $\langle c_p T_\infty^e c_p^{-1}\rangle$ is
+$\exp(\Ga N_p)$.  Because $I_p$ acts trivially on $\Q_2(0)\subset M_{L,t,\et}$
+and $\dim\ker(N_p)=1$, we have $\ker(N_p)=\Q_2(0)$; therefore the
+induced operator $\overline{N}_p$ on $R_{L,t,\et}=M_{L,t,\et}/\Q_2(0)$
+satisfies $\overline{N}_p^{L-1}\ne 0$, i.e.\ $\overline{N}_p\sim J_L(0)$.
+Since $p\ne 2$, the $2$-adic cyclotomic character $\tau$ is unramified
+at $p$ ($\tau|_{I_p}=1$), so $\rho_{W_{L,t}}|_{I_p}=\rho_{R_{L,t}}|_{I_p}$
+and $\exp(\Ga\overline{N}_p)\subseteq G_{W_{L,t}}^{\mathrm{ar}}$.
+\end{proof}
+
+The next lemma is a classical consequence of the classification of
+maximal-rank regular subgroups of simple Lie groups by Borel--de
+Siebenthal~\cite{BorelDeSiebenthal1949} and Dynkin~\cite{Dynkin1952}; we
+include a short, self-contained weight-graph proof treating types $C_a$
+and $B_a$ uniformly.
+
+\begin{lemma}[Maximal-rank regular-subgroup irreducibility criterion; cf.~\cite{BorelDeSiebenthal1949,Dynkin1952}]\label{lem:reg-subgp-irred}
+Let $L\ge 2$ and let $(V,B)$ be an $L$-dimensional vector space over
+$\Q_2$ equipped with a nondegenerate bilinear form $B$ that is
+alternating if $L=2a$ ($a\ge 1$) and symmetric if $L=2a+1$ ($a\ge 1$).
+Write $A:=\GSp(V,B)$ when $L=2a$ and $A:=\mathrm{GSO}(V,B)$ when
+$L=2a+1$.  Let $G\subseteq A$ be a connected algebraic $\Q_2$-subgroup
+that contains a maximal torus $T\subseteq A$ and acts irreducibly on
+$V_{\overline{\Q}_2}:=V\otimes_{\Q_2}\overline{\Q}_2$.  Then $G=A$.
+\end{lemma}
+
+\begin{proof}
+Absolute irreducibility kills the unipotent radical of $G$ and forces
+its connected center to be the scalar torus $Z$, reducing the assertion
+to showing that the closed symmetric root subset $\Psi\subseteq\Phi$ of
+$H^\circ=(G\cap S)^\circ$ equals all of $\Phi$.  Irreducibility implies
+that the weight graph $\Gamma_\Psi$ on the $T_0$-weights of $V$ is
+connected, and a short combinatorial induction along paths in
+$\Gamma_\Psi$---treated separately for types $C_a$ and $B_a$---recovers
+every root in $\Phi$ from $\Psi$.
+
+By Galois descent it suffices to prove equality after base change to
+$\overline{\Q}_2$; we denote base changes by the same symbols.  Put
+$S:=\Sp(V,B)$ (type $C_a$) when $L=2a$ and $S:=\SO(V,B)$ (type $B_a$)
+when $L=2a+1$, so $A=Z\cdot S$ where $Z=\Gm\cdot I_V$ is the central
+scalar torus.
+
+Because the unipotent radical $R_u(G)$ is a connected unipotent normal
+subgroup of $G$, its fixed-point space $V^{R_u(G)}$ is a nonzero
+$G$-invariant subspace of $V$.  Irreducibility forces $V^{R_u(G)}=V$,
+whence $R_u(G)=1$ and $G$ is reductive.  Since $T\subseteq G$ is a
+maximal torus of $A$, it contains $Z$; by Schur's lemma every element of
+the center $Z(G)$ acts as a scalar on $V$, so $Z(G)^\circ=Z$ and
+$G=Z(G)^\circ G^{\der}=Z\cdot G^{\der}$.  Since $G^{\der}\subseteq[A,A]=S$,
+the connected subgroup $H^\circ:=(G\cap S)^\circ$ satisfies
+$G^{\der}\subseteq H^\circ\subseteq S$, hence $G=Z\cdot H^\circ$,
+$H^\circ$ acts irreducibly on $V$, and $T_0:=(T\cap S)^\circ$ is a
+maximal torus of $S$ contained in $H^\circ$.
+
+Let $\Phi$ be the root system of $(S,T_0)$ in the standard orthonormal
+basis $\{\varepsilon_1,\ldots,\varepsilon_a\}$ of $X^*(T_0)\otimes\R$,
+and let $\Omega(V)$ be the set of $T_0$-weights of $V$:
+$\Omega(V)=\{\pm\varepsilon_1,\ldots,\pm\varepsilon_a\}$ in type $C_a$,
+and $\Omega(V)=\{0,\pm\varepsilon_1,\ldots,\pm\varepsilon_a\}$ in type
+$B_a$, each weight space $V_\mu$ having dimension~$1$.  Because
+$H^\circ$ is a connected reductive subgroup containing $T_0$, its Lie
+algebra decomposes as
+\[
+ \Lie(H^\circ)=\Lie(T_0)\oplus\bigoplus_{\alpha\in\Psi}\mathfrak{s}_\alpha,
+\]
+where $\Psi\subseteq\Phi$ is a symmetric ($\Psi=-\Psi$) closed
+($\alpha,\beta\in\Psi$ and $\alpha+\beta\in\Phi\implies\alpha+\beta\in\Psi$)
+subset of roots and $\mathfrak{s}_\alpha\subset\Lie(S)$ is the
+$1$-dimensional $\alpha$-root space.  Form the undirected graph
+$\Gamma_\Psi$ on vertex set $\Omega(V)$ by joining distinct weights
+$\mu,\nu\in\Omega(V)$ whenever $\nu-\mu\in\Psi$.  For any nonempty
+connected component $C\subseteq\Omega(V)$ of $\Gamma_\Psi$, the subspace
+$V_C:=\bigoplus_{\mu\in C}V_\mu$ is stable under $\Lie(T_0)$ and under
+every $\mathfrak{s}_\alpha$ ($\alpha\in\Psi$, since
+$\mathfrak{s}_\alpha V_\mu\subseteq V_{\mu+\alpha}$ and
+$\mu+\alpha\in\Omega(V)$ forces $\mu+\alpha\in C$).  Since $H^\circ$ is
+connected in characteristic~$0$, $V_C$ is $H^\circ$-invariant;
+irreducibility forces $C=\Omega(V)$, so $\Gamma_\Psi$ is connected.
+
+\smallskip
+\noindent\emph{Case $C_a$ ($L=2a$, $a\ge 1$).}
+Here $\Phi=\{\pm 2\varepsilon_i:1\le i\le a\}\cup
+\{\pm\varepsilon_i\pm\varepsilon_j:1\le i<j\le a\}$, and the difference
+$\nu-\mu$ of any two distinct weights $\mu,\nu\in\Omega(V)$ belongs to
+$\Phi$.  We show $\nu-\mu\in\Psi$ for all distinct
+$\mu,\nu\in\Omega(V)$ by induction on the graph distance
+$d=\operatorname{dist}_{\Gamma_\Psi}(\mu,\nu)\ge 1$.  For $d=1$ this is
+the definition of $\Gamma_\Psi$.  For $d\ge 2$, let
+$\mu=\mu_0,\mu_1,\ldots,\mu_d=\nu$ be a shortest path in $\Gamma_\Psi$;
+by induction $\alpha:=\mu_{d-1}-\mu_0\in\Psi$ (as $\mu_{d-1}\ne\mu_0$)
+and $\beta:=\mu_d-\mu_{d-1}\in\Psi$, while $\alpha+\beta=\nu-\mu\in\Phi$
+(as $\nu\ne\mu$), so closedness of $\Psi$ yields $\nu-\mu\in\Psi$.
+Because every root of $\Phi$ is a difference of two distinct weights in
+$\Omega(V)$ ($\pm 2\varepsilon_i=(\pm\varepsilon_i)-(\mp\varepsilon_i)$
+and $s\varepsilon_i+t\varepsilon_j=(s\varepsilon_i)-(-t\varepsilon_j)$ for
+$s,t\in\{\pm 1\}$), we obtain $\Psi=\Phi$.
+
+\smallskip
+\noindent\emph{Case $B_a$ ($L=2a+1$, $a\ge 1$).}
+Here $\Phi=\{\pm\varepsilon_i:1\le i\le a\}\cup
+\{\pm\varepsilon_i\pm\varepsilon_j:1\le i<j\le a\}$.  Set
+$S_0:=\{i\in\{1,\ldots,a\}:\varepsilon_i\in\Psi\}$ (equivalently
+$-\varepsilon_i\in\Psi$ by symmetry).  Since $0\in\Omega(V)$ and
+$\Gamma_\Psi$ is connected, $0$ has at least one neighbor in
+$\Gamma_\Psi$, so $S_0\ne\varnothing$.  If $S_0\ne\{1,\ldots,a\}$,
+partition $\Omega(V)$ into the two nonempty subsets
+$U_1:=\{0\}\cup\{\pm\varepsilon_i:i\in S_0\}$ and
+$U_2:=\{\pm\varepsilon_j:j\notin S_0\}$.  By connectivity of
+$\Gamma_\Psi$, there is an edge between some $\mu\in U_1$ and
+$\nu=t\varepsilon_j\in U_2$ ($t\in\{\pm 1\}$, $j\notin S_0$).  We cannot
+have $\mu=0$, as then $t\varepsilon_j=\nu-0\in\Psi$ would force
+$j\in S_0$.  Hence $\mu=s\varepsilon_i$ with $i\in S_0$ and
+$s\in\{\pm 1\}$, so $\alpha:=\nu-\mu=t\varepsilon_j-s\varepsilon_i\in\Psi$
+and $\beta:=s\varepsilon_i\in\Psi$; since $\alpha+\beta=t\varepsilon_j\in\Phi$,
+closedness yields $t\varepsilon_j\in\Psi$, contradicting $j\notin S_0$.
+Thus $S_0=\{1,\ldots,a\}$, so $\Psi$ contains all short roots
+$\pm\varepsilon_i$.  For every $1\le i<j\le a$ and $s,t\in\{\pm 1\}$,
+both $s\varepsilon_i$ and $t\varepsilon_j$ lie in $\Psi$ and their sum
+$s\varepsilon_i+t\varepsilon_j$ lies in $\Phi$, so closedness yields all
+long roots as well, giving $\Psi=\Phi$.
+
+In both cases $\Lie(H^\circ)=\Lie(S)$, so connectedness gives
+$H^\circ=S$ and hence $G=Z\cdot S=A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:explicit-4loop-ext}]
+We prove part~(i) at three loops by combining Tankeev--Andr\'e with tame
+specialization at infinity at a denominator prime, prove
+parts~(ii)--(v) at four through seven loops by combining one good-prime
+Frobenius certificate ($p=7$ for $L=4,5$; $p=17$ for $L=6$; $p=11$ for
+$L=7$) with tame specialization at infinity and
+Lemma~\ref{lem:reg-subgp-irred}, and then deduce part~(vi) by combining
+parts~(i)--(v) with Serre's open image theorem at two loops along a
+single Chinese-remainder sequence.  At each parameter in
+parts~(ii)--(v), the single-block nilpotent $\overline{N}_\ell\sim J_L(0)$
+supplied by a denominator prime ensures $\Q_2$-irreducibility---directly
+from the Frobenius field for $L=4,6$, and for $L=5,7$ because its unique
+invariant subspaces $\ker\overline{N}_\ell$ and $\operatorname{im}\overline{N}_\ell$
+are degenerate and thus rule out the nondegenerate Frobenius splitting
+$L_1\oplus V_{L-1}$---and then upgrades $\Q_2$-irreducibility to
+absolute irreducibility via unique-submodule descent, certifying the
+full pure group, while
+$N_\ell^L\ne 0$ rules out splitting of the relative extension; along
+every recursive sequence, fresh denominator primes act trivially on
+earlier fibers and isolate each new factor via
+Lemma~\ref{lem:goursat-comm}.
+
+\smallskip
+\emph{Part (i) (Three loops: dense family and explicit recursive sequence).}
+To verify density in $(16,\infty)$, put $b_k:=5\cdot 2^k$ ($k\ge 1$) and
+take integers $a\equiv 1\pmod{10}$; then $5\mid b_k$, $\gcd(a,b_k)=1$,
+and $10/b_k\to 0$ as $k\to\infty$.
+
+Let $t=a/b>16$ satisfy $\gcd(a,b)=1$ with a prime $p\ge 5$ dividing $b$
+(for example $t=86/5$), so $p>n=4$ and $e:=v_p(1/t)=v_p(b)\ge 1$.  By
+Lemma~\ref{lem:tame-spec-inf}(ii), $\exp(\Ga N_p)\subseteq G_{M_{3,t}}^{\mathrm{ar}}$
+with $N_p\sim J_4(0)$ ($N_p^3\ne 0$), and on $W_{3,t}$ we have
+$\exp(\Ga\overline{N}_p)\subseteq G_{W_{3,t}}^{\mathrm{ar}}$ with
+$\overline{N}_p\sim J_3(0)$ ($\overline{N}_p^2\ne 0$).  Because
+$X_t=\overline{X}_{3,t}$ is a smooth projective K3 surface over $\Q$
+(Theorem~\ref{thm:permutohedral-res} and Section~\ref{subsec:three-loop-k3}), the $2$-adic
+K3 Mumford--Tate theorem of Tankeev \cite{Tankeev1990} and Andr\'e
+\cite[Theorem~1.6.1]{Andre1996} implies that
+$G_{H^2(X_t)}^{\mathrm{ar}}=\MT(H^2(X_t))_{\Q_2}$ is connected reductive.
+Since $W_{3,t}=H^2(X_t)^{\sgn}$ is a $G_\Q$-stable orthogonal direct
+summand (Proposition~\ref{prop:all-loop-alt-trace}(i)), the quotient
+$H:=G_{W_{3,t}}^{\mathrm{ar}}\subseteq\mathrm{GSO}(W_{3,t})$ is
+connected reductive.  Its image $K$ in $\mathrm{PGSO}(W_{3,t})\cong\SO(W_{3,t})$
+is a connected reductive subgroup containing the nontrivial unipotent
+subgroup $\exp(\Ga\overline{N}_p)$.  Over $\overline{\Q}_2$,
+$\mathfrak{so}_3\cong\mathfrak{sl}_2$ has no proper connected reductive
+subgroup containing a nontrivial unipotent element (every proper
+connected reductive subgroup is a torus or trivial), forcing
+$K=\SO(W_{3,t})$.
+
+Because $p\ge 5\ne 2$, $\tau|_{I_p}=1$, so
+$\overline{N}_p\in\mathfrak{so}(W_{3,t})$ is skew-adjoint for the
+symmetric polarization $B$ on $W_{3,t}$.  Its image
+$\operatorname{im}(\overline{N}_p^2)$ is a $1$-dimensional $\Q_2$-subspace
+which is isotropic for $B$, since
+$B(\overline{N}_p^2 x,\overline{N}_p^2 y)=B(x,\overline{N}_p^4 y)=0$ (as
+$\overline{N}_p^3=0$).  Hence $(W_{3,t},B)$ has Witt index~$1$ over
+$\Q_2$, i.e.\ $(W_{3,t},B)\cong H_{\mathrm{hyp}}\perp\langle c\rangle$
+for some $c\in\Q_2^\times$; rescaling $B$ by $c^{-1}$ leaves
+$\mathrm{GSO}(W_{3,t})$ unchanged and yields
+$\mathrm{GSO}(W_{3,t})\cong\mathrm{GSO}_{3,\Q_2}$.  Using the
+isomorphism $\mathrm{GSO}(W_{3,t})\cong\Gm\times\SO(W_{3,t})$,
+$g\mapsto(\lambda(g),\lambda(g)^{-1}g)$ with $\lambda(g):=\det(g)/\nu(g)$
+($\lambda^2=\nu$), and the fact that $\nu_{W_{3,t}}\circ\rho_{W_{3,t}}=\tau^2$
+has infinite (Zariski dense) image in $\Gm$ while $\SO_3$ is perfect,
+Goursat's lemma gives
+$G_{W_{3,t}}^{\mathrm{ar}}=\mathrm{GSO}(W_{3,t})\cong\mathrm{GSO}_{3,\Q_2}$.
+For $R_{3,t}:=W_{3,t}(-1)$, the projective image in $\SO(R_{3,t})$ is
+unchanged and $\nu_{R_{3,t}}\circ\rho_{R_{3,t}}=\tau^4$ has Zariski
+dense image in $\Gm$, so $G_{R_{3,t}}^{\mathrm{ar}}=\mathrm{GSO}(R_{3,t})$.
+On $M_{3,t}$, $N_p^3\ne 0$ rules out reductivity of $G_{M_{3,t}}^{\mathrm{ar}}$
+(which would split $M_{3,t}\cong\Q_2(0)\oplus R_{3,t}$ and force
+$N_p^3=0$); since $\SO(R_{3,t})$ acts irreducibly on
+$R_{3,t}^\vee:=\Hom(R_{3,t},\Q_2(0))\cong\Ga^3$, the translation kernel
+equals $R_{3,t}^\vee$, yielding
+$G_{M_{3,t}}^{\mathrm{ar}}=R_{3,t}^\vee\rtimes\mathrm{GSO}(R_{3,t})\cong\Ga^3\rtimes\mathrm{GSO}_{3,\Q_2}$.
+
+Now take the explicit recursive sequence $p_1=5$,
+$p_{j+1}=\min\{p\text{ prime}:p>17p_j+1\}$, $t_j=17+1/p_j$ ($j\ge 1$),
+and set $T_r^{(3)}:=\bigoplus_{j=1}^r M_{3,t_j}$,
+$A_j^{(3)}:=R_j^\vee\rtimes\mathrm{GSO}(R_j)$, and
+$D_j^{(3)}:=R_j^\vee\rtimes\SO(R_j)$ ($R_j:=W_{3,t_j}(-1)$).  For every
+$1\le i<j$ and $c\in\Sigma_4=\{0,4,16\}$, we have
+$0<(17-c)p_i+1\le 17p_i+1<p_{i+1}\le p_j$ and $0<p_i<p_j$, so
+$t_i\in\Z_{(p_j)}$ with $t_i\bmod p_j\notin\Sigma_4\bmod p_j$.  By
+Lemma~\ref{lem:tame-spec-inf}(i), $I_{p_j}$ acts trivially on
+$M_{3,t_i}$ ($i<j$), while $v_{p_j}(1/t_j)=1$.  We prove by induction on
+$r\ge 1$ that $G_{T_r^{(3)}}^{\mathrm{ar}}\supseteq\prod_{j=1}^r D_j^{(3)}$.
+The base case $r=1$ is proved above.  For $r\ge 2$, pass to a finite
+extension $E/\Q$ so that $\rho_{T_r^{(3)}}(G_E)\subseteq G_{T_r^{(3)}}^{\mathrm{ar}}$
+is Zariski dense; since $[I_{p_r}:I_{p_r}\cap G_E]<\infty$, the
+connected kernel
+$\mathcal{N}_r:=\ker(G_{T_r^{(3)}}^{\mathrm{ar}}\to G_{T_{r-1}^{(3)}}^{\mathrm{ar}})^\circ$
+contains $(1,\ldots,1,\exp(\Ga N_{p_r}))$.  Its image
+$H_r\trianglelefteq A_r^{(3)}$ has linear image in $\mathrm{GSO}(R_r)$
+containing a non-central unipotent element, hence containing the simple
+group $\SO(R_r)$; by Lemma~\ref{lem:goursat-comm},
+$R_r^\vee=[\SO(R_r),R_r^\vee]\subseteq[H_r,R_r^\vee]\subseteq H_r\cap R_r^\vee$,
+giving $H_r\supseteq D_r^{(3)}$.
+
+Define $\lambda_j(g):=\det(g)/\nu_j(g)$ on $\mathrm{GSO}(R_j)$ (and by
+projection on $A_j^{(3)}$), so $\lambda_j^2=\nu_j$ and
+$\ker(\lambda_j|_{A_j^{(3)}})=D_j^{(3)}$ is connected.  On the connected
+group $G_{T_r^{(3)}}^{\mathrm{ar}}$, every pair satisfies
+$(\lambda_i/\lambda_j)^2=\nu_i/\nu_j=1$ (as each
+$\nu_j\circ\rho_{M_{3,t_j}}=\tau^4$; on all of $G_\Q$ one has
+$\lambda_j\circ\rho_{R_j}=\chi_{(t_j-4)(t_j-16)}\tau^2$ by
+Proposition~\ref{prop:three-loop-char}), so connectedness forces
+$\lambda_1=\cdots=\lambda_r$.  For any $x\in\prod_{j<r}D_j^{(3)}$, a
+lift $(x,y)\in G_{T_r^{(3)}}^{\mathrm{ar}}$ satisfies $\lambda_r(y)=1$,
+whence $y\in D_r^{(3)}$ and $(x,1)=(x,y)(1,y^{-1})\in G_{T_r^{(3)}}^{\mathrm{ar}}$.
+Thus $\prod_{j=1}^r D_j^{(3)}\subseteq G_{T_r^{(3)}}^{\mathrm{ar}}
+\subseteq P_r^{(3)}:=\{(g_1,\ldots,g_r)\in\prod_j A_j^{(3)}:\lambda_1(g_1)=\cdots=\lambda_r(g_r)\}=(P_{r,\nu}^{(3)})^\circ$,
+the identity component of the affine similitude fiber product
+$P_{r,\nu}^{(3)}:=\{(g_1,\ldots,g_r)\in\prod_{j=1}^r A_j^{(3)}:\nu_1(g_1)=\cdots=\nu_r(g_r)\}$.
+Since $\ker(\lambda|_{P_r^{(3)}})=\prod_{j=1}^r D_j^{(3)}$ is connected
+and $\lambda^2=\tau^4$ has Zariski dense image in $\Gm$, we obtain
+$G_{T_r^{(3)}}^{\mathrm{ar}}=P_r^{(3)}$ of dimension
+$r(3+3)+1=6r+1$.  Feeding
+$G_{T_r^{(3)}}^{\mathrm{ar}}\supseteq\prod_{j=1}^r D_j^{(3)}$ into
+Theorem~\ref{thm:uncond-translation-sep} and
+Theorem~\ref{thm:all-loop-4d}(ii) yields
+$\trdeg_{K_3}K_3(\bI_3(t_j)\mid 1\le j\le r)
+=\trdeg_{K_3}K_3(\bF_3(t_j)\mid 1\le j\le r)=3r$ (and $3$ at any single
+point $t$ of the dense family).
+
+\smallskip
+\emph{Part (ii) (Four loops: one good prime $p=7$ plus denominator prime).}
+To verify density of the family in $(25,\infty)$, set
+$b_k:=11\cdot 2^k$ ($k\ge 1$) and take integers $a\equiv 1\pmod{22}$.
+Then $11\mid b_k$, $\gcd(b_k,7)=1$, $\gcd(a,b_k)=1$, and the mesh
+$7\cdot 22/b_k\to 0$ as $k\to\infty$.
+
+Let $t=27+7a/b>25$ satisfy the hypotheses, and set
+$H:=G_{W_{4,t}}^{\mathrm{ar}}\subseteq\GSp(W_{4,t})$.  Because
+$t\equiv 27\equiv 6\pmod 7$ and $\gcd(b,7)=1$, smooth proper base change
+(Proposition~\ref{prop:all-loop-alt-trace}(ii)) yields the exact same
+Frobenius polynomial
+$f_7(X)=X^4+12X^3-98X^2+4116X+117649$ as in Theorem~\ref{thm:cert-t27}.
+By the $p=7$ step of Theorem~\ref{thm:cert-t27} (which uses only $f_7$),
+$H$ contains a $3$-dimensional maximal torus of $\GSp(W_{4,t})$, and for
+every $m\ge 1$ the algebra $\Q_2[\Frob_7^m]=\Q_2[\Frob_7]$ is a quartic
+field; in particular, $H$ acts irreducibly on $W_{4,t}$ over $\Q_2$.
+
+Let $\ell>5$ be a prime dividing $b$.  Since $\gcd(a,b)=\gcd(b,7)=1$, we
+have $\ell\ge 11$ and $\ell\nmid 7a$, so $e:=v_\ell(1/t)=v_\ell(b)\ge 1$.  By
+Lemma~\ref{lem:tame-spec-inf}(ii), the connected subgroup
+$\exp(\Ga\overline{N}_\ell)$ lies in $H$, where
+$\overline{N}_\ell\in\Lie(H)\cap\mathfrak{sp}(W_{4,t})$ has a single
+nilpotent Jordan block $J_4(0)$.  We deduce that $H$ is \emph{absolutely
+irreducible} over $\overline{\Q}_2$: if $U\subset W_{4,t,\overline{\Q}_2}$
+is any $H_{\overline{\Q}_2}$-invariant subspace of dimension $k$, then
+$U$ is $\overline{N}_\ell$-invariant; since $W_{4,t,\overline{\Q}_2}\cong
+\overline{\Q}_2[X]/(X^4)$ as a $\overline{\Q}_2[\overline{N}_\ell]$-module
+has a \emph{unique} invariant subspace of dimension $k$, namely
+$\ker(\overline{N}_\ell^k)=(\ker_{\Q_2}\overline{N}_\ell^k)\otimes_{\Q_2}\overline{\Q}_2$,
+$U$ descends to an $H$-invariant $\Q_2$-subspace of $W_{4,t}$.  By
+$\Q_2$-irreducibility of $H$, $k\in\{0,4\}$, proving absolute
+irreducibility without requiring $p=19$.  Lemma~\ref{lem:reg-subgp-irred}
+(at $L=4$) now yields
+$H=G_{W_{4,t}}^{\mathrm{ar}}=\GSp(W_{4,t})\cong\GSp_{4,\Q_2}$.
+
+Passing to $R_t:=W_{4,t}(-1)$, the projective representation into
+$\mathrm{PGSp}_4$ is unchanged, so
+$(G_{R_t}^{\mathrm{ar}})^{\der}=\Sp(R_t)$, while the algebraic
+symplectic similitude satisfies
+$\nu_{R_t}\circ\rho_{R_t}=\tau^2(\nu_{W_{4,t}}\circ\rho_{W_{4,t}})=\tau^5$
+with infinite (hence Zariski dense) image in $\Gm$; thus
+$G_{R_t}^{\mathrm{ar}}=\GSp(R_t)$.  On $M_{4,t}$,
+Lemma~\ref{lem:tame-spec-inf}(ii) supplies
+$\exp(\Ga N_\ell)\subseteq G_{M_{4,t}}^{\mathrm{ar}}$ with $N_\ell^4\ne 0$.
+Because $G_\Q$ fixes $\Q_2(0)$ pointwise, $G_{M_{4,t}}^{\mathrm{ar}}$
+surjects onto $\GSp(R_t)$ with translation kernel
+$U_{4,t}\subseteq R_t^\vee:=\Hom(R_t,\Q_2(0))\cong\Ga^4$.  If
+$U_{4,t}=0$, then $G_{M_{4,t}}^{\mathrm{ar}}\cong\GSp(R_t)$ would be
+reductive in characteristic~$0$, splitting
+$M_{4,t}\cong\Q_2(0)\oplus R_t$ and forcing $N_\ell^4=0$ (as
+$N_\ell|_{\Q_2(0)}=0$ and $\dim R_t=4$), a contradiction.  Since
+$\Sp(R_t)$ acts irreducibly on $R_t^\vee$, we conclude
+$U_{4,t}=R_t^\vee$ and
+$G_{M_{4,t}}^{\mathrm{ar}}=R_t^\vee\rtimes\GSp(R_t)\cong\Ga^4\rtimes\GSp_{4,\Q_2}$.
+
+Now take the explicit recursive sequence $p_1=11$,
+$p_{j+1}=\min\{p\text{ prime}:p>27p_j+7\}$, $t_j=27+7/p_j$ ($j\ge 1$),
+and set $T_r^{(4)}:=\bigoplus_{j=1}^r M_{4,t_j}$,
+$A_j^{(4)}:=R_j^\vee\rtimes\GSp(R_j)$, and $D_j^{(4)}:=R_j^\vee\rtimes\Sp(R_j)$
+($R_j:=W_{4,t_j}(-1)$).  We have $p_1=11$, $p_2=307$, $p_3=8297$, and
+$p_j>27p_{j-1}+7>7$ for all $j\ge 2$, so every $p_j\ge 11$ is coprime to
+$7$ and every $t_j>25$ satisfies the single-point conclusion above.  For
+every $1\le i<j$ and $c\in\Sigma_5=\{0,1,9,25\}$,
+$t_i-c=((27-c)p_i+7)/p_i$ satisfies
+$0<(27-c)p_i+7\le 27p_i+7<p_{i+1}\le p_j$ and $0<p_i<p_j$, so
+$t_i\in\Z_{(p_j)}$ with $t_i\bmod p_j\notin\Sigma_5\bmod p_j$.  By
+Lemma~\ref{lem:tame-spec-inf}(i), $I_{p_j}$ acts trivially on
+$M_{4,t_i}$ for all $i<j$, while $v_{p_j}(1/t_j)=1$.  Inducting on
+$r\ge 1$ as in part~(i), the image $H_r\trianglelefteq A_r^{(4)}$ of
+$\mathcal{N}_r:=\ker(G_{T_r^{(4)}}^{\mathrm{ar}}\to G_{T_{r-1}^{(4)}}^{\mathrm{ar}})^\circ$
+has linear image in $\GSp(R_r)$ containing the non-central unipotent
+$\exp(\Ga\overline{N}_{p_r})$, hence containing $\Sp(R_r)$ (as
+$\mathrm{PGSp}_4$ is simple), and Lemma~\ref{lem:goursat-comm} gives
+$R_r^\vee=[\Sp(R_r),R_r^\vee]\subseteq[H_r,R_r^\vee]\subseteq H_r\cap R_r^\vee$,
+whence $H_r\supseteq D_r^{(4)}$.
+
+Because $\nu_j\circ\rho_{M_{4,t_j}}=\tau^5$ for every $j$, every
+$(g_1,\ldots,g_r)\in G_{T_r^{(4)}}^{\mathrm{ar}}$ satisfies
+$\nu_1(g_1)=\cdots=\nu_r(g_r)$, and the same lift argument gives
+$\prod_{j=1}^r D_j^{(4)}\subseteq G_{T_r^{(4)}}^{\mathrm{ar}}\subseteq P_r^{(4)}:=
+\{(g_1,\ldots,g_r)\in\prod_j A_j^{(4)}:\nu_1(g_1)=\cdots=\nu_r(g_r)\}$.
+Since $\nu\circ\rho_{T_r^{(4)}}=\tau^5$ has Zariski dense image in $\Gm$ and
+$\ker(\nu|_{P_r^{(4)}})=\prod_{j=1}^r D_j^{(4)}$ is connected,
+$G_{T_r^{(4)}}^{\mathrm{ar}}=P_r^{(4)}$ of dimension $r(4+10)+1=14r+1$.  (The same
+argument applies to the two-prime subfamily
+$t_j'=27+133/p_j'$ with $p_1'=11$,
+$p_{j+1}'=\min\{p\text{ prime}:p>27p_j'+133\}$, starting at
+$t_1'=430/11$.)
+
+Feeding
+$G_{T_r^{(4)}}^{\mathrm{ar}}\supseteq\prod_{j=1}^r D_j^{(4)}$ directly into
+Theorem~\ref{thm:uncond-translation-sep} and
+Theorem~\ref{thm:all-loop-4d}(ii) shows that
+\[
+ \trdeg_{K_4}K_4\bigl(\bI_4(t_j)\mid 1\le j\le r\bigr)
+  =\trdeg_{K_4}K_4\bigl(\bF_4(t_j)\mid 1\le j\le r\bigr)=4r
+\]
+(and $4$ at any single point $t$ of the dense family).  On the pure cut blocks
+$W_j:=W_{4,t_j}$, passing to derived subgroups gives
+$G_{\bigoplus W_j}^{\mathrm{ar}}\supseteq\prod_{j=1}^r\Sp(W_j)$; by
+Proposition~\ref{prop:uncond-pure-sep} (multi-point clause over
+$\cB_{\le 3}$) and symplectic transitivity
+(Section~\ref{subsec:proof-master}),
+$\trdeg_{\cB_{\le 3}}\cB_{\le 3}(\bA_4(t_j)\mid 1\le j\le r)=4r$ (and
+$4$ at any single $t$).  Since
+$\cB_{\le 3}(\bA_4(t_j)\mid 1\le j\le r)\subseteq K_4$, the tower
+formula adds $4r$, proving
+$\trdeg_{\cB_{\le 3}}\cB_{\le 3}(\bA_4(t_j),\bI_4(t_j)\mid 1\le j\le r)
+=\trdeg_{\cB_{\le 3}}\cB_{\le 3}(\bA_4(t_j),\bF_4(t_j)\mid 1\le j\le r)=8r$
+(and $8$ at any single $t$).
+
+\smallskip
+\emph{Part (iii) (Five loops: one good prime $p=7$ plus denominator prime).}
+Density of $t=41+7a/b>36$ ($\gcd(a,b)=\gcd(b,7)=1$, some prime $\ell>6$
+dividing $b$) follows by the same dyadic grid $b_k=11\cdot 2^k$,
+$a\equiv 1\pmod{22}$.  Fix such a parameter $t$ (for example
+$t=41+7/11=458/11$), and set
+$H:=G_{W_{5,t}}^{\mathrm{ar}}\subseteq\mathrm{GO}(W_{5,t})^\circ=\mathrm{GSO}(W_{5,t})$.
+Because $t\equiv 41\equiv 6\pmod 7$ and $\gcd(b,7)=1$,
+Proposition~\ref{prop:five-loop-p7}(ii) shows that $H$ contains a
+$3$-dimensional maximal torus of $\mathrm{GSO}(W_{5,t})$, and that for
+some $\Frob_7^m\in H(\Q_2)$ ($m\ge 1$), the only nonzero proper
+$\Q_2[\Frob_7^m]$-invariant subspaces of $W_{5,t}$ are the
+$1$-dimensional eigenline $L_1$ and its $4$-dimensional orthogonal
+complement $V_4$, both nondegenerate for the symmetric pairing $B$.
+
+Let $\ell>6$ be a prime dividing $b$ (hence $\ell\ge 11$ and
+$e:=v_\ell(1/t)=v_\ell(b)\ge 1$).  By Lemma~\ref{lem:tame-spec-inf}(ii) (with
+$\tau|_{I_\ell}=1$ since $\ell\ne 2$), $\exp(\Ga\overline{N}_\ell)\subseteq H$,
+where $\overline{N}_\ell\in\Lie(H)\cap\mathfrak{so}(W_{5,t})$
+($\Lie(H)\subseteq\mathfrak{gso}(W_{5,t})$) has a single nilpotent
+Jordan block $J_5(0)$.  Skew-symmetry of $\overline{N}_\ell$ with respect
+to $B$ implies $\operatorname{im}(\overline{N}_\ell)=(\ker\overline{N}_\ell)^\perp$,
+while the single block $J_5(0)$ gives
+$\ker(\overline{N}_\ell)\subset\ker(\overline{N}_\ell^4)=\operatorname{im}(\overline{N}_\ell)$.
+Hence the unique $1$-dimensional $\overline{N}_\ell$-invariant subspace
+$\ker(\overline{N}_\ell)$ is \emph{isotropic}, and the unique
+$4$-dimensional $\overline{N}_\ell$-invariant subspace
+$\operatorname{im}(\overline{N}_\ell)$ is \emph{degenerate} (its radical
+contains $\ker(\overline{N}_\ell)$).  Neither can coincide with the
+nondegenerate spaces $L_1$ or $V_4$.  Thus $H$ has no proper nonzero
+$\Q_2$-invariant subspace, i.e.\ $H$ is irreducible over $\Q_2$.  By the
+same unique-submodule descent for $\overline{N}_\ell\sim J_5(0)$ as in
+part~(ii), $H$ is \emph{absolutely irreducible} over $\overline{\Q}_2$.
+Lemma~\ref{lem:reg-subgp-irred} (at $L=5$) yields
+$H=G_{W_{5,t}}^{\mathrm{ar}}=\mathrm{GSO}(W_{5,t})$.  Furthermore,
+skew-symmetry of $\overline{N}_\ell$ implies that the $2$-dimensional
+$\Q_2$-subspace $\operatorname{im}(\overline{N}_\ell^3)$ is totally
+isotropic for $B$:
+\[
+ B\bigl(\overline{N}_\ell^3 x,\overline{N}_\ell^3 y\bigr)
+  =-B\bigl(x,\overline{N}_\ell^6 y\bigr)=0\qquad
+ (\text{as }\overline{N}_\ell^5=0).
+\]
+Thus $(W_{5,t},B)$ has maximal Witt index~$2$ over $\Q_2$, i.e.\
+$(W_{5,t},B)\cong H_{\mathrm{hyp}}\perp H_{\mathrm{hyp}}\perp\langle c\rangle$
+for some $c\in\Q_2^\times$; rescaling $B$ by $c^{-1}$ leaves
+$\mathrm{GSO}(W_{5,t})$ unchanged and identifies it with the split
+group $\mathrm{GSO}_{5,\Q_2}$.
+
+For $R_t:=W_{5,t}(-1)$, the projective representation into
+$\mathrm{PGSO}_5\cong\SO_5$ is unchanged, while the orthogonal
+similitude satisfies
+$\nu_{R_t}\circ\rho_{R_t}=\tau^2(\nu_{W_{5,t}}\circ\rho_{W_{5,t}})=\tau^6$
+with infinite image in $\Gm$, giving
+$G_{R_t}^{\mathrm{ar}}=\mathrm{GSO}(R_t)\cong\mathrm{GSO}_{5,\Q_2}$.  On
+$M_{5,t}$, Lemma~\ref{lem:tame-spec-inf}(ii) gives $N_\ell^5\ne 0$ in
+$\Lie G_{M_{5,t}}^{\mathrm{ar}}$, ruling out reductivity (which would
+split $M_{5,t}\cong\Q_2(0)\oplus R_t$ and force $N_\ell^5=0$); since
+$\SO(R_t)$ acts irreducibly on $R_t^\vee=\Hom(R_t,\Q_2(0))\cong\Ga^5$,
+we obtain
+$G_{M_{5,t}}^{\mathrm{ar}}=R_t^\vee\rtimes\mathrm{GSO}(R_t)\cong\Ga^5\rtimes\mathrm{GSO}_{5,\Q_2}$.
+
+Now take the explicit recursive sequence $p_1=11$,
+$p_{j+1}=\min\{p\text{ prime}:p>41p_j+7\}$, $t_j=41+7/p_j$ ($j\ge 1$),
+and set $T_r^{(5)}:=\bigoplus_{j=1}^r M_{5,t_j}$,
+$A_j^{(5)}:=R_j^\vee\rtimes\mathrm{GSO}(R_j)$, and
+$D_j^{(5)}:=R_j^\vee\rtimes\SO(R_j)$ ($R_j:=W_{5,t_j}(-1)$).  For
+$1\le i<j$ and $c\in\Sigma_6=\{0,4,16,36\}$,
+$0<(41-c)p_i+7\le 41p_i+7<p_{i+1}\le p_j$ and $0<p_i<p_j$, so
+$I_{p_j}$ acts trivially on $M_{5,t_i}$ ($i<j$) by
+Lemma~\ref{lem:tame-spec-inf}(i), while $v_{p_j}(1/t_j)=1$.  Inducting
+on $r\ge 1$ exactly as in part~(ii), the image $H_r\trianglelefteq A_r^{(5)}$
+of $\ker(G_{T_r^{(5)}}^{\mathrm{ar}}\to G_{T_{r-1}^{(5)}}^{\mathrm{ar}})^\circ$
+has linear image containing $\SO(R_r)$ (as $\overline{N}_{p_r}\ne 0$ and
+$\SO_5$ is simple), and Lemma~\ref{lem:goursat-comm} gives
+$R_r^\vee=[\SO(R_r),R_r^\vee]\subseteq[H_r,R_r^\vee]\subseteq H_r\cap R_r^\vee$,
+whence $H_r\supseteq D_r^{(5)}$.
+
+Define on $\mathrm{GSO}(R_j)$ (and by projection on $A_j^{(5)}$) the
+algebraic character $\lambda_j(g):=\det(g)/\nu_j(g)^2$, where $\nu_j$
+is the orthogonal similitude.  Since $\det(g)^2=\nu_j(g)^5$, we have
+$\lambda_j^2=\nu_j$, $\mathrm{GSO}(R_j)\cong\Gm\times\SO(R_j)$ via
+$g\mapsto(\lambda_j(g),\lambda_j(g)^{-1}g)$, and
+$\ker(\lambda_j|_{A_j^{(5)}})=D_j^{(5)}$ is \emph{connected} (in
+contrast to $\ker(\nu_j|_{A_j^{(5)}})=R_j^\vee\rtimes\mathrm{O}(R_j)$,
+which has two components).  On the connected group
+$G_{T_r^{(5)}}^{\mathrm{ar}}$, every pair satisfies
+$(\lambda_i/\lambda_j)^2=\nu_i/\nu_j=1$ (as each
+$\nu_j\circ\rho_{M_{5,t_j}}=\tau^6$; on all of $G_\Q$ one has
+$\lambda_j\circ\rho_{R_j}=\chi_{t_j(t_j-4)(t_j-16)(t_j-36)}\tau^3$ by
+Proposition~\ref{prop:five-loop-p7}(iii)), so connectedness forces
+$\lambda_1=\cdots=\lambda_r$.  Thus $G_{T_r^{(5)}}^{\mathrm{ar}}$ lies
+in the connected fiber product
+$P_r^{(5)}:=\{(g_1,\ldots,g_r)\in\prod_{j=1}^r A_j^{(5)}:\lambda_1(g_1)=\cdots=\lambda_r(g_r)\}=(P_{r,\nu}^{(5)})^\circ$
+(the identity component of the affine similitude fiber product
+$P_{r,\nu}^{(5)}:=\{(g_1,\ldots,g_r)\in\prod_{j=1}^r A_j^{(5)}:\nu_1(g_1)=\cdots=\nu_r(g_r)\}$),
+which has $\ker(\lambda|_{P_r^{(5)}})=\prod_{j=1}^r D_j^{(5)}$.  Since
+$\prod_{j=1}^r D_j^{(5)}\subseteq G_{T_r^{(5)}}^{\mathrm{ar}}$ by the
+inductive lift argument (for any $x\in\prod_{j<r}D_j^{(5)}$, a lift
+$(x,y)$ has $\lambda_r(y)=1$, so $y\in D_r^{(5)}$) and $\lambda^2=\tau^6$
+has Zariski dense image in $\Gm$, we conclude
+$G_{T_r^{(5)}}^{\mathrm{ar}}=P_r^{(5)}$ of dimension
+$r(5+10)+1=15r+1$.
+
+Applying
+Theorem~\ref{thm:uncond-translation-sep} and
+Theorem~\ref{thm:all-loop-4d}(ii) to
+$G_{T_r^{(5)}}^{\mathrm{ar}}\supseteq\prod_{j=1}^r D_j^{(5)}$ yields
+$\trdeg_{K_5}K_5(\bI_5(t_j)\mid 1\le j\le r)
+=\trdeg_{K_5}K_5(\bF_5(t_j)\mid 1\le j\le r)=5r$ (and $5$ at any single
+point $t$ of the dense family).  On the pure cut blocks
+$W_j^{(5)}:=W_{5,t_j}$, passing to derived subgroups gives
+$G_{\bigoplus W_j^{(5)}}^{\mathrm{ar}}\supseteq\prod_{j=1}^r\SO(W_j^{(5)})$;
+by Proposition~\ref{prop:uncond-pure-sep} (multi-point clause over
+$\cB_{\le 3}$) and the orthogonal quadric orbit
+(Section~\ref{subsec:proof-master}, dimension $5-1=4$ per point),
+$\trdeg_{\cB_{\le 3}}\cB_{\le 3}(\bA_5(t_j)\mid 1\le j\le r)=4r$ (and
+$4$ at any single $t$).  Since
+$\cB_{\le 3}(\bA_5(t_j)\mid 1\le j\le r)\subseteq K_5$, the tower
+formula adds $5r$, yielding
+$\trdeg_{\cB_{\le 3}}\cB_{\le 3}(\bA_5(t_j),\bI_5(t_j)\mid 1\le j\le r)
+=\trdeg_{\cB_{\le 3}}\cB_{\le 3}(\bA_5(t_j),\bF_5(t_j)\mid 1\le j\le r)=9r$
+(and $9$ at any single point $t$ of the dense family).
+
+\smallskip
+\emph{Part (iv) (Six loops: one good prime $p=17$ plus denominator prime).}
+Density of $t=64+17a/b>49$ ($\gcd(a,b)=\gcd(b,17)=1$, some prime
+$\ell>7$ dividing $b$) in $(49,\infty)$ follows from the dyadic grid
+$b_k:=11\cdot 2^k$ ($k\ge 1$) and $a\equiv 1\pmod{22}$ (since $11>7$,
+$\gcd(b_k,17)=1$, $\gcd(a,b_k)=1$, and $17\cdot 22/b_k\to 0$).  Fix such
+a parameter $t$ (for example $t=64+17/11=721/11$), and set
+$H:=G_{W_{6,t}}^{\mathrm{ar}}\subseteq\GSp(W_{6,t})$.  Because
+$t\equiv 64\equiv 13\pmod{17}$ and $\gcd(b,17)=1$ (with
+$13\notin\Sigma_7\bmod 17=\{0,1,8,9,15\}$),
+Proposition~\ref{prop:all-loop-alt-trace}(ii) and
+Proposition~\ref{prop:six-loop-p17}(ii) show that $H$ contains the
+$4$-dimensional maximal torus $\overline{\langle\Frob_{17}\rangle}^{\,\Zar,\circ}$
+of $\GSp(W_{6,t})$ and that $\Q_2[\Frob_{17}^m]=\Q_2[\Frob_{17}]$ is a
+sextic field for every $m\ge 1$; in particular, $H$ acts irreducibly on
+$W_{6,t}$ over $\Q_2$.
+
+Let $\ell>7$ be a prime dividing $b$.  Since $\gcd(a,b)=\gcd(b,17)=1$,
+we have $\ell\ge 11$ and $\ell\nmid 17a$, so $e:=v_\ell(1/t)=v_\ell(b)\ge 1$.
+By Lemma~\ref{lem:tame-spec-inf}(ii) (with $\ell>n=7$),
+$\exp(\Ga\overline{N}_\ell)\subseteq H$, where
+$\overline{N}_\ell\in\Lie(H)\cap\mathfrak{sp}(W_{6,t})$ has a single
+nilpotent Jordan block $J_6(0)$.  By unique-submodule descent for
+$\overline{N}_\ell\sim J_6(0)$ (every $k$-dimensional
+$H_{\overline{\Q}_2}$-invariant subspace equals
+$\ker(\overline{N}_\ell^k)$, which is defined over $\Q_2$) together with
+$\Q_2$-irreducibility of $H$, $H$ is \emph{absolutely irreducible} on
+$W_{6,t,\overline{\Q}_2}$.  Lemma~\ref{lem:reg-subgp-irred} (at $L=6$)
+therefore yields
+$H=G_{W_{6,t}}^{\mathrm{ar}}=\GSp(W_{6,t})\cong\GSp_{6,\Q_2}$.
+
+Passing to $R_t:=W_{6,t}(-1)$, the projective representation into
+$\mathrm{PGSp}_6$ is unchanged and the algebraic symplectic similitude
+satisfies
+$\nu_{R_t}\circ\rho_{R_t}=\tau^2(\nu_{W_{6,t}}\circ\rho_{W_{6,t}})=\tau^7$
+with Zariski dense image in $\Gm$, giving
+$G_{R_t}^{\mathrm{ar}}=\GSp(R_t)\cong\GSp_{6,\Q_2}$.  On $M_{6,t}$,
+Lemma~\ref{lem:tame-spec-inf}(ii) supplies
+$\exp(\Ga N_\ell)\subseteq G_{M_{6,t}}^{\mathrm{ar}}$ with $N_\ell^6\ne 0$,
+which rules out reductivity (splitting $M_{6,t}\cong\Q_2(0)\oplus R_t$
+would force $N_\ell^6=0$).  Since $\Sp(R_t)$ acts irreducibly on
+$R_t^\vee:=\Hom(R_t,\Q_2(0))\cong\Ga^6$, the translation kernel equals
+$R_t^\vee$, proving
+$G_{M_{6,t}}^{\mathrm{ar}}=R_t^\vee\rtimes\GSp(R_t)\cong\Ga^6\rtimes\GSp_{6,\Q_2}$.
+
+Now take the explicit recursive sequence $p_1=11$,
+$p_{j+1}=\min\{p\text{ prime}:p>64p_j+17\}$, $t_j=64+17/p_j$ ($j\ge 1$),
+and set $T_r^{(6)}:=\bigoplus_{j=1}^r M_{6,t_j}$,
+$A_j^{(6)}:=R_j^\vee\rtimes\GSp(R_j)$, and
+$D_j^{(6)}:=R_j^\vee\rtimes\Sp(R_j)$ ($R_j:=W_{6,t_j}(-1)$).  Since
+$p_1=11$ and $p_j>64p_{j-1}+17\ge 721>17$ for all $j\ge 2$, every $p_j$
+is $>7$ and coprime to $17$, so every $t_j>49$ satisfies the single-point
+conclusion above.  For every $1\le i<j$ and every
+$c\in\Sigma_7=\{0,1,9,25,49\}$, $t_i-c=((64-c)p_i+17)/p_i$ satisfies
+$0<(64-c)p_i+17\le 64p_i+17<p_{i+1}\le p_j$ and $0<p_i<p_j$, so
+$t_i\in\Z_{(p_j)}$ with $t_i\bmod p_j\notin\Sigma_7\bmod p_j$.  By
+Lemma~\ref{lem:tame-spec-inf}(i), $I_{p_j}$ acts trivially on
+$M_{6,t_i}$ ($i<j$), while $v_{p_j}(1/t_j)=1$.  Inducting on $r\ge 1$
+exactly as in part~(ii), the image $H_r\trianglelefteq A_r^{(6)}$ of
+$\ker(G_{T_r^{(6)}}^{\mathrm{ar}}\to G_{T_{r-1}^{(6)}}^{\mathrm{ar}})^\circ$
+has linear image containing $\Sp(R_r)$ (as $\overline{N}_{p_r}\ne 0$ and
+$\mathrm{PGSp}_6$ is simple), and Lemma~\ref{lem:goursat-comm} yields
+$R_r^\vee=[\Sp(R_r),R_r^\vee]\subseteq[H_r,R_r^\vee]\subseteq H_r\cap R_r^\vee$,
+whence $H_r\supseteq D_r^{(6)}$.  Because
+$\nu_j\circ\rho_{M_{6,t_j}}=\tau^7$ for every $j$, the lift argument
+gives
+$\prod_{j=1}^r D_j^{(6)}\subseteq G_{T_r^{(6)}}^{\mathrm{ar}}\subseteq
+P_r^{(6)}:=\{(g_1,\ldots,g_r)\in\prod_j A_j^{(6)}:\nu_1(g_1)=\cdots=\nu_r(g_r)\}$.
+Since $\ker(\nu|_{P_r^{(6)}})=\prod_{j=1}^r D_j^{(6)}$ is connected and
+$\nu\circ\rho_{T_r^{(6)}}=\tau^7$ has Zariski dense image in $\Gm$, we
+conclude $G_{T_r^{(6)}}^{\mathrm{ar}}=P_r^{(6)}$ of
+dimension $r(6+21)+1=27r+1$.
+
+Feeding
+$G_{T_r^{(6)}}^{\mathrm{ar}}\supseteq\prod_{j=1}^r D_j^{(6)}$ into
+Theorem~\ref{thm:uncond-translation-sep} and
+Theorem~\ref{thm:all-loop-4d}(ii) yields
+$\trdeg_{K_6}K_6(\bI_6(t_j)\mid 1\le j\le r)
+=\trdeg_{K_6}K_6(\bF_6(t_j)\mid 1\le j\le r)=6r$ (and $6$ at any single
+point $t$ of the dense family).  On the pure cut blocks
+$W_j^{(6)}:=W_{6,t_j}$, passing to derived subgroups gives
+$G_{\bigoplus W_j^{(6)}}^{\mathrm{ar}}\supseteq\prod_{j=1}^r\Sp(W_j^{(6)})$;
+by Proposition~\ref{prop:uncond-pure-sep} (multi-point clause over
+$\cB_{<6}$, target minimum Hodge--Tate span $5>4$) and symplectic
+transitivity (Section~\ref{subsec:proof-master}),
+$\trdeg_{\cB_{<6}}\cB_{<6}(\bA_6(t_j)\mid 1\le j\le r)=6r$ (and $6$ at
+any single $t$).  Since
+$\cB_{<6}(\bA_6(t_j)\mid 1\le j\le r)\subseteq K_6$, the tower formula
+adds $6r$, proving
+$\trdeg_{\cB_{<6}}\cB_{<6}(\bA_6(t_j),\bI_6(t_j)\mid 1\le j\le r)
+=\trdeg_{\cB_{<6}}\cB_{<6}(\bA_6(t_j),\bF_6(t_j)\mid 1\le j\le r)=12r$
+(and $12$ at any single point $t$ of the dense family).
+
+\smallskip
+\emph{Part (v) (Seven loops: one good prime $p=11$ plus denominator prime).}
+Density of $t=73+11a/b>64$ ($\gcd(a,b)=\gcd(b,11)=1$, some prime
+$\ell>8$ dividing $b$) in $(64,\infty)$ follows from the dyadic grid
+$b_k:=13\cdot 2^k$ ($k\ge 1$) and $a\equiv 1\pmod{26}$ (since $13>8$,
+$\gcd(b_k,11)=1$, $\gcd(a,b_k)=1$, and $11\cdot 26/b_k\to 0$).  Fix such
+a parameter $t$ (for example $t=73+11/13=960/13$), and set
+$H:=G_{W_{7,t}}^{\mathrm{ar}}\subseteq\mathrm{GO}(W_{7,t})^\circ=\mathrm{GSO}(W_{7,t})$.
+Because $t\equiv 73\equiv 7\pmod{11}$ and $\gcd(b,11)=1$ (with
+$7\notin\Sigma_8\bmod 11=\{0,3,4,5,9\}$),
+Proposition~\ref{prop:all-loop-alt-trace}(ii) and
+Proposition~\ref{prop:seven-loop-p11}(ii) show that $H$ contains the
+$4$-dimensional maximal torus
+$\overline{\langle\Frob_{11}\rangle}^{\,\Zar,\circ}$ of
+$\mathrm{GSO}(W_{7,t})$ (in particular ruling out the rank-$2$
+exceptional subgroup $G_2\subset\SO_7$), and that for some
+$\Frob_{11}^m\in H(\Q_2)$ ($m\ge 1$), the only nonzero proper
+$\Q_2[\Frob_{11}^m]$-invariant subspaces of $W_{7,t}$ are the
+$1$-dimensional eigenline $L_1$ and its $6$-dimensional orthogonal
+complement $V_6$, both nondegenerate for the symmetric pairing $B$.
+
+Let $\ell>8$ be a prime dividing $b$.  Since $\gcd(a,b)=\gcd(b,11)=1$,
+we have $\ell\ge 13$ and $\ell\nmid 11a$, so
+$e:=v_\ell(1/t)=v_\ell(b)\ge 1$.  By Lemma~\ref{lem:tame-spec-inf}(ii)
+(with $\ell>n=8$ and $\tau|_{I_\ell}=1$),
+$\exp(\Ga\overline{N}_\ell)\subseteq H$, where
+$\overline{N}_\ell\in\Lie(H)\cap\mathfrak{so}(W_{7,t})$ has a single
+nilpotent Jordan block $J_7(0)$.  Skew-symmetry of $\overline{N}_\ell$
+gives $\operatorname{im}(\overline{N}_\ell)=(\ker\overline{N}_\ell)^\perp$,
+while the single block $J_7(0)$ gives
+$\ker(\overline{N}_\ell)\subset\ker(\overline{N}_\ell^6)
+=\operatorname{im}(\overline{N}_\ell)$.  Hence the unique
+$1$-dimensional $\overline{N}_\ell$-invariant subspace
+$\ker(\overline{N}_\ell)$ is isotropic and the unique $6$-dimensional
+$\overline{N}_\ell$-invariant subspace $\operatorname{im}(\overline{N}_\ell)$
+is degenerate; neither can coincide with the nondegenerate spaces $L_1$
+or $V_6$.  Thus $H$ is irreducible over $\Q_2$, and unique-submodule
+descent for $\overline{N}_\ell\sim J_7(0)$ establishes absolute
+irreducibility of $H$ over $\overline{\Q}_2$.
+Lemma~\ref{lem:reg-subgp-irred} (at $L=7$, type $B_3$) yields
+$H=G_{W_{7,t}}^{\mathrm{ar}}=\mathrm{GSO}(W_{7,t})$.  Furthermore, the
+$3$-dimensional $\Q_2$-subspace $\operatorname{im}(\overline{N}_\ell^4)$
+is totally isotropic for $B$:
+\[
+ B\bigl(\overline{N}_\ell^4 x,\overline{N}_\ell^4 y\bigr)
+  =B\bigl(x,\overline{N}_\ell^8 y\bigr)=0\qquad
+ (\text{as }\overline{N}_\ell^7=0).
+\]
+Thus $(W_{7,t},B)$ has maximal Witt index~$3$ over $\Q_2$, and rescaling
+$B$ identifies $\mathrm{GSO}(W_{7,t})$ with the split group
+$\mathrm{GSO}_{7,\Q_2}$.
+
+Passing to $R_t:=W_{7,t}(-1)$, the projective image in
+$\mathrm{PGSO}_7\cong\SO_7$ is unchanged while
+$\nu_{R_t}\circ\rho_{R_t}=\tau^2(\nu_{W_{7,t}}\circ\rho_{W_{7,t}})=\tau^8$
+has Zariski dense image in $\Gm$, giving
+$G_{R_t}^{\mathrm{ar}}=\mathrm{GSO}(R_t)\cong\mathrm{GSO}_{7,\Q_2}$.
+On $M_{7,t}$, Lemma~\ref{lem:tame-spec-inf}(ii) supplies
+$\exp(\Ga N_\ell)\subseteq G_{M_{7,t}}^{\mathrm{ar}}$ with
+$N_\ell^7\ne 0$, ruling out reductivity (splitting
+$M_{7,t}\cong\Q_2(0)\oplus R_t$ would force $N_\ell^7=0$); irreducibility
+of $\SO(R_t)$ on $R_t^\vee:=\Hom(R_t,\Q_2(0))\cong\Ga^7$ therefore gives
+$G_{M_{7,t}}^{\mathrm{ar}}=R_t^\vee\rtimes\mathrm{GSO}(R_t)
+\cong\Ga^7\rtimes\mathrm{GSO}_{7,\Q_2}$.
+
+Now take the recursive sequence $p_1=13$,
+$p_{j+1}=\min\{p\text{ prime}:p>73p_j+11\}$, $t_j=73+11/p_j$ ($j\ge 1$),
+and set $T_r^{(7)}:=\bigoplus_{j=1}^r M_{7,t_j}$,
+$A_j^{(7)}:=R_j^\vee\rtimes\mathrm{GSO}(R_j)$, and
+$D_j^{(7)}:=R_j^\vee\rtimes\SO(R_j)$ ($R_j:=W_{7,t_j}(-1)$).  Every
+$p_j\ge 13>8$ is coprime to $11$, and for $1\le i<j$ and every
+$c\in\Sigma_8=\{0,4,16,36,64\}$, $t_i-c=((73-c)p_i+11)/p_i$ satisfies
+$0<(73-c)p_i+11\le 73p_i+11<p_{i+1}\le p_j$ and $0<p_i<p_j$, so
+$I_{p_j}$ acts trivially on $M_{7,t_i}$ ($i<j$) by
+Lemma~\ref{lem:tame-spec-inf}(i), while $v_{p_j}(1/t_j)=1$.  With
+$\lambda_j(g):=\det(g)/\nu_j(g)^3$ on $\mathrm{GSO}(R_j)$
+($\lambda_j^2=\nu_j$ and $\ker(\lambda_j|_{A_j^{(7)}})=D_j^{(7)}$
+connected), the same induction on $r\ge 1$ using $\SO_7$ simplicity,
+Lemma~\ref{lem:goursat-comm}, and the connected lift argument yields
+$G_{T_r^{(7)}}^{\mathrm{ar}}=P_r^{(7)}:=\{(g_1,\ldots,g_r)\in\prod_j A_j^{(7)}:\lambda_1(g_1)=\cdots=\lambda_r(g_r)\}$
+of dimension $r(7+21)+1=28r+1$.
+
+Feeding $G_{T_r^{(7)}}^{\mathrm{ar}}\supseteq\prod_{j=1}^r D_j^{(7)}$
+into Theorem~\ref{thm:uncond-translation-sep} and
+Theorem~\ref{thm:all-loop-4d}(ii) yields
+$\trdeg_{K_7}K_7(\bI_7(t_j)\mid 1\le j\le r)
+=\trdeg_{K_7}K_7(\bF_7(t_j)\mid 1\le j\le r)=7r$ (and $7$ at any single
+point $t$ of the dense family).  On the pure cut blocks
+$W_j^{(7)}:=W_{7,t_j}$, passing to derived subgroups gives
+$G_{\bigoplus W_j^{(7)}}^{\mathrm{ar}}\supseteq\prod_{j=1}^r\SO(W_j^{(7)})$;
+by Proposition~\ref{prop:uncond-pure-sep} (multi-point clause over
+$\cB_{<7}$, where Lemma~\ref{lem:ht-weights} gives minimum Hodge--Tate
+span $\min\{6,6\}=6>5$ for $\Spin_7$) and the orthogonal quadric orbit
+(Section~\ref{subsec:proof-master}, dimension $7-1=6$ per point),
+$\trdeg_{\cB_{<7}}\cB_{<7}(\bA_7(t_j)\mid 1\le j\le r)=6r$ (and $6$ at
+any single $t$).  Since
+$\cB_{<7}(\bA_7(t_j)\mid 1\le j\le r)\subseteq K_7$, the tower formula
+adds $7r$, proving
+$\trdeg_{\cB_{<7}}\cB_{<7}(\bA_7(t_j),\bI_7(t_j)\mid 1\le j\le r)
+=\trdeg_{\cB_{<7}}\cB_{<7}(\bA_7(t_j),\bF_7(t_j)\mid 1\le j\le r)=13r$
+(and $13$ at any single point $t$ of the dense family).
+
+\smallskip
+\emph{Part (vi) (Universal cross-loop explicit sequence for $2\le L\le 7$).}
+Set $p_1=13$, $p_{j+1}=\min\{p\text{ prime}:p>370p_j+1309\}$, and
+$t_j=370+1309/p_j$ ($j\ge 1$), where $1309=7\cdot 11\cdot 17$.  Because
+$p_1=13$ and $p_j>370\cdot 13+1309=6119>17$ for all $j\ge 2$, every
+$p_j$ satisfies $p_j>8\ge L+1$ and $\gcd(p_j,1309)=1$, so
+$v_{p_j}(1/t_j)=1$ and $t_j>370>64\ge(L+1)^2$ for every
+$L\in\{2,3,4,5,6,7\}$.  For every $L\in\{2,3,4,5,6,7\}$, every
+$1\le i<j$, and every $c\in\Sigma_{L+1}\subset[0,64]$, we have
+$0<(370-c)p_i+1309\le 370p_i+1309<p_{i+1}\le p_j$ and $0<p_i<p_j$, so
+$t_i\in\Z_{(p_j)}$ with $t_i\bmod p_j\notin\Sigma_{L+1}\bmod p_j$; hence
+$I_{p_j}$ acts trivially on $M_{L,t_i}$ ($i<j$) by
+Lemma~\ref{lem:tame-spec-inf}(i).
+
+We check the full single-point affine group $G_{M_{L,t_j}}^{\mathrm{ar}}$
+at every $t_j$ for each $2\le L\le 7$.  For $3\le L\le 7$, the Chinese
+remainder congruences $370\equiv 6\pmod 7$, $370\equiv 7\pmod{11}$, and
+$370\equiv 13\pmod{17}$ yield
+\begin{align*}
+ t_j&=\frac{370p_j+1309}{p_j}
+     =27+7\cdot\frac{49p_j+187}{p_j}
+     =41+7\cdot\frac{47p_j+187}{p_j}\\
+    &=64+17\cdot\frac{18p_j+77}{p_j}
+     =73+11\cdot\frac{27p_j+119}{p_j},
+\end{align*}
+with $\gcd(p_j,1309)=1$ guaranteeing coprimality of each numerator and
+denominator ($187=11\cdot 17$, $77=7\cdot 11$, $119=7\cdot 17$).  Hence
+$t_j$ lies simultaneously in the dense single-point families of
+parts~(i)--(v), giving the full single-point affine group
+$G_{M_{L,t_j}}^{\mathrm{ar}}$ for all $3\le L\le 7$.  At $L=2$ ($n=3$,
+$d=1$), $\overline{X}_{2,t_j}$ is a smooth elliptic curve over $\Q$
+(Theorem~\ref{thm:permutohedral-res} and
+Proposition~\ref{prop:all-loop-alt-trace}(i)) with
+$W_{2,t_j}=H^1(\overline{X}_{2,t_j},\Q_2)$.  By
+Lemma~\ref{lem:tame-spec-inf}(ii) at $p_j>3$, $G_{W_{2,t_j}}^{\mathrm{ar}}$
+contains the nontrivial connected unipotent subgroup
+$\exp(\Ga\overline{N}_{p_j})$ ($\overline{N}_{p_j}\sim J_2(0)$), which
+rules out complex multiplication (since a CM elliptic curve over $\Qbar$
+has toral, hence unipotent-free, connected $2$-adic arithmetic group).
+Serre's open image theorem \cite{Serre1972} therefore yields
+$G_{W_{2,t_j}}^{\mathrm{ar}}=\GL(W_{2,t_j})=\GSp(W_{2,t_j})\cong\GSp_{2,\Q_2}$.
+Passing to $R_{2,t_j}:=W_{2,t_j}(-1)$ gives
+$\nu_{R_{2,t_j}}\circ\rho_{R_{2,t_j}}=\det\circ\rho_{R_{2,t_j}}=\tau^3$
+(Zariski dense in $\Gm$), so $G_{R_{2,t_j}}^{\mathrm{ar}}=\GSp(R_{2,t_j})$.
+On $M_{2,t_j}$, $N_{p_j}^2\ne 0$ rules out reductivity, and
+irreducibility of $\SL(R_{2,t_j})=\Sp(R_{2,t_j})$ on
+$R_{2,t_j}^\vee\cong\Ga^2$ yields
+$G_{M_{2,t_j}}^{\mathrm{ar}}=R_{2,t_j}^\vee\rtimes\GSp(R_{2,t_j})
+\cong\Ga^2\rtimes\GL_{2,\Q_2}$.
+Set $T_r^{(2)}:=\bigoplus_{j=1}^r M_{2,t_j}$,
+$A_j^{(2)}:=R_{2,t_j}^\vee\rtimes\GSp(R_{2,t_j})$, and
+$D_j^{(2)}:=R_{2,t_j}^\vee\rtimes\Sp(R_{2,t_j})$.
+
+Now fix any $L\in\{2,3,4,5,6,7\}$.  Since $I_{p_r}$ acts trivially on
+$M_{L,t_i}$ ($i<r$) and generates $\exp(\Ga N_{p_r})$ on $M_{L,t_r}$
+with $\overline{N}_{p_r}\ne 0$, induction on $r\ge 1$ via
+Lemma~\ref{lem:goursat-comm} (using simplicity of $\mathrm{PGSp}_L$ for
+even $L$ and $\SO_L$ for odd $L$) together with the connected lift
+argument ($\nu_1=\cdots=\nu_r$ for $L\in\{2,4,6\}$,
+$\lambda_1=\cdots=\lambda_r$ for $L\in\{3,5,7\}$) proves that
+$G_{T_r^{(L)}}^{\mathrm{ar}}$ equals the exact connected fiber product
+of dimension $r(L+\dim\bS_L)+1$, namely $5r+1$, $6r+1$, $14r+1$,
+$15r+1$, $27r+1$, and $28r+1$ for $L=2,3,4,5,6,7$, respectively.
+
+Finally, for each $L\in\{2,\ldots,7\}$, feeding
+$G_{T_r^{(L)}}^{\mathrm{ar}}\supseteq\prod_{j=1}^r D_j^{(L)}$ into
+Theorem~\ref{thm:uncond-translation-sep} and the proof of
+Theorem~\ref{thm:causal-all-orders} gives
+$\trdeg_{K_L}K_L(\bI_L(t_1),\ldots,\bI_L(t_r))=rL$.  Since
+$K_2=\cB_{<2}\cdot\cP_{\mathrm{pure}}=K_0$ and
+$K_0(\bI_k(t_j)\mid 2\le k<L,\,1\le j\le r)\subseteq K_L$ for every
+$3\le L\le 7$, the tower formula for transcendence degree adds $rL$ at
+each step $L=2,\ldots,7$, yielding
+\[
+ \trdeg_{K_0}K_0\bigl(\bI_L(t_j)\mid 2\le L\le 7,\ 1\le j\le r\bigr)
+  =\sum_{L=2}^7 rL=27r.
+\]
+Applying Theorem~\ref{thm:all-loop-4d}(ii) at each $t_j\in\mathcal{S}_L(\Q)$
+($K(\bF_L(t_j))=K(\bI_L(t_j))$ for every $K\supseteq\cP_{\MT}$) gives
+the identical transcendence degree $27r$ for the four-dimensional columns
+$\bF_L(t_j)$, and finiteness of any putative algebraic relation implies
+that each infinite cross-loop family is algebraically independent over
+$K_0$.
+\end{proof}

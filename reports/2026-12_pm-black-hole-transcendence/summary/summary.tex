@@ -1,0 +1,200 @@
+% !TeX program = pdflatex
+% English Executive Summary PDF (strictly 1-3 pages, zero proofs, self-contained, all hypotheses preserved)
+% Safe build: openin_any=p latexmk -pdf -norc -no-shell-escape -recorder -interaction=nonstopmode summary.tex
+\documentclass[8pt,a4paper]{extarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=0.65cm,bottom=0.82cm,left=0.82cm,right=0.82cm,footskip=10pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\titlespacing*{\section}{0pt}{2.8pt}{1pt}
+\titleformat*{\section}{\small\bfseries\color{accent}}
+
+\definecolor{accent}{RGB}{24,74,132}
+\definecolor{softbg}{RGB}{245,248,252}
+\definecolor{warnbg}{RGB}{253,246,236}
+\definecolor{warnframe}{RGB}{180,100,20}
+
+\newtcolorbox{resultbox}[1]{
+  enhanced,
+  breakable,
+  colback=softbg,
+  colframe=accent,
+  fonttitle=\bfseries\footnotesize,
+  title={#1},
+  boxrule=0.55pt,
+  arc=2pt,
+  left=3.5pt,right=3.5pt,top=1.4pt,bottom=1.4pt,
+  before skip=1.4pt,after skip=1.4pt
+}
+
+\newtcolorbox{hypbox}[1]{
+  enhanced,
+  breakable,
+  colback=warnbg,
+  colframe=warnframe,
+  fonttitle=\bfseries\footnotesize,
+  title={#1},
+  boxrule=0.55pt,
+  arc=2pt,
+  left=3.5pt,right=3.5pt,top=1.4pt,bottom=1.4pt,
+  before skip=1.4pt,after skip=1.4pt
+}
+
+\setlength{\parskip}{0.75pt}
+\setlength{\parindent}{0pt}
+\linespread{0.92}
+\setlength{\abovedisplayskip}{1.4pt}
+\setlength{\belowdisplayskip}{1.4pt}
+\setlength{\intextsep}{3pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist[itemize]{leftmargin=1.1em,itemsep=0.3pt,topsep=0.5pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.3em,itemsep=0.3pt,topsep=0.5pt,parsep=0pt}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\GSO}{\mathrm{GSO}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gmot}{G_{\mathrm{mot}}}
+\newcommand{\MTgrp}{\mathrm{MT}}
+\newcommand{\MMNori}{\mathbf{MM}_{\mathrm{Nori}}}
+\newcommand{\Fbg}{F_{\mathrm{bg}}}
+\newcommand{\FMT}{F_{\mathrm{MT}}}
+\newcommand{\Fsol}{F_{\mathrm{sol},2}^{\mathrm{Nori}}}
+\newcommand{\PMT}{\mathcal{P}_{\mathrm{MT}}}
+\newcommand{\PNori}{\mathcal{P}_{\mathrm{MT}}^{\mathrm{Nori}}}
+\newcommand{\PM}{\mathrm{PM}}
+\newcommand{\SF}{\mathrm{SF}}
+\newcommand{\Ap}{\mathrm{Ap}}
+\newcommand{\Had}{\mathrm{Had}}
+\newcommand{\ban}{\mathrm{ban}}
+\newcommand{\rel}{\mathrm{rel}}
+\newcommand{\tot}{\mathrm{tot}}
+\newcommand{\cons}{\mathrm{cons}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Std}{\mathrm{Std}}
+\newcommand{\Frob}{\mathrm{Frob}}
+
+\begin{document}
+
+{\large\bfseries\color{accent} Executive Summary: Arithmetic Monodromy, Motivic Galois Groups, and the Post-Minkowskian Transcendence Hierarchy for Binary Black-Hole Scattering}\\[1pt]
+{\footnotesize\color{black!65} Mathematical Physics Research Summary \quad|\quad Target Venue Style: Communications in Mathematical Physics (CMP) \quad|\quad Logical Split: Unconditional Arithmetic Core + Standing Hypothesis~1.1}\\[1pt]
+\rule{\linewidth}{0.5pt}
+
+\section*{1. Problem Background and Minimal Notation}
+
+The Post-Minkowskian (PM) expansion in Newton's constant $G$ for hyperbolic encounters of two spinless black holes generates algebraic varieties of strictly increasing dimension and Hodge weight: $1\PM$--$3\PM$ observables and the $4\PM$ radiated energy $b^4\mathrm{DE}[4,\gamma]$ involve only polylogarithms; the $4\PM$ scattering angle and transverse impulse involve complete elliptic integrals $K(m), E(m)$; the $5\PM$-$1\SF$ radiated-energy/recoil master integrals are governed by a hypergeometric Calabi--Yau threefold (CY3) $V_{x^4}^{1\SF}$; and the $5\PM$-$2\SF$ sector pairs an Ap\'ery K3 surface $S_{x^2}^{\Ap}$ with a non-hypergeometric CY3 family $V_x^{2\SF}$ (a Baikov octic double cover). Until now, no rigorous proof settled whether these higher-weight sectors are genuinely arithmetically independent over $\Q$ or whether their physical observables and canonical holomorphic periods form a strictly ascending transcendence hierarchy.
+
+\textbf{Minimal self-contained notation:} Let masses be $m_1, m_2 \in \Qbar_{>0}$, total mass $M := m_1+m_2$, symmetric mass ratio $\nu := m_1 m_2/M^2$, impact-parameter vector $b^\mu := b_1^\mu - b_2^\mu$ ($b = \sqrt{-b^\mu b_\mu} > 0$, opposite in sign to the WQFT convention), relative Lorentz factor $\gamma > 1$, $\Gamma := \sqrt{1+2\nu(\gamma-1)}$, $s := \sqrt{\gamma^2-1}$, $x := \gamma - \sqrt{\gamma^2-1} \in (0,1)$ ($\gamma = (1+x^2)/(2x)$, $v = (1-x^2)/(1+x^2)$), and Legendre modulus $m := k^2 := (\gamma-1)/(\gamma+1) = ((1-x)/(1+x))^2$. Elliptic integrals use the parameter convention $K(m):=\int_0^1 \frac{dt}{\sqrt{(1-t^2)(1-mt^2)}}$, $E(m):=\int_0^1\sqrt{\frac{1-mt^2}{1-t^2}}\,dt$, $K'(m):=K(1-m)$, and $\theta_z := z\frac{d}{dz}$. Half-angle and impulse expansions follow $\chi_{\rel}/2 = \sum_{n\ge 1}\chi_{b,\rel}^{(n)}(GM/b)^n$, with $c_{1b}^{(4),\tot}$ multiplying $G^4 b^\mu/b^5$ in $\Delta p_1^\mu$ and $\Delta E_{\mathrm{hyp}}^{[4]} = G^4\mathrm{DE}[4,\gamma]$. Four higher-weight sectors: (1) $4\PM$ elliptic curve $\mathcal{E}_m: Y^2 = X(X-1)(X-m)$; (2) $5\PM$-$2\SF$ Ap\'ery K3 with $z_A = x^2$, $K_x := \Q(\sqrt{1-34x^2+x^4})$, $\varpi_A(z) := \sum_{n\ge 0}\sum_{k=0}^n \binom{n}{k}^2\binom{n+k}{k}^2 z^n$, and the fiber $E_{x^2}^{\Ap} := E^{\Ap}(u_+(x^2))$ obtained by twisting the Tate curve $E_u: Y^2+(1-u)XY-u(1+u)Y = X^3-u(1+u)X^2$ quadratically by $(1+u)^{-1}$ along the branch $u_+(z) = \frac{-(1+z)+\sqrt{1-34z+z^2}}{18}$ ($u_+(0)=0$); (3) $5\PM$-$1\SF$ CY3 with $z_1 = x^4/256$ ($t=x^4$), operator $\mathcal{L}_1^{(4)} := \theta_t^4 - t(\theta_t+\frac12)^4$, and $\varpi_0^{1\SF}(z_1) := \sum_{n\ge 0}\binom{2n}{n}^4 z_1^n$; (4) $5\PM$-$2\SF$ CY3 with $z_2 = -(1-x^2)^2/(4096x^2)$, physical specialization $\rho = 1-\gamma^2 = 1024z_2 < 0$, $D = 1+\rho = 2-\gamma^2$, $W = 4\rho/D^2$ ($\gamma \ne \sqrt{2}$), and unique holomorphic solution $\varpi_0^{2\SF}(z_2)$ ($\varpi_0^{2\SF}(0)=1$) of $\mathcal{L}_2^{(4)} := \theta_\rho^4 - \frac{\rho}{64}(192\theta_\rho^4+128\theta_\rho^3+112\theta_\rho^2+48\theta_\rho+7) + \frac{\rho^2}{64}(192\theta_\rho^4+256\theta_\rho^3+208\theta_\rho^2+64\theta_\rho+7) - \rho^3(\theta_\rho+\frac12)^4$. For $\bullet\in\{1\SF, 2\SF\}$, taking canonical Frobenius solutions $A := \varpi_0$, $\varpi_1(z) = A\log z + \Sigma_1(z)$ ($\Sigma_1(0)=0$), $B := \varpi_1/(2\pi i)$, and $W_z := A\theta_z B - B\theta_z A$ of $\mathcal{L}_1^{(4)}$ ($z=z_1$) and $\mathcal{L}_2^{(4)}$ ($z=z_2$), set $t_\bullet := B/A$, $\widehat{\alpha}_{1,\bullet} := A^2/(2\pi i\,W_z)$, and $\widehat{Y}_{1,\bullet} := \widehat{\alpha}_{1,\bullet}^3/((1-\sigma_\bullet)A^2)$ ($\sigma_{1\SF}=x^4$, $\sigma_{2\SF}=\rho$). Define $M_{\PM}(x) := H^1(\mathcal{E}_m) \oplus \Sym^2 H^1(E_{x^2}^{\Ap}) \oplus V_{x^4}^{1\SF} \oplus V_x^{2\SF}$ over $K_x$; letting $\mu_{\mathrm{orth}}(h)$ be the orthogonal similitude of $h\in\GSO_3$ and $z(h) := \det(h)/\mu_{\mathrm{orth}}(h)$, define the $27$-dimensional group $\mathscr{G} := \{(g,h,u,v) \in \GL_2 \times \GSO_3 \times \GSp_4 \times \GSp_4 : z(h) = \det g,\; \mu(u) = \mu(v) = (\det g)^3\}$ ($\mathscr{G}^\der = \SL_2\times\SO_3\times\Sp_4\times\Sp_4$).
+
+\textbf{Compatibly presented systems and background fields:} A \emph{compatibly presented system} over a number field $K\subset\C$ (\texttt{OAI26}) is an object generated from Tate lines $\Q(k)$, cohomology of smooth quasi-projective varieties over $K$, and relative cohomology of smooth divisor pairs $(Z,D)$ under finite direct sums, tensor products, and subquotients, with defining morphisms given compatibly in Betti (preserving mixed Hodge structures), algebraic de Rham (compatible with Hodge filtrations), and Galois-equivariant $2$-adic \'etale realizations commuting with the comparison isomorphisms $c_U$ on a common spreading-out. A system $N$ (or $N\in\MMNori(K)$) is \emph{$\Q_2$-split reductively solvable} if $B = G_2(N)^\circ$ (resp.\ $\Gmot(N)^\circ_{\Q_2}$) is solvable with maximal reductive quotient $B/R_u(B)$ a \emph{$\Q_2$-split torus}. Let $\PMT\subset\C$ be the $\Qbar$-algebra generated by matrix entries of $c_N^{-1}$ for such compatibly presented systems (containing all compatibly presented systems with Tate graded pieces $\mathrm{gr}^W_{2k}N\simeq\Q(-k)^{\oplus r_k}$, without claiming arbitrary higher MZVs), and $\FMT := \operatorname{Frac}(\PMT)$. Let $\PNori\subset\C$ be the period algebra of mixed Tate Nori motives (unconditionally containing $\Qbar$, $2\pi i$, $\log\alpha$ for $\alpha\in\Qbar^\times$, $\mathrm{Li}_k(\alpha)$ for algebraic $\alpha\in\Qbar$ away from singularities, i.e.\ $\alpha\ne 1$ when $k=1$, and all MZVs), and let $\Fsol := \operatorname{Frac}(\mathcal{P}_{\mathrm{sol},2}^{\mathrm{Nori}}) \supseteq \operatorname{Frac}(\PNori)$ be the field generated by periods of all $\Q_2$-split reductively solvable Nori motives.
+
+\section*{2. Main Rigorous Results (Zero Proofs; All Hypotheses and Quantifiers Preserved)}
+
+\begin{hypbox}{Standing Period-Orbit Premise (Standing Hypothesis~1.1: Dual-Anchored Period-Orbit Principle)}
+All deductions of \textbf{transcendence and algebraic independence of complex period values over $\Fbg$} and non-vanishing of the $2\SF$ mirror Wronskian from arithmetic monodromy or motivic Galois groups are proved conditionally on \emph{either} of the following two period-orbit principles (without assuming equivalence or $\FMT = \Fsol$); the Mumford--Tate equality $\MTgrp(M_{\PM}(x))=\Gmot(M_{\PM}(x))$ is stated specifically under Anchor~\textup{(ii)} (classical Nori GPC):
+\begin{enumerate}
+  \item[\textup{(i)}] \textbf{OpenAI $2$-adic Period Orbit Bound} (external preprint \texttt{OAI26, Theorem 7.3}, cited directly as an external premise without reproving its foundations): for every compatibly presented system $U$ over a number field $K \subset \C$, the connected $2$-adic monodromy group $G_2(U)^\circ$ descends in the Betti marking to a connected algebraic $\Q$-subgroup $G(U)^\circ \subset \GL(U_B)$, and every $\Qbar$-polynomial vanishing at $P_U = c_U^{-1}$ vanishes on the complex left orbit $G(U)^\circ(\C)\cdot P_U$; set $\Fbg := \FMT$.
+  \item[\textup{(ii)}] \textbf{Classical Grothendieck Period Conjecture (GPC) for mixed Nori motives}: for every $U \in \MMNori(K)$, every $\Qbar$-polynomial vanishing at $P_U = c_U^{-1}$ vanishes on $\Gmot(U)^\circ(\C)\cdot P_U$; set $\Fbg := \Fsol$.
+\end{enumerate}
+\textbf{All smooth realizations, Nori polarizations, Picard--Fuchs equations, Frobenius traces, the degree-$4$ Baikov correspondence ($\eta=1$), analytic continuation across $\rho=-1$, the hidden $2\SF$ involution and bilinear identity, $Q_{4\PM}>0$, Nesterenko/Chudnovsky transcendence, $5\PM$-$1\SF$ mirror non-vanishing $A W_{z_1}\ne 0$, the $\GSp_4$/Goursat criteria, the all-rational Ap\'ery theorem, the $27$-dimensional $\Gmot$ and $G_2^\circ$, banana arithmetic separation at $x=1/2$, and the $5$-velocity $(\Sp_4)^{10}$ derived monodromy are strictly unconditional theorems.}
+\end{hypbox}
+
+\begin{resultbox}{Theorem A ($4\PM$ Strict Positivity, Zero-Exception Transcendence, and Multi-Velocity Algebraic Independence)}
+Let $\gamma > 1$, $m = (\gamma-1)/(\gamma+1)$, $s = \sqrt{\gamma^2-1}$, $q := e^{-2\pi K'(m)/K(m)}$, $m_1, m_2 \in \Qbar_{>0}$, with polynomials $h_2(\gamma)=169+380\gamma^2$, $h_3(\gamma)=834+2095\gamma+1200\gamma^2$, $h_4(\gamma)=1183+2929\gamma+2660\gamma^2+1200\gamma^3$, and elliptic quadratic form
+$Q_{4\PM}(\gamma) := -\frac{21 h_2}{64(\gamma-1)^2(\gamma+1)}E(m)^2 + \frac{3 h_4}{32 s^4}E(m)K(m) - \frac{3 h_3}{32 s^4}K(m)^2$.
+\begin{enumerate}
+  \item \textbf{Decomposition, non-degeneracy, and strict positivity (unconditional, taking Dlapa et al.\ $4\PM$ formulas as physics input):} For all $\gamma \in \Q_{>1}$ and $m_1,m_2 \in \Qbar_{>0}$, the $1\PM$--$3\PM$ impulse, relative-angle, and $3\PM$ radiated-energy coefficients ($b\in\Qbar_{>0}$) and $b^4\mathrm{DE}[4,\gamma]$ lie in $\PNori \cap \PMT$, while $\chi_{b,\rel}^{(4),\tot} = \pi\Gamma\nu Q_{4\PM} + R_{\tot}$, $\chi_{b,\rel}^{(4),\cons} = \pi\Gamma\nu Q_{4\PM} + R_{\cons}$, and $c_{1b}^{(4),\tot} = -2\pi s m_1^2 m_2^2 M Q_{4\PM} + R_b$, with $R_\bullet \in \PMT\cap\PNori$ and $\chi_{b,\rel}^{(4),\tot} + \frac{\Gamma\nu}{2 s m_1^2 m_2^2 M}c_{1b}^{(4),\tot} \in \PMT\cap\PNori$. For every real $\gamma>1$, $\operatorname{disc}(Q_{4\PM}) = \frac{9}{1024 s^8}(1440000 u^3 + 895800 u^2 + 111351 u + 81796) > 0$ ($u=\gamma^2-1$) and strictly $Q_{4\PM}(\gamma) > 0$.
+  \item \textbf{Unconditional Nesterenko/Chudnovsky and unique rational CM point:} For every algebraic $\gamma \in \Qbar \cap (1,\infty)$, $(q, K(m)/\pi, Q_{4\PM}(\gamma)/\pi^2)$ is unconditionally algebraically independent over $\Qbar$ (in particular $Q_{4\PM}(\gamma)/\pi^2\notin\Qbar$). In $\Q_{>1}$, $\gamma = 3$ ($m=1/2$, $v/c=2\sqrt{2}/3$, $j=1728$) is the unique point where $\mathcal{E}_m$ has CM, and $Q_{4\PM}(3) = \frac{16047}{4096}K(\tfrac12)^2 + \frac{753}{128}\pi - \frac{75369}{16384}\frac{\pi^2}{K(\frac12)^2}$ is unconditionally transcendental over $\Qbar(\pi)$.
+  \item \textbf{Zero-exception physical transcendence (Hypothesis~1.1):} For \emph{every} $\gamma \in \Q_{>1}$ (including $\gamma=3$) and $m_1,m_2 \in \Qbar_{>0}$, under Hypothesis~1.1 each of $\chi_{b,\rel}^{(4),\tot}(\gamma)$, $\chi_{b,\rel}^{(4),\cons}(\gamma)$, and $c_{1b}^{(4),\tot}(\gamma)$ is transcendental over $\Fbg$, with joint transcendence degree exactly $1$ over $\Fbg$.
+  \item \textbf{Multi-velocity algebraic independence and necessity of non-isogeny:} If $\gamma_1,\dots,\gamma_r \in \Q_{>1}\setminus\{3\}$ give pairwise geometrically non-isogenous $\mathcal{E}_{\mu_i}$ ($\mu_i := (\gamma_i-1)/(\gamma_i+1)$), then unconditionally $G_2(\bigoplus_i H^1(\mathcal{E}_{\mu_i}))^\circ$ and $\Gmot(\bigoplus_i H^1(\mathcal{E}_{\mu_i}))^\circ$ have derived group $\prod_{i=1}^r \SL_2$; under Hypothesis~1.1, the $2r$ periods $K(\mu_1),E(\mu_1),\dots,K(\mu_r),E(\mu_r)$---hence $\chi_{b,\rel}^{(4),\tot}(\gamma_1),\dots,\chi_{b,\rel}^{(4),\tot}(\gamma_r)$---are algebraically independent over $\Fbg$. The prime family $\gamma_p = (p^2+1)/(p^2-1)$ ($x_p=(p-1)/(p+1)$, $v_p=2p/(p^2+1)$, $\mu_p=1/p^2$, $p$ odd prime) is unconditionally pairwise geometrically non-isogenous, giving an infinite algebraically independent family under Hypothesis~1.1. Conversely, non-isogeny cannot be dropped in general: the Landen $2$-isogeny triple $(41/40, 17/8, 31)$ gives three $4\PM$ scattering-angle coefficients that are unconditionally algebraically dependent over $\Fbg$.
+\end{enumerate}
+\end{resultbox}
+
+\begin{resultbox}{Theorem B (Smooth Hadamard Realizations, Degree-$4$ Baikov Correspondence, Continuation Across $\rho=-1$, and Hidden $2\SF$ Involution)}
+Parts (1)--(3) and the motivic isomorphism, Frobenius twist, diagonal derived group, and bilinear identity in (4) hold unconditionally:
+\begin{enumerate}
+  \item \textbf{Smooth Hadamard realizations and exact Frobenius traces:} For $t, W \in \Q\setminus\{0,1\}$, let $S_t := \PP^1\setminus\{0,1,t,\infty\}$, $S_W := \PP^1\setminus\{0,1,W,\infty\}$, $E_u^{\mathrm{Leg}} := \mathcal{E}_u$, and form $\pi:\mathcal{Y}_t^{1\SF} = E_u^{\mathrm{Leg}}\times_{S_t} E_{t/u}^{\mathrm{Leg}}\to S_t$ and $\pi:\mathcal{Y}_W^{2\SF,\Had} = A_s\times_{S_W} B_{W/s}\to S_W$ ($A_s: y_1^2=x_1(x_1^2+2x_1+1-s)$, $B_v: y_2^2=(1-v)x_2(x_2^2+2(1-v)x_2+1-v)\simeq_{\Q(v)} A_{v/(v-1)}$). Let $\iota:\mathcal{Y}\hookrightarrow\overline{\mathcal{Y}}/\Q$ be a $(\Z/2)^2$-equivariant smooth projective compactification for fiber negations $\sigma_1,\sigma_2$, equipped with $\Omega_t^{1\SF}:=\frac{du}{u}\wedge\frac{dx_1}{2y_1}\wedge\frac{dx_2}{2y_2}$ and $\Omega_W^{\Had}:=\frac{ds}{s}\wedge\frac{dx_1}{2y_1}\wedge\frac{dx_2}{2y_2}$; set $e_{--}:=\frac14(1-\sigma_1^*)(1-\sigma_2^*)$ and $\mathcal{F} := e_{--}R^2\pi_*\Q$. Then $e_{--}H^1(\overline{\mathcal{Y}})=0$, $e_{--}H^3(\overline{\mathcal{Y}})\subseteq H^3_{\mathrm{prim}}(\overline{\mathcal{Y}})$ (for any $(\Z/2)^2$-invariant ample class), and $V := \im(\iota^*: e_{--}H^3(\overline{\mathcal{Y}})\to e_{--}H^3(\mathcal{Y})) = W_3 H^1(S,\mathcal{F}) = H^1_!(S,\mathcal{F})$ is a pure weight-$3$, $4$-dimensional Nori motive and compatibly presented system of Hodge numbers $(1,1,1,1)$ with alternating polarization $V^{\otimes 2}\to \Q(-3)$ (similitude $\chi_{\mathrm{cyc}}^{-3}$), irreducible order-$4$ PF operators $\mathcal{L}_1^{(4)} := \theta_t^4 - t(\theta_t+\frac12)^4$ and $\mathcal{L}_{\Had}^{(4)} := \theta_W^4 - W(\theta_W+\frac14)(\theta_W+\frac34)(2\theta_W^2+2\theta_W+\frac{13}{16}) + W^2\prod_{j\in\{1,3,5,7\}}(\theta_W+\frac{j}{4})$ (unique canonical solution $\varpi_0^{\Had}(W)$ with $\varpi_0^{\Had}(0)=1$), rational de Rham basis $(\Omega,\nabla_\theta\Omega,\nabla_\theta^2\Omega,\nabla_\theta^3\Omega)$, and exact traces for every odd prime $p$ keeping the four cusps distinct in $\PP^1(\F_p)$, $\ell=2$ (and any $\ell\ne p$ if $p\ge 5$), and $q=p^r$ ($a_q(E) := q+1-\#E(\F_q)$, $\chi_q$ the quadratic character on $\F_q^\times$):
+  \[
+  \begin{aligned}
+  \Tr(\Frob_q\mid V_{t,\ell}^{1\SF}) &= -\sum_{u\in\F_q\setminus\{0,1,t\}} a_q(E_u^{\mathrm{Leg}})a_q(E_{t/u}^{\mathrm{Leg}}) - 2 a_q(E_t^{\mathrm{Leg}}), \\
+  \Tr(\Frob_q\mid V_{W,\ell}^{2\SF,\Had}) &= -\sum_{s\in\F_q\setminus\{0,1,W\}} a_q(A_s)a_q(B_{W/s}) - \chi_q(2)a_q(B_W) - \chi_q(-2)(1+q).
+  \end{aligned}
+  \]
+  \item \textbf{Degree-$4$ Baikov correspondence and $\eta=1$:} Let $L_\lambda(u):=u(u-1)(u-\lambda)$, $R(v):=\rho/(4v(1-v))$, $S'_\rho := \PP^1_v\setminus\{0,1,\infty,v_+,v_-\}$ ($v_\pm := \frac{1\pm\sqrt{1-\rho}}{2}$, roots of $R(v)=1$), $\mathcal{L}_{1-v}$ the Kummer quadratic local system for $(1-v)^{1/2}$, and $\mathcal{H}_u^{\mathrm{Leg}} := R^1\pi_{u*}\Q$. For the octic double cover $\widetilde{U}^2 = -\rho(1+p)^2(1+q)^2(pq+y^2)^2 + 16p^2q^2(1+p+q)y^2$ ($\widetilde{U}:=U/(2x)$, $\Omega_{\mathrm{Jac}} := \frac{4\,dp\wedge dq\wedge dy}{\widetilde{U}} = \frac{8x\,dp\wedge dq\wedge dy}{U}$; local Baikov coordinates $p,q,y,b,h,g$ and $m:=\frac{p}{1+p}$, $v:=\frac{pq}{(1+p)(1+q)}$, $X:=\frac{4pqy^2}{(pq+y^2)^2}$ are scoped to this item only, distinct from primes $p$, prime powers $q$, impact parameter $b$, and physical moduli $m,v$), an explicit bidirectional rational map sends its function field to the $\tau$-invariant subfield of $E'_1\times_{S'_\rho} C_v$, where $E'_1: a^2=-v L_v(m)$ and $C_v: b^2=X,\, h^2=1-X,\, g^2=4v(1-v)(X-R(v))$ maps generically $4$-to-$1$ unramified of genus $1$ via $Z=bhg/2$ onto $E'_2: Z^2=-v(1-v)L_{R(v)}(X)$, with involution $\tau(a,b,h,g)=(-a,-b,h,g)$. Setting $\Omega' := dv\wedge\frac{dm}{2a}\wedge\frac{dX}{2Z} = -\frac12\Omega_{\mathrm{Jac}}$ identifies the rank-$4$ transcendental subquotient $V_{\mathrm{Baikov}}^{(4)}(\rho)$ with $H^1_!(S'_\rho, \mathcal{L}_{1-v}\otimes\mathcal{H}_v^{\mathrm{Leg}}\otimes\mathcal{H}_{R(v)}^{\mathrm{Leg}})$ (well-defined for all $\rho\in\Q\setminus\{0,1\}$, including $\rho=-1$). Combining a $6$th-order PF certificate, mod-$2$ constant-filtration base change over $\mathscr{B}'=\operatorname{Spec}\Z[\frac12,\rho,(\rho(1-\rho))^{-1}]$ and common base $\mathscr{B}=\operatorname{Spec}\Z[\frac12,\rho,(\rho(1-\rho^2))^{-1}]$ (covering $\rho=-1$ and $p=3$), and traces $T'_q(\rho):=\Tr(\Frob_q\mid V_{\mathrm{Baikov},2}^{(4)}(\rho))$ at the general point $\rho=2$ ($T'_5(2)=-4$, $T'_7(2)=16$) forces the constant quadratic character discrepancy $\eta: G_\Q\to\{\pm 1\}$ to satisfy $\eta = 1$: for every $\rho \in \Q\setminus\{0,1,-1\}$ ($D:=1+\rho$, $W(\rho):=4\rho/D^2$; e.g.\ $\rho=2$, not a real physical velocity), there is a compatible three-realization isomorphism over $\Q$, $V_{\mathrm{Baikov}}^{(4)}(\rho) \simeq \mathcal{L}_D\otimes V_{W(\rho)}^{2\SF,\Had}$, where $\mathcal{L}_D := H^0(\operatorname{Spec}\Q[u]/(u^2-D))^-$ has generator $e:=u^{-1}$ and rational $0$-cycle $\delta_D:=\frac12([+\sqrt{D}]-[-\sqrt{D}])$ ($\langle\delta_D,e\rangle=D^{-1/2}$), mapping $\Omega'\mapsto e\otimes\Omega_W^{\Had}$. Specializing to physical $\rho=1-\gamma^2<0$ ($x\in(0,1)\setminus\{\sqrt{2}-1\}$, $\gamma\ne\sqrt{2}$) identifies $V_{\mathrm{Baikov}}^{(4)}(\rho)\simeq V_x^{2\SF} := \mathcal{L}_{1+\rho}\otimes V_{W(\rho)}^{2\SF,\Had}$ (with Betti local system extending analytically across $\rho=-1$ on $\C\setminus\{0,1\}$).
+  \item \textbf{Rational Betti $3$-cycles and parallel transport across $\rho=-1$:} In both $1\SF$ ($0<|t|\ll 1$) and $2\SF$ ($0<-\rho\ll 1$, positive branch $\sqrt{1+\rho}>0$ and $\log z_2 = \log|z_2|+i\pi$), constructive rational Betti $3$-cycles $(\bar\gamma_0,\bar\gamma_1)$ span a $2$-dimensional isotropic subspace of $V_B^\vee$ with $\frac{1}{(2\pi i)\pi^2}\int_{\bar\gamma_0}\Omega = \varpi_0$ and $\frac{1}{(2\pi i)\pi^2}\int_{\bar\gamma_1}\Omega = \varpi_1/(2\pi i)$ (using $(\Omega_t^{1\SF},\bar\gamma_j)$ in $1\SF$, and $\bar\gamma_j:=\delta_D\otimes\bar\gamma_j^{\Had}$, $\Omega:=e\otimes\Omega_W^{\Had}$ in $2\SF$ so that $\langle\delta_D,e\rangle=D^{-1/2}$ realizes $\varpi_0^{2\SF}(\rho/1024)=D^{-1/2}\varpi_0^{\Had}(W(\rho))$ analytically along $\rho\in(-\infty,0)$). Since $\rho=-1$ is an ordinary point of $\mathcal{L}_2^{(4)}$ (leading coefficient $\rho^4(1-\rho)^3=8\ne 0$), $V_B^{2\SF}$ extends uniquely as a rational symplectic local system over $\C\setminus\{0,1\}$, and parallel transport along contractible $\rho\in(-\infty,0)$ (fixed branch $\log z_2 = \log|z_2|+i\pi$) uniquely continues $(\bar\gamma_0,\bar\gamma_1)$ symplectically and $\Q$-rationally to all physical $x\in(0,1)\setminus\{\sqrt{2}-1\}$.
+  \item \textbf{Hidden $5\PM$-$2\SF$ involution and exact bilinear identity:} The rational involution $I(x) := (1-x)/(1+x)$ on $(0,1)\cap\Q$ has no rational fixed point (its real extension to $(0,1)$ has unique irrational fixed point $x=\sqrt{2}-1$, $\gamma=\sqrt{2}$, $\rho=-1$) and satisfies $\rho(I(x))=1/\rho(x)$, $W(I(x))=W(x)$, and $D(I(x))/D(x)\in[-1]\Q^{\times 2}$ for all $x\in(0,1)\cap\Q$. It induces a $\Q$-Nori isomorphism $V_{I(x)}^{2\SF} \simeq \mathcal{L}_{-1}\otimes V_x^{2\SF}$, Frobenius twist $P_{p,I(x)}(X)=P_{p,x}(\chi_p(-1)X)$ at every good odd $p$, and diagonal $\Sp_4$ derived monodromy whenever $G_2(V_x^{2\SF})^\circ=\GSp_4$ (e.g.\ $x=1/2$, $I(x)=1/3$). Setting $f(\rho)=\varpi_0^{2\SF}(\rho/1024)$ and $g(\rho)=(-\rho)^{-1/2}f(1/\rho)$, the alternating Lagrange invariant $\mathcal{B}(f,g) := f\theta_\rho(A_0\theta_\rho^2 g) - (\theta_\rho f)A_0\theta_\rho^2 g + B_0 f\theta_\rho g - (f\leftrightarrow g)$ of the formally self-adjoint operator $(1-\rho)^{-2}\mathcal{L}_2^{(4)} = \theta_\rho^2 A_0\theta_\rho^2 + \theta_\rho B_0\theta_\rho + C_0$ ($A_0=1-\rho$, $B_0=\frac{\rho(2\rho-3)}{4(1-\rho)}$, $C_0=-\frac{\rho(4\rho^2-7\rho+7)}{64(1-\rho)^2}$) obeys the exact identity $\mathcal{B}(f,g) = -1/(2\pi^3)$ for all $\rho<0$. Unconditionally, for all $\rho \in \Qbar \cap (-\infty,0)$, the $8$-tuple $((\theta_\rho^j f(\rho))_{j=0}^3, (\theta_\rho^j f(1/\rho))_{j=0}^3)$ has $\trdeg_{\Qbar(\pi)} \le 7$; under Hypothesis~1.1 at any full-$\GSp_4$ rational velocity (such as $x=1/2$, $I(x)=1/3$), its transcendence degree is exactly $7$ over $\Fbg$ ($8$ over $\Qbar$).
+\end{enumerate}
+\end{resultbox}
+
+\begin{resultbox}{Theorem C (Unified Two-Prime Local-Spectral $\GSp_4$ Criterion and Multi-Factor Goursat Fiber Product, Unconditional)}
+\begin{enumerate}
+  \item \textbf{Two-prime $\GSp_4$ criterion:} Let $\rho: G_\Q \to \GSp_4(\Q_2)$ be continuous of similitude $\chi_{\mathrm{cyc}}^{-3}$ and pure of weight $3$ at good odd primes, with Zariski closure $G$. At a good odd prime $p$, write $P_p(X) = X^4 - a X^3 + b X^2 - q a X + q^2 \in \Z[X]$ ($q=p^3$), $d_1 = a^2-4b+8q$, $d_3 = (b+2q)^2-4qa^2$. Suppose there exist two good odd primes $p_a, p_b$ at each of which either (i) $d_1,d_3,d_1 d_3 \notin \Q^2$ ($\mathrm{Gal}\cong D_8$), or (ii) $P_p$ is irreducible over $\Q$, $d_3\in\Q^{\times 2}$ (transitive $V_4$), and $P_p$ is power-regular (no root ratio is a root of unity). Set $B(P_p) := [d_1] \in \Q_2^\times/\Q_2^{\times 2}$ and $\mathcal{C}(P_p) := \{[(b-2q\pm\sqrt{d_3})^2-16q^2]\}$ if $d_3\in\Q_2^{\times 2}$ (else $\varnothing$). If $B(P_{p_a})\ne B(P_{p_b})$ and $\mathcal{C}(P_{p_a})\cap\mathcal{C}(P_{p_b})=\varnothing$, then $G^\circ = G = \GSp_{4,\Q_2}$ (without assuming semisimplicity or bad-reduction transvections).
+  \item \textbf{Cyclotomic-ratio separation and multi-factor Goursat fiber product:} Let $\rho_1,\rho_2 : G_\Q \to \GSp_4(\Q_2)$ both have full connected monodromy $\GSp_{4,\Q_2}$ and common similitude $\chi_{\mathrm{cyc}}^{-3}$. If at a common good odd prime $p$ their reciprocal weight-$3$ quartics $P_1, P_2 \in \Q[X]$ satisfy $\gcd(\Res_Y(P_2(Y), P_1(TY)), \Phi_n(T))=1$ for all $20$ integers $n$ with $\varphi(n)\mid 64$ and $\varphi(n)\le 16$ (or all $35$ with $\varphi(n)\mid 64$), then $\rho_1|_{G_K} \not\simeq \rho_2|_{G_K}\otimes\chi$ for every finite extension $K/\Q$ and continuous character $\chi$. More generally, over any number field $K$, for any direct sum $M_{\mathrm{joint}}\oplus N$ with at least one non-background factor combining: (a) weight-$3$ motives each having full connected $\GSp_{4,\Q_2}$ and similitude $\chi_{\mathrm{cyc}}^{-3}$ that are pairwise cyclotomically separated (or already known to have full joint fiber product $\GSp_4\times_\mu\cdots\times_\mu\GSp_4$); (b) non-CM elliptic $\GL_2$-motives $H^1(E_i)$; (c) symmetric-square $\GSO_3$-motives $\Sym^2 H^1(E'_j)$ of non-CM curves with all curves in $\{E_i\}\cup\{E'_j\}$ pairwise geometrically non-isogenous; and (d) any system $N$ with $G_2(N)^\circ$ solvable, we have $(\prod_i\SL_2 \times \prod_j\SO_3 \times \prod_k\Sp_4)\times\{1\}_N \subseteq G_2(M_{\mathrm{joint}}\oplus N)^\circ$, and when $N=0$, $G_2(M_{\mathrm{joint}})^\circ$ is the exact central-character fiber product of dimension $1+3\#\{i\}+3\#\{j\}+10\#\{k\}$.
+\end{enumerate}
+\end{resultbox}
+
+\begin{resultbox}{Theorem D (Height Density-$100\%$ $27$-Dimensional Four-Sector Monodromy, Exact Motivic Galois Group, Period Independence, and Banana Separation)}
+For odd $M$, set $\mathcal{V}_{\mathrm{all}}(M) := \{a/b \in (0,1)\cap\Q : \gcd(a,b)=\gcd(b,M)=1,\; 2a\equiv b\pmod M\}$ and $\mathcal{V}_{\mathrm{expl}} := \mathcal{V}_{\mathrm{all}}(221) \cup \mathcal{V}_{\mathrm{all}}(1309)$ ($221=13\cdot 17$, density $1/252$, certified by $(13,17)$ alone for both CY3s and separation; $1309=7\cdot 11\cdot 17$, density $1/1728$, certified by $1\SF$ $(7,17)$ [with double-$D_8$ backup $(7,97)$ at $x=1/2$], $2\SF$ $(11,17)$, and $p=17$ separation; both contain $x=1/2$, while $x=1/223 \in \mathcal{V}_{\mathrm{all}}(221)\setminus\mathcal{V}_{\mathrm{all}}(1309)$). With reduced height $H(a/b):=\max(|a|,|b|)$, total rationals in $(0,1)\cap\Q$ satisfy $N(B) = \frac{3}{\pi^2}B^2 + O(B\log B)$.
+\begin{enumerate}
+  \item \textbf{All-rational Ap\'ery rigidity, explicit families, and height density $1$ (unconditional):} For every $x\in(0,1)\cap\Q$, $K_x$ is quadratic and $E_{x^2}^{\Ap}$ is non-CM and geometrically non-isogenous to every $\Q$-elliptic curve. There exists a fixed thin set $\mathcal{E}\subset\PP^1(\Q)$ with $\#\{x\in\mathcal{E}: H(x)\le B\} = O_{\mathcal{E}}(B)$ such that $\mathcal{V}_{\mathrm{expl}} \cup (((0,1)\cap\Q)\setminus\mathcal{E})$ has height natural density $1-O_{\mathcal{E}}(B^{-1})\to 100\%$, and on this entire certified locus $\Gmot(M_{\PM}(x)) = \mathscr{G}$ and $G_2(M_{\PM}(x))^\circ = \Gmot(M_{\PM}(x))^\circ_{\Q_2} = \mathscr{G}_{\Q_2}$ ($\dim=27$, $\dim\mathscr{G}^\der=26$).
+  \item \textbf{Single-velocity four-sector simultaneous algebraic independence (Hypothesis~1.1; $\MTgrp$ equality under Anchor (ii) classical Nori GPC):} For every certified $x$ above ($2\SF$ continued across $\rho=-1$ via Theorem B(3), $\varpi_A$ along a fixed path avoiding $z_0=17-12\sqrt{2}$), under Hypothesis~1.1: (a) the full period matrix of $M_{\PM}(x)$ has $\trdeg_{\Fbg}=26$ ($\trdeg_{\Qbar}=27$), and under Anchor (ii) (classical Nori GPC) $\MTgrp(M_{\PM}(x))=\Gmot(M_{\PM}(x))=\mathscr{G}$; (b) the $12$ canonical holomorphic period values $(K(m), E(m))$, $(\varpi_A(x^2), \theta_{z_A}\varpi_A(x^2))$, $(\theta_{z_1}^j\varpi_0^{1\SF}(z_1))_{j=0}^3$, and $((\theta_{z_2}^j\varpi_0^{2\SF})(z_2))_{j=0}^3$ are simultaneously algebraically independent over $\Fbg$, giving a jointly linearly disjoint embedding $L_{4\PM}\otimes_{\Fbg} L_{1\SF}\otimes_{\Fbg} L_{\Ap}\otimes_{\Fbg} L_{2\SF} \hookrightarrow \C$ of the sector period fields (generated over $\Fbg$ by each tuple) and a strictly ascending cumulative tower $\Fbg \subsetneq L_{4\PM} \subsetneq L_{4\PM}L_{1\SF} \subsetneq L_{4\PM}L_{1\SF}L_{\Ap} \subsetneq L_{4\PM}L_{1\SF}L_{\Ap}L_{2\SF}$ (increments $+2,+4,+2,+4$), while the Ap\'ery triple $(\varpi_A(x^2), \theta_{z_A}\varpi_A(x^2), \theta_{z_A}^2\varpi_A(x^2))$ lies on a Griffiths quadratic null cone (sharp $\trdeg=2$); (c) the $5\PM$ mirror and quantum Yukawa invariants are well-defined with $A W_z \ne 0$ (unconditionally on $(0,1)$ for $1\SF$ via monotone positive covariance; under Hypothesis~1.1 for $2\SF$), and the $10$-tuple $(K(m), E(m), \varpi_A, \theta_{z_A}\varpi_A, t_{1\SF}, \widehat{\alpha}_{1,1\SF}, \widehat{Y}_{1,1\SF}, t_{2\SF}, \widehat{\alpha}_{1,2\SF}, \widehat{Y}_{1,2\SF})$ is simultaneously algebraically independent over $\Fbg$ (the $12$-tuple and $10$-tuple each being separately independent).
+  \item \textbf{Cross-theory $4$-loop QFT Banana separation and $5$-velocity CY3 tower:} Let $P(A_4)$ be the smooth projective permutohedral toric fourfold of the $A_4$ Weyl fan; for $t\notin\{0,1,9,25\}$, let $X_t \subset P(A_4)$ be the anticanonical closure of $X_t^\circ := \{(x_1,\dots,x_5)\in\Gm^5 : \sum x_i = 1,\; \sum x_i^{-1} = t\} \simeq \{(\sum y_i)(\sum y_i^{-1})=t\}\subset \Gm^5/\Gm$, and let $\widehat{X}_t \to X_t$ be the $S_5$-equivariant smooth projective blow-up of its $30$ boundary ordinary double points (take $t=27$ or $t=1/z$, $0<|z|<1/25$). For any projective small resolution $\widetilde{X}_{27}\to X_{27}$, $H^3(\widetilde{X}_{27})\xrightarrow{\sim} H^3(\widehat{X}_{27})$ canonically; unconditionally $\dim H^3(\widehat{X}_{27})=12$, $H^3(\widehat{X}_{27})^{S_5}=0$, and $H^3(\widehat{X}_{27}) \simeq (\sgn\otimes V_{\ban}(27)) \oplus ((\Std\otimes\sgn)\otimes H^1(\overline{C}_{27})(-1))$ ($\overline{C}_{27}: (u+v+w)(uv+vw+wu)=27uvw$). The rank-$4$ sign-isotypic multiplicity Nori motive $V_{\ban}(27) := \operatorname{Hom}_{S_5}(\sgn_{S_5}, H^3(\widehat{X}_{27}))$ (canonically isomorphic in $\MMNori(\Q)$, forgetting $S_5$, to $e_{\sgn} H^3(\widehat{X}_{27}) = H^3(\widehat{X}_{27})^{A_5}$) has exact trace $a_q = q^3-9q^2+25q-19-N_5(q)+4q N_3(q)$ for all $p\nmid 78$ and $q=p^r$ ($N_5(q):=\#X_{27}^\circ(\F_q)$, $N_3(q):=\#\{(u,v,w)\in(\F_q^\times)^3: u+v+w=1, u^{-1}+v^{-1}+w^{-1}=27\}$), residue $3$-form $\Omega_{\ban} := \operatorname{Res}_{P_z=0}\big(\frac{dx}{P_z(x)}\wedge d\log u\wedge d\log v\wedge d\log w\big)$ (in coordinates $(u,v,w,x,1)\in\Gm^5/\Gm$, $P_z(x):=x-z(1+u+v+w+x)(1+u^{-1}+v^{-1}+w^{-1}+x^{-1})x$ defines $X_{1/z}^\circ$), rational Rouch\'e $3$-cycle $\gamma_0(z):=\{(u,v,w,x_-(u,v,w;z),1)\}\subset\widehat{X}_{1/z}$ for $0<|z|<1/25$ and $|u|=|v|=|w|=1$ (where $x_-$ is the unique simple root of $P_z(x)=0$ in $|x|<1$, extending smoothly across $x_-=0$ in $\widehat{X}_{1/z}$), canonical holomorphic period $\varpi_0^{\ban}(z) := \frac{1}{(2\pi i)^3}\int_{\gamma_0(z)}\Omega_{\ban} = \sum_{n\ge 0}(\sum_{n_1+\cdots+n_5=n}\binom{n}{n_1,\dots,n_5}^2) z^n$, minimal irreducible PF operator $\mathcal{L}_{\ban}^{(4)} := \theta_z^2(1-z)(1-9z)(1-25z)\theta_z^2 + \theta_z(-28z+544z^2-900z^3)\theta_z + (-5z+285z^2-900z^3)$, and rational de Rham basis $(\nabla_{\theta_z}^j\Omega_{\ban})_{j=0}^3$ at $z=1/27<1/25$. The pair $(11,19)$ unconditionally certifies $G_2(V_{\ban}(27))^\circ = \Gmot(V_{\ban}(27))^\circ_{\Q_2} = \GSp_{4,\Q_2}$, and at $x=1/2$, $p=11$ unconditionally separates it from $1\SF$ and $2\SF$, giving derived monodromy $(\Sp_4)^3$ (full $\Gmot$ dim~$31$); under Hypothesis~1.1, the cross-theory $12$-tuple $(\theta_{z_1}^j\varpi_0^{1\SF}(\frac{1}{4096}))_{j=0}^3$, $((\theta_{z_2}^j\varpi_0^{2\SF})(-\frac{9}{16384}))_{j=0}^3$, $(\theta_z^j\varpi_0^{\ban}(\frac{1}{27}))_{j=0}^3$ is simultaneously algebraically independent over $\Fbg$. Along the $5$ velocities $(1/2, 1/3929, 1/7856, 1/10474, 1/13092)\subset\mathcal{V}_{\mathrm{all}}(1309)$, $p=43$ unconditionally separates all $45$ CY3 pairs, giving derived monodromy $(\Sp_4)^{10}$ (dim~$100$); under Hypothesis~1.1 (continuing $x_2,\dots,x_5<\sqrt{2}-1$ across $\rho=-1$ via Theorem B(3)), the resulting $40$ canonical holomorphic $5\PM$ CY3 periods are simultaneously algebraically independent over $\Fbg$.
+\end{enumerate}
+\end{resultbox}
+
+\section*{3. Core Structural Mechanism and Comparison with Prior Work}
+
+Three interlocking mechanisms drive the results: (1) an explicit two-elliptic Hadamard fiber product and a generically $4$-to-$1$ Baikov correspondence to a $5$-cusp Kummer-twisted Legendre family losslessly reduce singular $5\PM$ integral geometries to smooth Nori motives with exact finite-field traces and uncover the hidden $\rho\leftrightarrow 1/\rho$ involution; (2) a fixed-prime $\ell=2$ two-prime local-spectral criterion and cyclotomic-resultant separation replace semisimplicity and bad-reduction transvection hypotheses, lifting via $2$-adic Frattini bases and a Serre--Hilbert sieve to explicit congruence families and height density $100\%$; and (3) explicit $\Sp_4(\C)$ and $\SO_3(\C)$ period-matrix orbit calculations convert monodromy dimensions into sharp transcendence degrees for observables, holomorphic periods, and mirror/Yukawa invariants.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}p{5.0cm} @{}}
+\toprule
+Work / Reference & Object of Study & Prior Main Results / Bounds & Unconditional Advances in This Work & Conditional Transcendence (Hypothesis~1.1) \\
+\midrule
+Dlapa et al.\ \texttt{[DKLNP23, DKLP23]} & $4\PM$ scattering angle, impulse, radiated energy & Explicit closed formulas in $K(m),E(m)$; irreducibility and transcendence unproven & $Q_{4\PM}(\gamma)>0$, Nesterenko/Chudnovsky transcendence, unique rational CM point $\gamma=3$, pairwise non-isogenous prime family & Zero-exception physical transcendence on all $\Q_{>1}$ (joint $\trdeg=1$); infinite algebraically independent prime family \\
+\texttt{[KNSP24, DJKMNPSU25, FMW24]} & $5\PM$-$1\SF$/$2\SF$ CY3s and Ap\'ery K3 & PF operators, mirror invariants, and $1\SF$ iterated-integral structure; no arithmetic monodromy or Baikov isomorphism proof & Smooth Nori motives \& polarizations, degree-$4$ Baikov correspondence with $\eta=1$, $I(x)$ involution with $\mathcal{B}=-1/(2\pi^3)$, unconditional $1\SF$ $AW_{z_1}\ne 0$ & At full-$\GSp_4$ rational velocities, $I(x)$-coupled $8$-tuple has exact $\trdeg=7/\Fbg$ ($8/\Qbar$); $AW_{z_2}\ne 0$ at certified $2\SF$ points \\
+\texttt{[Die02, Lom16, Zyw22]} & $\GSp_4$ big-image criteria & Focused on abelian surfaces, large primes $\ell\gg 0$, or bad-reduction transvections & Fixed $\ell=2$ two-prime local-spectral criterion (no semisimplicity/bad-reduction hypotheses) and multi-factor Goursat fiber product & Supplies unconditional CY3 monodromy input anchoring the five-level hierarchy \\
+\textbf{This work (Thms.\ A--D)} & \textbf{$1\PM$--$5\PM$ unified hierarchy \& banana} & \textbf{First unified arithmetic monodromy and motivic Galois framework for GW scattering periods} & \textbf{Exact $27$-dim $\Gmot$ \& $G_2^\circ$ ($\mathcal{V}_{\mathrm{expl}}$ and density $100\%$), banana $(\Sp_4)^3$ at $x=1/2$, and $5$-velocity $(\Sp_4)^{10}$} & \textbf{$12$ periods \& $10$ mirror-Yukawa invariants (separately), cross-theory $12$ periods at $x=1/2$, and $5$-velocity $40$ periods ($\MTgrp=\Gmot$ under Anchor (ii) GPC)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{4. Verification Status, Scope Limits, and Follow-Up Breakthroughs}
+
+\begin{itemize}
+  \item \textbf{Verification and independent reproduction:} All main theorems and proofs passed independent heterogeneous mathematical review (zero counterexamples) with key technical details completed (including analytic-geometric $e_-$-annihilation at the $16$ Baikov fixed nodes, the mod-$2$ inertia argument, and the $P(A_4)$ $120$-cone localization minor $-4657835508480$) together with two strengthenings (the minimal two-prime family $M=221=13\cdot 17$ and unconditional $5\PM$-$1\SF$ $A W_{z_1}\ne 0$ [script verifies symbolic differences and the first $10$ covariance orders; full-interval analytic proof is in the manuscript]). All arithmetic and symbolic certificates reproduce offline via \texttt{scripts/}. Lean 4 formalization: Not enabled.
+  \item \textbf{Strict scope limits:} (1) Transcendence independence of complex period values over $\Fbg$ and $2\SF$ non-vanishing $A W_{z_2}\ne 0$ depend on Standing Hypothesis~1.1 (the external preprint \texttt{[OAI26, Theorem 7.3]} is cited directly as an external premise without independent proof here; $\MTgrp(M_{\PM}(x))=\Gmot(M_{\PM}(x))$ depends specifically on Anchor~(ii), classical Nori GPC); (2) the $4\PM$ physical decomposition, $h_2,h_3,h_4$, and special-function argument tables for the remainders are taken directly from \texttt{[DKLNP23, DKLP23]} and its third-party ancillary file \texttt{anc-4pm.m} as physics input; (3) the full $5\PM$-$1\SF$ radiated energy involves depth-$\le 4$ iterated integrals of $20$ auxiliary functions (requiring a mixed unipotent-extension motive), and closed-form full $5\PM$-$2\SF$ observables remain unpublished, so $5\PM$ theorems apply strictly to the underlying K3/CY3 motives, canonical periods, and mirror/Yukawa invariants.
+  \item \textbf{Top two follow-up breakthroughs:} (1) \textbf{Finite exceptional locus and full $5\PM$/$6\PM$ physical observables:} combine the Cadoret--Tamagawa uniform open image theorem to sharpen the thin exceptional set $\mathcal{E}$ to a finite set, construct the mixed extension motive for depth-$\le 4$ iterated integrals in $E_{\mathrm{rad}}^{(5)}$, and extend the $I(x)$ involution and $\GSp_{2g}/\mathrm{GO}_n$ criteria to future full $5\PM$-$2\SF$ and $6\PM$ observables; (2) \textbf{Eliminating the external period-orbit premise:} prove unconditionally at even one rational velocity either non-CM $4\PM$ physical transcendence, $5\PM$ CY3 period independence, or the Mumford--Tate equality $\MTgrp(V_{x^4}^{1\SF})=\GSp_4$.
+\end{itemize}
+
+\end{document}

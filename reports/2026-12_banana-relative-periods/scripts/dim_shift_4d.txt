@@ -1,0 +1,34 @@
+=== 3-Loop (L=3, n=4) Exact Dimensional-Shift Derivation ===
+  c3[0](t) = (t**3 + 6*t**2 - 72*t - 256)/288  [MATCH]
+  c3[1](t) = (t - 1)*(t**2 + 16*t - 320)/144  [MATCH]
+  c3[2](t) = (t - 16)*(t - 4)*(t**2 + 40*t + 64)/(288*t)  [MATCH]
+  Q3(t)    = 5*t**2/18 + 19*t/6 - 37/6  [MATCH]
+  P3(t)    = 71*t**2/216 - t*zeta2/2 + t/12 + 23*zeta2/2 - 2*zeta3 + 113/4  [MATCH]
+  Poles3   = t**2/(36*eps) - 3*t/(2*eps) + 3*zeta2/eps + 35/(2*eps) - t/(3*eps**2) + 23/(3*eps**2) + 2/eps**3  [MATCH]
+
+=== 4-Loop (L=4, n=5) Exact Dimensional-Shift Derivation ===
+  c4[0](t) = (t**4 + 72*t**3 + 1260*t**2 - 25060*t - 465)/17280  [MATCH]
+  c4[1](t) = (t - 1)*(t**4 + 90*t**3 + 730*t**2 - 25710*t - 27815)/(5760*t)  [MATCH]
+  c4[2](t) = (3*t**6 + 310*t**5 + 219*t**4 - 132600*t**3 + 178625*t**2 + 524250*t + 887625)/(17280*t**2)  [MATCH]
+  c4[3](t) = (t - 25)*(t - 9)*(t - 1)*(t**3 + 145*t**2 + 3505*t + 3945)/(17280*t**2)  [MATCH]
+  Q4(t)    = 47*t**3/1728 + 155*t**2/108 + 7195*t/288 - 2345/108  [MATCH]
+  P4(t)    = 71*t**3/2304 - 5*t**2*zeta2/72 + 4975*t**2/5184 + 35*t*zeta2/8 - 5*t*zeta3/9 + 22805*t/576 - 4565*zeta2/72 + 140*zeta3/9 - 15*zeta4 - 790625/5184  [MATCH]
+  Poles4   = t**3/(576*eps) - 175*t**2/(864*eps) + 5*t*zeta2/(6*eps) + 605*t/(96*eps) - 70*zeta2/(3*eps) + 10*zeta3/(3*eps) - 58345/(864*eps) - 5*t**2/(144*eps**2) + 35*t/(16*eps**2) - 5*zeta2/eps**2 - 4565/(144*eps**2) + 5*t/(12*eps**3) - 35/(3*eps**3) - 5/(2*eps**4)  [MATCH]
+  Full-interval positivity c_2^{(3)}(t) > 0 (t > 16) and c_3^{(4)}(t) > 0 (t > 25): PASS
+  At certified t=27: c4(27) = [91253/720, 3433781/9720, 7551163/29160, 60658/3645] (c_3(27) > 0: PASS)
+
+--- Independent 50-digit Working-Precision Verification (threshold 1e-40) ---
+  L=3, [t^3] F_3: direct_4D = 0.000821137562417143, rel_err = 2.239e-48
+  L=3, [t^4] F_3: direct_4D = 7.918319873293661e-6, rel_err = 6.644e-49
+  L=4, [t^4] F_4: direct_4D = 2.977390179946801e-5, rel_err = 3.359e-45
+  L=4, [t^5] F_4: direct_4D = 1.348272495381842e-7, rel_err = 3.649e-48
+
+--- 3-Loop Counterexample Verification ---
+  L_3[-s * y(s)^2] == 0 identically under t = 10 - s - 9/s: PASS
+  At s = -9: t = 20, j(-9) = 488095744/125 (non-integer => non-CM): PASS
+
+--- 2-Loop X_0(18) Cut Identity Verification ---
+  R_1 = 3 D^2 R_2 and S_1 = 3 D ((R_2 D')' + S_2 D) identically: PASS
+  A_2(72/7) = 1.64092070165432011, 7*A_2(126) = 1.64092070165432011, rel_err = 1.399e-41: PASS
+
+ALL 4D DIMENSIONAL-SHIFT & COUNTEREXAMPLE CHECKS PASSED!

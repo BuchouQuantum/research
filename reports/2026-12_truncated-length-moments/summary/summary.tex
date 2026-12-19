@@ -1,0 +1,149 @@
+% !TeX program = pdflatex
+% English Executive Summary (strictly 1-3 pages, zero proofs, self-contained, all hypotheses and quantifiers preserved)
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[top=1.2cm,bottom=1.2cm,left=1.35cm,right=1.35cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{braket}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{accent}{RGB}{24,74,132}
+\definecolor{softbg}{RGB}{245,248,252}
+
+\newtcolorbox{resultbox}[1]{
+  enhanced,
+  breakable,
+  break at=0pt,
+  colback=softbg,
+  colframe=accent,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.65pt,
+  arc=2pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt,
+  before skip=3pt,after skip=3pt,
+  fontupper=\footnotesize
+}
+
+\setlength{\parskip}{1.8pt}
+\setlength{\parindent}{0pt}
+\linespread{0.96}
+
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\doteqphase}{\mathrel{\dot{=}}}
+
+\begin{document}
+
+{\large\bfseries\color{accent} Executive Summary: Truncated Length Moments for Quantum Codes and Complete Extraction Windows}\\[2pt]
+{\scriptsize\color{black!65} Target Venue: \textit{PRX Quantum} (REVTeX 4.2 two-column article) \enspace|\enspace External Premises: zero for upper bounds; constructions use only published \texttt{[PK, Thm.\ 2]} \enspace|\enspace Lean 4 formalization: Not enabled}\\[1.5pt]
+\rule{\linewidth}{0.6pt}
+
+\vspace{-5pt}
+\section*{\normalsize 1. Problem Statement and Minimal Self-Contained Notation}
+\vspace{-4pt}
+{\footnotesize\linespread{0.94}\selectfont
+Surpassing the Bravyi--Poulin--Terhal (BPT) and Bravyi locality bounds on a $D$-dimensional Euclidean lattice $\Z^D$ ($D \ge 2$) requires nonlocal connectivity, yet any single ultra-long interaction can delete at most a bounded number of qubits from an arbitrary spatial partition. Consequently, on a list of $M$ items (including unit bookkeeping charges), untruncated ordinary length moments $U_z = \sum_e \ell_e^z$ and ordinary $z$-th power means $\Delta_z = (U_z / M)^{1/z}$ ($z > 0$) are easily dominated by sparse ultra-long edges, while single-threshold bounds cannot capture multi-scale heterogeneous connectivity or dynamical/Floquet complete extraction circuits.
+Here, for fixed spatial dimension $D \ge 2$ and critical exponent $p = D/(D-1)$, we assign each interaction $e$ the length $\ell_e = \max\{1, \diam_\infty(e)\}$ and truncated kernel $q_s(x) = \min\{1, (x/s)^p\}$, capping each term \textbf{before summation} to define the $j$-th truncated length moment $Q_j(\cI; s) = \sum_{e \in \cI} \min\{1, (\ell_e/s)^{jp}\}$ ($j \in \{1, 2\}$), where the finite list $\cI$ counts all interactions with multiplicity together with unit-length bookkeeping items on qubits or boundary wires (supplying no commutation relation).
+
+\textbf{Static code convention (Definition~1 in main text).} Place $n$ qubits (set $\cV$) on $\Z^D$ with site density at most $H \ge 1$; a finite generating list $E$ of gauge generators (Pauli weight $\in [1, w]$, single-qubit degree $\le \Delta$, $w, \Delta \ge 1$) spans the gauge Pauli space $G$, with symplectic orthogonal bare space $B = G^\perp$ and center $S = G \cap B$. Let $V_R \subseteq \mathbb{F}_2^{2n}$ be the Pauli coordinate subspace supported on $R \subseteq \cV$; $R$ is \emph{bare-trivial} if $B \cap V_R \subseteq S$ (equivalent to exact erasure correctability for stabilizer codes $G = S$). Let $k > 0$ be the protected logical dimension, $d = \min_{e \in S^\perp \setminus G} |e|$ the dressed Pauli distance, $s = (d/H)^{1/D}$ the characteristic length, $Q_j(F) = n q_s(1)^j + \sum_{e \in F} q_s(\ell_e)^j$, and $Q_j = Q_j(E)$. For any exceptional check sublist $E_0 \subseteq E$ whose endpoint union $L = \bigcup_{e \in E_0} e$ satisfies $|L| \le d/4$ ($F = E \setminus E_0$), Proposition~1 constructs a random deleted subset $W \subseteq \cV$ (marginal deletion probabilities $p_v = \Pr(v \in W)$) such that $\cV \setminus (W \cup L)$ is bare-trivial (setting $E_0 = \varnothing$ gives $L = \varnothing$).
+
+\textbf{Adaptive circuit convention (Definition~2 and Sec.~IV in main text).} Consider a branch of depth $T \ge 1$ and protected logical dimension $k > 0$ (throughout, distances are defined only when $k > 0$ or $k_W > 0$) of an adaptive Clifford and Pauli-measurement selective instrument, with peak live width $m$, site density $\le \rho \ge 1$ per time cut, and $\le f \ge 1$ wires per side per primitive gate. Each layer partitions its input and output ports into disjoint bounded primitives (Cliffords, idles, moves, single-gate commuting projections, fresh single-qubit Pauli preparations, and destructive single-qubit Pauli measurements); overlapping primitives or intra-layer causal dependencies require separate physical layers, and conditional Pauli reset after measurement based on the report requires two layers. Given fixed entry history and controller random tape, each layer's operations, locations, bases, and stopping decision depend only on prior public reports (ideal uncharged classical feedforward; thus fixing public record $y$ freezes the gate sequence independently of hidden outcomes $z$). The list $\cI_W$ records every gate occurrence (diameter of the union of its input and output sites) plus one unit item per live wire on cuts $0$ and $T$ ($|\cI_W| \le 4mT$; $\le 3mT$ for constant width and equal-port gates). Let $K_r$ denote the unnormalized Kraus operator for fine branch $r = (y, z)$ (public record $y$, hidden outcomes $z$), write $A \doteqphase B \iff A = \zeta B$ ($|\zeta| = 1$) for unit-modulus phase equivalence, and let $V_{\mathrm{in}}, V_{\mathrm{out}}$ be the $2^k$-dimensional isometric input/output encodings fixed along the history. A branch is \emph{protected reachable} if $K_r V_{\mathrm{in}} \ne 0$, and \emph{fine-record complete} if the public channel $\mathcal{E}_y(\cdot) = \sum_z K_{y,z}(\cdot)K_{y,z}^\dagger$ satisfies losslessness $\mathcal{E}_y(V_{\mathrm{in}}\sigma V_{\mathrm{in}}^\dagger) = q_y V_{\mathrm{out}} U_y \sigma U_y^\dagger V_{\mathrm{out}}^\dagger$ on every logical input $\sigma$ (with reference system) for a known logical unitary $U_y$ and input-independent probability $q_y > 0$, with subsequent ideal observations along the used history remaining lossless (rank-one Choi losslessness on the encoded input), and the unrestricted maximally mixed input rank obeys $k_W = \log_2 \rank K_r = k$ ($\mathcal{C}_{\mathrm{out}} = \operatorname{im} K_r$). The fault model charges one fault location for a single-wire Pauli, or an arbitrary Pauli on all ports of a single gate together with a readout flip: the protocol distance $d_F$ ($k > 0$) is the minimum fault count producing an undetected nontrivial logical action (in the report-determined reference frame, allowing arbitrary ideal continuation before terminal comparison and ignoring unprotected gauge changes) along an ideally reachable record with valid ideal terminal syndrome; the window distance $d_W$ ($k_W > 0$) is the minimum fault count at fixed public record realizing $K_r^{\mathrm{fault}} = \zeta_r L K_r$ ($|\zeta_r| = 1$, $L$ preserving $\mathcal{C}_{\mathrm{out}}$ and acting nonscalarly; when summing over hidden outcomes $z$, the same fault pattern must achieve the same output Pauli $L$ for all $z$ while keeping zero branches zero). If $T$ is odd, appending one idle layer yields even depth $h \in \{T, T+1\}$; $K[e]$ denotes the operator with Paulis $P(e_t)$ inserted sequentially at cuts $0, \dots, h$; $d_{\mathrm{cut}}$ is the minimum per-wire Pauli weight of pure cut insertions on the original $T+1$ cuts (no gate-level fault combining or report flips) realizing $K_{\mathrm{orig}}[\tilde{e}] \doteqphase L K_{\mathrm{orig}}$; and $d_{\mathrm{slab}}$ is the dressed distance of the odd-slice spacetime subsystem code (gauge space $\cG$ generated independently on local ports of disjoint primitive gates: for a Clifford gate with symplectic matrix $U$, $v_t + (Uv)_{t+1}$ for single-wire $X, Z$ basis vectors $v$; for a projection gate onto isotropic measured Pauli subspace $M$, $u_t, u_{t+1}$ for a basis of $M$ and $v_t + v_{t+1}$ for a basis of the local-port symplectic orthogonal complement $M^\perp$; plus the stabilizing Pauli of freshly prepared wires on cut $t+1$ and the measured Pauli of destructively read-out wires on cut $t$).\par}
+
+\vspace{-7pt}
+\section*{\normalsize 2. Rigorous Main Results (Zero Proofs; All Hypotheses Preserved)}
+\vspace{-5pt}
+
+\begin{resultbox}{Theorem 1 (Static Subsystem Codes and Dynamic/Floquet Complete-Window Law; Main Text Thms.~1, 3, 4, Eqs.~(6), (28), (29), (31))}
+In fixed spatial dimension $D \ge 2$, static subsystem codes and adaptive circuits obey the logarithm-free upper bounds
+\[
+  \max(k, d) \le C_D(w, \Delta)\, Q_1, \qquad
+  \max(k, d_F) \le C_{\mathrm{circ}}(D, \rho, f)\, Q_1(\cI_W; s_0), \quad s_0 = (d_F/T)^{1/D},
+\]
+where $C_D, C_{\mathrm{circ}}$ are explicit uniform constants given in Eqs.~(11) and (31) of the main text (depending only on fixed $D, w, \Delta$ or $D, \rho, f$, independent of system size, number of scales, and aspect ratio). The circuit bound holds on every \textbf{protected reachable fine-record complete} branch with $k > 0$ (both appearances of $d_F$ may be replaced by any guaranteed lower bound $1 \le \delta \le d_F$); on any general nonzero fine branch ($k_W > 0$) it holds with $(k_W, d_W)$; no CSS or periodicity assumption is required. The odd-slice spacetime reduction ($K = K_r$, with $\iota_h\ell$ placing output Pauli $\ell$ on final cut $h$) obeys the exact bidirectional criterion $K[e] \doteqphase P(\ell) K \iff e + \iota_h \ell \in \cG$ on every reachable nonzero fine branch with $k_W > 0$, and $d_{\mathrm{cut}} = d_{\mathrm{slab}}$ for every depth $T \ge 1$ (even or odd; Theorem~3):
+\begin{itemize}\setlength{\itemsep}{0.5pt}\setlength{\topsep}{1pt}\setlength{\parsep}{0pt}
+  \item on every \textbf{protected reachable fine-record complete} branch ($k > 0$), the full distance chain $d_F \le d_W \le d_{\mathrm{cut}} = d_{\mathrm{slab}}$ holds;
+  \item on any \textbf{general nonzero fine branch with $k_W > 0$}, $d_W \le d_{\mathrm{cut}} = d_{\mathrm{slab}}$ holds.
+\end{itemize}
+\textbf{Period--depth separation and all-dimensional tightness (Theorem~4 and Appendices~B--C).} All constructions below use \texttt{[PK, Thm.\ 2]} as their sole existence input: along an unbounded length sequence $N$ at fixed rate $R \in (0, 1)$, binary CSS seed codes exist with $k_0 \ge c_1 N$, pure distances $d_X, d_Z \ge c_2 N$, and uniformly bounded check weights and qubit degrees (absolute constants $c_1, c_2 > 0$).
+(i)~In $D = 2$ (and higher $D$), an explicit strictly $O(1)$-range periodic schedule (applying recorded single-qubit $Z$ measurement and $X^b$ reset on all buffer wires each tick) achieves fixed control period $P \le 5 = O(1)$, $m, k = \Theta(N^2)$, and adversarial protocol distance $d_F = \Theta(N)$ over arbitrarily many rounds, while every complete extraction window has physical depth $\Omega(N)$ and complete windows of depth $O(N)$ exist, giving minimum complete depth $T_{\min} = \Theta(N) = \Theta(\sqrt{m})$ (a two-branch coin counterexample further shows that without a completeness-mass lower bound neither $\E[T]$ nor $(\E[T], \E[d_W])$ can be substituted into Eq.~(6));
+(ii)~in every fixed $D \ge 2$, taking positive integer parameter sequences $a, \tau, r$ along the seed sequence with $b = \tau r$ and $N \asymp a^{D-1} b^D$, explicit static subsystem and dynamic extraction families (including pure recorded Pauli-measurement gate-teleportation compilations requiring first-layer ancilla independence $\rho_{ASR}=\rho_{AR}\otimes\tau_S$ or inheritance from a preceding complete ideal teleportation layer, with conditional Pauli resets implemented via virtual Pauli-frame updates or teleportation and no adaptive non-Pauli branching) match $\max(k, d)\, d^{1/(D-1)} \asymp n b^p$ (range $O(b)$) and $\max(k, d_F)\, d_F^{1/(D-1)} \asymp m (Tr)^p$ (range $O(r)$), respectively.
+\end{resultbox}
+
+\begin{resultbox}{Theorem 2 (Static Stabilizer Dual Truncated Length-Moment Law and Corollaries; Main Text Thms.~2, 5 and Corollaries~1--2)}
+In fixed spatial dimension $D \ge 2$, any $[[n, k, d]]$ static stabilizer code ($k > 0$, static convention) obeys the logarithm-free dual moment bounds
+\[
+  d \le C_D(w, \Delta)\, Q_1, \qquad
+  k \le C_{D,2}(w, \Delta)\, Q_2,
+\]
+where $C_{D,2}(w, \Delta)$ depends only on fixed $(D, w, \Delta)$ (Eq.~(12) in the main text). Direct corollaries and all-dimensional matching include:
+\begin{itemize}\setlength{\itemsep}{0.5pt}\setlength{\topsep}{1pt}\setlength{\parsep}{0pt}
+  \item \textbf{Closed-neighborhood exception removal (Corollary~1, Eqs.~(17)--(18)).} Under the hypotheses of Theorem~2, for any exceptional check sublist $E_0 \subseteq E$ whose endpoint union $L$ satisfies $|L| \le d/4$, let $F = E \setminus E_0$ and let $N[L]$ be the closed neighborhood of $L$ in the full list $E$ (without deleting checks or altering $d$). Then $|N[L]| \le (1 + w\Delta)|L|$, $d \le C_D Q_1(F)$, and
+  \[
+    k \le C_{D,2}\, Q_2(F) + \sum_{v \in N[L] \setminus L} p_v
+      \le C_{D,2}\, Q_2(F) + \sqrt{w\Delta |L|\, C_{D,2}\, Q_2(F)};
+  \]
+  if every check in $F$ has length at most $r \ge 1$ ($\theta = q_s(r)$), then $d \lesssim n\theta$ and $k \lesssim n\theta^2 + |L|\theta \lesssim n\theta^2$. Eq.~(17) (together with Proposition~1) strictly dominates full $Q_1, Q_2$, the single threshold $R_*$, and the fixed-range exception bound Eq.~(18) combined.
+  \item \textbf{Simultaneous single threshold in all $D \ge 2$ (Corollary~2, Eq.~(21)).} Under the static stabilizer hypotheses of Theorem~2 ($k > 0$), set $R_* = s \max\{(d/n)^{1/p}, (k/n)^{1/(2p)}\}$; there exists a fixed $c = c(D, w, \Delta) > 0$ such that whenever $R_* \ge 1/c$, $\#\{e \in E : \ell_e > c R_*\} = \Omega_{D,w,\Delta}(\max(k, d))$ for the same constant $c$.
+  \item \textbf{All-dimensional odd subdivision and folding (Theorem~5, Appendix~D).} For any binary CSS stabilizer seed with check weights and qubit degrees bounded by $g \ge 1$, logical dimension $k_0 > 0$, reduced length $N'$ after iteratively removing single-qubit fixed stabilizer factors, and actual minimum distance $d_0 = \min(d_X, d_Z) > g$ (removing fixed factors requires $d_0 > 1$), odd subdivision ($l = 2a+1$, integer $a \ge 1$) produces $n = \Theta_g(N' a^2)$, $k = k_0$, $d = \Theta_g(a d_0)$ (if $d_0 > g$ is only a lower bound, then $d = \Omega_g(a d_0)$ and $d \le (1+ga)\min(d_X, d_Z)$). For fixed $C > 0$ and integers $a, r \ge 1$ with $N' \le C a^{D-2} r^D$, all-dimensional prefix-address folding achieves $\ell_{\max} = O_{D,g,C}(r)$; for the \texttt{[PK, Thm.\ 2]} seed with $r = \lceil \sqrt{N}\rceil$ ($D=2$) or $1 \le r \le N^{1/D}, a = \lceil (N/r^D)^{1/(D-2)}\rceil$ ($D>2$), \textbf{single blocks saturate both $Q_1$ and $Q_2$ simultaneously}, while 2D multi-scale juxtaposed codes exhibit balanced multi-scale contributions to $Q_2$ and \textbf{in general saturate only the dimension bound $Q_2$}.
+\end{itemize}
+\end{resultbox}
+
+\begin{resultbox}{Hardware Architecture Corollaries (Main Text Section~V, Asymptotic Scaling; Protected Reachable Fine-Record Complete Branches, $k > 0$)}
+On a protected reachable fine-record complete branch ($k > 0$) of depth $T$, peak width $m$, and guaranteed protocol distance $1 \le d \le d_F$, set $K_* = \max(k, d)$, $s_0 = (d/T)^{1/D}$, $w(x) = q_{s_0}(x)$, and $C = C_{\mathrm{circ}}(D, \rho, f)$:
+\begin{itemize}\setlength{\itemsep}{0.5pt}\setlength{\topsep}{1pt}\setlength{\parsep}{0pt}
+  \item \textbf{Uniform range and bridge capacity (Eqs.~(36)--(38)).} Uniform range $r \ge 1$ requires $K_* d^{1/(D-1)} \le c_0 C m (Tr)^p$ ($c_0 = 4$; $c_0 = 3$ for constant width and equal-port gates). If each layer provides at most $q_0$ range-$r$ slots (including boundary charges), of which at most $b$ upgrade to range $B > r$, let $A = K_*/(CT)$; the exact integer minimum of the scalar relaxation is $b_{\mathrm{cap}} = 0$ at zero deficit ($A \le q_0 w(r)$, even if $w(B)=w(r)$), and $b \ge b_{\mathrm{cap}} := \lceil [A - q_0 w(r)]_+ / (w(B) - w(r))\rceil$ under positive deficit with $w(B) > w(r)$ and $A \le q_0 w(B)$ (positive deficit with $w(B)=w(r)$ or $A > q_0 w(B)$ is infeasible). Under local deficit $c_0 m T w(r) \le K_*/(2C)$, letting $M_{>r}$ be the total number of gate occurrences beyond range $r$, $b T \ge M_{>r} \ge \frac{K_*}{2C}\max\{1, (s_0/B)^p\}$ ($B > s_0$ yields no further reduction); for $J$ modules each with $u$ exclusive intermodule ports (reused $\le v$ times per window), assuming all operations beyond range $r$ occupy two such ports, $Ju \ge 2 b_{\mathrm{cap}}$ (replacement model) and $Juv \ge 2 M_{>r}$.
+  \item \textbf{Dynamic stacked wiring (Eqs.~(40)--(42)).} For geometric tiers $R_i = r 2^i$ ($0 \le i \le J$), per-layer slots (including boundary charges) $b_{it}$, $u = s_0/r > 1$, $j = \min(J, \lfloor \log_2 u \rfloor)$, and unrounded envelope $b_{it} \le C_b m 2^{-\alpha i}$ ($\alpha > 0$), the exact finite-sum bound $\frac{K_*}{mT} \le C C_b [u^{-p}\sum_{i=0}^j 2^{(p-\alpha)i} + \sum_{i=j+1}^J 2^{-\alpha i}]$ holds uniformly in $(\alpha, C_b)$ (and must be retained whenever $\alpha$ or $C_b$ varies with system size). For ceiling-rounded capacities $b_{it} \le \lceil C_b m 2^{-\alpha i}\rceil$, one must add the total rounding-error upper bound $\frac{C}{m}[u^{-p}\sum_{i=0}^j 2^{pi} + J - j]$ (simplified unrounded estimates apply if tiers with $C_b m 2^{-\alpha i} < 1$ are physically absent; otherwise retain this upper bound or control the tail separately). Under the unrounded envelope (or absent sub-unit tiers / controlled rounding tail) with \textbf{fixed constants} $\alpha, C_b > 0, r \ge 1$ and $K_* = \Theta(m)$, a critical decay transition occurs at $\alpha = p$, forcing $T = \Omega_{\alpha,C_b,r}(d^{\beta/(D+\beta)} / (1+\log d)^{\mathbf{1}_{\{\alpha=p\}} D/(D+\beta)})$ with $\beta = \min(\alpha, p)$.
+  \item \textbf{Physical thickness and bivariate bicycle calibration (Eq.~(43) and Sec.~V.C).} Projecting $h$ physical planes onto the same $D$ coordinates (fixed per-plane density $\rho$, projected gate diameters, modified scale $s_0 = (d/(hT))^{1/D}$) yields $K_* d^{1/(D-1)} \lesssim m (Tr)^p h^{1/(D-1)}$, i.e., $h \gtrsim \frac{d}{(Tr)^D}(K_*/m)^{D-1}$. Writing $k \asymp N^\kappa$, $d \asymp N^\delta$, $a = \max(\kappa, \delta)$, and $E = \delta - (D-1)(1-a)$, explicit 2D calibration on the $L \times L$ torus bivariate bicycle code ($3 \mid L$, $A=1+x+x^2$, $B=1+y+y^2$) gives $N=2L^2, k=8, d_X=d_Z=2L/3$ ($D=2, \kappa=0, \delta=1/2, E=0$), range $O(1)$ after folding both axes, and direct extraction achieving $d_F = \Theta(L)$.
+\end{itemize}
+\end{resultbox}
+
+\vspace{-6pt}
+\section*{\normalsize 3. Core Physical Intuition and Comparison with Prior Work}
+\vspace{-4pt}
+{\footnotesize
+Although a single ultra-long interaction can span arbitrarily many geometric cuts, it contributes at most a bounded number of endpoint deletions in any regional cleaning step; accordingly, its per-edge truncated cost saturates at $1$ beyond scale $s$ (further length increases yield zero positive marginal gain). For static stabilizer codes, the central obstacle is multi-scale collateral cutting in which short checks are swept into the deleted set by coarse-scale events triggered by long checks (a Bell-pair counterexample breaks pointwise probability bounds). We resolve this via a scale-decaying weighted dyadic hole-accounting partition---tracking in each continuing box the ordinary-check crossing budget $\beta(P_B)$ of every sealed block $P_B$ against its \textbf{global complement} $\cV \setminus P_B$ alongside free-block accounts---to prove an aggregate quadratic cross-term bound $\sum_v p_v^2 \le C_{D,2} Q_2$, and then apply ABC cleaning to two independent samples $W_1, W_2$ with zero logarithmic loss. For dynamic extraction windows, the odd-slice spacetime subsystem reduction converts complete physical depth $T$ into zero-displacement slice multiplicity $H = 3\rho T$, showing that the physical clock governing spacetime nonlocality overhead is the complete extraction depth $T_{\min}$ rather than the control period $P$.\par}
+
+\vspace{-2pt}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}p{4.05cm} >{\raggedright\arraybackslash}p{4.15cm} >{\raggedright\arraybackslash}p{6.5cm} @{}}
+\toprule
+Work & Core Assumptions \& Resources & Scaling / Bound & Net Increment or Relation Here \\
+\midrule
+BT / BPT / Bravyi11 / HP / KS22 & $O(1)$-local static stabilizer (all $D$) or 2D subsystem codes & $kd^{2/(D-1)}\lesssim n$ (stabilizer); $kd\lesssim n$ (2D subsystem) & Recovered as $\ell_e=1$ specialization; extended without $\log$ loss to all-$D$ heterogeneous multi-scale lists \\
+FHHK (2017) & All-$D$ local \emph{approximate} QEC & $kd^{2/(D-1)}\lesssim n(\log n)^{2D/(D-1)}$ & Incomparable (approximate with polylog loss vs.\ exact Pauli zero-log multi-scale) \\
+BK (2022) & Abstract graph treewidth / 2D nonlocal ordinary moments ($\log n$) & Graph treewidth bounds; untruncated $U_z, \Delta_z$ & Zero-log per-edge truncated $Q_1, Q_2$ strictly surpass all ordinary moments and coarse splits (hereditary subgraph criteria distinct) \\
+BGKL (2025) & Static stabilizer; hereditary $A t^c$ separators on all $t$-vertex induced subgraphs (fixed $0<c,\xi<1$) & $k\lesssim n A^{1+1/c} d^{-(1-c^2)/c}$ (lattice $\frac{2D-1}{D(D-1)}$) & On lattices ($d\ge Hr^D$), tightens stabilizer exponent to optimal $\frac{2}{D-1}$ (gain $(d/(Hr^D))^{\frac{1}{D(D-1)}}$) without uniform profile \\
+DL (STOC 2025) & 2D static stabilizer codes ($H=1$, $R_*(2)\ge 1/c$) & $\Omega(\max(k,d))$ pairs of length $> c R_*(2)$ & Recovered verbatim as $D=2$ corollary; lifted to all $D$ ($R_*\ge 1/c$), multi-scale $Q_1, Q_2$, and exception removal \\
+DBT / BFS (2021--23) & $O(1)$-local static stabilizer extraction/encoding (static $d_{\mathrm{ref}}$) & Expansion cut bounds / $T\gtrsim (k/m)d_{\mathrm{ref}}^{1/D}$ & Incomparable in general; strictly stronger width bound on complete windows when $K_*=\Theta(k), d_F\asymp d_{\mathrm{ref}}, d_F\gg T^D$; covers dynamic \& nonlocal gates \\
+\textbf{This work (Thms.\ 1--2)} & All $D\ge 2$ static/dynamic exact Pauli/Clifford, heterogeneous lists & Zero-log $Q_1, Q_2$, $d_{\mathrm{cut}}=d_{\mathrm{slab}}$, $P\le 5$ vs.\ $T_{\min}=\Theta(N)$ & Unifies static/dynamic multi-scale zero-log bounds and all-$D$ matching families ($D\ge 3, r=1$ endpoints due to Portnoy/LWH/WB) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{-6pt}
+\section*{\normalsize 4. Verification Status, Scope Limits, and Future Directions}
+\vspace{-4pt}
+{\footnotesize
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{1pt}\setlength{\parsep}{0pt}
+  \item \textbf{Verification and review status.} All main upper bounds and matching constructions passed multi-round independent mathematical review and bibliography cross-checking; Lean 4 formalization: Not enabled. The accompanying standard-library deterministic verification script \texttt{scripts/run\_verify.py} passes (exit code $0$, $53$ stdout lines ending with \texttt{PASS}, $232$ \texttt{assert} statements in source; see Appendix~F), including $706{,}560$ odd-slice matches over a fixed $71$-element two-qubit single-layer alphabet ($5$ Cliffords, $30$ signed non-identity Pauli projections, and $36$ pairs of single-wire projections), gauge-space equality checks across all $35$ positive-$k_W$ odd-depth $T=1$ branches ($143{,}360$ padded patterns) and $835$ $T=2$ branches, bidirectional Eq.~(28) and $d_{\mathrm{cut}}=d_{\mathrm{slab}}$ checks on $6$ variable-width odd-depth $T=3$ circuits ($98{,}304$ padded patterns), and full-array Choi checks on the $260$-qubit Steane conveyor ($10{,}180$ unreset vs.\ $20{,}580$ reset positions). Upper-bound proofs are fully self-contained with zero external code-existence assumptions; only matching constructions and calibrations rely on one published theorem (Panteleev--Kalachev, STOC 2022, Theorem~2), with zero unverified external premises.
+  \item \textbf{Strict scope limits.} (1)~The protected-logic $(k, d_F)$ circuit bound requires $k > 0$, protected reachability, fine-record completeness, and rank-one Choi losslessness, excluding channels where hidden measurements leave a mixed output gauge factor $\tau_G$ ($\rank \tau_G > 1$) (general nonzero fine branches with $k_W > 0$ still obey the $(k_W, d_W)$ bound); (2)~$d_F$ is an adversarial Pauli-location and readout-flip fault distance, excluding stochastic noise thresholds and coherent under-rotation or missed-SWAP faults (the conveyor proves adversarial-distance separation only, not a nonzero stochastic fault-tolerance threshold); (3)~the explicit prefactors $C_D, C_{D,2}, C_{\mathrm{circ}}$ are asymptotic bounds not tightened for near-term $10^3\text{--}10^4$-qubit devices; (4)~the connected witnesses in Sec.~VI.D separate global ordinary-moment, single-threshold, and coarse-split numerical tests, without replacing hereditary all-subgraph criteria.
+  \item \textbf{Future directions.} (1)~Extend weighted dyadic hole accounting to approximate QEC (FHHK 2017) and mixed-output-gauge channels, determine whether the exception-removal cross term $\sqrt{w\Delta |L|\, C_{D,2} Q_2(F)}$ is tight, and classify pure-stabilizer Floquet codes between $Q_1$ and $Q_2$; (2)~determine whether constant-period versus macroscopic complete-depth separation survives or is forbidden under a nonzero stochastic fault-tolerance threshold $p_{\mathrm{th}} > 0$ in 2D and 3D.
+\end{itemize}\par}
+
+\end{document}

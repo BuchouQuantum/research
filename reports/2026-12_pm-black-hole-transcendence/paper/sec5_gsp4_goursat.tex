@@ -1,0 +1,120 @@
+\section{Proof of Theorem~C: Unified Local-Spectral \texorpdfstring{$\GSp_4$}{GSp\_4} Theory and Multi-Factor Goursat Fiber Products}
+\label{sec:gsp4-goursat}
+
+\subsection{Reciprocal quartic Galois classification and the \texorpdfstring{$D_8$/$V_4$}{D8/V4} maximal-torus lemma}
+\label{subsec:quartic-torus}
+
+Let $F$ be a field of characteristic zero (taking $F = \Q$ or $F = \Q_2$), $q \in \Q_{>1}$ ($q = p^3$ in our applications), and
+\begin{equation}\label{eq:rec-quartic}
+P(X) = X^4 - a X^3 + b X^2 - q a X + q^2 \in \Q[X]
+\end{equation}
+a reciprocal quartic with roots $\alpha_1, \alpha_2 = q/\alpha_1, \alpha_3, \alpha_4 = q/\alpha_3 \in \overline{F}$. Define
+\[
+d_1 := a^2 - 4b + 8q, \qquad d_3 := (b + 2q)^2 - 4 q a^2.
+\]
+Let $u := \alpha_1 + \alpha_2$ and $v := \alpha_3 + \alpha_4$ be the roots of the quadratic resolvent $Y^2 - a Y + (b - 2q) = 0$. Direct algebra yields
+\begin{equation}\label{eq:d1-d3-identities}
+(u - v)^2 = d_1, \qquad
+(\alpha_1 - \alpha_2)^2 (\alpha_3 - \alpha_4)^2 = (u^2 - 4q)(v^2 - 4q) = d_3, \qquad
+\operatorname{disc}(P) = q^2 d_1^2 d_3.
+\end{equation}
+When $P$ is separable ($d_1 d_3 \ne 0$), $\Gal(P/F) \hookrightarrow D_8 = \langle s_1, s_2, \sigma \rangle$ with $s_1 = (12)$, $s_2 = (34)$, and $\sigma = (13)(24)$. Irreducibility over $F$ is equivalent to transitivity of $\Gal(P/F)$, leaving three transitive subgroups of $D_8$: $D_8$, $C_4 = \langle (1324) \rangle$, and the unique transitive Klein four-group $V_4 = \langle s_1 s_2, \sigma \rangle$.
+
+\begin{lemma}[Galois classification of irreducible reciprocal quartics]
+\label{lem:galois-class}
+Assume $P(X)$ in~\eqref{eq:rec-quartic} is irreducible over $F$ (so $d_1 d_3 \ne 0$). Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item $\Gal(P/F) \cong V_4 \iff d_3 \in F^{\times 2}$;
+\item $\Gal(P/F) \cong C_4 \iff d_3 \notin F^{\times 2}$ and $d_1 d_3 \in F^{\times 2}$;
+\item $\Gal(P/F) \cong D_8 \iff d_3 \notin F^{\times 2}$ and $d_1 d_3 \notin F^{\times 2}$. Moreover, if $d_1, d_3, d_1 d_3 \notin F^2$, then $P$ is automatically irreducible over $F$ with $\Gal(P/F) \cong D_8$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Irreducibility forces $d_1 \notin F^2$. Because $\sqrt{d_3} = (\alpha_1 - \alpha_2)(\alpha_3 - \alpha_4)$ is fixed by $V_4$ and negated by $s_1, s_2, (1324)$, we get~(1); similarly $\sqrt{d_1 d_3} = (u-v)(\alpha_1-\alpha_2)(\alpha_3-\alpha_4)$ is fixed by $(1324)$ and negated by $\sigma, s_1$, giving~(2) and~(3). If $d_1, d_3, d_1 d_3 \notin F^2$, then $u \notin F$ and $\operatorname{Nm}_{F(u)/F}(u^2 - 4q) = d_3 \notin F^2$, so $u^2 - 4q \notin F(u)^2$, forcing $[F(\alpha_1):F] = 4$ and $\Gal(P/F) \cong D_8$.
+\end{proof}
+
+\begin{remark}
+Omitting $d_1 d_3 \notin \Q^2$ allows cyclic quartics: for $p = 5$, $q = 125$, $a = 3$, $b = -155$, we have $d_1 = 1629$, $d_3 = 4525$, and $d_1 d_3 = 2715^2$; $P$ is irreducible, satisfies the Weil bounds, and is power-regular (Newton slopes $\{0,1,2,3\}$), yet $\Gal(P/\Q) \cong C_4$.
+\end{remark}
+
+\begin{proposition}[Unified $D_8$/$V_4$ maximal-torus lemma]
+\label{prop:maximal-torus}
+Let $g \in \GSp_4(\Q_2)$ have reciprocal characteristic polynomial $P(X) \in \Q[X]$ with similitude $q \in \Q_{>1}$ and roots $\alpha_1, \alpha_2 = q/\alpha_1, \alpha_3, \alpha_4 = q/\alpha_3$. Assume either
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item $d_1, d_3, d_1 d_3 \notin \Q^2$ (so $\Gal(P/\Q) \cong D_8$), or
+\item $P$ is irreducible over $\Q$, $d_3 \in \Q^{\times 2}$ (so $\Gal(P/\Q) \cong V_4$), and $P$ is \emph{power-regular} ($\alpha_i / \alpha_j \notin \mu_\infty$ for all $i \ne j$).
+\end{enumerate}
+Then the multiplicative relation lattice $L := \{n \in \Z^4 : \prod_{i=1}^4 \alpha_i^{n_i} \in \mu_\infty\}$ equals $\Z(1,1,-1,-1)$. Consequently, for every integer $r \ge 1$, $T_g := \overline{\langle g^r \rangle}^{\Zar} \subset \GSp_{4,\Q_2}$ is a $3$-dimensional maximal torus of $\GSp_{4,\Q_2}$, and $g \in T_g \subseteq G^\circ$ for any algebraic subgroup $G \subseteq \GSp_{4,\Q_2}$ containing $g$.
+\end{proposition}
+
+\begin{proof}
+Because $g$ is regular semisimple, its positive powers generate a full $3$-dimensional maximal torus of $\GSp_{4,\Q_2}$ precisely when the only multiplicative relation among its eigenvalues modulo roots of unity is the similitude identity $\alpha_1\alpha_2 = \alpha_3\alpha_4$. To exclude every additional relation, we decompose the $3$-dimensional Galois character module spanned by the eigenvalues into irreducible pieces under $D_8$ or $V_4$ and rule out each piece using $q > 1$, non-abelianity of $D_8$, or power-regularity.
+
+Set $x := \alpha_1$, $y := \alpha_3$. Separability makes $g$ regular semisimple, conjugate over $\overline{\Q}_2$ to $\operatorname{diag}(x, y, q/x, q/y)$ inside a $3$-dimensional maximal torus $T \subset \GSp_4$, and $T_g = T$ for all $r \ge 1$ iff $K := \{(m, n, k) \in \Z^3 : x^m y^n q^k \in \mu_\infty\} = 0$. On the formal Galois module $W := \Q Q \oplus \Q U \oplus \Q V$ (sending $(X,Y,Q) \mapsto ([x],[y],[q]) \in (\Qbar^\times/\mu_\infty)\otimes\Q$, with $U = 2X - Q$, $V = 2Y - Q$), the two cases rule out $K \ne 0$ as follows.
+
+In Case~(i) ($D_8$), $W = \Q Q \oplus (\Q U \oplus \Q V)$ splits into the trivial line $\Q Q$ and the irreducible $2$-dimensional $D_8$-module $\Q U \oplus \Q V$. Because $q > 1$, $\Q Q \not\subseteq K\otimes\Q$; if $\Q U \oplus \Q V \subseteq K\otimes\Q$, then $x^2/q, y^2/q \in \mu_\infty$, placing all four roots in the abelian field $\Q(q^{1/2}, \mu_\infty)$, contradicting non-abelianity of $D_8$, so $K = 0$. In Case~(ii) ($V_4 = \langle s_1 s_2, \sigma \rangle$), $W = \Q Q \oplus \Q(U+V) \oplus \Q(U-V)$ splits into three pairwise non-isomorphic $1$-dimensional $V_4$-characters $(+,+), (-,+), (-,-)$. Any non-zero $K \otimes \Q$ would contain $\Q Q$ (impossible as $q > 1$), $\Q(U+V)$ (giving $\alpha_1/\alpha_4 = xy/q \in \mu_\infty$), or $\Q(U-V)$ (giving $\alpha_1/\alpha_3 = x/y \in \mu_\infty$), contradicting power-regularity; hence $K = 0$.
+
+Hence $L = \Z(1,1,-1,-1)$ and $T_g = T$ for every $r \ge 1$. Since $[G:G^\circ] < \infty$, $g^r \in G^\circ$ for some $r \ge 1$, whence $g \in T_g = \overline{\langle g^r \rangle}^{\Zar} \subseteq G^\circ$.
+\end{proof}
+
+Power-regularity of $P(X)$ can be certified either algebraically via the degree-$12$ off-diagonal resultant $R_{\mathrm{off}}(T) = \Res_Y(P(Y), P(TY))/(T-1)^4$ satisfying $\gcd(R_{\mathrm{off}}(T), \Phi_n(T)) = 1$ for all $14$ integers $n$ with $\varphi(n) \mid 8$, or locally whenever the $p$-adic Newton polygon of $P$ has four distinct slopes (such as $\{0,1,2,3\}$ for $5\PM$-$1\SF$ at $p = 17$).
+
+\subsection{Local \texorpdfstring{$\Q_2$}{Q2}-invariants \texorpdfstring{$B(P)$}{B(P)} and \texorpdfstring{$\mathcal{C}(P)$}{C(P)}, automatic reductivity, and proof of Theorem~C.1}
+\label{subsec:local-spectral}
+
+Let $F = \Q_2$ and let $g \in \GSp_4(F)$ satisfy Proposition~\ref{prop:maximal-torus}, with $T_g$-weight lines $E_x, E_{x'}, E_y, E_{y'}$ in $V_{\overline{F}}$. Note that the hypothesis of Proposition~\ref{prop:maximal-torus} automatically forces $a \ne 0$: if $a = 0$, then $P(-X) = P(X)$, so $d_3 = (b + 2q)^2 \in \Q^2$ and $\alpha_i/\alpha_j = -1 \in \mu_\infty$, excluding both~(i) and~(ii).
+
+\begin{lemma}[Geometric interpretation of $B(P)$ and $\mathcal{C}(P)$ over $\Q_2$]
+\label{lem:BC-geometry}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Symplectic planes.} There is a unique unordered decomposition of $V_{\overline{F}}$ into orthogonal non-degenerate $T_g$-stable symplectic planes: $\Pi_1 = E_x \oplus E_{x'}$, $\Pi_2 = E_y \oplus E_{y'}$. Their traces $u = x+x'$, $v = y+y'$ satisfy $(u-v)^2 = d_1 \ne 0$, so the quadratic character of $G_F$ permuting $\{\Pi_1, \Pi_2\}$ is $B(P) = [d_1] \in F^\times / F^{\times 2}$.
+\item \emph{Complementary Lagrangian planes.} There are exactly two unordered decompositions of $V_{\overline{F}}$ into complementary $T_g$-stable Lagrangian planes: $\mathcal{D}_+ := \{E_x \oplus E_y,\; E_{x'} \oplus E_{y'}\}$ and $\mathcal{D}_- := \{E_x \oplus E_{y'},\; E_{x'} \oplus E_y\}$. Their determinant sums $h_+ := xy + q^2/(xy)$ and $h_- := q(x/y + y/x)$ satisfy $h_+ + h_- = b - 2q$ and $(h_+ - h_-)^2 = d_3$, so $2 h_\pm = b - 2q \pm \sqrt{d_3}$ and
+\[
+\big((2 h_+)^2 - 16q^2\big)\big((2 h_-)^2 - 16q^2\big) = 16 q^2 a^2 d_1 \ne 0.
+\]
+If $d_3 \notin F^{\times 2}$, $G_F$ swaps $\mathcal{D}_+$ and $\mathcal{D}_-$ and $\mathcal{C}(P) = \varnothing$; if $d_3 \in F^{\times 2}$, $\mathcal{D}_\pm$ are individually $G_F$-stable with permutation characters $[h_\pm^2 - 4q^2] = [(b - 2q \pm \sqrt{d_3})^2 - 16q^2] \in F^\times / F^{\times 2}$. Thus $\mathcal{C}(P)$ is precisely the set of permutation characters of all $G_F$-stable unordered pairs of complementary $T_g$-stable Lagrangian planes.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+This follows directly from symplectic orthogonality ($\langle E_\lambda, E_\mu \rangle \ne 0 \iff \lambda\mu = q$) together with $(u-v)^2 = d_1$, $h_+ + h_- = b - 2q$, and $(h_+ - h_-)^2 = d_3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~C.1]
+Without assuming semisimplicity of $\rho$, we must rule out both a non-trivial unipotent radical $R_u(G^\circ)$ and every proper connected reductive subgroup of maximal rank~$3$ inside $\GSp_{4,\Q_2}$. Proposition~\ref{prop:maximal-torus} places two maximal Frobenius tori $T_a, T_b$ directly inside $G^\circ$, avoiding normalizer coset ambiguities; the local $\Q_2$-invariants $B(P)$ and $\mathcal{C}(P)$ then obstruct every non-zero $G$-stable isotropic $\Q_2$-subspace as well as all four conjugacy types of proper closed symmetric root subsystems of $C_2$.
+
+Let $g_a = \rho(\Frob_{p_a}), g_b = \rho(\Frob_{p_b}) \in G \subset \GSp_{4,\Q_2}$. By Proposition~\ref{prop:maximal-torus}, $T_a = \overline{\langle g_a \rangle}^{\Zar}$ and $T_b = \overline{\langle g_b \rangle}^{\Zar}$ are $3$-dimensional maximal tori inside $G^\circ$, with $g_a, g_b \in G^\circ$.
+
+We first establish automatic reductivity ($R_u(G^\circ) = 1$). Let $U := R_u(G^\circ) \triangleleft G$ (defined over $F = \Q_2$). If $U \ne 1$, then $W := V^U$ is a non-zero proper $G$-stable $F$-subspace (by Kolchin's theorem and faithfulness); if $W$ were symplectically non-degenerate, $W^\perp \ne 0$ would contain a non-zero $U$-fixed vector, contradiction. Hence $R := W \cap W^\perp \ne 0$ is a $G$-stable totally isotropic $F$-subspace of dimension~$1$ or~$2$. If $\dim R = 1$, then $g_a$ and $g_b$ each have an $F$-rational eigenvalue, forcing $B(P_{p_a}) = B(P_{p_b}) = [1]$, contradiction. If $\dim R = 2$, $R$ is a $G$-stable $F$-rational Lagrangian plane; decomposing $R$ into two weight lines of $T_a$ (resp.\ $T_b$), the complementary two weight lines span a second $F$-rational $T_a$-stable (resp.\ $T_b$-stable) Lagrangian plane, forcing $[1] \in \mathcal{C}(P_{p_a}) \cap \mathcal{C}(P_{p_b})$ by Lemma~\ref{lem:BC-geometry}(2), contradiction. Therefore $R_u(G^\circ) = 1$, and $G^\circ \subseteq \GSp_{4,F}$ is connected reductive of maximal rank~$3$.
+
+We next rule out every proper connected reductive subgroup $H \subsetneq \GSp_{4,F}$ of rank~$3$. Over $\overline{F}$, $\Phi(G^\circ_{\overline{F}}, T)$ is a closed symmetric subset of $C_2 = \{\pm 2\varepsilon_1, \pm 2\varepsilon_2, \pm(\varepsilon_1 \pm \varepsilon_2)\}$ (the irreducible representation $\Sym^3\GL_2 \subset \GSp_4$ has rank $2 < 3$ and is excluded immediately). Because the sum of two orthogonal short roots is a long root and any closed symmetric root subsystem containing both a long and a short root equals all of $C_2$, any proper connected reductive $H \subsetneq \GSp_4$ of rank~$3$ is conjugate over $\overline{F}$ to one of four types:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Maximal torus $T$ ($\dim 3$):} $T_a = T_b = T$, forcing $B(P_{p_a}) = B(P_{p_b})$, contradiction.
+\item \emph{Single long-root subgroup $H_\ell \simeq \GL_2 \times \Gm$ ($\dim 5$, roots $\{\pm 2\varepsilon_1\}$):} $\Pi_2 = V^{\SL_2}$ and $\Pi_1 = \Pi_2^\perp$ are individually $F$-rational and $H_\ell$-stable, forcing $B(P_{p_a}) = B(P_{p_b}) = [1]$, contradiction.
+\item \emph{Double long-root subgroup $H_{\ell\ell} \simeq \GL_2 \times_{\Gm} \GL_2$ ($\dim 7$, roots $\{\pm 2\varepsilon_1, \pm 2\varepsilon_2\}$):} Its derived subgroup $\SL_2 \times \SL_2$ cuts out a unique $G_F$-stable unordered pair $\{\Pi_1, \Pi_2\}$ preserved by every maximal torus in $H_{\ell\ell}$, forcing $B(P_{p_a}) = B(P_{p_b})$, contradiction.
+\item \emph{Single short-root subgroup $H_s$ ($\dim 5$, roots $\{\pm(\varepsilon_1 - \varepsilon_2)\}$):} Conjugate over $\overline{F}$ to $\{\operatorname{diag}(A, c A^{-T})\}$, its connected center $Z(H_s)^\circ$ cuts out a canonical $G_F$-stable unordered pair of complementary Lagrangian planes $\{L_1, L_2\}$ with fixed permutation character $c(H_s) \in F^\times/F^{\times 2}$ preserved by every maximal torus in $H_s$, forcing $c(H_s) \in \mathcal{C}(P_{p_a}) \cap \mathcal{C}(P_{p_b})$ by Lemma~\ref{lem:BC-geometry}(2), contradiction.
+\end{enumerate}
+Since $T_a, T_b \subseteq G^\circ$ (bypassing normalizer cosets $N_{\GSp_4}(H)/H$), none of (a)--(d) can occur; thus $G^\circ = G = \GSp_{4,\Q_2}$.
+\end{proof}
+
+\begin{remark}[Positioning Theorem~C.1 in the $\GSp_4$ big-monodromy literature]
+\label{rem:gsp4-prior}
+Existing big-monodromy criteria for rank-$4$ symplectic representations target distinct regimes: Serre~\cite{Ser86} and Zarhin~\cite{Zar00} establish open-image and endomorphism criteria for abelian varieties using Faltings semisimplicity~\cite{Fal83}; Dieulefait~\cite{Die02}, Hall~\cite{Hal11}, Arias-de-Reyna--Gajda--Petersen~\cite{AGP15}, and Lombardo~\cite{Lom16} prove residual surjectivity for abelian surfaces or compatible systems at large primes $\ell \gg 0$ or using bad-reduction symplectic transvections (while~\cite{Lom18} treats CM abelian varieties); Larsen--Pink~\cite{LP92,LP95} establish $\ell$-independence for compatible systems; and Zywina~\cite{Zyw22} develops Frobenius-torus methods for abelian varieties. By contrast, for $H^3$ of Calabi--Yau threefolds at the \emph{fixed} small prime $\ell = 2$, semisimplicity is unknown a priori and residual mod-$2$ images can be small (indeed unipotent in our $2$-torsion Hadamard families). Theorem~C.1 is incomparable to large-$\ell$ residual-image theorems: it certifies the characteristic-zero Zariski closure $G^\circ = \GSp_{4,\Q_2}$ at $\ell = 2$ without assuming semisimplicity or bad-reduction transvections, uniformly incorporates power-regular transitive $V_4$ primes alongside $D_8$ primes, and uses sharp local $\Q_2$-square classes $(B(P_p), \mathcal{C}(P_p))$. Global $\Q$-square classes are insufficient for this purpose: for instance, $d_1(1\SF, 97) = 2^{14}\cdot 461$ and $d_1(2\SF, 11) = 2^8\cdot 5$ differ in $\Q^\times/\Q^{\times 2}$ yet coincide as $[5] \in \Q_2^\times/\Q_2^{\times 2}$.
+\end{remark}
+
+\subsection{Cyclotomic-ratio separation and multi-factor Goursat fiber products}
+\label{subsec:cyclotomic-goursat}
+
+\begin{proof}[Proof of Theorem~C.2]
+To separate two full-$\GSp_4$ representations up to finite base change and character twist, we observe that equal determinants force any twisting character to have order dividing~$4$, so a Frobenius root ratio must be a root of unity of bounded degree inside the compositum of the two quartic splitting fields. For the multi-factor Goursat fiber product, passing to a Levi subalgebra of $\Lie(G^\circ)$ kills the solvable background factor $N$ and reduces maximal derived monodromy to excluding diagonal couplings between simple factors of equal Lie type via cyclotomic-ratio separation and Faltings's isogeny theorem.
+
+For cyclotomic-ratio separation, suppose $\rho_1|_{G_K} \simeq \rho_2|_{G_K} \otimes \chi$ for a finite extension $K/\Q$ and continuous character $\chi$. Comparing determinants ($\det\rho_i = \chi_{\cyc}^{-6}$) gives $\chi^4 = 1$. For a Frobenius lift $g \in G_\Q$ at the good odd prime $p$, $g^m \in G_K$ for some $m \ge 1$, so $\rho_1(g^{4m}) \sim \rho_2(g^{4m})$, yielding roots $\alpha$ of $P_1$ and $\beta$ of $P_2$ with $\zeta := \alpha/\beta \in \mu_\infty$ of exact order $n$. Because each reciprocal quartic splitting field $L_i$ has $[L_i:\Q] \mid 8$, we have $[L_1 L_2 : \Q] \mid 64$ and $[\Q(\alpha,\beta):\Q] \le 16$, forcing $\varphi(n) \mid 64$ and $\varphi(n) \le 16$. Exactly $20$ integers satisfy both bounds ($n \in \{1,2,3,4,5,6,8,10,12,15,16,17,20,24,30,32,34,40,48,60\}$, out of $35$ with $\varphi(n) \mid 64$), and $\Phi_n(T) \mid \Res_Y(P_2(Y), P_1(TY))$, contradicting the coprimality hypothesis.
+
+For the multi-factor Goursat fiber product, work over $\overline{\Q}_2$, let $G^\circ := G_2(M_{\mathrm{joint}} \oplus N)^\circ$, $\mathfrak{g} := \Lie(G^\circ)$, and let $\mathfrak{l} \subset \mathfrak{g}$ be a Levi subalgebra ($\mathfrak{g} = \mathfrak{l} \ltimes \operatorname{rad}(\mathfrak{g})$). Because each projection of $\mathfrak{g}$ onto a simple derived factor $\mathfrak{s} \in \{\mathfrak{sl}_2, \mathfrak{so}_3, \mathfrak{sp}_4\}$ is surjective (by the hypothesis that every $\GSp_4$ factor already has full connected monodromy $\GSp_{4,\Q_2}$ and every elliptic factor is non-CM), the solvable ideal $\operatorname{rad}(\mathfrak{g})$ maps trivially to every $\mathfrak{s}$, while $\mathfrak{l}$ maps trivially into the solvable algebra $\Lie(G_2(N)^\circ)$. Thus $\mathfrak{l}$ surjects onto every simple derived factor in $\bigoplus_i \mathfrak{sl}_2 \oplus \bigoplus_j \mathfrak{so}_3 \oplus \bigoplus_k \mathfrak{sp}_4$ and vanishes on $N$.
+
+By Goursat's lemma for semisimple Lie algebras~\cite{Rib75,Loe17}, $\mathfrak{l}$ equals the full direct sum unless two simple targets of the same Lie type ($A_1$ or $C_2$) are diagonally coupled via an adjoint isomorphism. No $A_1$--$C_2$ coupling can occur since $\dim\mathfrak{sl}_2 = \dim\mathfrak{so}_3 = 3 \ne 10 = \dim\mathfrak{sp}_4$. Any $C_2$--$C_2$ coupling is either excluded by the joint hypothesis $\GSp_4 \times_\mu \cdots \times_\mu \GSp_4$, or else $\Out(\PSp_4) = 1$ yields $\rho_a|_{G_L} \simeq \rho_b|_{G_L} \otimes \chi$ over a finite extension $L/K$, contradicting cyclotomic-ratio separation. Finally, for $A_1$--$A_1$ pairs (including $\SL_2$--$\SO_3$ and $\SO_3$--$\SO_3$), since $\mathfrak{sl}_2 \cong \mathfrak{so}_3$ with common adjoint group $\PGL_2 \cong \SO_3$ and $\Ad^0(H^1(E)) \simeq \Sym^2 H^1(E) \otimes (\det H^1(E))^{-1}$, any coupling induces an isomorphism of adjoint $\PGL_2$-representations of two elliptic curves $E, E'$; as $\Out(\PGL_2) = 1$ and $\det\rho_E = \det\rho_{E'} = \chi_{\cyc}^{-1}$, passing to a finite extension gives $\rho_E|_{G_{L'}} \simeq \rho_{E'}|_{G_{L'}}$, whence Faltings's isogeny theorem~\cite{Fal83} implies $E \sim_{\Qbar} E'$, contradiction.
+
+Smoothness and connectedness give $G_{\der} := (\prod_i \SL_2 \times \prod_j \SO_3 \times \prod_k \Sp_4) \times \{1\}_N \subseteq G^\circ$. When $N = 0$, set $r := \#\{i\} + \#\{j\} + \#\{k\} \ge 1$ and write $\mu_{\mathrm{orth}}(h)$ for the orthogonal similitude of $h \in \GSO_3$, so $z(h) := \det(h)/\mu_{\mathrm{orth}}(h)$ satisfies $z^2 = \mu_{\mathrm{orth}}$, $z^3 = \det$, $\ker z = \SO_3$, and $z(\Sym^2 A) = \det A$. The abelianization map $\pi : \prod_i \GL_2 \times \prod_j \GSO_3 \times \prod_k \GSp_4 \to \Gm^r$ sending $(g_i, h_j, u_k) \mapsto (\det g_i, z(h_j), \mu(u_k))$ has kernel $G_{\der}$ and maps $G_K$ Zariski-densely onto the $1$-dimensional torus $C := \{(s,\dots,s,s^3,\dots,s^3) : s \in \Gm\} \subset \Gm^r$ (with $s$ on each $\GL_2$ and $\GSO_3$ coordinate and $s^3$ on each $\GSp_4$ coordinate), yielding $G^\circ = \pi^{-1}(C)$ of dimension $1 + 3\#\{i\} + 3\#\{j\} + 10\#\{k\}$.
+\end{proof}

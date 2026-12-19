@@ -1,0 +1,201 @@
+\section{Proof of Theorem~A: \texorpdfstring{$4\PM$}{4PM} Positivity, Transcendence, and Multi-Velocity Independence}
+\label{sec:4pm}
+
+\subsection{Elliptic/mixed-Tate decomposition, non-degeneracy, and strict positivity}
+\label{subsec:4pm-decomp}
+
+Taking as physics literature input the closed-form $4\PM$ scattering observables computed by Dlapa, K\"alin, Liu, Neef, and Porto~\cite{DKLNP23,DKLP23} (arXiv:2210.05541, ancillary file \texttt{anc-4pm.m}), for $\gamma > 1$, $s = \sqrt{\gamma^2 - 1}$, $x = \gamma - s \in (0,1)$, $m = (\gamma-1)/(\gamma+1) \in (0,1)$, and $k = \sqrt{m} = (1-x)/(1+x)$ we have
+\begin{align}
+\chi_{b,\rel}^{(4),\tot}(\gamma) &= \pi\Gamma\nu\,Q_{4\PM}(\gamma) + R_{\tot}(\gamma, m_1, m_2), \label{eq:chi-tot-decomp}\\
+\chi_{b,\rel}^{(4),\cons}(\gamma) &= \pi\Gamma\nu\,Q_{4\PM}(\gamma) + R_{\cons}(\gamma, m_1, m_2), \label{eq:chi-cons-decomp}\\
+c_{1b}^{(4),\tot}(\gamma) &= -2\pi s\,m_1^2 m_2^2 M\,Q_{4\PM}(\gamma) + R_b(\gamma, m_1, m_2), \label{eq:c1b-decomp}
+\end{align}
+where $Q_{4\PM}(\gamma)$ is the universal quadratic form~\eqref{eq:Q4PM-def} built from $h_2(\gamma) = 169 + 380\gamma^2$, $h_3(\gamma) = 834 + 2095\gamma + 1200\gamma^2$, and $h_4(\gamma) = 1183 + 2929\gamma + 2660\gamma^2 + 1200\gamma^3$. Equivalently, setting $P_\gamma(R) := -7(\gamma+1)h_2(\gamma) R^2 + 2 h_4(\gamma) R - 2 h_3(\gamma)$, we have $Q_{4\PM}(\gamma) = \frac{3 K(m)^2}{64(\gamma^2-1)^2}\,P_\gamma(E(m)/K(m))$.
+
+By contrast, the radiation-reaction angles $\chi_{b,\rel}^{(4),\mathrm{rad1}}, \chi_{b,\rel}^{(4),\mathrm{rad2}}$ and the $4\PM$ radiated energy $b^4 \mathrm{DE}[4,\gamma] = -\frac{M^5\nu^2}{\Gamma}\mathcal{R}(\gamma,\nu)$ carry zero elliptic part. The decomposition~\eqref{eq:chi-tot-decomp}--\eqref{eq:c1b-decomp}, the polynomial definitions of $h_2, h_3, h_4$, and the list of special-function arguments in Lemma~\ref{lem:4pm-remainders} are taken directly as physics-literature input from~\cite{DKLNP23,DKLP23} and its third-party ancillary file \texttt{anc-4pm.m}; all subsequent algebraic, arithmetic, and transcendence deductions in this section are self-contained.
+
+\begin{lemma}[Mixed Tate membership of $1\PM$--$4\PM$ remainders]
+\label{lem:4pm-remainders}
+Taking the closed-form $1\PM$--$4\PM$ formulas of~\cite{DKLNP23,DKLP23} as input, for every rational $\gamma \in \Q_{>1}$ and algebraic masses $m_1, m_2 \in \Qbar_{>0}$, the remainders $R_{\tot}, R_{\cons}, R_b$, the rescaled $4\PM$ radiated energy $b^4\mathrm{DE}[4,\gamma]$, and the $1\PM$--$3\PM$ impulse, relative-angle, and $3\PM$ radiated-energy coefficients (for $b \in \Qbar_{>0}$) lie in $\PNori$ and in $\PMT$. Consequently,
+\[
+\chi_{b,\rel}^{(4),\tot}(\gamma) - \chi_{b,\rel}^{(4),\cons}(\gamma) \in \PMT \cap \PNori, \qquad
+\chi_{b,\rel}^{(4),\tot}(\gamma) + \frac{\Gamma\nu}{2 s m_1^2 m_2^2 M}\,c_{1b}^{(4),\tot}(\gamma) \in \PMT \cap \PNori.
+\]
+\end{lemma}
+
+\begin{proof}
+In~\cite{DKLNP23}, the $1\PM$--$3\PM$ impulse and radiated-energy coefficients involve only algebraic functions of $(\gamma, s, m_1, m_2, \Gamma, b)$, $\pi$, and logarithms of positive algebraic numbers (and expanding $\chi_{\rel}/2 = \arcsin(\cdots)$ through order $G^3$ uses only algebraic operations). Every non-elliptic term in \texttt{c[4,b,g]}, \texttt{c[4,b,x]}, \texttt{chibRel[4,g]}, \texttt{chibRel[4,g,"cons"]}, and $b^4\texttt{DE[4,g]}$ is a polynomial over $\Q(\gamma, s, m_1, m_2, \Gamma) \subset \Qbar$ in $\pi$, logarithms of
+\[
+\gamma,\; \frac{\gamma+1}{2},\; \frac{\gamma-1}{2},\; m,\; 2,\; x,\; \frac{1+x}{2},\; \frac{2}{1+x^2},\; 1+x,\; 1+x^2,
+\]
+inverse hyperbolic functions ($\operatorname{arccosh}\gamma = -\log x$, $\operatorname{arcsinh}\sqrt{(\gamma-1)/2} = -\frac{1}{2}\log x$, $\operatorname{arctanh} x = \frac{1}{2}\log\frac{1+x}{1-x}$), and dilogarithms $\Li_2(z)$ at $z \in \{m, -m, k, -k, x, -x, -x^2\}$, with no $\operatorname{Cl}_2$, trilogarithms, or further elliptic integrals. For every $\gamma \in \Q_{>1}$, all simplified arguments lie in $\Q(x) \subset \Qbar$, every logarithm argument is strictly positive (with $\log\frac{\gamma-1}{2} = 0$ at $\gamma = 3$), and every dilogarithm argument lies in $(-1,1)\setminus\{0\}$. Proposition~\ref{prop:Li2-MT} places every factor in $\PMT \cap \PNori$, which is a $\Qbar$-algebra.
+\end{proof}
+
+\begin{lemma}[Non-degeneracy and strict positivity of $Q_{4\PM}(\gamma)$ for all real $\gamma > 1$]
+\label{lem:Q4PM-nondeg}
+For every real $\gamma > 1$, the quadratic form $Q_{4\PM}(\gamma) = A_q E^2 + B_q E K + C_q K^2$ has strictly negative leading coefficient
+\[
+A_q(\gamma) = -\frac{21(380\gamma^2 + 169)}{64(\gamma-1)^2(\gamma+1)} < 0,
+\]
+strictly positive discriminant $\operatorname{disc}(Q_{4\PM}) = B_q^2 - 4 A_q C_q = \frac{9}{1024 s^8} D_0(\gamma) > 0$, where
+\begin{equation}\label{eq:disc-pos}
+\begin{aligned}
+D_0(\gamma) &:= h_4(\gamma)^2 - 14(\gamma+1) h_2(\gamma) h_3(\gamma) \\
+&\phantom{:}= 1440000 u^3 + 895800 u^2 + 111351 u + 81796 > 0 \qquad (u := \gamma^2 - 1 > 0),
+\end{aligned}
+\end{equation}
+and is strictly positive on the physical elliptic integrals:
+\begin{equation}\label{eq:Q4PM-positive}
+Q_{4\PM}(\gamma) > 0 \qquad \text{for every real } \gamma > 1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Direct polynomial expansion shows that $D_0(\gamma)$ is an even sextic polynomial in $\gamma$ whose expansion in $u = \gamma^2 - 1$ has strictly positive coefficients, giving~\eqref{eq:disc-pos}.
+
+For~\eqref{eq:Q4PM-positive}, let $m = (\gamma-1)/(\gamma+1) \in (0,1)$, $r := E(m)/K(m)$, $A(\theta) := 1 - m\sin^2\theta$, and $B(\theta) := 1 - m\cos^2\theta$ on $[0,\pi/2]$. Symmetrizing via $\theta \mapsto \pi/2 - \theta$ gives
+\[
+r = \frac{\int_0^{\pi/2}(\sqrt{A}+\sqrt{B})\,d\theta}{\int_0^{\pi/2}(1/\sqrt{A}+1/\sqrt{B})\,d\theta}, \qquad
+\frac{\sqrt{A}+\sqrt{B}}{1/\sqrt{A}+1/\sqrt{B}} = \sqrt{AB}.
+\]
+Because $A(\theta)B(\theta) = 1 - m + m^2\sin^2\theta\cos^2\theta$ lies strictly in $(1-m, (1-m/2)^2)$ away from a measure-zero set, we obtain
+\[
+\frac{4}{\gamma+3} \;\le\; \sqrt{\frac{2}{\gamma+1}} = \sqrt{1-m} \;<\; r \;<\; 1 - \frac{m}{2} = \frac{\gamma+3}{2(\gamma+1)},
+\]
+where $\sqrt{2/(\gamma+1)} \ge 4/(\gamma+3)$ is equivalent to $(\gamma - 1)^2 \ge 0$. The quadratic polynomial $P_\gamma(R) = -7(\gamma+1)h_2(\gamma) R^2 + 2 h_4(\gamma) R - 2 h_3(\gamma)$ is strictly concave in $R$, and setting $w := \gamma - 1 > 0$ gives
+\begin{align*}
+(\gamma+3)^2 P_\gamma\!\left(\frac{4}{\gamma+3}\right) &= w\big(1312 + 6294w + 17730w^2 + 7200w^3\big) > 0, \\
+4(\gamma+1) P_\gamma\!\left(\frac{\gamma+3}{2(\gamma+1)}\right) &= w\big(656 + 3433w + 8040w^2 + 2140w^3\big) > 0.
+\end{align*}
+By concavity, $P_\gamma(r) > 0$, hence $Q_{4\PM}(\gamma) > 0$ for all real $\gamma > 1$.
+\end{proof}
+
+\subsection{Legendre elliptic curve, period matrix, and Landen \texorpdfstring{$2$}{2}-isogeny}
+\label{subsec:4pm-legendre}
+
+For $m \in (0,1) \cap \Q$, consider the smooth projective Legendre elliptic curve $\mathcal{E}_m : Y^2 = X(X-1)(X-m)$ over $\Q$, with de Rham basis $\omega = \frac{dX}{Y}$, $\eta = \frac{X\,dX}{Y}$ of $H^1_\dR(\mathcal{E}_m)$ and standard Betti homology basis $(\gamma_+, \gamma_-)$ ($\langle \gamma_+, \gamma_- \rangle = +1$). Standard contour evaluation gives the period matrix $P_m = c_{H^1(\mathcal{E}_m)}^{-1}$:
+\begin{equation}\label{eq:Pm-matrix}
+P_m = \begin{pmatrix}
+\int_{\gamma_+} \omega & \int_{\gamma_+} \eta \\[4pt]
+\int_{\gamma_-} \omega & \int_{\gamma_-} \eta
+\end{pmatrix}
+= \begin{pmatrix}
+4 K(m) & 4\big(K(m) - E(m)\big) \\[4pt]
+4i K'(m) & 4i E'(m)
+\end{pmatrix},
+\end{equation}
+where $K'(m) = K(1-m)$, $E'(m) = E(1-m)$, and $\det P_m = 16 i (K E' + K' E - K K') = 8\pi i \ne 0$. The first row $(r_{11}, r_{12})$ recovers $(K(m), E(m))$ via $K(m) = r_{11}/4$ and $E(m) = (r_{11} - r_{12})/4$.
+
+\begin{proposition}[Landen $2$-isogeny and $4\PM$ symmetric-square Picard--Fuchs operator]
+\label{prop:landen}
+For $k = \frac{1-x}{1+x}$, $m = k^2$, and $n = \frac{4k}{(1+k)^2} = 1 - x^2$, the rational map
+\[
+\phi : \mathcal{E}_m \longrightarrow \mathcal{E}_{1-x^2}, \qquad
+(X, Y) \longmapsto (T, W) = \left(\frac{(X+k)^2}{(1+k)^2 X},\; \frac{Y(1 - k^2/X^2)}{(1+k)^3}\right)
+\]
+is a $2$-isogeny over $\Q(x)$ with kernel $\langle (0,0) \rangle$, pulling back de Rham differentials by
+\[
+\phi^*\!\left(\frac{dT}{W}\right) = (1+k)\,\frac{dX}{Y}, \qquad
+\phi^*\!\left(\frac{T\,dT}{W}\right) = \frac{2}{1+k}\left(\frac{X\,dX}{Y} + k\,\frac{dX}{Y}\right) - \frac{2}{1+k}\,d\!\left(\frac{Y}{X}\right).
+\]
+Moreover, $(X,Y) \mapsto (1-X, iY)$ defines a $\Q(x, i)$-isomorphism $\mathcal{E}_{1-x^2} \simeq \mathcal{E}_{x^2}$, and $\Sym^2 H^1(\mathcal{E}_m) \simeq \Sym^2 H^1(\mathcal{E}_{1-x^2})$ carries the exact third-order Picard--Fuchs operator $\mathcal{L}_{4\PM}^{(3)} = \Sym^2 \mathcal{L}_{\Leg}(1-x^2)$ appearing in the $4\PM$ K3 sector of~\cite{KNSP24}. At the CM point $\gamma = 3$ ($m = 1/2$), $\Sym^2 H^1(\mathcal{E}_{1/2}) \simeq H^2_{\mathrm{tr}}(\operatorname{Km}(\mathcal{E}_{1/2} \times \mathcal{E}_{1/2})) \oplus (\Q(-1) \otimes \chi_{-1})$ over $\Q$, where $\chi_{-1}$ is the quadratic character of $\Q(i)/\Q$ (since complex conjugation sends the CM endomorphism $J$ to $-J$).
+\end{proposition}
+
+\begin{proof}
+Direct substitution verifies $W^2 = T(T-1)(T-n)$ identically in $\Q(k, X)$, and $\frac{dT}{dX} = \frac{1 - k^2/X^2}{(1+k)^2}$ gives $\phi^*(dT/W) = (1+k)\,dX/Y$. For the second kind, $d(Y/X) = \frac{X - k^2/X}{2}\frac{dX}{Y}$ implies
+\[
+T(1+k)\frac{dX}{Y} = \frac{X + 2k + k^2/X}{1+k}\,\frac{dX}{Y} = \frac{2X + 2k}{1+k}\,\frac{dX}{Y} - \frac{2}{1+k}\,d\!\left(\frac{Y}{X}\right).
+\]
+For the CM decomposition, subtracting the horizontal and vertical fiber classes $[\mathcal{E}_{1/2} \times \{O\}] + [\{O\} \times \mathcal{E}_{1/2}]$ projects the graph class $[\Gamma_J] \in H^2(\mathcal{E}_{1/2} \times \mathcal{E}_{1/2})$ onto its K\"unneth $(1,1)$-component $[\Gamma_J]_{1,1} \in H^1(\mathcal{E}_{1/2}) \otimes H^1(\mathcal{E}_{1/2})$. Because the factor swap $\iota(P,Q) = (Q,P)$ sends $\Gamma_J$ to $\Gamma_{J^{-1}} = \Gamma_{-J}$, we have $\iota^*[\Gamma_J]_{1,1} = -[\Gamma_J]_{1,1}$; by the degree-$1$ Koszul sign $\iota^*(\alpha\otimes\beta) = -(\beta\otimes\alpha)$, the $(-1)$-eigenspace of $\iota^*$ on $H^1(\mathcal{E}_{1/2})^{\otimes 2}$ is precisely $\Sym^2 H^1(\mathcal{E}_{1/2})$. Since complex conjugation sends $J$ to $-J$, $[\Gamma_J]_{1,1}$ spans a $1$-dimensional rational Hodge line isomorphic to $\Q(-1) \otimes \chi_{-1}$ inside $\Sym^2 H^1(\mathcal{E}_{1/2})$, whose orthogonal complement is $H^2_{\mathrm{tr}}(\operatorname{Km}(\mathcal{E}_{1/2} \times \mathcal{E}_{1/2}))$.
+\end{proof}
+
+\subsection{Unconditional Nesterenko independence, unique CM \texorpdfstring{$\gamma = 3$}{gamma = 3}, and Chudnovsky collapse}
+\label{subsec:4pm-cm}
+
+Before invoking Standing Hypothesis~\ref{hyp:B}, we record what classical transcendental number theory establishes unconditionally for $Q_{4\PM}(\gamma)$.
+
+\begin{proposition}[Unconditional Nesterenko algebraic independence for all algebraic $\gamma > 1$]
+\label{prop:nesterenko-4pm}
+For every algebraic $\gamma \in \Qbar \cap (1, \infty)$, let $m = (\gamma-1)/(\gamma+1) \in (0,1)\cap\Qbar$ and $q := e^{-2\pi K'(m)/K(m)} \in (0,1)$. Then $q$, $K(m)/\pi$, and $E(m)/\pi$ are unconditionally algebraically independent over $\Qbar$; consequently,
+\[
+q, \qquad \frac{K(m)}{\pi}, \qquad \frac{Q_{4\PM}(\gamma)}{\pi^2}
+\]
+are unconditionally algebraically independent over $\Qbar$, and in particular $Q_{4\PM}(\gamma)/\pi^2 \notin \Qbar$.
+\end{proposition}
+
+\begin{proof}
+To connect the physical elliptic integrals $K(m)$ and $E(m)$ to Nesterenko's theorem on quasi-modular forms, we express the normalized Eisenstein series $E_2(q), E_4(q), E_6(q)$ algebraically in terms of $U := K(m)/\pi$ and $V := E(m)/\pi$ on the Legendre lattice. Because $E_6(q)^2/E_4(q)^3$ is fixed algebraically by $m \in \Qbar$, the transcendence degree lower bound~$3$ transfers first to $(q, U, V)$ and then, via the non-vanishing leading coefficient $A_q(\gamma) < 0$, to $(q, U, Q_{4\PM}(\gamma)/\pi^2)$.
+
+Set $\tau := i K'(m)/K(m)$ in the upper half-plane, $q = e^{2\pi i\tau} \in (0,1)$, $U := K(m)/\pi$, and $V := E(m)/\pi$. On the lattice $\Lambda := 2K(m)\Z + 2i K'(m)\Z$, the Weierstrass function $\wp_\Lambda$ satisfies $(\wp_\Lambda')^2 = 4(\wp_\Lambda - e_1)(\wp_\Lambda - e_2)(\wp_\Lambda - e_3) = 4\wp_\Lambda^3 - g_2 \wp_\Lambda - g_3$, normalized so that $t = \wp_\Lambda(z) - e_3$ maps $\C/\Lambda$ onto $y^2 = t(t-1)(t-m)$ with $e_1 = \frac{2-m}{3}$, $e_2 = \frac{2m-1}{3}$, and $e_3 = -\frac{1+m}{3}$. Hence $g_2 = \frac{4}{3}(1-m+m^2)$ and $g_3 = \frac{4}{27}(2-m)(1-2m)(1+m)$. Comparing with the normalized Eisenstein series $E_2(q) = 1 - 24\sum_{n\ge 1}\sigma_1(n)q^n$, $E_4(q) = 1 + 240\sum_{n\ge 1}\sigma_3(n)q^n$, and $E_6(q) = 1 - 504\sum_{n\ge 1}\sigma_5(n)q^n$ via $g_2 = \frac{4\pi^4}{3(2K)^4} E_4(q)$, $g_3 = \frac{8\pi^6}{27(2K)^6} E_6(q)$, and $\eta_1 = E(m) - \frac{2-m}{3}K(m) = \frac{\pi^2}{12K} E_2(q)$ yields
+\begin{align}
+E_4(q) &= 16(1 - m + m^2)\,U^4, \qquad E_6(q) = 32(2 - m)(1 - 2m)(1 + m)\,U^6, \label{eq:E4E6-U}\\
+E_2(q) &= 12\,U V - 4(2 - m)\,U^2. \label{eq:E2-UV}
+\end{align}
+
+Because $1 - m + m^2 > 0$ on $(0,1)$, \eqref{eq:E4E6-U} shows that $E_6(q)^2 \in \Qbar\,E_4(q)^3$ (including $E_6(q) = 0$ at $m = 1/2$), so $E_6(q)$ is algebraic over $\Qbar(E_4(q))$. By Nesterenko's theorem~\cite{Nes96}, $\trdeg_{\Q}\Q(q, E_2(q), E_4(q), E_6(q)) \ge 3$ for every complex $q$ with $0 < |q| < 1$. Therefore $\trdeg_{\Qbar}\Qbar(q, E_2(q), E_4(q)) = 3$. Since $\Qbar(q, E_2(q), E_4(q)) \subseteq \Qbar(q, U, V)$ by~\eqref{eq:E4E6-U}--\eqref{eq:E2-UV}, the three numbers $q, U, V$ are algebraically independent over $\Qbar$. Finally, $Q_{4\PM}(\gamma)/\pi^2 = A_q(\gamma) V^2 + B_q(\gamma) U V + C_q(\gamma) U^2$ has coefficients in $\Q(\gamma) \subset \Qbar$ and $A_q(\gamma) < 0$ (Lemma~\ref{lem:Q4PM-nondeg}), so $V$ is algebraic over $\Qbar(q, U, Q_{4\PM}(\gamma)/\pi^2)$, forcing $\trdeg_{\Qbar}\Qbar(q, U, Q_{4\PM}(\gamma)/\pi^2) = 3$.
+\end{proof}
+
+Notice that at an algebraic velocity $\gamma \in \Qbar \cap (1,\infty)$ whose Legendre curve $\mathcal{E}_m$ is non-CM, Proposition~\ref{prop:nesterenko-4pm} rules out algebraicity of $Q_{4\PM}(\gamma)/\pi^2$ unconditionally, but does not by itself separate $Q_{4\PM}(\gamma)$ from $\Qbar(\pi)$ or from the mixed Tate remainder $R_{\tot}$. At the unique rational CM Lorentz factor $\gamma = 3$, Chudnovsky's theorem upgrades unconditional transcendence of $Q_{4\PM}(3)$ to $\Qbar(\pi)$, while Standing Hypothesis~\ref{hyp:B} yields zero-exception transcendence of the complete physical $4\PM$ observables over $\Fbg$.
+
+\begin{proposition}[Unique rational CM Lorentz factor]
+\label{prop:unique-cm}
+Among all rational $\gamma \in \Q_{>1}$, the Legendre curve $\mathcal{E}_m$ ($m = (\gamma-1)/(\gamma+1)$) has complex multiplication if and only if $\gamma = 3$ ($m = 1/2$, $v/c = 2\sqrt{2}/3$, $x = 3 - 2\sqrt{2}$, $j(\mathcal{E}_{1/2}) = 1728$).
+\end{proposition}
+
+\begin{proof}
+Write $m = a/b$ in lowest terms with $0 < a < b$ and $\gcd(a,b) = 1$. Then
+\[
+j(\mathcal{E}_m) = 256\,\frac{(a^2 - ab + b^2)^3}{a^2 b^2 (b-a)^2}.
+\]
+Because $N := a^2 - ab + b^2$ is coprime to $a$, $b$, and $b - a$, the fraction $N^3 / (a^2 b^2 (b-a)^2)$ is in lowest terms. If $\mathcal{E}_m$ has CM, then $j(\mathcal{E}_m) \in \Z$, forcing $a^2 b^2 (b-a)^2 \mid 256$. Hence $a, b, b-a$ are powers of~$2$; coprimality forces $a = 1$, $b - a = 1$, $b = 2$, so $m = 1/2$ and $\gamma = 3$. Conversely, $Z = X - 1/2$ maps $\mathcal{E}_{1/2}$ to $Y^2 = Z^3 - \frac{1}{4}Z$, admitting the order-$4$ automorphism $J(Z,Y) = (-Z, iY)$.
+\end{proof}
+
+\begin{proposition}[CM monodromy, exact formula for $Q_{4\PM}(3)$, and Chudnovsky collapse]
+\label{prop:cm-gamma3}
+Let $H := H^1(\mathcal{E}_{1/2})$ over $\Q(i)$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item Unconditionally, $G_2(H)^\circ = \Gmot(H)^\circ_{\Q_2} = T_{\Q_2}$, where $T = \Res_{\Q(i)/\Q}\Gm$.
+\item In the CM eigenbasis $\omega = \frac{dX}{Y}$, $\xi := \eta - \frac{1}{2}\omega = \frac{(X - 1/2)\,dX}{Y}$, the period matrix $P' = P_{1/2}\begin{psmallmatrix} 1 & -1/2 \\ 0 & 1 \end{psmallmatrix}$ equals
+\[
+P' = \begin{pmatrix} 4K(\frac{1}{2}) & -\pi / K(\frac{1}{2}) \\[3pt] 4i K(\frac{1}{2}) & i\pi / K(\frac{1}{2}) \end{pmatrix},
+\]
+and the complex norm-$1$ torus $T^1(\C) = \big\{g_\lambda := \frac{\lambda + \lambda^{-1}}{2} I_2 + \frac{\lambda - \lambda^{-1}}{2i} J_B : \lambda \in \C^\times\big\}$ ($J_B = \begin{psmallmatrix} 0 & 1 \\ -1 & 0 \end{psmallmatrix}$) acts by
+\begin{equation}\label{eq:cm-diag-action}
+g_\lambda \cdot P' = P' \cdot \operatorname{diag}(\lambda, \lambda^{-1}), \qquad
+g_\lambda \cdot P_{1/2} = P_{1/2} \begin{pmatrix} \lambda & (\lambda - \lambda^{-1})/2 \\ 0 & \lambda^{-1} \end{pmatrix}.
+\end{equation}
+\item Unconditionally, $Q_{4\PM}(3)$ equals~\eqref{eq:Q4PM-3} and is transcendental over $\Qbar(\pi)$.
+\item Under Standing Hypothesis~\ref{hyp:B}, $\chi_{b,\rel}^{(4),\tot}(3)$, $\chi_{b,\rel}^{(4),\cons}(3)$, and $c_{1b}^{(4),\tot}(3)$ are transcendental over $\Fbg$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Because $J = [i]$ commutes with $\Gmot(H)^\circ$, $G_2(H)^\circ \subseteq \Gmot(H)^\circ_{\Q_2} \subseteq T_{\Q_2}$. At $p = 5$ (splitting in $\Q(i)$), $|\mathcal{E}_{1/2}(\F_5)| = 4$, $a_5 = 2$, and the Frobenius roots $1 \pm 2i$ generate distinct prime ideals of $\Z[i]$; they are therefore multiplicatively independent, forcing $\dim G_2(H)^\circ = 2 = \dim T_{\Q_2}$.
+
+(2) At $m = 1/2$, $K'(1/2) = K(1/2)$ and $E'(1/2) = E(1/2)$, so Legendre's relation gives $E(\frac{1}{2}) = \frac{1}{2}K(\frac{1}{2}) + \frac{\pi}{4K(\frac{1}{2})}$. Substitution into~\eqref{eq:Pm-matrix} yields $P'$ and~\eqref{eq:cm-diag-action}.
+
+(3) Substituting $h_2(3) = 3589$, $h_3(3) = 17919$, $h_4(3) = 66310$, $s^4 = 64$, and $E(\frac{1}{2}) = \frac{K}{2} + \frac{\pi}{4K}$ into~\eqref{eq:Q4PM-def} gives~\eqref{eq:Q4PM-3}. Writing $W_0 := 16 K(\frac{1}{2})^2/\pi = \Gamma(1/4)^4/\pi^2$ gives $Q_{4\PM}(3) = \pi\big(\frac{16047}{65536} W_0 + \frac{753}{128} - \frac{75369}{1024 W_0}\big)$, a non-constant rational function of $W_0$ over $\Q(\pi)$. By Chudnovsky's theorem~\cite{Chu76,Chu80} (or Proposition~\ref{prop:nesterenko-4pm} at $m = 1/2$, where $E_2(e^{-2\pi}) = 3/\pi$), $\pi$ and $K(\frac{1}{2})$ are algebraically independent over $\Qbar$, so $Q_{4\PM}(3)$ is transcendental over $\Qbar(\pi)$.
+
+(4) Under $g_\lambda \in T^1(\C)$ in~\eqref{eq:cm-diag-action}, $Q_{4\PM}(3)$ transforms to the non-constant Laurent polynomial
+\[
+Q_{4\PM}(3; \lambda) = \frac{16047}{4096}\,\lambda^2 K\!\left(\tfrac{1}{2}\right)^2 + \frac{753}{128}\,\pi - \frac{75369}{16384}\,\lambda^{-2}\frac{\pi^2}{K\!\left(\tfrac{1}{2}\right)^2}.
+\]
+Applying Proposition~\ref{prop:dual-orbit}(b) with $L = T^1$ yields transcendence of $Q_{4\PM}(3)$, and hence of all three $4\PM$ physical observables, over $\Fbg$.
+\end{proof}
+
+\subsection{Non-CM completion and multi-velocity independence}
+\label{subsec:4pm-noncm}
+
+\begin{proof}[Proof of Theorem~A]
+With the mixed Tate remainders, strict positivity, Nesterenko independence, and the unique rational CM point $\gamma = 3$ already established, completing Theorem~A reduces to pairing Serre's open-image theorem with Goursat's lemma and the orbit-transfer criterion of Proposition~\ref{prop:dual-orbit}. At any non-CM rational velocity $\gamma \in \Q_{>1}\setminus\{3\}$, $\SL_2(\C)$ sweeps the first period row transitively over $\C^2 \setminus \{0\}$ while $A_q(\gamma) < 0$ keeps $Q_{4\PM}$ non-constant; for multiple velocities, Faltings's isogeny theorem rules out diagonal $\mathfrak{sl}_2$-couplings, and local bad-reduction invariants separate the prime family~\eqref{eq:prime-family}.
+
+Parts~(1) and~(2) and the $\gamma = 3$ case of~(3) follow from Lemmas~\ref{lem:4pm-remainders}--\ref{lem:Q4PM-nondeg} and Propositions~\ref{prop:nesterenko-4pm}--\ref{prop:cm-gamma3}. Notice from Definition~\ref{def:PMT} that restricting part~(3) to rational $\gamma \in \Q_{>1}$ is sharp: at $m = (8 - 3\sqrt{7})/16 \in (0,1)$, $\gamma = (1+m)/(1-m) = 255 - 96\sqrt{7} > 1$, we have $m(1-m) = 1/256$ and $j(\mathcal{E}_m) = 256(1 - m(1-m))^3 / (m(1-m))^2 = 255^3 = j(i\sqrt{7})$, giving an explicit real algebraic velocity whose Legendre curve has CM by $\Q(\sqrt{-7})$---in which $2$ splits---so its periods lie inside $\Fbg$.
+
+For $\gamma \in \Q_{>1} \setminus \{3\}$, Proposition~\ref{prop:unique-cm} implies $\mathcal{E}_m$ is non-CM, so Serre's open-image theorem~\cite{Ser72} gives $G_2(H^1(\mathcal{E}_m))^\circ = \GL_{2,\Q_2}$ and $\Gmot(H^1(\mathcal{E}_m))^\circ = \GL_{2,\Q}$. Because $\det P_m = 8\pi i \ne 0$, left multiplication by $\SL_2(\C)$ sweeps the first row $(K_h, E_h)$ over $\C^2 \setminus \{0\}$; along $(0, \tau)$, $Q_{4\PM}(\gamma; 0, \tau) = A_q(\gamma)\tau^2$ is non-constant by Lemma~\ref{lem:Q4PM-nondeg}. Proposition~\ref{prop:dual-orbit}(a) with $L = \SL_2$ therefore proves that $Q_{4\PM}(\gamma)$---and hence $\chi_{b,\rel}^{(4),\tot}(\gamma)$, $\chi_{b,\rel}^{(4),\cons}(\gamma)$, and $c_{1b}^{(4),\tot}(\gamma)$---are transcendental over $\Fbg$, with joint transcendence degree~$1$ by Lemma~\ref{lem:4pm-remainders}.
+
+For~(4), let $\gamma_1, \dots, \gamma_r \in \Q_{>1} \setminus \{3\}$ yield pairwise geometrically non-isogenous curves $E_i := \mathcal{E}_{\mu_i}$. Each factor satisfies $G_2(H^1(E_i))^\circ = \GL_{2,\Q_2}$~\cite{Ser72}. By Goursat's lemma for simple Lie algebras~\cite{Rib75}, any proper derived subalgebra $\mathfrak{g}^\der \subsetneq \bigoplus_{i=1}^r \mathfrak{sl}_2$ would diagonally couple two factors via $\Aut(\mathfrak{sl}_2) = \PGL_2$, yielding $\rho_{E_j} = \lambda A \rho_{E_i} A^{-1}$ over a finite extension $L/\Q$; equality of determinants ($\chi_{\cyc}^{-1}$) forces $\lambda^2 = 1$, so passing to $\ker\lambda$ gives $\rho_{E_j} \simeq \rho_{E_i}$ over a finite extension, contradicting geometric non-isogeny by Faltings's isogeny theorem~\cite{Fal83}. Hence $\prod_{i=1}^r \SL_2 \subseteq G_2(\bigoplus_i H^1(E_i))^\circ \subseteq \Gmot(\bigoplus_i H^1(E_i))^\circ_{\Q_2}$. Under $\prod_{i=1}^r \SL_2(\C)$, $(K(\mu_1), E(\mu_1), \dots, K(\mu_r), E(\mu_r))$ sweeps $(\C^2\setminus\{0\})^r$ and $(Q_{4\PM}(\gamma_1), \dots, Q_{4\PM}(\gamma_r))$ sweeps a Zariski-dense subset of $\A^r$, giving algebraic independence over $\Fbg$ by Proposition~\ref{prop:dual-orbit}(a).
+
+For the explicit family~\eqref{eq:prime-family}, for every odd prime $p$ the integral model $E_p : Y^2 = X(X-1)(X-p^2) \simeq_\Q \mathcal{E}_{1/p^2}$ has $\Delta_p = 16 p^4 (p^2-1)^2$, $c_{4,p} = 16(p^4 - p^2 + 1)$, and $v_p(j_p) = -4 < 0$, so $E_p$ lacks potential good reduction at $p$ (and is non-CM). For every odd prime $q < p$, $q + 1 < p$, so $p \nmid \Delta_q$ and $E_q$ has good reduction at $p$; invariance of potential good reduction under geometric isogeny forces $E_p \not\sim_{\Qbar} E_q$.
+
+Finally, $(\gamma_1,\gamma_2,\gamma_3) = (41/40, 17/8, 31)$ give $(\mu_1,\mu_2,\mu_3) = (1/81, 9/25, 15/16)$, linked by $\Q$-defined Landen $2$-isogenies (Proposition~\ref{prop:landen}). Because real isogenies preserve the real-conjugation-invariant Betti subspace, all six real periods $K(\mu_i), E(\mu_i)$ lie in the field $\Fbg(K(1/81), E(1/81))$ of transcendence degree at most~$2$ over $\Fbg$, so the three $4\PM$ scattering-angle coefficients are unconditionally algebraically dependent over $\Fbg$.
+\end{proof}

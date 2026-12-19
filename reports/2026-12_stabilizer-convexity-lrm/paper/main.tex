@@ -1,0 +1,1198 @@
+% !TeX program = pdflatex
+\documentclass[aps,prx,twocolumn,superscriptaddress,amsmath,amssymb,longbibliography]{revtex4-2}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{braket}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\STAB}{\mathrm{STAB}}
+\newcommand{\STABProj}{\mathrm{STABProj}}
+\newcommand{\Dtr}{D_{\mathrm{tr}}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\Estab}{E_{\mathrm{stab}}}
+\newcommand{\Ploc}{\mathcal{P}_{\mathrm{loc}}}
+\newcommand{\Gint}{G_{\mathrm{int}}}
+\newcommand{\Ball}{\mathrm{Ball}}
+\newcommand{\Hilb}{\mathcal{H}}
+\newcommand{\One}{\mathbf{1}}
+
+\begin{document}
+
+\title{Local Stabilizer Convexity Rigidity and the Long-Range Magic Boundary of Quantum Many-Body Ground States}
+
+% === ARCHIVE:META:BEGIN ===
+\author{Shuaifan Cao}
+\affiliation{State Key Laboratory of Surface Physics, Institute of Nanoelectronics and Quantum Computing, and Department of Physics, Fudan University, Shanghai 200433, China}
+\affiliation{Shanghai Buchou Quantum Technology Co., Ltd}
+\date{\today}
+% === ARCHIVE:META:END ===
+
+\begin{abstract}
+Can non-stabilizerness (``magic'') hidden from bounded-radius reduced density matrices sustain an extensive energy penalty $\Estab(H)-E_0(H)=\Omega(n)$ against global stabilizer states? We answer negatively across commuting, gapped noncommuting, and gapless regimes on arbitrary bounded-degree graphs, including expanders, and locate the fixed-cardinality quantifier boundary of this rigidity while separating it from circuit-depth long-range magic. Our mechanism couples local stabilizer decompositions to remote steering and symplectic twirling. For arbitrary commuting local Hamiltonians (allowing frustration, degeneracy, and no spectral gap), exact radius-2 stabilizer convexity decomposes the ground space into a direct sum of locally generated stabilizer codes with $\Estab(H)=E_0(H)$, while approximate convexity yields gap-free linear stability below an $n$-independent threshold. For uniformly gapped noncommuting low-energy bands with approximate error detection, we bound the stabilizer energy-density excess linearly in local magic and band error-detection error, with exponential decay in buffer radius. Replacing the gap by exterior mutual information yields a gapless pure-state bound---sharp at zero local magic---plus size-independent flat-spectrum stabilizer-projector collapse and an anti-flatness bound on buffered regions. These bounds certify local magic in the critical 1D transverse-field Ising and commuting $CCZ$ models and match an exact $\Theta(\min\{1,R\lambda\})$ perturbed toric-code crossover. Conversely, building on Property~1 of Anshu, Breuckmann, and Nirkhe for quantum Tanner codes, we construct a commuting family for any $k_0$ combining $\le k_0$-site maximal mixing, NLTS, $\Estab-E_0=\Omega(n)$, and depth-1 preparation from a stabilizer state.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Non-stabilizerness---commonly termed ``magic''~\cite{BK}---is the quantum resource that separates universal quantum computation from classically simulable Clifford circuits~\cite{G}. In quantum many-body physics, diagnostics including Robustness of Magic (RoM)~\cite{HC17}, stabilizer R\'enyi entropies and Pauli--Markov sampling~\cite{WCS21,LOH22,OLH22,LW22,TTCD23}, symmetry-protected magic phases~\cite{EKLH21}, quantum Fourier and convolutional structure~\cite{BGJ23}, and entanglement-spectrum anti-flatness~\cite{TTL24} have linked magic to quantum criticality and topological order. A basic structural question remains open: can non-stabilizerness hide exclusively in long-range correlations, leaving every bounded-radius reduced density matrix $\rho_B$ inside or arbitrarily close to the local stabilizer polytope $\STAB_{|B|}$, while still imposing an extensive variational energy barrier $\Estab(H)-E_0(H)=\Omega(n)$ against all global stabilizer states?
+
+Formulating this question precisely requires separating two inequivalent notions of ``long-range magic'' that appear in the literature:
+\begin{enumerate}
+  \item \emph{Local-RDM hidden magic}: every reduced density matrix $\rho_B$ on bounded interaction-graph neighborhoods lies inside (or close to) $\STAB_{|B|}$, even though the global state is non-stabilizer.
+  \item \emph{Circuit-depth or quantum-phase long-range magic}~\cite{EKLH21,WL25,WHLL26}: a state, or every state inside a low-energy density window as in the No Low-Energy Trivial Magic (NLTM) problem, cannot be prepared from any stabilizer state by a shallow quantum circuit (geometrically local in Ref.~\cite{EKLH21}, or bounded-fan-in two-qubit circuits with arbitrary connectivity in Refs.~\cite{WL25,WHLL26} and Sec.~\ref{sec:boundary}).
+\end{enumerate}
+
+The two notions are strictly distinct. The phase cat state $(\ket{0^n}+e^{i\theta}\ket{1^n})/\sqrt{2}$ ($\theta\notin\frac{\pi}{2}\mathbb{Z}$) exhibits local-RDM hidden magic on every proper subsystem $B\subsetneq[n]$, yet is prepared in depth~$1$ from a GHZ stabilizer state and therefore fails circuit-depth long-range magic. Our rigidity theorems govern the first notion: under the exact or asymptotically vanishing local-magic hypotheses appropriate to each physical regime, local-RDM hidden magic cannot sustain an extensive stabilizer energy penalty $\Estab(H)-E_0(H)=\Omega(n)$.
+
+Specifically, this obstruction holds across three regimes: for commuting Hamiltonians whose pure ground states are stabilizer-convex on radius-2 neighborhoods (or approximately so on radius-3 neighborhoods without a gap, reducing to radius~2 under commuting compression); for uniformly gapped noncommuting families whose exact ground states satisfy low-energy-band error detection $\delta_b(n)\to 0$ and iterated local-magic decay $\epsilon_R(n)\to 0$; and for gapless ground states---more generally, low-energy-density pure states obeying $(\braket{H}_\psi-E_0(H))/n\to 0$---satisfying both exterior mutual-information decay $I_R\to 0$ and $\epsilon_R\to 0$. At fixed nonzero $\epsilon_R$ within each regime's applicability window, the same machinery yields explicit linear-in-$\epsilon_R$ energy-density upper bounds and, contrapositively, quantitative local-magic certificates. Conversely, Proposition~\ref{prop:k0} locates the fixed support-cardinality quantifier boundary and its separation from NLTM.
+
+These questions connect commuting local Hamiltonian structure~\cite{BV05,AE11,Sch11,AE15}, topological quantum order (TQO)~\cite{BHM10}, Lieb--Robinson propagation and exponential clustering~\cite{LiR,NS06,HK}, correlation monogamy and product-state approximations~\cite{Hol73,KW04,BH16}, stabilizer entanglement and polytopic channels~\cite{FCYBC04,AP05,FNW15,GNW21,BGJ23}, the No Low-Energy Trivial States (NLTS) theorem~\cite{ABN}, the No Low-Energy Sampleable/Stabilizer/Almost-Clifford States (NLSS/NLCS/NLACS) program~\cite{GLG22,CCNN23,CCNN24}, and circuit-depth long-range magic~\cite{EKLH21,WL25,WHLL26}. In particular, Coble, Coudron, Nelson, and Nezhadi~\cite{CCNN23,CCNN24} showed that single-site non-Clifford modifications of CSS and NLTS Hamiltonians yield families with $\Estab-E_0=\Omega(n)$ and linear $T$-count lower bounds, while recent preprints formulate the NLTM conjecture~\cite{WL25} and construct candidate NLTM Hamiltonians from gauged sheaf locally testable codes~\cite{WHLL26}. Our theorems establish the complementary local-to-global rigidity constraints across arbitrary bounded-degree interaction graphs, including finite expander families where lattice block-product estimates fail.
+
+Table~\ref{tab:overview} summarizes our main results, hypotheses, and external inputs. Theorems~\ref{thm:commuting} and~\ref{thm:gapped}, Proposition~\ref{prop:stability}, Corollaries~\ref{cor:mi} and~\ref{cor:flat}, and Remark~\ref{rem:diagnostics} are proved from standard finite-dimensional quantum-information and spin-chain results~\cite{Lin75,Uhl76,HOT81,FvdG99,DDM03,HC17,Reg18,CG19,BBCCGH19,LSM61,Pfe70}. Proposition~\ref{prop:k0} builds on Property~1 (clustering of approximate codewords) of Anshu, Breuckmann, and Nirkhe~\cite{ABN} for the good quantum Tanner CSS codes of Leverrier and Z\'emor~\cite{LZ22} (recalled in Appendix~\ref{app:abn}), together with standard stabilizer facts~\cite{NC10} and a self-contained variance bound (Lemma~\ref{lem:var}), while preprints~\cite{FCYBC04,CCNN24,WL25,WHLL26} provide broader scientific context.
+
+\begin{table*}[tbp]
+\centering
+\footnotesize
+\caption{Summary of local stabilizer convexity rigidity regimes, hypotheses, global/local conclusions, and external inputs. Throughout, $H=\sum_a h_a$ is a finite sum of Hermitian terms of weight $\le w$, qubit degree $\le D$, and norm $\|h_a\|\le J$, with $b:=w+w(w-1)(D-1)$, $K_2:=b+w-1$, $K_3:=2b-1$, and $d_0:=1-1/\sqrt{2}$.}
+\label{tab:overview}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{2.2cm}>{\RaggedRight\arraybackslash}p{4.6cm}>{\RaggedRight\arraybackslash}p{3.0cm}>{\RaggedRight\arraybackslash}p{4.6cm}>{\RaggedRight\arraybackslash}p{2.2cm}@{}}
+\toprule
+Result / Regime & Locality / Marginals Hypothesis & Gap / Correlation Hypothesis & Global / Local Conclusion & Dependency \\
+\midrule
+\textbf{Theorem~\ref{thm:commuting}} (Commuting, exact structure) & Every pure ground state obeys $\rho_B\in\STAB_{|B|}$ on subsets $|B|\le K_2$ in radius-2 balls. \emph{Fixed sector $\mathcal{C}=\im G$ (Remark~\ref{rem:commuting}):} convexity for every unit vector in $\mathcal{C}$ on each $B_P$ ($|B_P|\le b$) when $\{GPG:P\in\Ploc\}$ commute on $\mathcal{C}$, or on each $B_{P_j}$ when $\{GP_jG:c_j\ne 0\}$ commute. & None (arbitrary frustration and degeneracy). & $\ker(H-E_0 I)=\bigoplus_{\gamma=1}^M \mathcal{D}_\gamma$ of locally generated stabilizer codes; stabilizer ground eigenbasis; $\rho_{\mathrm{gs}}\in\STAB_n$; exact local error detection; $\Estab=E_0$ (fixed sector: $\mathcal{C}=\bigoplus_\alpha\mathcal{D}_\alpha$ or $\Estab=E_0$, resp.). & Standard finite-dim.\ results \\
+\textbf{Proposition~\ref{prop:stability}} (Commuting, gapless approx.) & Every pure ground state obeys $\Dtr(\rho_B,\STAB_{|B|})\le\epsilon<\min(\epsilon_0(K_3),\epsilon_*)$ on subsets $|B|\le K_3$ in radius-3 balls, Eq.~\eqref{eq:eps0}. \emph{Fixed sector $\mathcal{C}$ with commuting $\{GP_jG:c_j\ne 0\}$ (item~3):} $\Dtr(\rho_{B_{P_j}},\STAB)\le\epsilon<\epsilon_*$ for every unit vector in $\mathcal{C}$. & None (gap-free; $n$-independent $\epsilon_0(K_3)$ or universal $\epsilon_*=d_0/6$). & In every ground sector $\mathcal{C}$ (or the fixed sector $\mathcal{C}$ in item~3), $\exists\ket{\psi}\in\mathcal{C}$ with $\eta_n\le 6\epsilon$, giving $0\le(\Estab-E_0)/n\le 6\cdot 2^w JD\epsilon$, Eqs.~\eqref{eq:prop1-disc}--\eqref{eq:prop1-energy}. & Standard finite-dim.\ results \\
+\textbf{Theorem~\ref{thm:gapped}} (Gapped noncommuting, low-energy band) & Exact pure ground state $\ket{\psi}$ obeys $\Dtr(\rho_{B_R(X_j)},\STAB)\le\epsilon_R$ at radius $R\ge 1$. & Band $[E_0,E_0+\Delta_b]$ (projector $G_b$), gap $g>0$ above $E_0+\Delta_b$, $\|G_b P_j G_b-\lambda_{P_j}G_b\|\le\delta_b$. & Linear discretization $\eta_n\le B_R$ ($B_R\le d_0$) and $(\Estab-E_0)/n\le 2^w JD\,B_R$ ($B_R<d_0$), Eqs.~\eqref{eq:BR}--\eqref{eq:thm2-energy}; yields $o(n)$ under iterated $n\to\infty$ then $R\to\infty$ ($\delta_b,\epsilon_R\to 0$). & Standard finite-dim.\ results \\
+\textbf{Corollary~\ref{cor:mi}} (Gapless state-level MI rigidity) & Any pure state $\ket{\psi}$: $\Dtr(\rho_{B_R(X_j)},\STAB)\le\epsilon_R$ for all relevant supports $X_j$ ($R\ge 1$). & Mutual information $I(X_j:B_R(X_j)^c)_\psi\le I_R$ (gap-free, no error detection). & Jointly $O(I_R+\epsilon_R)$ bound $\eta_{\mathrm{MI}}$, Eq.~\eqref{eq:mi-approx}; sharp $c_* I_R$ at $\epsilon_R=0$, Eq.~\eqref{eq:mi-exact}; energy bracket Eq.~\eqref{eq:mi-energy} for $\eta_{\mathrm{eff}}<d_0$. & Standard finite-dim.\ results \\
+\textbf{Corollary~\ref{cor:flat} \& Remark~\ref{rem:diagnostics}} (Flat-spectrum collapse, RoM \& anti-flatness) & Any pure $\ket{\psi}$, target $X$, buffer $A\supseteq X$: (a)~single-Pauli $\eta_X<d_0$ on $X$; or (b)~$\Dtr(\rho_A,\STAB_{|A|})\le\epsilon_R$ on the entire buffer $A$ (arbitrary $|X|$). & (a)~None beyond $\eta_X$; (b)~$I(X:A^c)_\psi\le I_R$ (no threshold). & (a)~$\Dtr(\rho_X,\pi_{\mathcal{S}_X})\le 2^{|X|-1}\eta_X$, Eq.~\eqref{eq:cor2a} ($2^{|X|}$ unavoidable, $m\ge 3$); (b)~$|X|$-independent collapse to $\STABProj_X$, Eqs.~\eqref{eq:cor2b}--\eqref{eq:cor2c}; RoM and anti-flatness bounds, Eqs.~\eqref{eq:rom}--\eqref{eq:antiflat}. & Standard finite-dim.\ results \\
+\textbf{Proposition~\ref{prop:k0}} (Fixed-$k_0$ quantifier boundary) & Maximally mixed on all $\le k_0$ sites ($\forall k_0\,\exists H^{(k_0)}$; $w,D$ depend on $k_0$); breaks $\STAB$ at radius~1. & Commuting, gap $\ge 1$, distance $\Omega(n)$, degeneracy $2^{\Omega(n)}$. & Exact $\Estab-E_0=\frac{1-1/\sqrt{2}}{2m}n$, Eq.~\eqref{eq:prop3-energy}; NLTS ($\Omega(\log n)$ depth); depth-1 preparation from a pure stabilizer state (fails NLTM). & Property~1 of Ref.~\cite{ABN} for codes~\cite{LZ22}; Ref.~\cite{NC10} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The remainder of the paper is organized as follows. Section~\ref{sec:setup} fixes notation and introduces the symplectic-twirling reduction from Pauli discretization to global stabilizer states. Section~\ref{sec:rigidity} presents the main rigidity theorems across commuting (Sec.~\ref{sec:commuting}), gapped noncommuting (Sec.~\ref{sec:gapped}), and gapless mutual-information rigidity, flat-spectrum collapse, and magic diagnostics (Sec.~\ref{sec:gapless}), followed by contrapositive benchmarks and the solvable matching-perturbed toric code crossover theorem (Sec.~\ref{sec:benchmarks}). Section~\ref{sec:boundary} establishes the fixed-$k_0$ quantifier boundary witness (Proposition~\ref{prop:k0}), and Sec.~\ref{sec:discussion} discusses open problems and scope boundaries. Complete, self-contained proofs appear in Appendices~\ref{app:commuting}--\ref{app:prop3}.
+
+\section{Setup and Notation}
+\label{sec:setup}
+
+Let $\Hilb=(\mathbb{C}^2)^{\otimes n}$ ($n\in\mathbb{Z}_{\ge 1}$) denote the $n$-qubit Hilbert space; state vectors are unit-normalized unless specified otherwise. Let $\mathcal{P}_n$ be the set of unsigned Hermitian $n$-qubit Pauli operators (tensor products of $I,X,Y,Z$). Modulo scalar phases, $\mathcal{P}_n$ identifies with the binary symplectic space $V=\mathbb{F}_2^{2n}$, where $[P]=(x,z)$ represents $X^x Z^z$ up to phase and two Paulis commute iff $[v,v']_{\mathrm{sp}}:=x\cdot z'+z\cdot x'=0\pmod{2}$; $L^\perp$ denotes the symplectic orthogonal complement of $L\subseteq V$. For a qubit subset $X\subseteq[n]$, we write $\mathcal{P}(X):=\{P\in\mathcal{P}_n:\supp P\subseteq X\}$, identified canonically with the $|X|$-qubit Pauli operators on $\Hilb_X$ by dropping identity tensor factors on $X^c$.
+
+On any $m$-qubit subsystem, $\STAB_m^{\mathrm{pure}}$ denotes the finite set of pure $m$-qubit stabilizer state projectors, of exact cardinality
+\begin{equation}
+\label{eq:Mm}
+\begin{aligned}
+M_m := |\STAB_m^{\mathrm{pure}}| &= 2^m \prod_{j=1}^m (2^j+1) \\
+&= 2^{(m^2+3m)/2}\prod_{j=1}^m(1+2^{-j}),
+\end{aligned}
+\end{equation}
+and $\STAB_m:=\conv(\STAB_m^{\mathrm{pure}})$ is the stabilizer polytope. For any nonempty subset $X\subseteq[n]$, let $\STABProj_X:=\{\pi_{\mathcal{S}}=2^{-|X|}\sum_{Q\in\mathcal{S}}Q:\mathcal{S}\subset\pm\mathcal{P}(X)\text{ abelian stabilizer group excluding }-I\}$ denote the set of normalized flat-spectrum stabilizer projectors on $X$, writing $\STABProj_m:=\STABProj_{[m]}$. A density matrix $\rho$ on $m$ qubits is \emph{stabilizer-convex} if $\rho\in\STAB_m$.
+
+Partial trace contracts the trace distance $\Dtr(\rho,\sigma):=\frac{1}{2}\|\rho-\sigma\|_1$ and maps $\STAB_m$ into $\STAB_{|A|}$ for any subset $A$ of an $m$-qubit system. Indeed, tracing out qubits from a pure stabilizer state retains precisely the stabilizer elements acting trivially on the discarded sites, yielding a normalized stabilizer projector, and linearity extends closure to $\STAB_m$. For any Hermitian Hamiltonian $H=\sum_a h_a$ on $n$ qubits, define
+\begin{equation}
+\label{eq:energies}
+E_0(H):=\lambda_{\min}(H), \qquad \Estab(H):=\min_{\sigma\in\STAB_n}\Tr(H\sigma),
+\end{equation}
+where $\Estab(H)$ is attained on a pure stabilizer state by linearity.
+
+Throughout this paper, $w,D\in\mathbb{Z}_{\ge 1}$ are positive integers, and $H=\sum_a h_a$ is a \emph{finite} sum of Hermitian local terms $h_a$, each supported on at most $w$ qubits with operator norm $\|h_a\|\le J$ ($J\ge 0$), such that every qubit belongs to $\supp h_a$ for at most $D$ terms (counted by term index $a$, with multiplicity if distinct terms share a support). Expanding $H$ in distinct nonidentity Paulis as $H=cI+\sum_j c_j P_j$ with \emph{nonzero merged coefficients} $c_j\ne 0$ defines the \emph{relevant Pauli index set} $\{P_j:c_j\ne 0\}$ (every such $P_j$ appears in at least one term $h_{a_0}$) and the full local Pauli set $\Ploc:=\bigcup_a(\mathcal{P}(\supp h_a)\setminus\{I\})\supseteq\{P_j:c_j\ne 0\}$. Degenerate scalar cases ($H=cI$ after merging, including cancelling terms or $J=0$) are noted in Appendix~\ref{app:det} and obey $\eta_n:=0$ and $\Estab(H)=E_0(H)$ trivially.
+
+In the \emph{interaction graph} $\Gint=([n],E_{\mathrm{int}})$, two distinct qubits are adjacent iff they belong to a common term support $\supp h_a$, so every $\supp h_a$ forms a clique. For a vertex $v\in[n]$ and integer $R\ge 0$, $\Ball_{\Gint}(v,R):=\{u:\dist_{\Gint}(u,v)\le R\}$; for a subset $X\subseteq[n]$, $B_R(X):=\{u:\dist_{\Gint}(u,X)\le R\}$. Von Neumann entropy is measured in nats, $S(\rho):=-\Tr(\rho\ln\rho)$, with quantum relative entropy $D(\rho\|\sigma):=\Tr(\rho(\ln\rho-\ln\sigma))$ and quantum mutual information $I(A:B)_\psi:=S(\rho_A)+S(\rho_B)-S(\rho_{AB})$.
+
+All quantitative rigidity bounds below pass through a common reduction from Pauli-expectation discretization to a global stabilizer state. Suppose a pure state $\ket{\psi}$ satisfies $\eta_n:=\max_j\dist(\braket{P_j}_\psi,\{0,\pm 1\})<1-1/\sqrt{2}$ across the relevant Paulis of $H=cI+\sum_j c_j P_j$ ($c_j\ne 0$). Any two ``large'' Paulis $P_j,P_{j'}$ with $\alpha:=\braket{P_j}_\psi$ and $\beta:=\braket{P_{j'}}_\psi$ obeying $|\alpha|,|\beta|\ge 1-\eta_n>1/\sqrt{2}$ must commute: if $P_j P_{j'}=-P_{j'}P_j$, then $(\alpha P_j+\beta P_{j'})^2=(\alpha^2+\beta^2)I$ implies $\alpha^2+\beta^2=\braket{\alpha P_j+\beta P_{j'}}_\psi\le\|\alpha P_j+\beta P_{j'}\|=\sqrt{\alpha^2+\beta^2}$, whence $\alpha^2+\beta^2\le 1$, contradicting $\alpha^2+\beta^2>1/2+1/2=1$. Hence the large Paulis span an isotropic subspace $L\subseteq V$.
+
+Choosing one Hermitian Pauli representative $Q_v$ per $v\in L^\perp$ and twirling $\ket{\psi}\bra{\psi}$ over the symplectic orthogonal complement $L^\perp$,
+\begin{equation}
+\label{eq:twirl}
+\sigma_n = \frac{1}{|L^\perp|}\sum_{v\in L^\perp} Q_v \ket{\psi}\bra{\psi} Q_v^\dagger \in \STAB_n,
+\end{equation}
+preserves every Pauli in $L$ identically and annihilates every Pauli outside $L$, discarding only relevant Hamiltonian Paulis of expectation magnitude at most $\eta_n$. By Parseval's identity and the Cauchy--Schwarz inequality applied to each of the at most $nD$ nonscalar terms $h_a$, $\sum_j |c_j|\le\sqrt{4^w-1}\,JDn\le 2^w JDn$ (Appendix~\ref{app:twirl}), yielding $\Estab(H)-\braket{H}_\psi\le\Tr(H\sigma_n)-\braket{H}_\psi\le 2^w JD\,\eta_n\,n$.
+
+\section{Local Stabilizer Convexity Rigidity Theorems}
+\label{sec:rigidity}
+
+\subsection{Commuting interactions: full ground-space structure and gapless linear stability}
+\label{sec:commuting}
+
+For each $P\in\Ploc$, write $N(P):=\{a:\supp h_a\cap\supp P\ne\varnothing\}$ and $B_P:=\bigcup_{a\in N(P)}\supp h_a$ for its single-Pauli interaction neighborhood. Define the neighborhood size bound $b:=w+w(w-1)(D-1)$, the radius-2 pair-subset size bound $K_2:=b+w-1=2w-1+w(w-1)(D-1)$, and the radius-3 pair-union size bound $K_3:=2b-1=2[w+w(w-1)(D-1)]-1$.
+
+\begin{theorem}[Commuting radius-2 stabilizer-code structure]
+\label{thm:commuting}
+Let $H=\sum_a h_a$ be a finite commuting local Hamiltonian ($[h_a,h_{a'}]=0$ for all $a,a'$) with Hermitian terms of support size at most $w\ge 1$ and qubit degree at most $D\ge 1$. Suppose every pure ground state of $H$ has stabilizer-convex marginals on every subset $B$ of size at most
+\begin{equation}
+\label{eq:K2}
+K_2 := 2w - 1 + w(w-1)(D-1)
+\end{equation}
+contained in a radius-2 interaction-graph ball of $\Gint$ (which holds automatically whenever every pure ground state has stabilizer-convex marginals on every full radius-2 ball of $\Gint$). Then the entire ground space decomposes as a finite orthogonal direct sum of locally generated stabilizer codes:
+\begin{equation}
+\label{eq:directsum}
+\ker\bigl(H - E_0(H)I\bigr) = \bigoplus_{\gamma=1}^M \mathcal{D}_\gamma, \qquad \Estab(H) = E_0(H),
+\end{equation}
+where each block $\mathcal{D}_\gamma$ is the $+1$ joint eigenspace of an abelian stabilizer group $\mathcal{F}_\gamma$ generated by signed local Paulis from $\pm\Ploc$ (each of weight $\le w$), and satisfies exact single-term local error detection: $\Pi_{\mathcal{D}_\gamma} P \Pi_{\mathcal{D}_\gamma} = \mu_P^{(\gamma)}\Pi_{\mathcal{D}_\gamma}$ with $\mu_P^{(\gamma)}\in\{0,\pm 1\}$ for every $P\in\Ploc$. Consequently, $\ker(H-E_0 I)$ admits a complete orthonormal basis of pure stabilizer states, and the normalized ground-space projector $\rho_{\mathrm{gs}}:=(\dim\ker(H-E_0 I))^{-1}\Pi_{\mathrm{gs}}$ lies in $\STAB_n$. The interactions may be frustrated, the ground-space degeneracy may be arbitrary (not necessarily a power of~$2$), and no spectral gap is required.
+\end{theorem}
+
+\begin{remark}[Subset sharpening and sharpness of the direct sum]
+\label{rem:commuting}
+Three observations clarify the scope and sharpness of Theorem~\ref{thm:commuting}. First, Appendix~\ref{app:thm1} applies stabilizer convexity solely to pure vectors lying \emph{within} each individual joint eigenspace $\mathcal{C}_\lambda$ of $\{h_a\}$; cross-sector superpositions between distinct tuples $\lambda\ne\lambda'$ are never invoked.
+
+Moreover, fix any nonzero joint ground eigenspace $\mathcal{C}=\im G$ with orthogonal projector $G$ ($\sum_a \lambda_a = E_0(H)$). If the compressed relevant Paulis $\{G P_j G: c_j\ne 0\}$ already pairwise commute on $\mathcal{C}$, then stabilizer convexity for every unit vector in $\mathcal{C}$ solely on each individual neighborhood $B_{P_j}$ (of size $\le b$, inside $\Ball_{\Gint}(u,2)$ for every $u\in\supp P_j$) suffices for $\Estab(H)=E_0(H)$. If moreover all compressed local Paulis $\{GPG:P\in\Ploc\}$ pairwise commute on $\mathcal{C}$, then stabilizer convexity for every unit vector in $\mathcal{C}$ solely on each $B_P$ ($P\in\Ploc$, size $\le b$) already yields $\mathcal{C}=\bigoplus_\alpha\mathcal{D}_\alpha$. This commutation holds automatically whenever $H$ has a unique ground state or satisfies exact single-term local error detection on $\mathcal{C}$; in particular, a unique ground state with stabilizer-convex marginals on each $B_P$ ($P\in\Ploc$) is itself a locally generated pure stabilizer state. Because a full radius-2 ball can exceed size~$b$ (for example, on the 5-qubit cycle $C_5$ with $w=D=2$, $b=4$ whereas every radius-2 ball has $5$ vertices), this sharpening restricts strictly to the subsets $B_P$.
+
+Second, the direct sum in Eq.~\eqref{eq:directsum} cannot be tightened to a single stabilizer code. Coupling two 6-qubit ferromagnetic Ising chains $\{0,\dots,5\}$ and $\{6,\dots,11\}$ by the local $Z$-diagonal projector $h_{5,6}=\ket{11}\bra{11}_{5,6}=\frac{1}{4}(I-Z_5-Z_6+Z_5 Z_6)$ yields
+\begin{equation}
+H_{12} = \sum_{i=0}^4\frac{I-Z_i Z_{i+1}}{2} + \sum_{i=6}^{10}\frac{I-Z_i Z_{i+1}}{2} + \ket{11}\bra{11}_{5,6}
+\end{equation}
+($w=D=2$, $K_2=5$). Its ground space $\ker(H_{12})=\operatorname{span}\{\ket{0^6 0^6},\ket{0^6 1^6},\ket{1^6 0^6}\}$ has dimension~$3$ (not a power of~$2$), yet every radius-2 ball on the 12-vertex path has size $\le 5$, leaving at least one site from each chain in its complement and completely decohering all off-diagonal coherences between the three basis states. Every pure ground state therefore has classical $Z$-diagonal radius-2 marginals, realizing an orthogonal direct sum of three one-dimensional stabilizer codes.
+
+Third, closure of $\STAB$ under partial trace ensures that stabilizer convexity on all full radius-2 balls implies the subset hypothesis of Theorem~\ref{thm:commuting}, whereas the converse is false: a depth-2, degree-3, 10-vertex ferromagnetic Ising tree has $K_2=7$ and admits non-stabilizer cat ground states whose marginals on all proper subsets are stabilizer mixtures. Thus Theorem~\ref{thm:commuting} operates under the strictly weaker subset condition, and radius~2 enters as a sufficient geometric condition (whether radius~1 suffices at fixed $(w,D)$ remains open; see Sec.~\ref{sec:discussion}).
+\end{remark}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  % ===== Panel (a): Left side (x = 0..8.1, y = 0..4.35) =====
+  \node[anchor=west,font=\small\bfseries] at (0.0, 4.48) {(a) Locality and remote-steering geometry};
+
+  % Top sub-box: Commuting radius-2 pair union
+  \draw[fill=blue!5,draw=blue!50,thick,rounded corners=5pt] (0.0, 2.28) rectangle (8.15, 4.18);
+  \node[anchor=west,font=\scriptsize\bfseries,blue!75!black] at (0.22, 3.94) {Commuting (Thm.~\ref{thm:commuting}): $B_P\cup\supp P'\subseteq\Ball_{\Gint}(u_1,2)$};
+  \draw[fill=blue!15,draw=blue!65,dashed] (2.45, 3.08) ellipse (1.55 and 0.56);
+  \node[font=\scriptsize,blue!85!black] at (1.56, 3.28) {$B_P$};
+  \draw[fill=orange!18,draw=orange!80!black] (4.45, 3.08) ellipse (1.10 and 0.44);
+  \node[anchor=west,font=\scriptsize,orange!80!black] at (5.68, 3.16) {$\supp P'$};
+  \fill[blue!85!black] (2.35, 2.96) circle (2.2pt) node[below=2pt,font=\scriptsize] {$u_1$};
+  \fill[red!75!black] (3.68, 2.96) circle (2.2pt) node[above=3pt,font=\scriptsize] {$x$};
+  \draw[thick,black!70] (2.35, 2.96) -- (3.68, 2.96) -- (4.85, 2.96);
+  \fill[black!75] (4.85, 2.96) circle (1.8pt);
+  \node[anchor=east,font=\scriptsize,black!75] at (7.95, 2.52) {$|B_P\cup\supp P'|\le K_2$};
+
+  % Bottom sub-box: Gapped / MI buffered steering
+  \draw[fill=teal!5,draw=teal!60!black,thick,rounded corners=5pt] (0.0, 0.05) rectangle (8.15, 1.98);
+  \node[anchor=west,font=\scriptsize\bfseries,teal!65!black] at (0.22, 1.74) {Buffered steering (Thm.~\ref{thm:gapped}, Cors.~\ref{cor:mi}--\ref{cor:flat}): $A=B_R(X)$};
+  \draw[fill=teal!14,draw=teal!70!black] (2.05, 0.94) ellipse (1.45 and 0.58);
+  \draw[fill=teal!32,draw=teal!80!black] (2.05, 0.94) ellipse (0.52 and 0.28);
+  \node[font=\scriptsize,teal!95!black] at (2.05, 0.94) {$X$};
+  \node[font=\scriptsize,teal!80!black] at (1.02, 1.24) {$A$};
+  \draw[fill=gray!12,draw=gray!70,rounded corners=3pt] (5.35, 0.46) rectangle (7.85, 1.42);
+  \node[font=\scriptsize,align=center] at (6.60, 0.94) {Remote $E\cup E'$\\HJW POVM};
+  \draw[<->,thick,red!70!black] (2.60, 0.94) -- (5.30, 0.94);
+  \node[font=\scriptsize,red!75!black,above] at (4.35, 0.96) {$\dist > R$};
+  \node[anchor=west,font=\tiny,black!75] at (0.22, 0.24) {$\Dtr(\rho_A,\STAB)\le\epsilon_R$;\; gap+LR (Thm.~\ref{thm:gapped}) or $I(X:E)\le I_R$ (Cors.~\ref{cor:mi}--\ref{cor:flat})};
+
+  % ===== Panel (b): Right side (x_shift = 9.55, plot 6.8 x 3.2) =====
+  \node[anchor=west,font=\small\bfseries] at (9.00, 4.48) {(b) Toric code crossover $e_R(L,\lambda)=\Theta(\min\{1,R\lambda\})$};
+
+  \begin{scope}[shift={(9.65, 0.70)}]
+    % Axes: x = log10 R in [0,4] -> 0..6.8; y = log10 lambda in [-8,0] -> 0..3.2
+    % Crossover line R*lambda = 1 <=> log10 lambda = -log10 R: (0, 3.2) -- (6.8, 1.6)
+    \fill[green!10] (0,0) -- (6.8,0) -- (6.8,1.6) -- (0,3.2) -- cycle;
+    % Exact certified interior of Theorem 2 window B_R < 1 - 1/sqrt(2) (for w=4, D=5, J=1/2)
+    \fill[blue!13] (4.68,0) -- (6.80,0) -- (6.80,0.94) -- (5.95,1.14) -- (5.44,1.26) -- (5.10,1.33) -- (4.93,1.36) -- (4.76,1.31) -- (4.68,1.10) -- cycle;
+    \draw[blue!65!black,densely dotted] (4.68,0) -- (4.68,1.10) -- (4.76,1.31) -- (4.93,1.36) -- (5.10,1.33) -- (5.44,1.26) -- (5.95,1.14) -- (6.80,0.94);
+    \fill[red!10] (0,3.2) -- (6.8,3.2) -- (6.8,1.6) -- cycle;
+
+    \draw[->,thick] (0,0) -- (7.05,0);
+    \draw[->,thick] (0,0) -- (0,3.45);
+    \node[font=\scriptsize] at (3.4, -0.56) {$\log_{10} R$};
+    \node[font=\scriptsize,rotate=90] at (-0.72, 1.6) {$\log_{10}\lambda$};
+
+    \draw[very thick,red!70!black,dashed] (0,3.2) -- (6.8,1.6);
+    \node[font=\scriptsize,red!70!black,rotate=-13.24] at (3.35, 2.57) {$R\lambda = 1$ crossover};
+
+    \node[font=\scriptsize,red!75!black,align=center] at (5.45, 2.68) {Saturation\\$e_R\to 1$};
+    \node[font=\scriptsize,green!50!black,align=center] at (2.15, 1.48) {Linear regime\\$e_R=\Theta(R\lambda)$};
+
+    % Theorem 2 finite-R window highlight: R=1000 (x=5.10), lambda=1e-7 (y=0.40)
+    \fill[blue!80!black] (5.10, 0.40) circle (2.2pt);
+    \draw[thin,blue!80!black,->] (4.50, 0.40) -- (4.98, 0.40);
+    \node[font=\tiny,blue!80!black,anchor=east] at (4.48, 0.40) {$(R=10^3,\lambda=10^{-7})$};
+    \node[font=\scriptsize,blue!80!black,align=center] at (5.76, 0.82) {Thm.~\ref{thm:gapped}\\window};
+
+    \foreach \lr/\xx in {0/0, 1/1.7, 2/3.4, 3/5.1, 4/6.8} {
+      \draw (\xx,0) -- (\xx,-0.08) node[below,font=\scriptsize] {\lr};
+    }
+    \foreach \ll/\yy in {-8/0, -6/0.8, -4/1.6, -2/2.4, 0/3.2} {
+      \draw (0,\yy) -- (-0.08,\yy) node[left,font=\scriptsize] {\ll};
+    }
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometric ingredients and crossover boundary. (a)~Top: in Theorem~\ref{thm:commuting}, when $x\in B_P\cap\supp P'$, choosing $a_1\in N(P)$ containing $x$ and $u_1\in\supp P\cap\supp h_{a_1}$ puts $B_P\cup\supp P'\subseteq\Ball_{\Gint}(u_1,2)$ with union size $|B_P\cup\supp P'|\le K_2$. Bottom: shared buffered-neighborhood geometry of Theorem~\ref{thm:gapped} and Corollaries~\ref{cor:mi}--\ref{cor:flat}, where $X$ sits inside a buffer $A=B_R(X)$ at graph distance $>R$ from the remote environment $E\cup E'$ carrying an HJW steering measurement; Theorem~\ref{thm:gapped} uses the indicator observable $F=2N_+-I$ with a spectral gap, band error detection, and Lieb--Robinson filtering (no mutual-information hypothesis), whereas Corollaries~\ref{cor:mi}--\ref{cor:flat}(b) replace the gap by mutual-information decay $I(X:E)\le I_R$ using three-outcome grouped steering (Corollary~\ref{cor:mi}) or adaptive Helstrom measurements (Corollary~\ref{cor:flat}(b)). (b)~Crossover diagram $e_R(L,\lambda)=\Theta(\min\{1,R\lambda\})$ for the matching-perturbed 2D toric code ($L>4R+8$ even), showing linear magic accumulation for $R\lambda\ll 1$, saturation $e_R\to 1$ for $R\lambda\gg 1$, and weak-field entry into Theorem~\ref{thm:gapped}'s finite-radius window at $R=10^3$, $\lambda=10^{-7}$.}
+\label{fig:geometry}
+\end{figure*}
+
+\noindent\textit{Proof idea for Theorem~\ref{thm:commuting}.}---We decompose $\ker(H-E_0 I)=\bigoplus_{\lambda\in\Lambda_0}\mathcal{C}_\lambda$ orthogonally into all nonzero joint eigenspaces of the commuting terms $\{h_a\}$ obeying $\sum_a\lambda_a=E_0(H)$, and work on a fixed sector $\mathcal{C}=\mathcal{C}_\lambda=\im G$ ($G=\prod_a\Pi_a$, where $\Pi_a$ is the spectral projector of $h_a$ onto eigenvalue $\lambda_a$) using the full local Pauli set $\Ploc$. For each $P\in\Ploc$, its local neighborhood $B_P=\bigcup_{a\in N(P)}\supp h_a$, projector $Q_P=\prod_{a\in N(P)}\Pi_a$, and compressed operator $A_P=Q_P P Q_P$ satisfy $|B_P|\le b$, $B_P\subseteq\Ball_{\Gint}(u,2)$ for all $u\in\supp P$, and $A_P|_{\mathcal{C}}=(GPG)|_{\mathcal{C}}$. Whenever $B_P\cap\supp P'\ne\varnothing$, picking $x\in B_P\cap\supp P'$, $a_1\in N(P)$ with $x\in\supp h_{a_1}$, and $u_1\in\supp P\cap\supp h_{a_1}$ places the union $B=B_P\cup\supp P'$ inside the radius-2 ball $\Ball_{\Gint}(u_1,2)$ with size $|B|\le K_2$ (Fig.~\ref{fig:geometry}(a)). Applying a finite-polytope inter-eigenspace coherence suppression lemma (Lemma~\ref{lem:coherence}) to superpositions $(\ket{u}+t\ket{v})/\sqrt{1+t^2}\in\mathcal{C}$ between distinct eigenspaces of $A_P|_{\mathcal{C}}$ forces $\Tr_{B^c}(\ket{u}\bra{v})=0$, whence $[A_P|_{\mathcal{C}},A_{P'}|_{\mathcal{C}}]=0$ for all $P,P'\in\Ploc$.
+
+Simultaneous diagonalization then splits $\mathcal{C}=\bigoplus_\alpha\mathcal{D}_\alpha$. On any fixed block $\mathcal{D}=\mathcal{D}_\alpha$ with eigenvalues $\mu_P$, the local nonnegative residual $\Tr([(I-Q_P)+(A_P-\mu_P I)^2]\rho_{B_P})=0$ forces $\mu_P\in\{0,\pm 1\}$. Letting $\mathcal{F}$ be the abelian group generated by $\{\mu_P P:P\in\Ploc,\mu_P=\pm 1\}$ with code space $\mathcal{D}'$, expanding $(h_a-\lambda_a I)^2$ in $\{I\}\cup\Ploc$ proves $\mathcal{D}\subseteq\mathcal{D}'\subseteq\mathcal{C}$, while showing that every $\mu_P=0$ Pauli in $\Ploc$ anticommutes with some $S\in\mathcal{F}$ establishes the reverse inclusion $\mathcal{D}'=\mathcal{D}$. The complete proof appears in Appendix~\ref{app:commuting}.
+
+Under approximate local stabilizer convexity ($\epsilon>0$), combining an $S^2$ spherical-cap bound with a discrete-stabilizer-overlap Wedderburn argument (Lemma~\ref{lem:wedderburn}) and a joint spectral-projector bound yields gap-free linear $6\epsilon$ stability below a single-exponential $n$-independent threshold.
+
+\begin{proposition}[Linear gapless quantitative stability for commuting Hamiltonians]
+\label{prop:stability}
+Under the commuting local Hamiltonian setup of Theorem~\ref{thm:commuting} (with $\|h_a\|\le J$), set $K_3:=2b-1=2[w+w(w-1)(D-1)]-1$, $\epsilon_*:=\frac{1-1/\sqrt{2}}{6}\approx 0.04882$, and
+\begin{equation}
+\label{eq:eps0}
+\epsilon_0(K_3) := \max\!\left(\frac{1}{M_{K_3}},\;\; \frac{1}{32\cdot 2^{K_3} + 8\cdot 2^{K_3/2} + 1}\right) > 0,
+\end{equation}
+which depends only on $(w,D)$ (independent of $n$, of the couplings $h_a$, and of any spectral gap). Suppose every pure ground state of $H$ satisfies $\Dtr(\rho_B,\STAB_{|B|})\le\epsilon$ on every subset $B$ of size at most $K_3$ contained in a radius-3 ball of $\Gint$ (implied by $\Dtr(\rho_B,\STAB_{|B|})\le\epsilon$ on all radius-3 balls).
+\begin{enumerate}
+  \item If $\epsilon < \epsilon_0(K_3)$, then on every joint ground sector $\mathcal{C}=\im G$, all compressed relevant Paulis $\{A_{P_j}|_{\mathcal{C}}\}$ (with $A_{P_j}|_{\mathcal{C}}=(GP_jG)|_{\mathcal{C}}$) commute \emph{exactly}, and there exists a pure ground state $\ket{\psi}\in\mathcal{C}$ obeying the linear discretization bound
+  \begin{equation}
+  \label{eq:prop1-disc}
+  \max_j \dist\bigl(\braket{P_j}_\psi,\{0,\pm 1\}\bigr) \le 6\epsilon.
+  \end{equation}
+  \item If moreover $\epsilon < \min\bigl(\epsilon_0(K_3),\epsilon_*\bigr)$, then $6\epsilon<1-1/\sqrt{2}$ and
+  \begin{equation}
+  \label{eq:prop1-energy}
+  0 \le \frac{\Estab(H)-E_0(H)}{n} \le 6\cdot 2^w JD\,\epsilon.
+  \end{equation}
+  Given $\epsilon<\epsilon_0(K_3)$, the condition $\epsilon<\epsilon_*$ holds automatically for every odd $K_3\ge 3$ because $\epsilon_0(K)$ is strictly decreasing with $\epsilon_0(2)=1/60<\epsilon_*$ and $\epsilon_0(3)\approx 3.576\times 10^{-3}<\epsilon_*$, whereas $K_3=1$ has $\epsilon_0(1)=1/6>\epsilon_*$. When $K_3=1$, necessarily $w=1$, and taking the product of single-site approximating stabilizer mixtures directly gives $(\Estab-E_0)/n\le 2JD\epsilon\le 12JD\epsilon$ for all $\epsilon\in[0,1]$.
+  \item Suppose $H$ has a unique ground state, or fix a joint ground sector $\mathcal{C}$ on which $\{A_{P_j}|_{\mathcal{C}}:c_j\ne 0\}$ already commute pairwise (Remark~\ref{rem:commuting}). Then the Wedderburn step is bypassed: assuming $\Dtr(\rho_{B_{P_j}},\STAB_{|B_{P_j}|})\le\epsilon$ for every unit vector in that fixed sector $\mathcal{C}$ solely on each radius-2 neighborhood $B_{P_j}$ (size $\le b$) directly yields $\ket{\psi}\in\mathcal{C}$ obeying Eq.~\eqref{eq:prop1-disc} for all $\epsilon\ge 0$, and Eq.~\eqref{eq:prop1-energy} whenever $\epsilon<\epsilon_*=(1-1/\sqrt{2})/6\approx 0.04882$, independently of $(w,D,n)$.
+\end{enumerate}
+\end{proposition}
+
+Two quantitative aspects of Proposition~\ref{prop:stability} deserve note. First, for a generic finite generating set $\mathcal{F}_B$ of cardinality $|\mathcal{F}_B|$, the $S^2$ spherical-cap argument (Lemma~\ref{lem:wedderburn}(a)) gives the sufficient threshold $1/|\mathcal{F}_B|$ (the first branch of Eq.~\eqref{eq:eps0}, active at $K_3=1$). For the stabilizer polytope, however, any two pure $|B|$-qubit stabilizer states satisfy either $\braket{s_1|s_2}=0$ or $|\braket{s_1|s_2}|\ge 2^{-|B|/2}$ (proved in three lines by Pauli trace orthogonality in Appendix~\ref{app:prop1}). Exploiting this gap inside a noncommutative Wedderburn block (Lemma~\ref{lem:wedderburn}(b)) upgrades the general threshold from super-exponential $1/M_{K_3}=2^{-\Theta(K_3^2)}$ to single-exponential $2^{-\Theta(K_3)}$ for every $K_3\ge 3$: at $w=D=2$ ($K_3=7$, $M_7=81{,}284{,}860{,}800$), this raises $\epsilon_0(7)$ from $1.23\times 10^{-11}$ to $2.388\times 10^{-4}$ (Fig.~\ref{fig:quantitative}(b)).
+
+Second, $\epsilon_0(K_3)$ represents a sufficient local trace-distance condition rather than a fault-tolerance threshold. At higher $(w,D)$, such as unperturbed 2D topological codes with $w=D=4$ ($K_3=79$, $\epsilon_0(79)\approx 5.2\times 10^{-26}$) or $w=4,D=5$ ($K_3=103$, $\epsilon_0(103)\approx 3.1\times 10^{-33}$), the general degenerate threshold remains tiny, so practical finite-$\epsilon$ guarantees come primarily from item~3's $(w,D,n)$-independent threshold $\epsilon_*\approx 0.04882$ whenever compressed relevant Paulis commute (for example, in unique ground states or TQO-1 code sectors). Single-qubit rotated states $\cos(\theta/2)\ket{0}+\sin(\theta/2)\ket{1}$ further confirm that the linear $O(\epsilon)$ scaling of Pauli discretization cannot be improved to $o(\epsilon)$.
+
+\subsection{Gapped noncommuting interactions and quasi-degenerate low-energy bands}
+\label{sec:gapped}
+
+In finite-size gapped topological phases under weak local perturbations~\cite{BHM10}, exact ground-space degeneracy can split into a quasi-degenerate low-energy band $[E_0,E_0+\Delta_b]$, separated by a bulk spectral gap $g>0$ from all higher excited states. Theorem~\ref{thm:gapped} handles arbitrary band width $\Delta_b\ge 0$ with zero explicit dependence on $\Delta_b$ or remote environment volume, unit coefficient on the low-energy-band error-detection parameter $\delta_b$, and strictly linear local-magic scaling.
+
+\begin{theorem}[Linear approximate rigidity for gapped noncommuting low-energy bands]
+\label{thm:gapped}
+Let $H_n=\sum_a h_a$ on $n$ qubits be a finite sum of Hermitian terms (possibly noncommuting) with support size $\le w\ge 1$, qubit degree $\le D\ge 1$, and $\|h_a\|\le J$. Suppose there exist $\Delta_b\ge 0$ and $g>0$ such that $\spec(H_n)\cap(E_0(H_n)+\Delta_b,\,E_0(H_n)+\Delta_b+g)=\varnothing$, and let $G_b:=\One_{[E_0,E_0+\Delta_b]}(H_n)$ be the low-energy-band spectral projector (reducing to the exact ground projector when $\Delta_b=0$). Fix an \emph{exact} pure ground state $\ket{\psi}$ of $H_n$ ($H_n\ket{\psi}=E_0(H_n)\ket{\psi}$, $\rho=\ket{\psi}\bra{\psi}$) and an integer radius $R\ge 1$. Suppose that for every relevant nonidentity Pauli $P_j$ ($c_j\ne 0$ in $H_n=cI+\sum_j c_j P_j$, with support $X_j=\supp P_j$ and neighborhood $B_R(X_j)$):
+\begin{enumerate}
+  \item \emph{(Approximate local stabilizer convexity at radius $R$.)} There exists $\sigma_{B_R(X_j)}\in\STAB_{|B_R(X_j)|}$ such that $\Dtr(\rho_{B_R(X_j)},\sigma_{B_R(X_j)})\le\epsilon_R$ (implied by $\Dtr(\rho_B,\STAB_{|B|})\le\epsilon_R$ on every interaction-graph ball $B$ of radius $R+1$).
+  \item \emph{(Approximate low-energy-band error detection for the relevant Hamiltonian Paulis, implied by approximate TQO-1 on $G_b$.)} There exists a real scalar $\lambda_{P_j}$ such that $\|G_b P_j G_b-\lambda_{P_j} G_b\|\le\delta_b$ (in particular, this holds if $\|G_b P_j G_b-\braket{P_j}_\psi G_b\|\le\delta_b$).
+\end{enumerate}
+Set $v_0:=2J\max(1,wD)$, $v:=1+e v_0$, $C_*:=2w/\pi+1+4v/(\pi g)$, $\mu_*:=\min(1/2,g/(4v))$, and, for $\epsilon_R,\delta_b\ge 0$,
+\begin{equation}
+\label{eq:BR}
+B_R := C_* e^{-\mu_* R} + \delta_b + (4+6\sqrt{2})\epsilon_R.
+\end{equation}
+Then $\eta_n:=\max_j\dist(\braket{P_j}_\psi,\{0,\pm 1\})\in[0,1/2]$ obeys $\sqrt{2}\,\eta_n(1-\eta_n)\le B_R$ for all $R\ge 1$ and $\epsilon_R,\delta_b\ge 0$ (hence $\eta_n\le\min\bigl(\sqrt{2}\,B_R,\,C_* e^{-\mu_* R}+\delta_b+4\sqrt{2\epsilon_R}\bigr)$ unconditionally). Whenever $B_R\le 1-1/\sqrt{2}$,
+\begin{equation}
+\label{eq:thm2-disc}
+\begin{aligned}
+\eta_n &= \max_j\dist\bigl(\braket{P_j}_\psi,\{0,\pm 1\}\bigr) \\
+&\le C_* e^{-\mu_* R} + \delta_b + (4+6\sqrt{2})\epsilon_R,
+\end{aligned}
+\end{equation}
+and whenever $B_R<1-1/\sqrt{2}$,
+\begin{equation}
+\label{eq:thm2-energy}
+\begin{aligned}
+0 &\le \frac{\Estab(H_n)-E_0(H_n)}{n} \\
+&\le 2^w JD\Bigl(C_* e^{-\mu_* R} + \delta_b + (4+6\sqrt{2})\epsilon_R\Bigr).
+\end{aligned}
+\end{equation}
+In particular, for any uniformly gapped family (fixed $w,D,J,g$) whose low-energy bands obey $\lim_{n\to\infty}\delta_b(n)=0$ and whose exact ground states satisfy $\lim_{n\to\infty}\epsilon_R(n)=0$ at \emph{each fixed} $R\ge 1$, every fixed $R$ sufficiently large that $C_* e^{-\mu_* R}<1-1/\sqrt{2}$ yields $0\le\limsup_{n\to\infty}(\Estab(H_n)-E_0(H_n))/n\le 2^w JD C_* e^{-\mu_* R}$; taking $R\to\infty$ then proves $\Estab(H_n)-E_0(H_n)=o(n)$.
+\end{theorem}
+
+\noindent\textit{Proof idea for Theorem~\ref{thm:gapped}.}---For a fixed relevant Pauli $P$ with support $X$, buffer $A=B_R(X)$, complement $E=[n]\setminus A$, and sign chosen so $m=\braket{P}_\psi\in[0,1]$, we append an inert $2^{|A|}$-dimensional auxiliary register $E'$ in $\ket{0}_{E'}$ with $\widetilde{H}=(H_n-E_0 I)\otimes I_{E'}$ and $\ket{\Psi}=\ket{\psi}_{AE}\otimes\ket{0}_{E'}$. By Uhlmann's theorem~\cite{Uhl76} and Fuchs--van de Graaf~\cite{FvdG99}, $\sigma_A=\sum_s p_s\ket{s}\bra{s}\in\STAB_{|A|}$ admits a purification $\ket{\widetilde{\Psi}}$ on $A\cup E\cup E'$ with $|\braket{\Psi|\widetilde{\Psi}}|=\mathrm{Fid}(\rho_A,\sigma_A)\ge 1-e_{\mathrm{loc}}$ ($e_{\mathrm{loc}}:=\Dtr(\rho_A,\sigma_A)$). Using the Hughston--Jozsa--Wootters (HJW) steering POVM $\{M_s\}$ on $E\cup E'$~\cite{HJW}, we group the $+1$-expectation outcomes ($x_s:=\braket{s|P|s}=+1$) into $N_+:=\sum_{s:x_s=+1}M_s$ and form the remote indicator steering observable $F:=2N_+-I_{EE'}$ ($\|F\|\le 1$). Setting $\Pi_\pm:=(I\pm P)/2$ and applying Cauchy--Schwarz to the single three-outcome POVM $\{\Pi_+\otimes N_+,\Pi_-\otimes N_+,I-I_A\otimes N_+\}$ yields a joint Hellinger bound linking the $+1$- and $-1$-sector errors linearly in $e_{\mathrm{loc}}$; setting $a=1/\sqrt{2}$ in the resulting quadratic lower bound and maximizing the joint error coefficient over $m\in[0,1]$ proves
+\begin{equation}
+\label{eq:indicator}
+\sqrt{2}\,d(1-d) \le \bigl(\braket{PF}_\Psi - m\braket{F}_\Psi\bigr) + (4+6\sqrt{2})\epsilon_R,
+\end{equation}
+where $d:=\min(m,1-m)$.
+
+Next, writing $\tau_t(P):=e^{it\widetilde{H}}Pe^{-it\widetilde{H}}$, a one-sided Lieb--Robinson recursion~\cite{LiR,NS06} tracking chains from $X$ bounds $\|[\tau_t(P),F]\|\le 2|X|e^{-R}(e^{v|t|}-1)$ independently of $|E\cup E'|$. Passing to the shifted eigenbasis of $\widetilde{H}$, let $\Pi_\omega$ project onto the $\omega$-eigenspace of $H_n-E_0 I$ for $0\le\omega\le\Delta_b$, and set $\widetilde{\Pi}_\omega:=\Pi_\omega\otimes I_{E'}$, $\widetilde{G}_b:=G_b\otimes I_{E'}=\sum_{0\le\omega\le\Delta_b}\widetilde{\Pi}_\omega$, and $\Delta_P:=G_b P G_b-m G_b$. By Pythagoras, $\|\Delta_P\ket{\psi}\|\le\|(G_b P G_b-\lambda_P G_b)\ket{\psi}\|\le\delta_b$ with unit constant. Although $\|G_b P G_b-\lambda_P G_b\|\le\delta_b$ and $\|G_b P G_b-mG_b\|\le\delta_b$ are not equivalent in operator norm---the latter can exceed the former by a factor of~$2$---the former already suffices here without any factor-of-2 loss.
+
+Finally, in the commutator $C(t)=\braket{\Psi|[\tau_t(P),F]|\Psi}$, $[P,F]=0$ gives $C(0)=0$, so $C(t)/t$ is smooth and all even-$t$ cosine and zero-frequency imaginary terms vanish identically in the Gaussian-filtered integral $\mathcal{I}_\alpha=\frac{i}{2\pi}\int_{\mathbb{R}}e^{-\alpha t^2}C(t)\,dt/t$. Because $\ket{\Psi}$ is an exact ground state ($\widetilde{H}\ket{\Psi}=0$), every band eigenvalue obeys $\omega\ge 0$, so $r(\omega):=1-\operatorname{erf}(\omega/(2\sqrt{\alpha}))\in(0,1]$ and the low-energy-band discrepancy between $\braket{PF}_\Psi-m\braket{F}_\Psi$ and $\mathcal{I}_\alpha$ equals $\operatorname{Re}\braket{\Psi|(\Delta_P\otimes I_{E'})R_{\mathrm{band}}F|\Psi}$ with $0\preceq R_{\mathrm{band}}:=\sum_{0\le\omega\le\Delta_b}r(\omega)\widetilde{\Pi}_\omega\preceq\widetilde{G}_b\preceq I$. This exact unit-norm bound yields $|\braket{PF}_\Psi-m\braket{F}_\Psi|\le C_* e^{-\mu_* R}+\delta_b$ with zero dependence on $\Delta_b$. Substituting into Eq.~\eqref{eq:indicator} and invoking the symplectic twirl~\eqref{eq:twirl} completes Eqs.~\eqref{eq:thm2-disc}--\eqref{eq:thm2-energy} (full details in Appendix~\ref{app:gapped}).
+
+Three subtleties govern the physical applicability of Theorem~\ref{thm:gapped}. First, because $\Dtr(\rho_{B_R(X)},\STAB_{|B_R(X)|})$ is nondecreasing in $R$ at fixed $n$, the asymptotic $o(n)$ statement explicitly employs the \emph{iterated} limit $\lim_{n\to\infty}\epsilon_R(n)=0$ at each fixed $R$, followed by $R\to\infty$. Moreover, $\Delta_b$, $g$, and $\delta_b$ must be controlled independently: for any unique gapped ground state, one may take $\Delta_b=\delta_b=0$ directly, whereas in a $\mathbb{Z}_2$ symmetry-breaking cat band, $\mathbb{Z}_2$ parity eliminates off-diagonal matrix elements of symmetry-even relevant Paulis between opposite-parity states while asymptotic local indistinguishability drives their diagonal splitting---and hence $\delta_b$---to zero as $n\to\infty$.
+
+Second, writing $b_R:=C_* e^{-\mu_* R}+\delta_b$ and $d_0:=1-1/\sqrt{2}$, the joint condition to enter Eq.~\eqref{eq:thm2-energy} is $b_R<d_0$ and $\epsilon_R<(d_0-b_R)/(4+6\sqrt{2})$, approaching the limiting threshold $\epsilon_R<\frac{4\sqrt{2}-5}{28}\approx 0.023459$ as $b_R\to 0$. This improves by a factor of $\frac{16(2\sqrt{2}+1)}{7}\approx 8.75$ over the square-root transfer bound $4\sqrt{2\epsilon_R}$ in Appendix~\ref{app:hjw}. Equivalently, for $J>0$ and $\Delta_{\mathrm{stab}}:=(\Estab-E_0)/(2^w JDn)$, contrapositive inversion of Eq.~\eqref{eq:thm2-energy} yields the linear local-magic lower bound
+\begin{equation}
+\label{eq:thm2-contra}
+\epsilon_R \ge \frac{[\min(\Delta_{\mathrm{stab}},\,d_0)-b_R]_+}{4+6\sqrt{2}},
+\end{equation}
+which scales linearly as $\Omega(\Delta_{\mathrm{stab}})$ once $b_R\ll\Delta_{\mathrm{stab}}$.
+
+Third, Theorem~\ref{thm:gapped}'s finite-radius window is strictly non-vacuous in interacting noncommuting topological models. In the matching-perturbed 2D toric code $H_\lambda=\sum_v\frac{I-A_v}{2}+\sum_p\frac{I-B_p}{2}-\lambda\sum_{e\in\mathcal{M}}Z_e$ of Sec.~\ref{sec:benchmarks} ($0<\lambda\le 1$), stripping the additive scalar $L^2 I$ yields $w=4$, $D=5$, and $J=\max(1/2,\lambda)$ ($J=1/2$ for $0<\lambda\le 1/2$). Using the $O(R\lambda)$ bound $e_R(L,\lambda)\le(2R+3)\lambda/2$ of Appendix~\ref{app:toric}, choosing $R=1000$ ($C_* e^{-\mu_* R}<4.65\times 10^{-3}$ at $J=1/2,g\approx 2$) and $\lambda=10^{-7}$ for any even $L>4008$ yields $e_R\le 1.0015\times 10^{-4}$, $B_R<5.90\times 10^{-3}\ll d_0$, and $(\Estab-E_0)/n\le 40B_R<0.236$ (dropping to $40B_{1200}<0.091$ at $R=1200$ for any even $L>4808$), strictly beating the maximally mixed baseline $\Tr(H_\lambda\cdot I/2^n)/n-E_0/n>0.5$.
+
+At the same time, the exact stabilizer energy-density excess $(\Estab(H_\lambda)-E_0(H_\lambda))/n$ at $\lambda=10^{-7}$ is $(\sqrt{1+\lambda^2}-1)/4\approx 1.25\times 10^{-15}$, attained by the unperturbed toric code stabilizer ground state. Thus Eq.~\eqref{eq:thm2-energy} functions as a general structural energy-density guarantee rather than a competitive variational optimizer; constructing natural noncommuting expander-graph families inside Eq.~\eqref{eq:thm2-energy} remains an open problem (Sec.~\ref{sec:discussion}).
+
+\subsection{Gapless mutual-information rigidity, flat-spectrum collapse, and physical diagnostics}
+\label{sec:gapless}
+
+Dropping the spectral gap, low-energy-band error detection, and Lieb--Robinson propagation altogether replaces dynamical clustering by quantum data processing~\cite{Hol73,Lin75,HOT81}, complementing correlation-monogamy and product-state approximation frameworks~\cite{KW04,BH16}.
+
+\begin{corollary}[Gapless pure-state mutual-information rigidity with optimal constant]
+\label{cor:mi}
+Let $\ket{\psi}$ be \emph{any} pure $n$-qubit state and let $H=\sum_a h_a$ be \emph{any} finite local Hamiltonian with Hermitian terms (weight $\le w\ge 1$, degree $\le D\ge 1$, $\|h_a\|\le J$; no commutativity, gap, or error detection assumed). Fix an integer radius $R\ge 1$. Suppose that for every relevant nonidentity Pauli $P_j$ ($c_j\ne 0$, $X_j=\supp P_j$), $\Dtr(\rho_{B_R(X_j)},\STAB_{|B_R(X_j)|})\le\epsilon_R$ and $I(X_j:B_R(X_j)^c)_\psi\le I_R$ (in nats). Then
+\begin{equation}
+\label{eq:mi-approx}
+\begin{aligned}
+\dist\bigl(\braket{P_j}_\psi,\{0,\pm 1\}\bigr) &\le \eta_{\mathrm{MI}} \\
+&:= \min\!\Bigl(\sqrt{2I_R}+4\sqrt{2\epsilon_R}, \\
+&\qquad\quad 8\bigl(\sqrt{I_R}+\sqrt{2\epsilon_R}\bigr)^2+2\epsilon_R\Bigr).
+\end{aligned}
+\end{equation}
+In particular, the second branch is jointly $O(I_R+\epsilon_R)$ (bounded above by $16I_R+34\epsilon_R$). Under \emph{exact} local stabilizer convexity ($\epsilon_R=0$), this sharpens to the exact unimprovable linear constant
+\begin{equation}
+\label{eq:mi-exact}
+\begin{aligned}
+\dist\bigl(\braket{P_j}_\psi,\{0,\pm 1\}\bigr) &\le c_* I_R, \\
+c_* &:= \frac{2}{3\ln(4/3)} \approx 2.3174.
+\end{aligned}
+\end{equation}
+Equality in Eq.~\eqref{eq:mi-exact} is attained by the 4-qubit state $\ket{\Psi_{1/2}}=\frac{1}{\sqrt{2}}\ket{000}_A\ket{0}_E+\frac{1}{\sqrt{2}}\ket{\Phi^+}_{01}\ket{1}_2\ket{1}_E$ ($X=\{0\}$, $A=\{0,1,2\}$, $E=\{3\}$, $P=Z_0$), realized with $B_1(\{0\})=A$ by $H=h_1+h_2+h_3$ ($h_1=Z_0$, $h_2=Z_0Z_1Z_2$, $h_3=-Z_0Z_1Z_2$), which satisfies $\rho_A\in\STAB_3$, $\dist(\braket{Z_0},\{0,\pm 1\})=1/2$, and $I(X:E)=\frac{3}{4}\ln(4/3)$. More generally, with binary entropy $h(u):=-u\ln u-(1-u)\ln(1-u)$ in nats, the family $\ket{\Psi_p}=\sqrt{p}\ket{000}_A\ket{0}_E+\sqrt{1-p}\ket{\Phi^+}_{01}\ket{1}_2\ket{1}_E$ pointwise saturates the entire concave curve $I(X:E)=f(p):=h(\frac{1+p}{2})-(1-p)\ln 2$ for $p\in[0,1]$ (Fig.~\ref{fig:quantitative}(a)). Setting $\eta_{\mathrm{eff}}:=c_* I_R$ when $\epsilon_R=0$ (noting $c_* I_R\le\min(\sqrt{2I_R},8I_R)$ whenever $c_* I_R<1-1/\sqrt{2}$) and $\eta_{\mathrm{eff}}:=\eta_{\mathrm{MI}}$ when $\epsilon_R>0$, whenever $\eta_{\mathrm{eff}}<1-1/\sqrt{2}$,
+\begin{equation}
+\label{eq:mi-energy}
+\begin{aligned}
+-\frac{\braket{H}_\psi - E_0(H)}{n} &\le \frac{\Estab(H)-\braket{H}_\psi}{n} \\
+&\le 2^w JD\,\eta_{\mathrm{eff}}.
+\end{aligned}
+\end{equation}
+\end{corollary}
+
+When $\ket{\psi}$ is a ground state ($\braket{H}_\psi=E_0(H)$), the left-hand side of Eq.~\eqref{eq:mi-energy} vanishes; for general excited states it can be strictly negative (e.g., for $n=w=D=J=R=1$, $H=Z$, $\ket{\psi}=\ket{0}$, one has $\epsilon_R=I_R=0$ and $(\Estab-\braket{H}_\psi)/n=-2$). Moreover, the \emph{global pure-state} hypothesis in Corollary~\ref{cor:mi} and Corollary~\ref{cor:flat}(b) below cannot be relaxed to mixed global states: the product mixed state $\rho=(\frac{3}{4}\ket{0}\bra{0}+\frac{1}{4}\ket{1}\bra{1})^{\otimes n}$ obeys $\epsilon_R=I_R=0$ on every region yet has $\braket{Z_0}_\rho=1/2$ and non-flat $\rho_{\{0\}}$ ($\Dtr(\rho_{\{0\}},\STABProj_1)=1/4$). If mutual information is measured in bits, $I_{\mathrm{nats}}=(\ln 2)I_{\mathrm{bits}}$ tightens the constants accordingly.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  % ===== Panel (a): Exact concave envelope f(p) and optimal secant p/c_* =====
+  \node[anchor=west,font=\small\bfseries] at (-0.82, 3.68) {(a) Exact MI envelope $f(p)$ ($\epsilon_R=0$) and $c_* = 2/[3\ln(4/3)]$};
+  \begin{scope}[shift={(0.0, 0.0)}]
+    % x = p in [0,1] -> 0..6.8; y = I in [0,0.25] -> 0..3.2 (scale y * 12.8)
+    \draw[->,thick] (0,0) -- (7.05,0);
+    \draw[->,thick] (0,0) -- (0,3.42);
+    \node[font=\scriptsize] at (3.40, -0.56) {$p=|\braket{P}_\psi|$};
+    \node[font=\scriptsize,rotate=90] at (-0.78, 1.60) {$I(X:E)$ [nats]};
+
+    % Exact curve f(p) sampled at 21 points
+    \draw[very thick,blue!75!black] plot[smooth] coordinates {
+      (0.000, 0.000) (0.340, 0.428) (0.680, 0.823) (1.020, 1.186) (1.360, 1.517)
+      (1.700, 1.814) (2.040, 2.077) (2.380, 2.304) (2.720, 2.496) (3.060, 2.649)
+      (3.400, 2.762) (3.740, 2.832) (4.080, 2.856) (4.420, 2.830) (4.760, 2.749)
+      (5.100, 2.605) (5.440, 2.387) (5.780, 2.079) (6.120, 1.654) (6.460, 1.053)
+      (6.800, 0.000)
+    };
+    % Piecewise-linear secant (3/2 ln(4/3)) min(p, 1-p)
+    \draw[thick,red!75!black,dashed] (0,0) -- (3.400,2.762) -- (6.800,0);
+
+    % Saturation point at p=1/2
+    \fill[red!75!black] (3.400,2.762) circle (2.4pt);
+    \draw[dotted,gray] (3.400,0) -- (3.400,2.762) -- (0,2.762);
+    \node[font=\scriptsize,blue!75!black,anchor=west] at (4.55, 2.98) {$I=f(p)$ ($\ket{\Psi_p}$)};
+    \node[font=\scriptsize,red!75!black,anchor=west] at (0.55, 0.34) {$\dist(p,\{0,1\})/c_*$};
+    \node[font=\scriptsize,red!75!black,anchor=south east] at (3.25, 2.84) {$(\tfrac{1}{2},\,\tfrac{3}{4}\ln\tfrac{4}{3})$};
+
+    \foreach \pp/\xx in {0/0, 0.25/1.7, 0.5/3.4, 0.75/5.1, 1/6.8} {
+      \draw (\xx,0) -- (\xx,-0.08) node[below,font=\scriptsize] {\pp};
+    }
+    \foreach \ii/\yy in {0/0, 0.1/1.28, 0.2/2.56} {
+      \draw (0,\yy) -- (-0.08,\yy) node[left,font=\scriptsize] {\ii};
+    }
+  \end{scope}
+
+  % ===== Panel (b): Proposition 1 threshold comparison log10 eps_0(K) vs K=1..8 =====
+  \node[anchor=west,font=\small\bfseries] at (8.55, 3.68) {(b) Gap-free commuting thresholds $\log_{10}\epsilon_0(K)$};
+  \begin{scope}[shift={(9.35, 0.0)}]
+    % x = K in [1,8] -> (K-1)*6.8/7; y = log10 eps in [-14,0] -> (y+14)*3.2/14
+    \draw[->,thick] (0,0) -- (7.05,0);
+    \draw[->,thick] (0,0) -- (0,3.42);
+    \node[font=\scriptsize] at (3.40, -0.56) {$K$};
+    \node[font=\scriptsize,rotate=90] at (-0.78, 1.60) {$\log_{10}\epsilon$};
+
+    % Universal eps_* = -1.311 -> y = 2.900
+    \draw[thick,teal!70!black,dotted] (0,2.900) -- (6.800,2.900);
+    \node[font=\scriptsize,teal!70!black,anchor=south east] at (6.800, 2.95) {Prop.~\ref{prop:stability}(3) universal $\epsilon_*\approx 0.0488$};
+
+    % Lemma A.2(b) single-exponential
+    \draw[very thick,blue!75!black] plot[mark=*,mark size=1.5pt] coordinates {
+      (0.000, 2.770) (0.971, 2.706) (1.943, 2.641) (2.914, 2.575)
+      (3.886, 2.508) (4.857, 2.440) (5.829, 2.372) (6.800, 2.304)
+    };
+    % Lemma A.2(a) 1/M_K
+    \draw[thick,red!75!black,dashed] plot[mark=square*,mark size=1.4pt] coordinates {
+      (0.000, 3.022) (0.971, 2.794) (1.943, 2.507) (2.914, 2.157)
+      (3.886, 1.741) (4.857, 1.258) (5.829, 0.706) (6.800, 0.087)
+    };
+
+    \draw[thin,blue!75!black] (6.15, 2.34) -- (6.15, 2.20);
+    \node[font=\tiny,blue!75!black,anchor=north east,align=right] at (6.92, 2.22) {Single-exp.\\[-1pt]$(32{\cdot}2^K{+}8{\cdot}2^{K/2}{+}1)^{-1}$};
+    \draw[thin,red!75!black] (5.34, 0.99) -- (4.45, 0.76);
+    \node[font=\scriptsize,red!75!black,anchor=east] at (4.42, 0.72) {Generic $1/M_K=2^{-\Theta(K^2)}$};
+
+    \foreach \kk/\xx in {1/0, 2/0.971, 3/1.943, 4/2.914, 5/3.886, 6/4.857, 7/5.829, 8/6.800} {
+      \draw (\xx,0) -- (\xx,-0.08) node[below,font=\scriptsize] {\kk};
+    }
+    \foreach \le/\yy in {-14/0, -10/0.914, -6/1.829, -2/2.743, 0/3.200} {
+      \draw (0,\yy) -- (-0.08,\yy) node[left,font=\scriptsize] {\le};
+    }
+  \end{scope}
+\end{tikzpicture}
+\caption{Quantitative envelopes of the gapless theorems. (a)~Under exact local stabilizer convexity ($\epsilon_R=0$), pointwise saturation of the mutual-information lower bound $I(X:E)\ge f(p)=h(\frac{1+p}{2})-(1-p)\ln 2$ (Corollary~\ref{cor:mi}) by the 4-qubit family $\ket{\Psi_p}$ (solid blue), meeting at $p=1/2$ the optimal piecewise-linear secant $\dist(p,\{0,1\})/c_*$ (dashed red) with $c_*=2/[3\ln(4/3)]\approx 2.3174$. (b)~Comparison of the gap-free commuting Wedderburn thresholds in Proposition~\ref{prop:stability} on a logarithmic scale: the discrete-overlap single-exponential threshold of Lemma~\ref{lem:wedderburn}(b) (solid blue) overtakes the generic polytope $S^2$ bound $1/M_K$ (dashed red) at $K\ge 3$ (reaching $2.388\times 10^{-4}$ at $K=7$ vs.\ $1/M_7\approx 1.23\times 10^{-11}$), alongside the universal commuting-compression threshold $\epsilon_*$ (dotted teal).}
+\label{fig:quantitative}
+\end{figure*}
+
+We next turn from single-Pauli discretization to the full reduced density matrix $\rho_X$. Recall from Sec.~\ref{sec:setup} that $\STABProj_X$ denotes the set of normalized flat-spectrum stabilizer projectors on $X$ (at the exact endpoint $\eta_X=0$, flat-spectrum stabilizer marginals are classic~\cite{FCYBC04,AP05,BGJ23}). While single-Pauli discretization alone incurs an unavoidable $2^{|X|}$ dimension factor (Part~(a)), an adaptive Helstrom data-processing argument removes all explicit $|X|$-dependence under mutual-information decay (Part~(b)).
+
+\begin{corollary}[Flat-spectrum stabilizer-projector rigidity and $|X|$-independent collapse]
+\label{cor:flat}
+Let $\ket{\psi}$ be any pure $n$-qubit state and let $X\subseteq[n]$ be any nonempty finite subset.
+\begin{enumerate}
+  \item[(a)] \emph{Single-Pauli discretization route (and necessity of $2^{|X|}$).} Suppose every nonidentity Pauli $P\in\mathcal{P}(X)\setminus\{I\}$ satisfies $\dist(\braket{P}_\psi,\{0,\pm 1\})\le\eta_X<1-1/\sqrt{2}$. This hypothesis holds, for example, on a common fixed buffered neighborhood $A:=B_R(X)$ with $\Dtr(\rho_A,\STAB_{|A|})\le\epsilon_R$, either under Theorem~\ref{thm:gapped}'s exact-ground-state setup with low-energy-band error detection $\exists\lambda_P\in\mathbb{R}$, $\|G_b P G_b-\lambda_P G_b\|\le\delta_b$ for every $P\in\mathcal{P}(X)\setminus\{I\}$ and $\mathfrak{B}_R(X):=C_*(|X|)e^{-\mu_* R}+\delta_b+(4+6\sqrt{2})\epsilon_R<1-1/\sqrt{2}$ (where $C_*(|X|):=2|X|/\pi+1+4v/(\pi g)$), or under Corollary~\ref{cor:mi}'s hypotheses on $X$ and $A=B_R(X)$ with $\eta_{\mathrm{eff}}<1-1/\sqrt{2}$. Then
+  \begin{equation}
+  \mathcal{S}_X := \bigl\{sP : P\in\mathcal{P}(X),\; s\in\{\pm 1\},\; s\braket{P}_\psi\ge 1-\eta_X\bigr\}
+  \end{equation}
+  is an abelian stabilizer group on $X$ excluding $-I$, and its flat-spectrum normalized stabilizer projector $\pi_{\mathcal{S}_X}:=2^{-|X|}\sum_{Q\in\mathcal{S}_X}Q\in\STABProj_X$ obeys
+  \begin{equation}
+  \label{eq:cor2a}
+  \Dtr(\rho_X,\pi_{\mathcal{S}_X}) \le \frac{\sqrt{4^{|X|}-1}}{2}\,\eta_X \le 2^{|X|-1}\,\eta_X,
+  \end{equation}
+  with strict second inequality whenever $\eta_X>0$. Equation~\eqref{eq:cor2a} depends solely on $\rho_X$ and holds for mixed global states as well. Moreover, $\pi_{\mathcal{S}_X}$ has flat R\'enyi entropy $S_\alpha(\pi_{\mathcal{S}_X})=(|X|-\log_2|\mathcal{S}_X|)\ln 2$, where $S_\alpha(\rho):=\frac{1}{1-\alpha}\ln\Tr(\rho^\alpha)$ for $\alpha\in(0,1)\cup(1,\infty)$ and $S_1(\rho):=-\Tr(\rho\ln\rho)$ in nats. Hence, for fixed or uniformly bounded $|X|$ and fixed $\alpha>0$, $\eta_X\to 0$ implies $\Dtr(\rho_X,\pi_{\mathcal{S}_X})\to 0$ and $S_\alpha(\rho_X)=(|X|-\log_2|\mathcal{S}_X|)\ln 2+o(1)$. The exponential factor $2^{|X|}$ in Eq.~\eqref{eq:cor2a} cannot be removed from single-Pauli discretization alone: for every $m\ge 3$, setting $W_{\mathrm{ce}}:=(\frac{I+iX+iY+iZ}{2})^{\otimes(m-1)}$ and $U:=\bigl(\begin{smallmatrix}0&W_{\mathrm{ce}}\\W_{\mathrm{ce}}^\dagger&0\end{smallmatrix}\bigr)$ yields a valid $m$-qubit density matrix $\rho=(I+U)/2^m$ obeying $\eta_X=\max_{P\in\mathcal{P}_m\setminus\{I\}}|\Tr(P\rho)|=2^{1-m}<1-1/\sqrt{2}$ (hence $\mathcal{S}_X=\{+I\}$, $\pi_{\mathcal{S}_X}=I/2^m$), yet $\Dtr(\rho,I/2^m)=1/2$ and $\min_{\pi\in\STABProj_m}\Dtr(\rho,\pi)\ge(1-2^{1-m})/2\ge 3/8$.
+  \item[(b)] \emph{$|X|$-independent collapse under mutual-information decay.} Suppose $A\subseteq[n]$ is any buffered region containing $X$ (in particular $A=B_R(X)$ for any $R\ge 1$) satisfying $\Dtr(\rho_A,\STAB_{|A|})\le\epsilon_R$ on the \emph{entire} buffer $A$ and $I(X:A^c)_\psi\le I_R$ (in nats). Then---for arbitrary region size $|X|\ge 1$ and with no threshold restriction on $I_R,\epsilon_R$---there exists $\pi_*\in\STABProj_X$ such that
+  \begin{equation}
+  \label{eq:cor2b}
+  \begin{aligned}
+  \min_{\pi\in\STABProj_X}\Dtr(\rho_X,\pi) &\le \Dtr(\rho_X,\pi_*) \\
+  &\le \min\!\Bigl(\sqrt{I_R}+\sqrt{2\epsilon_R}, \\
+  &\qquad\quad \epsilon_R + 8\bigl(\sqrt{I_R}+\sqrt{2\epsilon_R}\bigr)^2\Bigr).
+  \end{aligned}
+  \end{equation}
+  At $\epsilon_R=0$, the second-moment bound sharpens by an exact factor of~$2$ via quantum Pinsker, yielding
+  \begin{equation}
+  \label{eq:cor2c}
+  \begin{aligned}
+  \min_{\pi\in\STABProj_X}\Dtr(\rho_X,\pi) &\le \Dtr(\rho_X,\pi_*) \\
+  &\le \min\!\bigl(\sqrt{I_R/2},\;\; 4I_R\bigr).
+  \end{aligned}
+  \end{equation}
+  The right-hand sides of Eqs.~\eqref{eq:cor2b}--\eqref{eq:cor2c} are completely independent of $|X|$ and jointly $O(I_R+\epsilon_R)$ (bounded above by $16I_R+33\epsilon_R$). Thus flat-spectrum stabilizer-projector collapse extends to macroscopically growing subsystems $|X|\to\infty$ whenever the entire buffered region $A=B_R(X)$ satisfies $\Dtr(\rho_A,\STAB_{|A|})\le\epsilon_R$. For growing $|X|\to\infty$, this requirement is a mesoscopic or macroscopic subsystem convexity hypothesis on $A$, strictly stronger than checking bounded-radius balls alone.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Robustness of Magic and entanglement-spectrum anti-flatness]
+\label{rem:diagnostics}
+Our trace-distance bounds connect directly to two widely used many-body magic diagnostics (proved in Appendix~\ref{app:cor2}):
+\begin{enumerate}
+  \item \emph{Robustness of Magic~\cite{HC17}:} For any $m$-qubit state $\rho$, $\mathcal{R}(\rho):=\min\{\sum_i|q_i|:q_i\in\mathbb{R},\,\rho=\sum_i q_i\tau_i,\,\tau_i\in\STAB_m^{\mathrm{pure}}\}$ obeys the standard convex-resource-theory inequality~\cite{Reg18,CG19}
+  \begin{equation}
+  \label{eq:rom}
+  \mathcal{R}(\rho) \ge 1 + 2\Dtr(\rho,\STAB_m).
+  \end{equation}
+  Any positive contrapositive lower bound on $\Dtr(\rho_B,\STAB_{|B|})$ immediately certifies $\mathcal{R}(\rho_B)>1$, while direct evaluation of a dual witness inside $\mathcal{R}(\rho)$ can produce a tighter constant (Sec.~\ref{sec:benchmarks}).
+  \item \emph{Entanglement-spectrum anti-flatness~\cite{TTL24}:} For $\mathcal{F}(\rho_X):=\Tr(\rho_X^3)-(\Tr(\rho_X^2))^2\ge 0$ (which vanishes iff all nonzero eigenvalues of $\rho_X$ coincide), shifted Hermitian trace duality yields $0\le\mathcal{F}(\rho_X)\le 7\Dtr(\rho_X,\pi)$ for every normalized orthogonal projector $\pi$ on $\Hilb_X$, independently of $|X|$. Specializing to Eqs.~\eqref{eq:cor2a}--\eqref{eq:cor2c} gives
+  \begin{equation}
+  \label{eq:antiflat}
+  0 \le \mathcal{F}(\rho_X) \le 7\min_{\pi\in\STABProj_X}\Dtr(\rho_X,\pi),
+  \end{equation}
+  which is bounded above by $7\cdot 2^{|X|-1}\eta_X$ under Corollary~\ref{cor:flat}(a) and by $7$ times the $|X|$-independent right-hand sides of Eqs.~\eqref{eq:cor2b}--\eqref{eq:cor2c} under Corollary~\ref{cor:flat}(b).
+
+  Because the eigenvalues $\{\lambda_i\ge 0\}$ of $\rho_X$ satisfy $\sum_i\lambda_i^3\le(\sum_i\lambda_i^2)^{3/2}$, unnormalized anti-flatness always obeys $0\le\mathcal{F}(\rho_X)\le\Tr(\rho_X^3)\le(\Tr\rho_X^2)^{3/2}=e^{-\frac{3}{2}S_2(\rho_X)}$. It therefore vanishes automatically whenever $S_2(\rho_X)\to\infty$, as occurs for growing intervals in 1D critical CFTs or growing regions in entangled $d\ge 2$ area-law phases whose R\'enyi-2 entropy diverges with boundary size. Consequently, two distinct regimes arise: (i)~on macroscopically growing regions $|X|\to\infty$ with diverging $S_2(\rho_X)$, the scale-invariant contrapositive falsifier is Corollary~\ref{cor:flat}(b)'s trace distance $\Dtr(\rho_X,\STABProj_X)=\Omega(1)$ itself; (ii)~when unnormalized anti-flatness stays non-vanishing, $\mathcal{F}(\rho_X)=\Omega(1)$, Corollary~\ref{cor:flat}(b) prohibits $(I_R,\epsilon_R)\to(0,0)$ on both fixed-size regions $X$ and growing regions with bounded R\'enyi-2 entropy $S_2(\rho_X)=O(1)$ (such as connected intervals in 1D gapped area-law phases). By contrast, Corollary~\ref{cor:flat}(a)'s single-Pauli bound forbids $\eta_X\to 0$ on fixed-size regions $X$, whereas on growing regions it only forbids the faster rate $2^{|X|}\eta_X\to 0$ (certifying $2^{|X|}\eta_X=\Omega(1)$) even when $S_2(\rho_X)=O(1)$.
+\end{enumerate}
+\end{remark}
+
+\subsection{Amenable block-product comparison, contrapositive witnesses, and solvable crossover}
+\label{sec:benchmarks}
+
+Four explicit physical benchmarks position Theorems~\ref{thm:commuting}--\ref{thm:gapped} and Corollaries~\ref{cor:mi}--\ref{cor:flat} against elementary bounds and fix their quantitative boundaries (complete proofs in Appendix~\ref{app:benchmarks}).
+
+\emph{1. Amenable-lattice block products vs.\ finite expanders.} Consider a finite region of $\mathbb{Z}^d$ with interaction diameter $r_0<L$, either with open boundaries or on a periodic torus whose side lengths are multiples of $L$ and whose term supports each lie inside an axis-aligned short coordinate box of side at most $r_0$. Assuming $\Dtr(\rho_{B_\alpha},\STAB_{|B_\alpha|})\le\epsilon_L$ uniformly over all $L^d$ shifted grids of side-$L$ hypercubes---or on a geometry-selected minimum-cut shift---directly yields a block-product stabilizer mixture $\sigma_{\mathrm{blk}}=\bigotimes_\alpha\sigma_\alpha$ obeying $(\Estab-\braket{H}_\psi)/n\le 2JD(\epsilon_L+dr_0/L)$ without invoking a gap, error detection, or mutual-information decay.
+
+Theorems~\ref{thm:commuting}--\ref{thm:gapped} and Corollaries~\ref{cor:mi}--\ref{cor:flat} go beyond such block-product bounds in four respects: (i)~they apply to \emph{bounded-degree finite expander graph families} (maximum degree $\Delta$) with uniform small-set edge expansion $h>0$ ($|\partial S|\ge h|S|$ for all $|S|\le n/2$), where every partition into blocks of size $\le n/2$ cuts at least an $h/\Delta=\Omega(1)$ fraction of edges; (ii)~Theorem~\ref{thm:gapped}'s propagation term decays exponentially ($e^{-\mu_* R}$) rather than as $O(1/L)$; (iii)~Eqs.~\eqref{eq:thm2-disc} and~\eqref{eq:mi-approx}--\eqref{eq:mi-exact} enforce single-Pauli discretization; and (iv)~Corollary~\ref{cor:flat} forces proximity to flat-spectrum stabilizer projectors and bounds anti-flatness.
+
+\emph{2. Gapless contrapositive witness: critical 1D transverse-field Ising model.} Critical spin chains and $(1+1)$D CFT ground states exhibit extensive non-stabilizerness~\cite{WCS21,LOH22,OLH22,LW22,TTCD23}. Conditionally on a qubit lattice regularization of a $(1+1)$D CFT obeying cross-ratio mutual-information decay $I(X:B_R(X)^c)_\psi=O((|X|/R)^{2\Delta_{\min}})\to 0$ ($\Delta_{\min}>0$, thermodynamic limit taken before $R\to\infty$~\cite{CCT09,CCT11}), exact convexity $\epsilon_R=0$ on $B_R(X)$ across growing $R$ would force exact Pauli discretization via Eq.~\eqref{eq:mi-exact} and exact flat-spectrum collapse $\Dtr(\rho_X,\STABProj_X)=0$ on every fixed lattice interval $X$ via Eq.~\eqref{eq:cor2c} (and asymptotic collapse along slowly growing $|X|\ll R$), contradicting critical correlations and non-flat entanglement spectra.
+
+Unconditionally, on any finite periodic ring of $n\ge 3$ qubits (and $n=2$ counting both periodic bonds with multiplicity~2), $H_{\mathrm{TFIM}}=-\sum_{i=0}^{n-1}(Z_i Z_{i+1}+X_i)$ has exact stabilizer ground energy $\Estab(H_{\mathrm{TFIM}})=-n$ (via the anticommutation $2n$-cycle) and exact Jordan--Wigner ground energy $E_0(H_{\mathrm{TFIM}})=-2/\sin(\pi/(2n))$~\cite{LSM61,Pfe70}, giving $(\Estab-E_0)/n=\frac{2}{n\sin(\pi/(2n))}-1>4/\pi-1\approx 0.2732$. Independently of CFT assumptions, the nearest-neighbor witness $W_{01}=\frac{1}{2}(Z_0 Z_1+X_0)$ certifies
+\begin{equation}
+\label{eq:tfim-cert}
+\begin{aligned}
+\Dtr(\rho_{\{0,1\}},\STAB_2) &> \frac{4-\pi}{2\pi\sqrt{2}} \approx 0.09660, \\
+\mathcal{R}(\rho_{\{0,1\}}) &\ge \frac{2}{n\sin(\pi/(2n))} > \frac{4}{\pi},
+\end{aligned}
+\end{equation}
+where the second inequality follows by inserting $2W_{01}=Z_0 Z_1+X_0$ directly into the definition of $\mathcal{R}(\rho_{\{0,1\}})$, yielding $\liminf_{n\to\infty}\mathcal{R}(\rho_{\{0,1\}})\ge 4/\pi\approx 1.27324$.
+
+\emph{3. Commuting contrapositive witness: $CCZ$ hypergraph parent Hamiltonian.} On $N$ disjoint triangles ($n=3N$, $w=D=3$), $H_{\mathrm{CCZ}}=\sum_{t=1}^N\sum_{q=0}^2\frac{I-K_{t,q}}{2}$ ($K_{t,0}=X_{t,0}CZ_{t,1;t,2}$ cyclically) has unique ground state $(CCZ\ket{+++})^{\otimes N}$ ($E_0=0$). Every single check admits stabilizer $+1$ eigenstates, and every marginal on $|X|\le 2$ sites lies in $\STAB_{|X|}$. Yet a 9-line analytic proof via the quadratic-form representation of stabilizer states~\cite{DDM03} (Appendix~\ref{app:ccz}) recovers the maximum stabilizer fidelity $9/16$~\cite{BG16,BBCCGH19} and proves $\Estab(H_{\mathrm{CCZ}})=n/6=\Omega(n)$, forcing breakdown of $\STAB$ within radius~2 (realized here on 3-qubit triangles at radius~1).
+
+\emph{4. Exact crossover scaling for Theorem~\ref{thm:gapped}: solvable matching-perturbed 2D toric code.} On an $L\times L$ torus ($L\ge 2$ even, $n=2L^2$ edge qubits) with star operators $A_v=\prod_{e\ni v}X_e$ and plaquette operators $B_p=\prod_{e\in\partial p}Z_e$, let $\mathcal{M}=\{e_{2j,y}=((2j,y),(2j+1,y))\}$ be the vertex-covering horizontal matching of size $|\mathcal{M}|=n/4$, with endpoints $v_-(e)=(2j,y)$ and $v_+(e)=(2j+1,y)$ and commuting pair products $P_e:=A_{v_-(e)}A_{v_+(e)}$. Define $H_\lambda:=\sum_v\frac{I-A_v}{2}+\sum_p\frac{I-B_p}{2}-\lambda\sum_{e\in\mathcal{M}}Z_e$ for $0<\lambda\le 1$, and consider the commuting unitary $U(-\theta)=\prod_{e\in\mathcal{M}}\exp(-\frac{\theta}{2}A_{v_-(e)}Z_e)$ with $\tan\theta=\lambda$. This unitary has depth~$2$ in 4-qubit star unitaries (compiling to constant depth in two-qubit gates), maps the unperturbed toric code ground space onto the exact ground space of $H_\lambda$, and diagonalizes the entire $P_e=+1$ sector. Consequently, $H_\lambda$ retains exact 4-fold degeneracy ($\Delta_b=0$), spectral gap $g(\lambda)=\min(2,2(\sqrt{1+\lambda^2}-\lambda))=2(\sqrt{1+\lambda^2}-\lambda)\in(0,2)$ for all $\lambda\in(0,1]$, exact Hamiltonian-Pauli error detection ($\delta_b=0$) for every even $L\ge 2$, and exact TQO-1 on any region whose constant-depth enlarged support under $U(-\theta)$ remains contractible, while $\Estab(H_\lambda)=0$ and $(\Estab-E_0)/n=(\sqrt{1+\lambda^2}-1)/4>0$.
+
+Writing $e_R(L,\lambda):=\max_j\Dtr(\rho_{B_R(X_j)},\STAB)$, Appendix~\ref{app:toric} proves for all $R\ge 1$, $\lambda\in(0,1]$, and even $L>4R+8$ both exponential saturation (citing Ref.~\cite{BBCCGH19} with a 4-line self-contained proof for $0\le\theta\le\pi/4$) and the exact crossover law on $m_R\ge\lfloor(R+1)/2\rfloor^2\ge R^2/4$ disjoint stars (Fig.~\ref{fig:geometry}(b)):
+\begin{equation}
+\label{eq:crossover}
+\begin{aligned}
+&\max\!\Biggl(\frac{2-\sqrt{2}}{8e}\min(1,R\lambda),\;
+1-\left(\frac{1+(1+\lambda^2)^{-1/2}}{2}\right)^{m_R}\Biggr) \\
+&\qquad \le e_R(L,\lambda) \le \min\!\left(1,\frac{(2R+3)\lambda}{2}\right),
+\end{aligned}
+\end{equation}
+hence $e_R(L,\lambda)=\Theta(\min\{1,R\lambda\})$. At any fixed $\lambda\in(0,1]$, $\lim_{L\to\infty}e_R(L,\lambda)>0$ for every $R\ge 1$ and $\lim_{R\to\infty}\lim_{L\to\infty}e_R(L,\lambda)=1$, violating Theorem~\ref{thm:gapped}'s iterated asymptotic $\epsilon_R\to 0$ hypothesis. Conversely, in the weak-field regime $R\lambda\ll 1$, the sharper $O(R\lambda)$ scaling allows $H_\lambda$ to enter Eq.~\eqref{eq:thm2-energy} (once $C_*e^{-\mu_* R}+(4+6\sqrt{2})e_R<1-1/\sqrt{2}$) and beat the maximally mixed baseline already at $R=1000,\lambda=10^{-7}$ ($L>4008$).
+
+\section{Fixed Support-Cardinality Quantifier Boundary}
+\label{sec:boundary}
+
+Theorems~\ref{thm:commuting} and~\ref{thm:gapped} assume stabilizer convexity over interaction-graph neighborhoods of fixed radius. Can one replace graph radius by a prescribed support cardinality $k_0$---demanding that every $\le k_0$-site marginal be stabilizer-convex (even maximally mixed) while allowing $(w,D)$ to grow with $k_0$? Proposition~\ref{prop:k0} answers negatively and separates NLTS, extensive stabilizer energy penalties, and NLTM. Here circuit depth counts layers of disjoint two-qubit unitary gates with arbitrary connectivity, arbitrary product ancillas, and arbitrary discarded output wires; NLTS~\cite{ABN} requires super-constant depth from product inputs throughout an extensive energy window, whereas NLTM~\cite{WL25,WHLL26} requires super-constant depth even from arbitrary (possibly entangled) pure stabilizer inputs.
+
+\begin{proposition}[Fixed-$k_0$ quantifier boundary and NLTS/anti-NLTM separation]
+\label{prop:k0}
+Building on Property~1 of Ref.~\cite{ABN} for the good quantum Tanner CSS codes of Ref.~\cite{LZ22} alongside standard stabilizer facts~\cite{NC10}: for every prescribed integer support cardinality $k_0\ge 1$, there exists an infinite family of commuting, bounded-degree, bounded-weight projector Hamiltonians $H^{(k_0)}$ on $n=mN$ qubits, obtained by single-site $T$-gate rotations of concatenated stabilizer codes along the block-length tail subsequence $N$ with $d_{\mathrm{out}}>1$, with fixed block size $m=m(k_0)$ and locality parameters $w,D$ depending on $k_0$, such that:
+\begin{enumerate}
+  \item Every ground state of $H^{(k_0)}$ is maximally mixed on every subset of at most $k_0$ qubits. The ground-space dimension is $2^{\Omega(n)}$, the spectral gap is at least~$1$, and the subspace error-detection distance is $\Omega(n)$, inherited from the inner, outer, and concatenated code distances $d_{\mathrm{cat}}\ge d_{\mathrm{in}}d_{\mathrm{out}}=\Omega(n)$ under the single-site $T$-gate rotation $U_T$.
+  \item In terms of the positive outer-code parameters $(\kappa,c_1,c_2,\delta_0,w_{\mathrm{out}})$ (rate $k_{\mathrm{out}}/N\ge\kappa>0$), a constant $\delta\in(0,\delta_0/2)$ determined by $(\kappa,c_1,c_2,\delta_0)$, and the fixed inner-block two-qubit decoding depth $d_{\mathrm{dec}}(k_0)$ (Appendices~\ref{app:abn}--\ref{app:inner}), with $\varepsilon(k_0):=\frac{\delta\kappa}{20mw_{\mathrm{out}}}>0$ and $C_{\mathrm{dec}}(k_0):=\max\bigl(d_{\mathrm{dec}}(k_0),\allowbreak\,\frac{1}{2}\log_2(p^2\beta^2\max(1,\lfloor(2\log_2 5)/\kappa\rfloor))\bigr)>0$ ($p=1/20$, $\beta=c_2>0$), preparing any state $\rho$ with $\Tr(H^{(k_0)}\rho)\le\varepsilon(k_0)n$ from a product input---with arbitrary product ancillas and discarded output wires---requires circuit depth $h\ge\frac{1}{2}\log_2(p^2\beta^2 n/m)-C_{\mathrm{dec}}(k_0)=\Omega(\log n)$.
+  \item Choosing the remaining inner-code generators and logical representatives to commute with the rotated single-site $Z$ operator (Appendix~\ref{app:inner}) yields the exact equality
+  \begin{equation}
+  \label{eq:prop3-energy}
+  \Estab\bigl(H^{(k_0)}\bigr) - E_0\bigl(H^{(k_0)}\bigr) = \frac{1-1/\sqrt{2}}{2m}\,n = \Omega(n),
+  \end{equation}
+  violates stabilizer convexity on a support of size between $k_0+1$ and $m$ inside a radius-1 interaction-graph ball, and yet fails NLTM: an exact ground state of $H^{(k_0)}$ admits depth-1 preparation from a pure stabilizer state.
+\end{enumerate}
+\end{proposition}
+
+Gharibian and Le Gall~\cite{GLG22} introduced the NLSS conjecture, and Coble, Coudron, Nelson, and Nezhadi~\cite{CCNN23,CCNN24} constructed local Hamiltonians combining NLTS with $\Estab-E_0=\Omega(n)$ and $\Omega(n)$ $T$-gate lower bounds via single-site non-Clifford rotations. Proposition~\ref{prop:k0} does not claim priority for combining NLTS with an extensive stabilizer energy penalty---under the parallel block Clifford decoder $U^\dagger=(V_{\mathrm{in}}^\dagger)^{\otimes N}$, $H^{(k_0)}$ decouples into the unrotated outer NLTS code $H_{\mathrm{out}}$ plus independent single-ancilla rotated magic fields (Appendix~\ref{app:inner}). Rather, it isolates the fixed-$k_0$ quantifier boundary: under $\forall k_0\,\exists H^{(k_0)}$, maximal mixing on all $\le k_0$ sites coexists with NLTS, exact $\Omega(n)$ stabilizer energy penalty, and depth-1 preparation from a stabilizer state precisely because convexity fails at interaction-graph radius~1.
+
+\section{Discussion and Open Problems}
+\label{sec:discussion}
+
+Taken together, Theorems~\ref{thm:commuting}--\ref{thm:gapped}, Propositions~\ref{prop:stability}--\ref{prop:k0}, and Corollaries~\ref{cor:mi}--\ref{cor:flat} map where local stabilizer convexity restricts global many-body ground states and where that restriction fails. At fixed interaction-graph radius, local stabilizer convexity either locks a commuting ground space into an orthogonal direct sum of stabilizer codes or bounds the stabilizer energy excess linearly in local trace distance and correlation decay. Contrapositively, extensive stabilizer energy barriers force quantitative local magic, as do non-flat marginals when paired with exterior mutual-information decay (whereas single-Pauli discretization alone bounds anti-flatness via $2^{|X|}\eta_X$). Conversely, in the matching-perturbed 2D toric code $H_\lambda$ (even $L>4R+8$), fixed-strength perturbations accumulate local magic as $e_R(L,\lambda)=\Theta(\min\{1,R\lambda\})$ and exit the asymptotic rigidity regime. Four concrete problems remain open:
+
+\begin{enumerate}
+  \item \emph{Commuting radius-1 sufficiency at fixed $(w,D)$:} Does stabilizer convexity on all radius-1 interaction-graph balls already force $\Estab(H)=E_0(H)$ (or stabilizer-code structure) for commuting Hamiltonians at fixed $(w,D)$, or is there a commuting counterexample whose pure ground states are stabilizer-convex on every radius-1 ball yet obey $\Estab(H)>E_0(H)$?
+
+  \item \emph{Sub-exponential gapless commuting threshold:} Although Lemma~\ref{lem:wedderburn}(b) improves the general degenerate threshold in Proposition~\ref{prop:stability} from $2^{-\Theta(K_3^2)}$ to single-exponential $2^{-\Theta(K_3)}$, it still decays exponentially in $K_3$ and invokes radius-3 subsets; whether a polynomial-in-$K_2$ or universal threshold exists at radius~2 without a spectral gap remains open.
+
+  \item \emph{Noncommuting expander models inside Theorem~\ref{thm:gapped}'s window:} Constructing physically natural noncommuting expander-graph families inside Eq.~\eqref{eq:thm2-energy} whose near-optimal stabilizer states are not already explicit unrotated stabilizer-code ground states remains open. Appending positive-semidefinite noncommuting terms that annihilate an expanding concatenated qLDPC code space and applying tiny local rotations can enter Eq.~\eqref{eq:thm2-energy} while preserving NLTS, yet still admits the unrotated code state as an explicit stabilizer trial state.
+
+  \item \emph{Exact attainment vs.\ $o(n)$ and non-decaying mutual information:} For uniformly gapped noncommuting families with $\delta_b(n)\to 0$ whose ground states satisfy exact $\epsilon_R=0$ identically on every fixed-radius ball for all $n\ge n_0(R)$, whether exact attainment $\Estab(H_n)=E_0(H_n)$ holds remains open. Merely requiring $\lim_{n\to\infty}\epsilon_R(n)=0$ at each fixed $R$ does not imply $\Estab=E_0$: setting $\lambda_L=1/L$ in Appendix~\ref{app:toric} gives a uniformly gapped, $\delta_b=0$ family with $\lim_{L\to\infty}e_R(L,1/L)=0$ for every fixed $R$, yet $\Estab-E_0=\frac{L^2}{2}(\sqrt{1+L^{-2}}-1)\to 1/4>0$. Likewise, in Corollary~\ref{cor:mi}, states with non-decaying $I(X:B_R(X)^c)$ still obey Eqs.~\eqref{eq:mi-approx}--\eqref{eq:mi-energy} without forcing $\eta_{\mathrm{MI}}\to 0$. These bounds can nevertheless remain nontrivial when $I_R$ is small: for instance, on a connected chain with $X$, $B_R(X)^c$, and the buffer $B_R(X)\setminus X$ all nonempty, the biased cat state $\sqrt{0.99}\ket{0^n}+\sqrt{0.01}\ket{1^n}$ has $\epsilon_R=0$, $I_R=h(0.01)\approx 0.056$, and $c_* I_R\approx 0.130<1-1/\sqrt{2}$.
+\end{enumerate}
+
+% === ARCHIVE:ACK:BEGIN ===
+\begin{acknowledgments}
+% ARCHIVE:ACK_TEXT
+During the preparation of this work, the authors used AI-assisted reasoning and coding tools (Google Gemini and OpenAI Codex) to assist with proof exploration, auxiliary symbolic and numerical verification scripts, and LaTeX editing. All mathematical statements, proofs, references, and verification code were independently reviewed and verified by the authors, who take full responsibility for the content of the manuscript.
+\end{acknowledgments}
+% === ARCHIVE:ACK:END ===
+
+\appendix
+\onecolumngrid
+
+\section{Proofs of Theorem~\ref{thm:commuting}, Remark~\ref{rem:commuting}, and Proposition~\ref{prop:stability}}
+\label{app:commuting}
+
+\subsection{Deterministic-Pauli completion}
+\label{app:det}
+
+Expand $H=cI+\sum_j c_j P_j$ into distinct nonidentity Hermitian Paulis $P_j\in\mathcal{P}_n$ with nonzero merged coefficients $c_j\ne 0$. Whenever the relevant Pauli index set $\{P_j:c_j\ne 0\}$ is empty---precisely when $H=cI$ is scalar after merging, including cancelling terms such as $h_1=Z, h_2=-Z$ or $J=0$---we adopt the convention $\eta_n:=0$, so $\Estab(H)=E_0(H)=c$ holds trivially. Now suppose a unit ground vector $\ket{\psi}$ satisfies $\braket{P_j}_\psi\in\{0,\pm 1\}$ for every $j$. For each $j$ with $\braket{P_j}_\psi=\pm 1$, the complementary spectral projector $(I\mp P_j)/2$ has zero expectation on $\ket{\psi}$, forcing $P_j\ket{\psi}=\pm\ket{\psi}$. Because anticommuting Hermitian Paulis share no common eigenvector, the signed deterministic Paulis pairwise commute and generate an abelian group $\mathcal{F}$ excluding $-I$. Its normalized stabilizer projector
+\begin{equation}
+\label{eq:sigmaF}
+\sigma_{\mathcal{F}} := 2^{-n}\sum_{P\in\mathcal{F}} P \in \STAB_n
+\end{equation}
+matches $\braket{P_j}_\psi$ for every $j$: every deterministic $P_j$ belongs to $\pm\mathcal{F}$ with matching sign, while no zero-expectation $P_j$ can lie in $\pm\mathcal{F}$ (otherwise $P_j$ would act deterministically on $\ket{\psi}$), giving $\Tr(P_j\sigma_{\mathcal{F}})=0$ by Pauli trace orthogonality. Consequently $\Tr(H\sigma_{\mathcal{F}})=\braket{H}_\psi=E_0(H)$, and expanding $\sigma_{\mathcal{F}}$ into pure stabilizer states produces an exact pure stabilizer ground state. (Similarly, if a ground state is maximally mixed on every term support, then $E_0(H)=2^{-n}\Tr H$, forcing $H=E_0(H)I$.)
+
+\subsection{Finite-polytope inter-eigenspace coherence suppression}
+\label{app:coherence}
+
+\begin{lemma}[Inter-eigenspace coherence suppression]
+\label{lem:coherence}
+Let $B\subseteq[n]$ be a qubit subset and let $\mathcal{F}_B$ be a finite collection of density matrices on $\Hilb_B$. Let $Q,R$ be orthogonal projectors supported on $B$ with $QR=0$. Suppose unit vectors $\ket{u},\ket{v}\in\Hilb$ satisfy $Q\ket{u}=\ket{u}$ and $R\ket{v}=\ket{v}$, and that for every $t>0$ (or along a sequence $t_k\to 0^+$) the unit vector $\ket{\psi_t}:=(\ket{u}+t\ket{v})/\sqrt{1+t^2}$ has reduced density matrix $\rho_{B,t}:=\Tr_{B^c}(\ket{\psi_t}\bra{\psi_t})\in\conv(\mathcal{F}_B)$. Then $\Tr_{B^c}(\ket{u}\bra{v})=0$.
+\end{lemma}
+
+\begin{proof}
+Since $QR=0$, we have $\braket{u|v}=\braket{u|QR|v}=0$, so $\ket{\psi_t}$ is unit-normalized. Because $Q$ and $R$ act solely on $B$, they factor outside $\Tr_{B^c}$, yielding
+\begin{equation}
+\label{eq:A1}
+\Tr(R\rho_{B,t}) = \frac{t^2}{1+t^2}, \qquad Q\rho_{B,t}R = \frac{t}{1+t^2}\Tr_{B^c}(\ket{u}\bra{v}).
+\end{equation}
+Partition $\mathcal{F}_B=\mathcal{F}_0\sqcup\mathcal{F}_+$, where $\mathcal{F}_0:=\{\tau\in\mathcal{F}_B:\Tr(R\tau)=0\}$ and $\mathcal{F}_+:=\{\tau\in\mathcal{F}_B:\Tr(R\tau)>0\}$. For every $\tau\in\mathcal{F}_0$, positivity of $\tau$ and $R=R^\dagger=R^2$ give $\|\sqrt{\tau}R\|_{\mathrm{HS}}^2=\Tr(R\tau R)=\Tr(R\tau)=0$, whence $\tau R=0$ and $Q\tau R=0$. Expand $\rho_{B,t}=\sum_{\tau\in\mathcal{F}_B}p_\tau(t)\tau$ with $p_\tau(t)\ge 0$ and $\sum_\tau p_\tau(t)=1$. Note that $\mathcal{F}_+$ cannot be empty (otherwise $\Tr(R\rho_{B,t})=0$, contradicting $t^2/(1+t^2)>0$). Since $\mathcal{F}_+$ is finite and nonempty, $c_R:=\min_{\tau\in\mathcal{F}_+}\Tr(R\tau)>0$, and
+\begin{equation}
+\frac{t^2}{1+t^2} = \sum_{\tau\in\mathcal{F}_+} p_\tau(t)\Tr(R\tau) \ge c_R\sum_{\tau\in\mathcal{F}_+}p_\tau(t) \implies \sum_{\tau\in\mathcal{F}_+}p_\tau(t) \le \frac{t^2}{c_R(1+t^2)}.
+\end{equation}
+Because $\|Q\tau R\|_1\le\|Q\|\,\|\tau\|_1\,\|R\|\le 1$ for every state $\tau$, Eq.~\eqref{eq:A1} yields
+\begin{equation}
+\frac{t}{1+t^2}\|\Tr_{B^c}(\ket{u}\bra{v})\|_1 = \|Q\rho_{B,t}R\|_1 \le \sum_{\tau\in\mathcal{F}_+}p_\tau(t)\|Q\tau R\|_1 \le \frac{t^2}{c_R(1+t^2)}.
+\end{equation}
+Dividing by $t/(1+t^2)>0$ gives $\|\Tr_{B^c}(\ket{u}\bra{v})\|_1\le t/c_R$; taking $t\to 0^+$ forces $\Tr_{B^c}(\ket{u}\bra{v})=0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:commuting} and Remark~\ref{rem:commuting}}
+\label{app:thm1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:commuting} and Remark~\ref{rem:commuting}]
+\emph{Proof strategy.} The central obstacle in degenerate commuting Hamiltonians is that distinct local Paulis need not commute once compressed into a joint ground sector $\mathcal{C}$, even though the terms $h_a$ themselves commute. We first localize the compression of each $P\in\Ploc$ to its interaction neighborhood $B_P$, show that any overlapping pair $B_P\cup\supp P'$ fits inside a radius-2 ball of size $\le K_2$, and apply Lemma~\ref{lem:coherence} to intra-sector superpositions to force exact commutativity of $\{A_P|_{\mathcal{C}}\}$. Simultaneously diagonalizing $\{A_P|_{\mathcal{C}}\}$ then yields blocks $\mathcal{D}_\alpha$ whose eigenvalues are quantized to $\{0,\pm 1\}$ by local stabilizer convexity, and expanding $(h_a-\lambda_a I)^2$ in $\{I\}\cup\Ploc$, together with anticommutation of zero-expectation local Paulis, identifies each block identically with the code space of its deterministic local Paulis.
+
+Because $\{h_a\}$ is a finite family of pairwise commuting Hermitian operators on $\Hilb$, the Hilbert space decomposes orthogonally into their joint eigenspaces. Restricting to eigenvalue tuples $\lambda=(\lambda_a)$ obeying $\sum_a\lambda_a=E_0(H)$ with nonzero joint eigenspace $\mathcal{C}_\lambda:=\im G_\lambda$ ($G_\lambda:=\prod_a\Pi_a^{(\lambda_a)}$, where $\Pi_a^{(\lambda_a)}$ is the spectral projector of $h_a$ at eigenvalue $\lambda_a$, supported on $\supp h_a$) yields the finite orthogonal direct sum
+\begin{equation}
+\ker\bigl(H - E_0(H)I\bigr) = \bigoplus_{\lambda\in\Lambda_0}\mathcal{C}_\lambda,
+\end{equation}
+where $\Lambda_0:=\{\lambda=(\lambda_a):\sum_a\lambda_a=E_0(H),\,\mathcal{C}_\lambda\ne\{0\}\}$ (distinct tuples $\lambda\ne\lambda'$ differ on at least one index $a$, so $\Pi_a^{(\lambda_a)}\Pi_a^{(\lambda'_a)}=0$ and $\mathcal{C}_\lambda\perp\mathcal{C}_{\lambda'}$).
+
+Fix $\lambda\in\Lambda_0$ and write $\mathcal{C}:=\mathcal{C}_\lambda$, $\Pi_a:=\Pi_a^{(\lambda_a)}$, $G:=G_\lambda=\prod_a\Pi_a$. Recall $\Ploc:=\bigcup_a(\mathcal{P}(\supp h_a)\setminus\{I\})$. If $\Ploc=\varnothing$, then every $h_a$ is scalar, $\mathcal{C}=\Hilb$ is the trivial stabilizer code with $\mathcal{F}=\{+I\}$, and the decomposition holds trivially. Otherwise, for each $P\in\Ploc$, pick a term $h_{a_0}$ satisfying $\supp P\subseteq\supp h_{a_0}$ (necessarily $a_0\in N(P)$ since $P\ne I$), and set
+\begin{equation}
+N(P):=\{a:\supp h_a\cap\supp P\ne\varnothing\},\quad Q_P:=\prod_{a\in N(P)}\Pi_a,
+\end{equation}
+\begin{equation}
+A_P:=Q_P P Q_P,\qquad B_P:=\bigcup_{a\in N(P)}\supp h_a.
+\end{equation}
+Since $a_0\in N(P)$ covers $\supp h_{a_0}$ ($\le w$ vertices) and each of the at most $w$ vertices $u\in\supp P$ lies in at most $D-1$ other term supports $h_a$ ($a\ne a_0$), each contributing at most $w-1$ vertices outside $\{u\}$, we have $|B_P|\le w+w(w-1)(D-1)=:b$. Moreover, for any $u\in\supp P$ and $q\in B_P$, picking $a\in N(P)$ with $q\in\supp h_a$ and $u'\in\supp P\cap\supp h_a$ gives $\dist_{\Gint}(u,q)\le\dist(u,u')+\dist(u',q)\le 2$ because $\{u,u'\}\subseteq\supp h_{a_0}$ and $\{u',q\}\subseteq\supp h_a$ are cliques; thus $B_P\subseteq\Ball_{\Gint}(u,2)$ for all $u\in\supp P$. For $a\in N(P)$, $\Pi_a A_P=A_P\Pi_a=A_P$, while for $a\notin N(P)$, $\supp h_a\cap\supp P=\varnothing$, so $\Pi_a$ commutes with $P$ and $Q_P$. Hence $A_P$ is Hermitian, supported on $B_P$, commutes with $G=\prod_a\Pi_a$, preserves $\mathcal{C}$, and satisfies $A_P\ket{\psi}=Q_P P\ket{\psi}=GPG\ket{\psi}$ for every $\ket{\psi}\in\mathcal{C}$.
+
+We first establish pairwise commutativity of $\{A_P|_{\mathcal{C}}:P\in\Ploc\}$. Take any $P,P'\in\Ploc$ (contained in $\supp h_{a_0}$ and $\supp h_{a_0'}$, respectively). If $B_P\cap\supp P'=\varnothing$, then $[A_P,P']=0$ on $\Hilb$, whence $A_P A_{P'}G=A_P GP'G=GA_P P'G=GP'A_P G=(GP'G)A_P G=A_{P'}A_P G$, proving $[A_P|_{\mathcal{C}},A_{P'}|_{\mathcal{C}}]=0$. If instead $B_P\cap\supp P'\ne\varnothing$, pick $x\in B_P\cap\supp P'$, $a_1\in N(P)$ containing $x$, and $u_1\in\supp P\cap\supp h_{a_1}$, and set $B:=B_P\cup\supp P'$. Every $q\in B_P$ lies in $\Ball_{\Gint}(u_1,2)$ by the bound above, while every $q\in\supp P'$ obeys $\dist_{\Gint}(u_1,q)\le\dist(u_1,x)+\dist(x,q)\le 1+1=2$ because $\{u_1,x\}\subseteq\supp h_{a_1}$ and $\{x,q\}\subseteq\supp h_{a_0'}$ are cliques. Hence $B\subseteq\Ball_{\Gint}(u_1,2)$ and $|B|=|B_P|+|\supp P'|-|B_P\cap\supp P'|\le b+w-1=K_2$. Let $\nu_1\ne\nu_2$ be distinct eigenvalues of $A_P|_{\mathcal{C}}$ with corresponding spectral projectors $Q:=E_{\nu_1}, R:=E_{\nu_2}$ of $A_P$ (supported on $B_P\subseteq B$, $QR=0$). For any unit vectors $\ket{u}\in\mathcal{C}\cap\ker(A_P-\nu_1 I)$ and $\ket{v}\in\mathcal{C}\cap\ker(A_P-\nu_2 I)$ and every $t>0$, $\ket{\psi_t}=(\ket{u}+t\ket{v})/\sqrt{1+t^2}$ lies in $\mathcal{C}\subseteq\ker(H-E_0 I)$, so its $B$-marginal lies in $\STAB_{|B|}=\conv(\STAB_{|B|}^{\mathrm{pure}})$. Lemma~\ref{lem:coherence} therefore enforces $\Tr_{B^c}(\ket{u}\bra{v})=0$. Because $\supp P'\subseteq B$ and $\ket{u},\ket{v}\in\mathcal{C}$,
+\begin{equation}
+\braket{v|A_{P'}|u} = \braket{v|GP'G|u} = \braket{v|P'|u} = \Tr_B\bigl(P'\Tr_{B^c}(\ket{u}\bra{v})\bigr) = 0,
+\end{equation}
+so $A_{P'}|_{\mathcal{C}}$ has no matrix elements between distinct eigenspaces of $A_P|_{\mathcal{C}}$, proving $[A_P|_{\mathcal{C}},A_{P'}|_{\mathcal{C}}]=0$.
+
+Next, simultaneous diagonalization of the finite commuting Hermitian family $\{A_P|_{\mathcal{C}}:P\in\Ploc\}$ decomposes $\mathcal{C}$ orthogonally into nonzero joint eigenspaces:
+\begin{equation}
+\mathcal{C} = \bigoplus_\alpha \mathcal{D}_\alpha, \qquad A_P|_{\mathcal{D}_\alpha} = (GPG)|_{\mathcal{D}_\alpha} = \mu_P^{(\alpha)} I_{\mathcal{D}_\alpha} \quad (\forall P\in\Ploc).
+\end{equation}
+Fix a block $\mathcal{D}:=\mathcal{D}_\alpha$ with eigenvalues $\mu_P:=\mu_P^{(\alpha)}$, and pick any unit vector $\ket{\psi}\in\mathcal{D}$. For every $P\in\Ploc$, $B_P\subseteq\Ball_{\Gint}(u,2)$ has size $\le b\le K_2$, so by hypothesis $\rho_{B_P}=\sum_s p_s\ket{s}\bra{s}$ for pure stabilizer states $\ket{s}$ on $B_P$ ($p_s>0$). Because $Q_P$ and $A_P$ are supported on $B_P$ and satisfy $(I-Q_P)\ket{\psi}=0$ and $(A_P-\mu_P I)\ket{\psi}=0$,
+\begin{equation}
+\label{eq:A2}
+\begin{aligned}
+0 &= \Tr\!\left(\bigl[(I-Q_P)+(A_P-\mu_P I)^2\bigr]\rho_{B_P}\right) \\
+  &= \sum_s p_s\Bigl(\|(I-Q_P)\ket{s}\|^2 + \|(A_P-\mu_P I)\ket{s}\|^2\Bigr).
+\end{aligned}
+\end{equation}
+Every positive-weight pure stabilizer state $\ket{s}$ thus obeys $Q_P\ket{s}=\ket{s}$ and $A_P\ket{s}=\mu_P\ket{s}$, forcing $\mu_P=\braket{s|Q_P P Q_P|s}=\braket{s|P|s}\in\{0,\pm 1\}$ for all $P\in\Ploc$.
+
+Finally, we prove exact block identity with a locally generated stabilizer code. Set $\mathcal{S}_{\mathcal{D}}:=\{\mu_P P:P\in\Ploc,\,\mu_P\in\{\pm 1\}\}$ and let $\mathcal{F}:=\langle\mathcal{S}_{\mathcal{D}}\rangle$ (with $\mathcal{F}:=\{+I\}$ if $\mathcal{S}_{\mathcal{D}}=\varnothing$). Every $S=\mu_P P\in\mathcal{S}_{\mathcal{D}}$ satisfies $\braket{\psi|(I-S)|\psi}=1-\mu_P^2=0$, hence fixes every vector in $\mathcal{D}$. Thus elements of $\mathcal{S}_{\mathcal{D}}$ pairwise commute and $\mathcal{F}$ is an abelian stabilizer group excluding $-I$, generated by weight-$\le w$ Paulis from $\pm\Ploc$. Let $\mathcal{D}':=\{\ket{\phi}\in\Hilb:S\ket{\phi}=\ket{\phi}\;\forall S\in\mathcal{F}\}$ be its code space, with normalized projector $\pi_{\mathcal{F}}:=2^{-n}\sum_{S\in\mathcal{F}}S=(\dim\mathcal{D}')^{-1}\Pi_{\mathcal{F}}\in\STAB_n$. Clearly $\mathcal{D}\subseteq\mathcal{D}'$.
+
+To show $\mathcal{D}'\subseteq\mathcal{C}$, observe that for $P\in\Ploc$ with $\mu_P=\pm 1$, $\mu_P P\in\mathcal{F}$ implies $\Tr(P\pi_{\mathcal{F}})=\mu_P$; for $P\in\Ploc$ with $\mu_P=0$, neither $+P$ nor $-P$ can lie in $\mathcal{F}$ (else $P$ would act as $\pm I$ on $\mathcal{D}'\supseteq\mathcal{D}\ne\{0\}$, contradicting $\braket{\psi|P|\psi}=0$), so $\Tr(P\pi_{\mathcal{F}})=0=\mu_P$ by Pauli trace orthogonality. For any term $h_a$, the operator $(h_a-\lambda_a I)^2$ is supported on $\supp h_a$ and expands uniquely in $\{I\}\cup(\mathcal{P}(\supp h_a)\setminus\{I\})\subseteq\{I\}\cup\Ploc$. Since $\pi_{\mathcal{F}}$ agrees with $\ket{\psi}\bra{\psi}$ on $I$ and all of $\Ploc$,
+\begin{equation}
+\Tr\bigl((h_a-\lambda_a I)^2\pi_{\mathcal{F}}\bigr) = \braket{\psi|(h_a-\lambda_a I)^2|\psi} = 0.
+\end{equation}
+Positivity of $(h_a-\lambda_a I)^2$ and strict positivity of $\pi_{\mathcal{F}}$ on $\mathcal{D}'$ force $(h_a-\lambda_a I)\ket{\phi}=0$ for every $\ket{\phi}\in\mathcal{D}'$ and every $a$, proving $\mathcal{D}'\subseteq\mathcal{C}$.
+
+To prove $\mathcal{D}'\subseteq\mathcal{D}$, note first that every $P\in\Ploc$ with $\mu_P=0$ must anticommute with at least one $S\in\mathcal{F}$: otherwise $P$ commutes with all of $\mathcal{F}$, so for unit $\ket{\psi}\in\mathcal{D}\subseteq\mathcal{D}'$ we have $P\ket{\psi}\in\mathcal{D}'\subseteq\mathcal{C}$ and $A_P\ket{\psi}=GPG\ket{\psi}=G(P\ket{\psi})=P\ket{\psi}\ne 0$, contradicting $A_P\ket{\psi}=\mu_P\ket{\psi}=0$. Now expand any unit vector $\ket{\phi}\in\mathcal{D}'\subseteq\mathcal{C}$ along $\mathcal{C}=\bigoplus_\beta\mathcal{D}_\beta$ as $\ket{\phi}=\sum_\beta c_\beta\ket{\phi_\beta}$ (unit $\ket{\phi_\beta}\in\mathcal{D}_\beta$, $\sum_\beta|c_\beta|^2=1$). For every $Q\in\Ploc$ with $\mu_Q=\pm 1$, $S:=\mu_Q Q\in\mathcal{F}$ fixes $\ket{\phi}$, giving
+\begin{equation}
+1 = \braket{\phi|S|\phi} = \braket{\phi|GSG|\phi} = \sum_{\beta'}|c_{\beta'}|^2\,\mu_Q\mu_Q^{(\beta')}.
+\end{equation}
+Because $\mu_Q\mu_Q^{(\beta')}\in\{-1,0,+1\}$, every active $\beta$ ($c_\beta\ne 0$) must satisfy $\mu_Q^{(\beta)}=\mu_Q$ for all $Q$ with $\mu_Q=\pm 1$, hence $S\ket{\phi_\beta}=\ket{\phi_\beta}$ for all $S\in\mathcal{S}_{\mathcal{D}}$ and $\ket{\phi_\beta}\in\mathcal{D}'$. For every $P\in\Ploc$ with $\mu_P=0$, picking $S\in\mathcal{F}$ with $SP=-PS$ gives $\mu_P^{(\beta)}=\braket{\phi_\beta|P|\phi_\beta}=\braket{\phi_\beta|S^\dagger PS|\phi_\beta}=-\mu_P^{(\beta)}$, forcing $\mu_P^{(\beta)}=0=\mu_P$. Thus $\mathcal{D}_\beta=\mathcal{D}$ for every active $\beta$, so $\ket{\phi}\in\mathcal{D}$ and $\mathcal{D}'=\mathcal{D}$.
+
+Summing over all $\lambda\in\Lambda_0$ and $\alpha$ produces $\ker(H-E_0 I)=\bigoplus_{\gamma=1}^M\mathcal{D}_\gamma$. Since each stabilizer code $\mathcal{D}_\gamma$ has an orthonormal pure stabilizer eigenbasis, $\ker(H-E_0 I)$ admits a complete orthonormal pure stabilizer basis, $\rho_{\mathrm{gs}}=\sum_\gamma\frac{\dim\mathcal{D}_\gamma}{\dim\ker(H-E_0 I)}\pi_{\mathcal{F}_\gamma}\in\STAB_n$, and on each $\mathcal{D}_\gamma\subseteq\mathcal{C}_\lambda$, $\Pi_{\mathcal{D}_\gamma}P\Pi_{\mathcal{D}_\gamma}=\Pi_{\mathcal{D}_\gamma}A_P\Pi_{\mathcal{D}_\gamma}=\mu_P^{(\gamma)}\Pi_{\mathcal{D}_\gamma}$ for all $P\in\Ploc$, giving exact single-term local error detection and $\Estab(H)=E_0(H)$.
+
+For Remark~\ref{rem:commuting}, if $\{GP_jG:c_j\ne 0\}$ already commute on $\mathcal{C}$ and every unit vector in $\mathcal{C}$ has stabilizer-convex marginals on each $B_{P_j}$, the commutativity step is skipped and Eq.~\eqref{eq:A2} on each $B_{P_j}$ combined with Appendix~\ref{app:det} yields $\Estab(H)=E_0(H)$; if $\{GPG:P\in\Ploc\}$ commute on $\mathcal{C}$ (automatic when $\dim\mathcal{C}=1$) and every unit vector in $\mathcal{C}$ has stabilizer-convex marginals on each $B_P$ ($P\in\Ploc$, size $\le b$), skipping the commutativity step directly yields $\mathcal{C}=\bigoplus_\alpha\mathcal{D}_\alpha$.
+\end{proof}
+
+\subsection{Quantitative Wedderburn lemmas and proof of Proposition~\ref{prop:stability}}
+\label{app:prop1}
+
+\begin{lemma}[Quantitative local $C^*$-algebra lemmas]
+\label{lem:wedderburn}
+Let $\mathcal{A}$ be a unital, adjoint-closed complex matrix algebra supported on a qubit subset $B\subseteq[n]$ ($|B|\ge 1$, $d:=2^{|B|}$) and preserving a nonzero subspace $\mathcal{C}\subseteq\Hilb$.
+\begin{enumerate}
+  \item[(a)] \emph{(General finite polytope: $S^2$ spherical-cap bound.)} Let $\mathcal{F}_B$ be any finite set of density matrices on $\Hilb_B$ of cardinality $M=|\mathcal{F}_B|\ge 2$. If every unit vector $\ket{\psi}\in\mathcal{C}$ satisfies
+  \begin{equation}
+  \label{eq:A3a}
+  \Dtr\bigl(\Tr_{B^c}(\ket{\psi}\bra{\psi}),\,\conv(\mathcal{F}_B)\bigr) < \frac{1}{M},
+  \end{equation}
+  then $\mathcal{A}|_{\mathcal{C}}$ is \emph{exactly} commutative.
+  \item[(b)] \emph{(Stabilizer polytope: single-exponential discrete-overlap bound.)} If every unit vector $\ket{\psi}\in\mathcal{C}$ satisfies
+  \begin{equation}
+  \label{eq:A3b}
+  \Dtr\bigl(\Tr_{B^c}(\ket{\psi}\bra{\psi}),\,\STAB_{|B|}\bigr) < \frac{1}{32d + 8\sqrt{d} + 1},
+  \end{equation}
+  then $\mathcal{A}|_{\mathcal{C}}$ is \emph{exactly} commutative.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Proof strategy.} To rule out noncommutative Wedderburn blocks inside $\mathcal{C}$, we restrict to a surviving $2\times 2$ corner and construct local states in $\mathcal{C}$ whose $B$-marginals probe either every direction $v\in S^2$ (Part~(a)) or three range projectors $P_0,P_\pm$ with each side projector nearly orthogonal to the center projector, $\|P_0 P_\pm\|=1/(4\sqrt{d})$ (Part~(b)). In Part~(a), a spherical-cap union bound over the finite set $\mathcal{F}_B$ isolates a direction bounded away from every vertex. In Part~(b), the discrete nonzero overlap gap of pure stabilizer states forces the well-aligned stabilizer components of the center state to be strictly orthogonal to those of the tilted states, allowing matrix H\"older to extract a single-exponential trace-distance lower bound.
+
+Working first on $\Hilb_B$, decompose $I_B\in\mathcal{A}$ into pairwise orthogonal minimal nonzero projections $p_i\in\mathcal{A}$ (terminating by finite dimension). Each corner satisfies $p_i\mathcal{A}p_i=\mathbb{C}p_i$, since any nonscalar Hermitian element in $p_i\mathcal{A}p_i$ admits a proper nonzero spectral projection there. For any nonzero $x\in p_i\mathcal{A}p_j$, the positive operators $xx^\dagger\in p_i\mathcal{A}p_i$ and $x^\dagger x\in p_j\mathcal{A}p_j$ are positive scalar multiples of $p_i$ and $p_j$ with identical scalar (by $(xx^\dagger)x=x(x^\dagger x)$); rescaling yields a partial isometry $v$ between their ranges, and every $y\in p_i\mathcal{A}p_j$ equals $v(v^\dagger y)\in\mathbb{C}v$.
+
+Nonzero corners define an equivalence relation on $\{p_i\}$; choosing one base projection per equivalence class and transport partial isometries produces the Wedderburn decomposition $\Hilb_B=\bigoplus_\ell(\mathcal{K}_\ell\otimes\mathcal{M}_\ell)$ with $\mathcal{A}=\bigoplus_\ell(\mathcal{L}(\mathcal{K}_\ell)\otimes I_{\mathcal{M}_\ell})$ ($\dim\mathcal{K}_\ell=d_\ell$, $\dim\mathcal{M}_\ell=m_\ell$). Extending to $\Hilb=\Hilb_B\otimes\Hilb_{B^c}=\bigoplus_\ell(\mathcal{K}_\ell\otimes\mathcal{M}_\ell\otimes\Hilb_{B^c})$ enlarges only the multiplicity spaces. Because $\mathcal{A}$ is adjoint-closed and preserves $\mathcal{C}$, $\Pi_{\mathcal{C}}\in\mathcal{A}'$, hence $\Pi_{\mathcal{C}}=\bigoplus_\ell(I_{\mathcal{K}_\ell}\otimes p'_\ell)$ for orthogonal projectors $p'_\ell$ on $\mathcal{M}_\ell\otimes\Hilb_{B^c}$ ($r_\ell:=\rank p'_\ell$).
+
+Suppose for contradiction that $\mathcal{A}|_{\mathcal{C}}$ is noncommutative; then some block $\ell$ has $d_\ell\ge 2$ and $r_\ell\ge 1$. Pick two orthonormal vectors $\ket{e_0},\ket{e_1}\in\mathcal{K}_\ell$ and a unit vector $\ket{\phi}\in\im(p'_\ell)\subseteq\mathcal{M}_\ell\otimes\Hilb_{B^c}$.
+
+\emph{Proof of (a).} Writing $E_{ij}:=\ket{e_{i-1}}\bra{e_{j-1}}$ ($i,j\in\{1,2\}$), the $2\times 2$ corner spanned by $\{\ket{e_0},\ket{e_1}\}$ in block $\ell$ contains the three Pauli operators $A_1=(E_{12}+E_{21})\otimes I_{\mathcal{M}_\ell}$, $A_2=(-iE_{12}+iE_{21})\otimes I_{\mathcal{M}_\ell}$, $A_3=(E_{11}-E_{22})\otimes I_{\mathcal{M}_\ell}$, and $Q=(E_{11}+E_{22})\otimes I_{\mathcal{M}_\ell}$ (zero in other blocks). For each $v=(v_1,v_2,v_3)\in S^2\subset\mathbb{R}^3$, $L_v:=v_1 A_1+v_2 A_2+v_3 A_3\in\mathcal{A}$ satisfies $L_v^2=Q$, $-I\preceq L_v\preceq I$, and attains eigenvalue $+1$ on a unit vector $\ket{\psi_v}\in\mathcal{C}$ in the surviving $2$-dimensional corner (write $\rho_B(v):=\Tr_{B^c}(\ket{\psi_v}\bra{\psi_v})$).
+
+For each $\tau\in\mathcal{F}_B$, set $u_\tau:=(\Tr(A_1\tau),\Tr(A_2\tau),\Tr(A_3\tau))\in\mathbb{R}^3$; since $u_\tau\cdot v=\Tr(L_v\tau)\le 1$ for all $v\in S^2$, $\|u_\tau\|_2\le 1$. Let $\sigma_{\mathrm{sph}}$ be the normalized uniform surface measure on $S^2$. Fix any $t'\in(1-2/M,1)$ (positive as $M\ge 2$) and consider the open cap $C_\tau(t'):=\{v\in S^2:u_\tau\cdot v>t'\}$. If $u_\tau=0$, $C_\tau(t')=\varnothing$; if $r_\tau:=\|u_\tau\|_2\in(0,1]$, then $t'/r_\tau\ge t'>0$, so $C_\tau(t')$ is either empty or has normalized surface area
+\begin{equation}
+\sigma_{\mathrm{sph}}\bigl(C_\tau(t')\bigr) = \frac{1-t'/r_\tau}{2} \le \frac{1-t'}{2} < \frac{1}{M}.
+\end{equation}
+By the union bound over $|\mathcal{F}_B|=M$, $\sigma_{\mathrm{sph}}(\bigcup_\tau C_\tau(t'))<1$, so there exists $v(t')\in S^2$ with $u_\tau\cdot v(t')\le t'$ for all $\tau\in\mathcal{F}_B$. Letting $t'\downarrow 1-2/M$ by compactness of $S^2$ produces $v_*\in S^2$ with $u_\tau\cdot v_*\le 1-2/M$ for all $\tau\in\mathcal{F}_B$, and by convexity $\Tr(L_{v_*}\sigma)\le 1-2/M$ for all $\sigma\in\conv(\mathcal{F}_B)$. Since $0\preceq\frac{I+L_{v_*}}{2}\preceq I$ and $\Tr(\frac{I+L_{v_*}}{2}\rho_B(v_*))=1$,
+\begin{equation}
+\Dtr\bigl(\rho_B(v_*),\sigma\bigr) \ge \Tr\!\left(\frac{I+L_{v_*}}{2}\bigl(\rho_B(v_*)-\sigma\bigr)\right) \ge \frac{1}{M},
+\end{equation}
+contradicting Eq.~\eqref{eq:A3a}.
+
+\emph{Proof of (b).} First observe the discrete nonzero overlap property of pure $|B|$-qubit stabilizer states: for any $\ket{s_1}\bra{s_1},\ket{s_2}\bra{s_2}\in\STAB_{|B|}^{\mathrm{pure}}$ with abelian stabilizer groups $\mathcal{S}_1,\mathcal{S}_2$, Pauli trace orthogonality yields
+\begin{equation}
+|\braket{s_1|s_2}|^2 = \Tr\!\left(\Bigl(d^{-1}\sum_{P\in\mathcal{S}_1}P\Bigr)\Bigl(d^{-1}\sum_{Q\in\mathcal{S}_2}Q\Bigr)\right) = d^{-1}\sum_{P\in\mathcal{K}}\chi(P),
+\end{equation}
+where $\mathcal{K}:=\mathcal{S}_1\cap(\pm\mathcal{S}_2)$ is a subgroup of $\mathcal{S}_1$ containing $+I$ and $\chi:\mathcal{K}\to\{\pm 1\}$ (defined uniquely by $\chi(P)P\in\mathcal{S}_2$ since $-I\notin\mathcal{S}_2$) is a homomorphism. By character orthogonality, $\sum_{P\in\mathcal{K}}\chi(P)\in\{0,|\mathcal{K}|\}$, so either $\braket{s_1|s_2}=0$ or $|\braket{s_1|s_2}|=\sqrt{|\mathcal{K}|/d}\ge 1/\sqrt{d}$.
+
+Define orthogonal isometries $V_0,V_1:\mathcal{M}_\ell\to\Hilb_B$ by $V_j\ket{\mu}:=\ket{e_j}\otimes\ket{\mu}\in\mathcal{K}_\ell\otimes\mathcal{M}_\ell\subseteq\Hilb_B$ ($j=0,1$), so $V_0^\dagger V_0=V_1^\dagger V_1=I_{\mathcal{M}_\ell}$ and $V_0^\dagger V_1=0$. Let $\tau:=\Tr_{B^c}(\ket{\phi}\bra{\phi})$ on $\mathcal{M}_\ell$ ($\tau\succeq 0$, $\Tr\tau=1$). For any real unit vector $u=(x_0,x_1)\in\mathbb{R}^2$, $V_u:=x_0 V_0+x_1 V_1$ is an isometry, $\ket{\psi_u}:=(V_u\otimes I_{B^c})\ket{\phi}\in\mathcal{C}$ is unit-normalized, its $B$-marginal is $\rho_u=V_u\tau V_u^\dagger$, and the orthogonal projector $P_u:=V_u V_u^\dagger$ obeys $P_u\rho_u=\rho_u$ and $P_u P_{u'}=(u\cdot u')V_u V_{u'}^\dagger$, whence $\|P_u P_{u'}\|=|u\cdot u'|$.
+
+Set $c:=\eta_0:=\frac{1}{4\sqrt{d}}\in(0,1)$ and $\eta_\pm:=\frac{1}{2\sqrt{d}}$ (so $c+\eta_0+\eta_\pm=1/\sqrt{d}$), and pick the three unit vectors $u_0:=(1,0)$ and $u_\pm:=(\pm c,\sqrt{1-c^2})$, writing $V_\pm:=V_{u_\pm}$, $P_0:=P_{u_0}$, $P_\pm:=P_{u_\pm}$, $\rho_0:=\rho_{u_0}$, $\rho_\pm:=\rho_{u_\pm}$. Then $\|P_0 P_\pm\|=c$ and $\rho_+ V_+-\rho_- V_-=(V_+-V_-)\tau=2c\,V_0\tau$. By compactness of $\STAB_{|B|}$, pick $\sigma_u=\sum_s p_{u,s}\ket{s}\bra{s}\in\STAB_{|B|}$ ($\ket{s}\bra{s}\in\STAB_{|B|}^{\mathrm{pure}}$, $p_{u,s}>0$, $\sum_s p_{u,s}=1$) attaining $\epsilon_u:=\Dtr(\rho_u,\STAB_{|B|})$ for $u\in\{u_0,u_+,u_-\}$ (writing $\sigma_0:=\sigma_{u_0}$, $\sigma_\pm:=\sigma_{u_\pm}$, $p_{0,s}:=p_{u_0,s}$, $p_{\pm,s}:=p_{u_\pm,s}$), and put $\epsilon:=\max(\epsilon_{u_0},\epsilon_{u_+},\epsilon_{u_-})$. Split the support of $\sigma_0$ into good components $G_0:=\{s:\|(I-P_0)\ket{s}\|<\eta_0\}$ and bad components $B_0:=\{s:\|(I-P_0)\ket{s}\|\ge\eta_0\}$, and analogously $G_\pm,B_\pm$ for $\sigma_\pm$ using threshold $\eta_\pm$.
+
+For any $s_0\in G_0$ and $s_\pm\in G_\pm$, writing $\ket{s_0}=P_0\ket{s_0}+(I-P_0)\ket{s_0}$ and $\ket{s_\pm}=P_\pm\ket{s_\pm}+(I-P_\pm)\ket{s_\pm}$ yields
+\begin{equation}
+|\braket{s_0|s_\pm}| \le \|P_0 P_\pm\| + \|P_0\ket{s_0}\|\,\|(I-P_\pm)\ket{s_\pm}\| + \|(I-P_0)\ket{s_0}\| < c+\eta_\pm+\eta_0 = \frac{1}{\sqrt{d}},
+\end{equation}
+forcing $\braket{s_0|s_\pm}=0$ identically by the discrete overlap gap. Let $T$ be the orthogonal projector onto $\operatorname{span}\{\ket{s}:s\in G_0\}\subseteq\Hilb_B$ ($T:=0$ if $G_0=\varnothing$), and let $S:=T\,\One_{[0,\eta_0^2]}(T(I-P_0)T)$ be the spectral projector of $T(I-P_0)T$ inside $\im(T)$ onto eigenvalues $\le\eta_0^2$ ($0\preceq S\preceq T\preceq I_B$). Then $S\ket{s}=0$ for every $s\in G_\pm$, and $S(I-P_0)S=ST(I-P_0)TS\preceq\eta_0^2 S\preceq\eta_0^2 I_B$, so $\|S(I-P_0)\|\le\eta_0$. Writing $\sigma_0=\sigma_0^{\mathrm{good}}+\sigma_0^{\mathrm{bad}}$, we have $T\sigma_0^{\mathrm{good}}T=\sigma_0^{\mathrm{good}}$, $T-S\preceq\eta_0^{-2}T(I-P_0)T$, and $I-S\preceq I$, giving
+\begin{align}
+\Tr\bigl((I-S)\sigma_0^{\mathrm{good}}\bigr) &= \Tr\bigl((T-S)\sigma_0^{\mathrm{good}}\bigr) \le \eta_0^{-2}\Tr\bigl((I-P_0)\sigma_0^{\mathrm{good}}\bigr), \\
+\Tr\bigl((I-S)\sigma_0^{\mathrm{bad}}\bigr) &\le \sum_{s\in B_0}p_{0,s} \le \eta_0^{-2}\Tr\bigl((I-P_0)\sigma_0^{\mathrm{bad}}\bigr).
+\end{align}
+Summing both lines and using $\Tr((I-P_0)\rho_0)=0$ yields $\Tr((I-S)\sigma_0)\le\eta_0^{-2}\Tr((I-P_0)\sigma_0)\le\eta_0^{-2}\epsilon=16d\epsilon$, whence
+\begin{equation}
+\Tr(S\rho_0) = 1 - \Tr\bigl((I-S)\sigma_0\bigr) - \Tr\bigl((I-S)(\rho_0-\sigma_0)\bigr) \ge 1 - (16d+1)\epsilon.
+\end{equation}
+Next, $\|SP_\pm\|\le\|P_0 P_\pm\|+\|S(I-P_0)\|\le c+\eta_0=\eta_\pm$. For every $s\in G_\pm$, $S\ket{s}=0$; for every $s\in B_\pm$, $\|(I-P_\pm)\ket{s}\|\ge\eta_\pm$, so
+\begin{equation}
+\|S\ket{s}\| \le \eta_\pm + \|(I-P_\pm)\ket{s}\| \le 2\|(I-P_\pm)\ket{s}\| \le \frac{2}{\eta_\pm}\|(I-P_\pm)\ket{s}\|^2 = 4\sqrt{d}\|(I-P_\pm)\ket{s}\|^2.
+\end{equation}
+Therefore $\|S\sigma_\pm\|_1\le\sum_{s\in B_\pm}p_{\pm,s}\|S\ket{s}\|\le 4\sqrt{d}\Tr((I-P_\pm)\sigma_\pm)\le 4\sqrt{d}\epsilon$, and by the triangle inequality $\|S\rho_\pm\|_1\le\|S(\rho_\pm-\sigma_\pm)\|_1+\|S\sigma_\pm\|_1\le(2+4\sqrt{d})\epsilon$. Finally, since $\rho_0=V_0\tau V_0^\dagger$, $\|V_0^\dagger\|=\|V_\pm\|=1$, and $2c\,SV_0\tau=S\rho_+V_+-S\rho_-V_-$, matrix H\"older's inequality yields
+\begin{equation}
+2c\Tr(S\rho_0) = 2c\Tr\bigl((SV_0\tau)V_0^\dagger\bigr) \le 2c\|SV_0\tau\|_1 \le \|S\rho_+\|_1 + \|S\rho_-\|_1 \le (4+8\sqrt{d})\epsilon.
+\end{equation}
+Multiplying by $(2c)^{-1}=2\sqrt{d}$ gives $1-(16d+1)\epsilon\le\Tr(S\rho_0)\le(16d+8\sqrt{d})\epsilon$, i.e., $\epsilon\ge(32d+8\sqrt{d}+1)^{-1}$, contradicting Eq.~\eqref{eq:A3b}. Thus $\mathcal{A}|_{\mathcal{C}}$ is commutative.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:stability}]
+\emph{Proof strategy.} Under approximate stabilizer convexity, cross-eigenspace coherence no longer vanishes continuously as $t\to 0$, so we replace Lemma~\ref{lem:coherence} by Lemma~\ref{lem:wedderburn} on radius-3 pair unions $B_P\cup B_{P'}$ to force exact commutativity of the compressed relevant Paulis below $\epsilon_0(K_3)$. On a joint eigenvector $\ket{\psi}$, compressing $(I+P)/2$ by the joint spectral projector $T=Q_P E_\mu(A_P)$ bounds the weight of $+1$-eigenvalue stabilizer components linearly in $\epsilon$, yielding $\mu(1-\mu)\le 2(2-\mu)\epsilon$ and hence $6\epsilon$ discretization and linear energy stability via the $L^\perp$ twirl.
+
+If $H=cI$ after merging, $\eta_n=0$ and Eqs.~\eqref{eq:prop1-disc}--\eqref{eq:prop1-energy} hold trivially. Otherwise fix a joint ground sector $\mathcal{C}=\im G$ and retain $Q_P,A_P,B_P$ from Appendix~\ref{app:thm1}. For any two relevant Paulis $P,P'$: if $B_P\cap B_{P'}=\varnothing$, then $[A_P,A_{P'}]=0$ identically. If $B_P\cap B_{P'}\ne\varnothing$, pick $v\in B_P\cap B_{P'}$; every $x\in B_P$ lies within distance~$3$ of $v$ (one step to $\supp P$, one step inside the clique $\supp h_{a_0}$, one step to $x$), and symmetrically for $B_{P'}$. Thus $B:=B_P\cup B_{P'}\subseteq\Ball_{\Gint}(v,3)$ with $|B|\le 2b-1=K_3$, $d=2^{|B|}\le 2^{K_3}$, and $M_{|B|}\le M_{K_3}$ ($M_{|B|}\ge M_1=6\ge 2$). Applying Lemma~\ref{lem:wedderburn}(a)--(b) to the unital adjoint-closed complex algebra generated by $\{A_P,A_{P'}\}$ on $B$ under $\epsilon<\epsilon_0(K_3)\le\max(M_{|B|}^{-1},(32d+8\sqrt{d}+1)^{-1})$ proves $[A_P|_{\mathcal{C}},A_{P'}|_{\mathcal{C}}]=0$. Hence all $\{A_{P_j}|_{\mathcal{C}}\}$ share a common unit eigenvector $\ket{\psi}\in\mathcal{C}$ with $A_{P_j}\ket{\psi}=\mu_{P_j}\ket{\psi}$ and $\braket{P_j}_\psi=\mu_{P_j}$ (under item~3, this eigenvector exists directly in the fixed sector $\mathcal{C}$ without invoking Lemma~\ref{lem:wedderburn}).
+
+Fix any relevant Pauli $P$. Replacing $P$ by $-P$ if $\mu_P<0$, assume without loss of generality that $\mu:=\mu_P\in[0,1]$. Let $T:=Q_P E_\mu(A_P)$ be the joint spectral projector on $\Hilb_{B_P}$ onto $\{Q_P=1,\,A_P=\mu\}$. Because $[Q_P,A_P]=0$, $T$ is a nonzero orthogonal projector supported on $B_P$ satisfying $T\ket{\psi}=\ket{\psi}$ ($\Tr(T\rho_{B_P})=1$, $\|T\|=1$) and---for every $\mu\in[0,1]$, including $\mu=0$---
+\begin{equation}
+\label{eq:A4}
+TPT = Q_P E_\mu(A_P)(Q_P P Q_P)E_\mu(A_P)Q_P = \mu T, \qquad T\frac{I+P}{2}T = \frac{1+\mu}{2}T.
+\end{equation}
+By hypothesis (and trace-distance contractivity under partial trace), there exists $\sigma_{B_P}=\sum_s p_s\ket{s}\bra{s}\in\STAB_{|B_P|}$ with $\Dtr(\rho_{B_P},\sigma_{B_P})\le\epsilon$. Put $x_s:=\braket{s|P|s}\in\{-1,0,+1\}$, $\tilde{m}:=\Tr(P\sigma_{B_P})=\sum_s p_s x_s$, $r_s:=\braket{s|T|s}=\|T\ket{s}\|^2\in[0,1]$, and $a:=\sum_{s:x_s=+1}p_s\in[0,1]$. For every $s$ with $x_s=+1$, $\frac{I+P}{2}\ket{s}=\ket{s}$; setting $Y:=T\frac{I+P}{2}$ gives
+\begin{equation}
+r_s = \left\|T\frac{I+P}{2}\ket{s}\right\|^2 \le \|Y^\dagger Y\| = \|YY^\dagger\| = \left\|T\frac{I+P}{2}T\right\| = \frac{1+\mu}{2},
+\end{equation}
+hence $1-r_s\ge(1-\mu)/2$. Since $0\preceq I-T\preceq I$ and $\Tr((I-T)\rho_{B_P})=0$,
+\begin{equation}
+\epsilon \ge \Tr\bigl((I-T)(\sigma_{B_P}-\rho_{B_P})\bigr) = \sum_s p_s(1-r_s) \ge \frac{1-\mu}{2}\,a.
+\end{equation}
+Because $\tilde{m}\le a$ and $|\mu-\tilde{m}|=|\Tr(P(\rho_{B_P}-\sigma_{B_P}))|\le 2\epsilon$, we have $a\ge\mu-2\epsilon$. Multiplying by~$2$ and using $1-\mu\ge 0$,
+\begin{equation}
+\label{eq:A5}
+2\epsilon \ge (1-\mu)a \ge (1-\mu)(\mu-2\epsilon) \implies \mu(1-\mu) \le 2(2-\mu)\epsilon.
+\end{equation}
+On $\mu\in[0,1/2]$, $1-\mu\ge 1/2$ gives $\dist(\mu,\{0,1\})=\mu\le\frac{2(2-\mu)}{1-\mu}\epsilon=2(1+\frac{1}{1-\mu})\epsilon\le 6\epsilon$; on $\mu\in[1/2,1]$, $\mu\ge 1/2$ gives $\dist(\mu,\{0,1\})=1-\mu\le\frac{2(2-\mu)}{\mu}\epsilon=2(\frac{2}{\mu}-1)\epsilon\le 6\epsilon$. Thus Eq.~\eqref{eq:prop1-disc} holds in all cases. Whenever $6\epsilon<1-1/\sqrt{2}$ (i.e., $\epsilon<\epsilon_*$, automatic under $\epsilon<\epsilon_0(K_3)$ for every odd $K_3\ge 3$), the Parseval-tightened $L^\perp$ twirl of Appendix~\ref{app:twirl} yields Eq.~\eqref{eq:prop1-energy}. For $K_3=1$ (necessarily $w=1$), taking the tensor product $\sigma=\bigotimes_{i=1}^n\sigma_i\in\STAB_n$ of single-qubit approximants directly gives $(\Estab-E_0)/n\le 2JD\epsilon\le 12JD\epsilon$ for all $\epsilon\in[0,1]$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:gapped}}
+\label{app:gapped}
+
+\emph{Proof strategy.} Naively transferring a remote HJW steering measurement from an approximating purification $\ket{\widetilde{\Psi}}$ to the true ground state $\ket{\Psi}$ incurs a square-root trace-distance loss $O(\sqrt{\epsilon_R})$, while intra-band energy splittings can pollute spectral filtering with $\Delta_b$-dependent errors. We overcome the first obstacle in Appendix~\ref{app:hjw} by grouping the $+1$-expectation HJW effects into a single indicator observable $F=2N_+-I_{EE'}$ and applying a three-outcome joint Hellinger bound, upgrading the local-magic dependence to strictly linear $(4+6\sqrt{2})\epsilon_R$. Combining a volume-free one-sided Lieb--Robinson bound (Appendix~\ref{app:lr}) with a Gaussian-filtered commutator integral whose band residual obeys an exact unit-norm bound $\|R_{\mathrm{band}}\|\le 1$ independently of $\Delta_b$ (Appendix~\ref{app:filter}) then discretizes all relevant Paulis, and symplectic $L^\perp$ twirling (Appendix~\ref{app:twirl}) converts discretization into the linear energy-density bound.
+
+\subsection{Uhlmann purification, HJW indicator steering, and linear error transfer}
+\label{app:hjw}
+
+If $H_n=cI$ after merging, $\eta_n=0$ and Eqs.~\eqref{eq:thm2-disc}--\eqref{eq:thm2-energy} hold trivially. Otherwise fix a relevant nonidentity Pauli $P$ ($c_P\ne 0$) occurring in a term $h_{a_0}$ with support $X=\supp P$ ($|X|\le w$), and set $A:=B_R(X)$, $E:=[n]\setminus A$. Replacing $P$ by $-P$ if $\braket{P}_\psi<0$, assume without loss of generality that $m:=\braket{P}_\psi\in[0,1]$, and put $d:=\dist(m,\{0,\pm 1\})=\min(m,1-m)\in[0,1/2]$. Note $A\subseteq\Ball_{\Gint}(x_0,R+1)$ for any $x_0\in X$. Shift $H_n$ by $-E_0(H_n)I$ so $E_0(H_n)=0$. Append an inert auxiliary register $E'$ of dimension $2^{|A|}$ and define $\widetilde{H}:=H_n\otimes I_{E'}$ and $\ket{\Psi}:=\ket{\psi}_{AE}\otimes\ket{0}_{E'}$ on $A\cup E\cup E'$ (if $A=[n]$, then $E=\varnothing$ and $\ket{\Psi}=\ket{\psi}_A\otimes\ket{0}_{E'}$). By hypothesis~(1), there exists $\sigma_A=\sum_s p_s\ket{s}\bra{s}\in\STAB_{|A|}$ ($\ket{s}\bra{s}\in\STAB_{|A|}^{\mathrm{pure}}$, $p_s>0$, $\sum_s p_s=1$) with $e_{\mathrm{loc}}:=\Dtr(\rho_A,\sigma_A)\in[0,\min(\epsilon_R,1)]$.
+
+Because $\dim\Hilb_{E\cup E'}=2^{|E|+|A|}\ge\dim\Hilb_A$, Uhlmann's theorem~\cite{Uhl76} supplies a purification $\ket{\widetilde{\Psi}}$ of $\sigma_A$ on $A\cup(E\cup E')$ with $|\braket{\Psi|\widetilde{\Psi}}|=\mathrm{Fid}(\rho_A,\sigma_A):=\Tr\sqrt{\sqrt{\rho_A}\sigma_A\sqrt{\rho_A}}$. By Fuchs--van de Graaf~\cite{FvdG99}, $1-\mathrm{Fid}(\rho_A,\sigma_A)\le e_{\mathrm{loc}}\le\epsilon_R$, whence $\mathrm{Fid}(\rho_A,\sigma_A)\ge 1-e_{\mathrm{loc}}\ge 0$ and
+\begin{equation}
+\label{eq:B1}
+\Dtr\bigl(\ket{\Psi}\bra{\Psi},\,\ket{\widetilde{\Psi}}\bra{\widetilde{\Psi}}\bigr) = \sqrt{1-\mathrm{Fid}(\rho_A,\sigma_A)^2} \le \sqrt{2e_{\mathrm{loc}}} \le \sqrt{2\epsilon_R}.
+\end{equation}
+Write the Schmidt decomposition of $\ket{\widetilde{\Psi}}$ across $A\mid(E\cup E')$ as $\ket{\widetilde{\Psi}}=\sum_{\ell=1}^{r_{\mathrm{sch}}}\sqrt{\lambda_\ell}\ket{\ell}_A\ket{\ell'}_{EE'}$ ($\lambda_\ell>0$). Each $\ket{s}$ lies in $\supp\sigma_A=\operatorname{span}\{\ket{\ell}_A\}$; setting
+\begin{equation}
+\ket{v_s} := \sum_{\ell=1}^{r_{\mathrm{sch}}}\frac{\sqrt{p_s}\,\overline{\braket{\ell|s}}}{\sqrt{\lambda_\ell}}\ket{\ell'}_{EE'}
+\end{equation}
+gives $(I_A\otimes\bra{v_s})\ket{\widetilde{\Psi}}=\sqrt{p_s}\ket{s}_A$ and $\sum_s\ket{v_s}\bra{v_s}=\sum_\ell\ket{\ell'}\bra{\ell'}$. Adding the orthogonal complement of the Schmidt support to one effect produces a POVM $\{M_s\}$ on $E\cup E'$~\cite{HJW} (whose added complement has zero expectation on $\ket{\widetilde{\Psi}}$) satisfying $\Tr_{EE'}((I_A\otimes M_s)\ket{\widetilde{\Psi}}\bra{\widetilde{\Psi}})=p_s\ket{s}\bra{s}$, $\braket{PM_s}_{\widetilde{\Psi}}=p_s x_s$, and $\braket{M_s}_{\widetilde{\Psi}}=p_s$, where $x_s:=\braket{s|P|s}\in\{-1,0,+1\}$.
+
+Group the $+1$-expectation effects into $N_+:=\sum_{s:x_s=+1}M_s$ ($0\preceq N_+\preceq I_{EE'}$; $N_+:=0$ if empty) and define the remote Hermitian indicator steering observable $F:=2N_+-I_{EE'}$ ($\|F\|\le 1$). Let $\Pi_\pm:=(I\pm P)/2$ on $X$, and define $p:=\braket{\Psi|I_A\otimes N_+|\Psi}$, $\tilde{p}:=\braket{\widetilde{\Psi}|I_A\otimes N_+|\widetilde{\Psi}}=\sum_{s:x_s=+1}p_s$, and $q_\pm:=\braket{\Psi|\Pi_\pm\otimes N_+|\Psi}$ (so $q_++q_-=p$, while ideal counterparts obey $\tilde{q}_+=\tilde{p}$ and $\tilde{q}_-=0$). Using $P=\Pi_+-\Pi_-$ gives $\braket{PN_+}_\Psi=q_+-q_-$, and hence
+\begin{equation}
+\braket{PF}_\Psi - m\braket{F}_\Psi = 2\bigl(\braket{PN_+}_\Psi - mp\bigr) = 2(1-m)q_+ - 2(1+m)q_-.
+\end{equation}
+Now consider the single three-outcome POVM $\{\Pi_+\otimes N_+,\,\Pi_-\otimes N_+,\,I-I_A\otimes N_+\}$, which induces distributions $(q_+,q_-,1-p)$ on $\ket{\Psi}$ and $(\tilde{p},0,1-\tilde{p})$ on $\ket{\widetilde{\Psi}}$. By Cauchy--Schwarz, $1-e_{\mathrm{loc}}\le|\braket{\Psi|\widetilde{\Psi}}|\le\sqrt{q_+\tilde{p}}+\sqrt{(1-p)(1-\tilde{p})}$. Expanding the squared Euclidean distance between the root-probability vectors in $\mathbb{R}_{\ge 0}^3$ and dropping $(\sqrt{1-p}-\sqrt{1-\tilde{p}})^2\ge 0$ gives
+\begin{equation}
+r + q_- \le (\sqrt{q_+}-\sqrt{\tilde{p}})^2 + q_- + (\sqrt{1-p}-\sqrt{1-\tilde{p}})^2 \le 2e_{\mathrm{loc}},
+\end{equation}
+where $r:=(\sqrt{q_+}-\sqrt{\tilde{p}})^2\ge 0$. Set $\tilde{m}:=\Tr(P\sigma_A)=\sum_s p_s x_s$; then $\tilde{p}\ge\tilde{m}\ge m-2e_{\mathrm{loc}}$. Since $\sqrt{\tilde{p}}\le\sqrt{q_+}+\sqrt{r}$, for any $a\in(0,1)$ the identity $x^2-\bigl(a(x+y)^2-\frac{a}{1-a}y^2\bigr)=\frac{((1-a)x-ay)^2}{1-a}\ge 0$ with $x=\sqrt{q_+},y=\sqrt{r}$ gives $q_+\ge a\tilde{p}-\frac{a}{1-a}r\ge a(m-2e_{\mathrm{loc}})-\frac{a}{1-a}r$. Substituting into $\braket{PF}_\Psi-m\braket{F}_\Psi$ and applying $r,q_-\ge 0$ with $r+q_-\le 2e_{\mathrm{loc}}$,
+\begin{equation}
+\begin{aligned}
+\braket{PF}_\Psi - m\braket{F}_\Psi &\ge 2am(1-m) - 4a(1-m)e_{\mathrm{loc}} \\
+&\quad - \frac{2a}{1-a}(1-m)r - 2(1+m)q_- \\
+&\ge 2am(1-m) \\
+&\quad - 4\max\!\left(\frac{a(2-a)}{1-a}(1-m),\; a(1-m)+1+m\right)e_{\mathrm{loc}}.
+\end{aligned}
+\end{equation}
+Setting $a:=1/\sqrt{2}$ gives $2a=\sqrt{2}$, $4\frac{a(2-a)}{1-a}(1-m)=(4+6\sqrt{2})(1-m)\le 4+6\sqrt{2}$, and $4(a(1-m)+1+m)\le 8<4+6\sqrt{2}$ on $m\in[0,1]$. Since $m(1-m)=d(1-d)$ and $e_{\mathrm{loc}}\le\epsilon_R$,
+\begin{equation}
+\label{eq:B2}
+\sqrt{2}\,d(1-d) \le \bigl(\braket{PF}_\Psi - m\braket{F}_\Psi\bigr) + (4+6\sqrt{2})\epsilon_R.
+\end{equation}
+If $A=[n]$ ($E=\varnothing$), $\ket{\Psi}=\ket{\psi}_A\otimes\ket{0}_{E'}$ is a product state across $A\mid E'$, so $\braket{PF}_\Psi-m\braket{F}_\Psi=0$ identically and Eq.~\eqref{eq:B2} immediately yields $\sqrt{2}\,d(1-d)\le(4+6\sqrt{2})\epsilon_R$.
+
+We also record the auxiliary $m$-centered steering observable $F_{\mathrm{cen}}:=\sum_s\sgn(x_s-m)M_s$ ($\sgn(0)=0$, $\|F_{\mathrm{cen}}\|\le 1$, valid for all $m\in[-1,1]$):
+\begin{equation}
+\label{eq:B3a}
+\braket{PF_{\mathrm{cen}}}_{\widetilde{\Psi}} - m\braket{F_{\mathrm{cen}}}_{\widetilde{\Psi}} = \sum_s p_s|x_s-m| \ge \dist(m,\{0,\pm 1\}),
+\end{equation}
+and transferring $O:=(P-mI)\otimes F_{\mathrm{cen}}$ ($\|O\|\le 2$) to $\ket{\Psi}$ via Eq.~\eqref{eq:B1} gives
+\begin{equation}
+\label{eq:B3b}
+\dist(m,\{0,\pm 1\}) \le \bigl|\braket{PF_{\mathrm{cen}}}_\Psi - m\braket{F_{\mathrm{cen}}}_\Psi\bigr| + 4\sqrt{2\epsilon_R}.
+\end{equation}
+
+\subsection{Volume-free one-sided Lieb--Robinson bound}
+\label{app:lr}
+
+Assume $E\ne\varnothing$. Put $\tau_t(O)=e^{it\widetilde{H}}Oe^{-it\widetilde{H}}$, $Y=\supp F\subseteq E\cup E'$, $Z_a=\supp h_a\subseteq[n]$, $C_F(U,t):=\sup_{\supp O\subseteq U,\|O\|=1}\|[\tau_t(O),F]\|$, and $\widetilde{H}_U:=\sum_{a:Z_a\cap U\ne\varnothing}(h_a\otimes I_{E'})$. Since $[\widetilde{H},O]=[\widetilde{H}_U,O]$, the Jacobi identity gives $f'(t)=i[\tau_t(\widetilde{H}_U),f(t)]-i[\tau_t(O),[\tau_t(\widetilde{H}_U),F]]$ for $f(t)=[\tau_t(O),F]$. Solving the homogeneous unitary conjugation $W'(t)=i\tau_t(\widetilde{H}_U)W(t)$ ($W(0)=I$) and integrating $W^\dagger f W$ yields, for every $t\ge 0$,
+\begin{equation}
+C_F(U,t) \le 2\|F\|\One[U\cap Y\ne\varnothing] + 2\sum_{a:Z_a\cap U\ne\varnothing}\|h_a\|\int_0^t C_F(Z_a,s)\,ds.
+\end{equation}
+For $t<0$, replacing $\widetilde{H}$ by $-\widetilde{H}$ gives the same inequality with $|t|$ and $C_F(Z_a,-s)$. For every $U\subseteq[n]$, $U\cap Y\subseteq U\cap(E\cup E')=U\cap E$, so $E'$ never enters the recursion. Iterating from $U=X$ counts chains of $\ell$ overlapping term supports $Z_{a_1},\dots,Z_{a_\ell}$ connecting $X$ to $E=B_R(X)^c$; since each clique step moves distance at most~$1$ in $\Gint$, every chain has length $\ell\ge R+1>R$. There are at most $|X|D(wD)^{\ell-1}\le|X|(wD)^\ell$ chains of length $\ell\ge 1$, the time simplex has volume $|t|^\ell/\ell!$, and the remainder vanishes as $\ell\to\infty$ at fixed $t$ because $C_F\le 2\|F\|$. With $v_0:=2J\max(1,wD)$ and $v:=1+e v_0$, for $\|P\|,\|F\|\le 1$ and $R\ge 1$ ($1\le e^{\ell-R}$),
+\begin{equation}
+\label{eq:B4}
+\|[\tau_t(P),F]\| \le 2|X|\sum_{\ell\ge R}\frac{(v_0|t|)^\ell}{\ell!} \le 2|X|e^{-R}(e^{v|t|}-1),
+\end{equation}
+independently of $|Y|$ and $|E'|$~\cite{LiR,NS06}.
+
+\subsection{Low-energy-band filtering with unit $\delta_b$ coefficient}
+\label{app:filter}
+
+Let $\Pi_\omega$ project onto the $\omega$-eigenspace of shifted $H_n-E_0 I$ inside the low-energy band ($0\le\omega\le\Delta_b$) and $\Pi_{\mathcal{E}}$ onto excited eigenspaces of energy $\mathcal{E}\ge\Delta_b+g$, and set $\widetilde{\Pi}_\omega:=\Pi_\omega\otimes I_{E'}$, $\widetilde{\Pi}_{\mathcal{E}}:=\Pi_{\mathcal{E}}\otimes I_{E'}$, and $\widetilde{G}_b:=G_b\otimes I_{E'}=\sum_{0\le\omega\le\Delta_b}\widetilde{\Pi}_\omega$. Set $\Delta_P:=G_b P G_b - m G_b$. By hypothesis~(2), $\|G_b P G_b-\lambda_P G_b\|\le\delta_b$ for some $\lambda_P\in\mathbb{R}$. Since $H_n\ket{\psi}=0$ gives $G_b\ket{\psi}=\ket{\psi}$, putting $\ket{\zeta}:=(G_b P G_b-\lambda_P G_b)\ket{\psi}$ (which obeys $\braket{\psi|\zeta}=m-\lambda_P$) gives by Pythagoras
+\begin{equation}
+\label{eq:B5}
+\|\Delta_P\ket{\psi}\|^2 = \bigl\|\ket{\zeta}-\braket{\psi|\zeta}\ket{\psi}\bigr\|^2 = \|\zeta\|^2 - |\braket{\psi|\zeta}|^2 \le \delta_b^2,
+\end{equation}
+so $\|(\Delta_P\otimes I_{E'})\ket{\Psi}\|=\|\Delta_P\ket{\psi}\|\le\delta_b$ with exact unit constant. Although $\|G_b P G_b-\lambda_P G_b\|\le\delta_b$ and $\|G_b P G_b-mG_b\|\le\delta_b$ are not equivalent in operator norm---the latter can exceed the former by a factor of~$2$---Eq.~\eqref{eq:B5} avoids any factor-of-2 loss on $\ket{\psi}$.
+
+If $G_b=I$, then $|\braket{PF}_\Psi-m\braket{F}_\Psi|=|\braket{\Psi|(\Delta_P\otimes I_{E'})F|\Psi}|\le\delta_b$. Otherwise insert $I=\widetilde{G}_b+\sum_{\mathcal{E}\ge\Delta_b+g}\widetilde{\Pi}_{\mathcal{E}}$, setting $z_\omega:=\braket{\Psi|P\widetilde{\Pi}_\omega F|\Psi}$ ($0\le\omega\le\Delta_b$), $z_{\mathrm{band}}:=\sum_{0\le\omega\le\Delta_b}z_\omega=\braket{\Psi|P\widetilde{G}_b F|\Psi}$, and $a_{\mathcal{E}}:=\braket{\Psi|P\widetilde{\Pi}_{\mathcal{E}} F|\Psi}$ ($\mathcal{E}\ge\Delta_b+g$). Because $\widetilde{G}_b P\widetilde{G}_b\ket{\Psi}=m\ket{\Psi}+(\Delta_P\otimes I_{E'})\ket{\Psi}$ and $\Delta_P=\Delta_P G_b=\sum_{0\le\omega\le\Delta_b}\Delta_P\Pi_\omega$,
+\begin{equation}
+\label{eq:B6}
+\braket{PF}_\Psi - m\braket{F}_\Psi = (z_{\mathrm{band}}-m\braket{F}_\Psi) + \sum_{\mathcal{E}\ge\Delta_b+g} a_{\mathcal{E}} = \sum_{0\le\omega\le\Delta_b}\braket{\Psi|(\Delta_P\otimes I_{E'})\widetilde{\Pi}_\omega F|\Psi} + \sum_{\mathcal{E}\ge\Delta_b+g} a_{\mathcal{E}}.
+\end{equation}
+Moreover, for every $0<\omega\le\Delta_b$, exact ground-state membership $\widetilde{H}\ket{\Psi}=0$ forces $\widetilde{\Pi}_\omega\ket{\Psi}=0$, hence $m\braket{\Psi|\widetilde{\Pi}_\omega F|\Psi}=0$ and
+\begin{equation}
+\label{eq:B7}
+z_\omega = \braket{\Psi|\widetilde{G}_b P\widetilde{G}_b\widetilde{\Pi}_\omega F|\Psi} = \braket{\Psi|(m\widetilde{G}_b+\Delta_P\otimes I_{E'})\widetilde{\Pi}_\omega F|\Psi} = \braket{\Psi|(\Delta_P\otimes I_{E'})\widetilde{\Pi}_\omega F|\Psi} \qquad (0<\omega\le\Delta_b).
+\end{equation}
+Next, using $\widetilde{H}\ket{\Psi}=0$, the commutator $C(t):=\braket{\Psi|[\tau_t(P),F]|\Psi}$ expands as
+\begin{equation}
+C(t) = \sum_{0\le\omega\le\Delta_b}\bigl(e^{-i\omega t}z_\omega - e^{i\omega t}\overline{z_\omega}\bigr) + \sum_{\mathcal{E}\ge\Delta_b+g}\bigl(e^{-i\mathcal{E}t}a_{\mathcal{E}} - e^{i\mathcal{E}t}\overline{a_{\mathcal{E}}}\bigr) = C_{\mathrm{even}}(t)+C_{\mathrm{odd}}(t),
+\end{equation}
+where
+\begin{align}
+C_{\mathrm{even}}(t) &= 2i\sum_{0\le\omega\le\Delta_b}\cos(\omega t)\operatorname{Im}z_\omega + 2i\sum_{\mathcal{E}\ge\Delta_b+g}\cos(\mathcal{E}t)\operatorname{Im}a_{\mathcal{E}}, \\
+C_{\mathrm{odd}}(t)  &= -2i\sum_{0<\omega\le\Delta_b}\sin(\omega t)\operatorname{Re}z_\omega - 2i\sum_{\mathcal{E}\ge\Delta_b+g}\sin(\mathcal{E}t)\operatorname{Re}a_{\mathcal{E}}.
+\end{align}
+Since $[P,F]=0$, $C(0)=C_{\mathrm{even}}(0)=0$, so $C(t)/t$ has a removable singularity at $t=0$ and $e^{-\alpha t^2}C_{\mathrm{even}}(t)/t$ is continuous and odd, integrating to~$0$ identically. Using $\int_{\mathbb{R}}e^{-\alpha t^2}\sin(\Omega t)\,dt/t=\pi\operatorname{erf}(\Omega/(2\sqrt{\alpha}))$ ($\Omega\ge 0$, $\alpha>0$) gives the exact identity
+\begin{equation}
+\label{eq:B8}
+\mathcal{I}_\alpha := \frac{i}{2\pi}\int_{\mathbb{R}}e^{-\alpha t^2}\frac{C(t)}{t}\,dt = \sum_{0<\omega\le\Delta_b}\operatorname{erf}\!\left(\frac{\omega}{2\sqrt{\alpha}}\right)\operatorname{Re}z_\omega + \sum_{\mathcal{E}\ge\Delta_b+g}\operatorname{erf}\!\left(\frac{\mathcal{E}}{2\sqrt{\alpha}}\right)\operatorname{Re}a_{\mathcal{E}}.
+\end{equation}
+Subtracting Eq.~\eqref{eq:B8} from the real part of Eq.~\eqref{eq:B6} and substituting Eq.~\eqref{eq:B7} yields
+\begin{equation}
+\label{eq:B9}
+\bigl(\braket{PF}_\Psi - m\braket{F}_\Psi\bigr) - \mathcal{I}_\alpha
+= \operatorname{Re}\braket{\Psi|(\Delta_P\otimes I_{E'})R_{\mathrm{band}}F|\Psi}
++ \sum_{\mathcal{E}\ge\Delta_b+g}\!\left(1-\operatorname{erf}\!\left(\frac{\mathcal{E}}{2\sqrt{\alpha}}\right)\right)\operatorname{Re}a_{\mathcal{E}},
+\end{equation}
+where $R_{\mathrm{band}}:=\sum_{0\le\omega\le\Delta_b}\bigl(1-\operatorname{erf}(\omega/(2\sqrt{\alpha}))\bigr)\widetilde{\Pi}_\omega$. Because $\omega\ge 0$, every weight lies in $(0,1]$, so $0\preceq R_{\mathrm{band}}\preceq\widetilde{G}_b\preceq I$ and $\|R_{\mathrm{band}}\|\le 1$; by Eq.~\eqref{eq:B5},
+\begin{equation}
+\bigl|\operatorname{Re}\braket{\Psi|(\Delta_P\otimes I_{E'})R_{\mathrm{band}}F|\Psi}\bigr| \le \|(\Delta_P\otimes I_{E'})\ket{\Psi}\|\,\|R_{\mathrm{band}}\|\,\|F\ket{\Psi}\| \le \delta_b,
+\end{equation}
+independently of $\Delta_b$. For the excited sum, $\mathcal{E}\ge\Delta_b+g\ge g$ gives $1-\operatorname{erf}(\mathcal{E}/(2\sqrt{\alpha}))\le e^{-g^2/(4\alpha)}$, and Cauchy--Schwarz gives $\sum_{\mathcal{E}\ge\Delta_b+g}|\operatorname{Re}a_{\mathcal{E}}|\le\sum_{\mathcal{E}\ge\Delta_b+g}\|\widetilde{\Pi}_{\mathcal{E}}P\ket{\Psi}\|\,\|\widetilde{\Pi}_{\mathcal{E}}F\ket{\Psi}\|\le 1$. Splitting the integral in Eq.~\eqref{eq:B8} at $|t|\le T$ (applying Eq.~\eqref{eq:B4} and $(e^{v|t|}-1)/|t|\le v e^{v|t|}$) and $|t|>T$ (using $|C(t)|\le 2$ and $\pi^{-1}\int_{\alpha T^2}^\infty e^{-u}\,du/u\le e^{-\alpha T^2}/(\pi\alpha T^2)$), and choosing $T=R/(2v)$ and $\alpha=g/(2T)$, we obtain
+\begin{equation}
+\label{eq:B10}
+|\braket{PF}_\Psi - m\braket{F}_\Psi| \le \delta_b + e^{-g^2/(4\alpha)} + \frac{2|X|}{\pi}e^{-R}(e^{vT}-1) + \frac{e^{-\alpha T^2}}{\pi\alpha T^2} \le \delta_b + C_* e^{-\mu_* R},
+\end{equation}
+with $C_*=2w/\pi+1+4v/(\pi g)$ (or $2|X|/\pi+1+4v/(\pi g)$ for general $X$) and $\mu_*=\min(1/2,g/(4v))$. Equation~\eqref{eq:B10} holds for any Hermitian $F$ on $E\cup E'$ with $\|F\|\le 1$. Inserting Eq.~\eqref{eq:B10} into Eq.~\eqref{eq:B2} yields $\sqrt{2}\,d(1-d)\le B_R$ for every relevant $P$ (hence $\sqrt{2}\,\eta_n(1-\eta_n)\le B_R$, giving $\eta_n\le\sqrt{2}\,B_R$, while inserting Eq.~\eqref{eq:B10} for $F_{\mathrm{cen}}$ into Eq.~\eqref{eq:B3b} yields $\eta_n\le C_* e^{-\mu_* R}+\delta_b+4\sqrt{2\epsilon_R}$). Because $\phi(d):=\sqrt{2}\,d(1-d)$ is strictly increasing on $[0,1/2]$ with $\phi(d_0)=d_0$ at $d_0=1-1/\sqrt{2}$, $B_R\le d_0$ forces $d\le d_0$, whence $1-d\ge 1/\sqrt{2}$ and $d\le\sqrt{2}\,d(1-d)\le B_R$, proving Eq.~\eqref{eq:thm2-disc}.
+
+\subsection{Parseval Pauli $\ell_1$ bound and symplectic $L^\perp$ twirl}
+\label{app:twirl}
+
+In $H=\sum_a h_a=cI+\sum_j c_j P_j$ ($c_j\ne 0$), scalar terms drop out. Each nonscalar term $h_a$ has support $Z_a$ of size $1\le w_a\le w$, so counting qubit-term incidences gives at most $nD$ nonscalar terms. Expanding $h_a=c_{a,I}I+\sum_{P\in\mathcal{P}(Z_a)\setminus\{I\}}c_{a,P}P$ ($c_{a,P}\in\mathbb{R}$), Parseval's identity gives $\sum_{P\ne I}c_{a,P}^2\le 2^{-w_a}\Tr_{Z_a}(h_a^2)\le\|h_a\|^2\le J^2$. By Cauchy--Schwarz over the $4^{w_a}-1$ nonidentity Paulis on $Z_a$, $\sum_{P\ne I}|c_{a,P}|\le\sqrt{4^{w_a}-1}\,J\le 2^w J$. Summing over all nonscalar terms and applying $|c_j|\le\sum_a|c_{a,P_j}|$ yields
+\begin{equation}
+\label{eq:B11}
+\sum_j |c_j| \le \sqrt{4^w-1}\,JDn \le 2^w JDn.
+\end{equation}
+Given any pure state $\ket{\psi}$ with $\eta_n:=\max_j\dist(\braket{P_j}_\psi,\{0,\pm 1\})<1-1/\sqrt{2}$, the large-expectation Paulis ($|\braket{P_j}_\psi|\ge 1-\eta_n>1/\sqrt{2}$) pairwise commute by Sec.~\ref{sec:setup} and span an isotropic subspace $L\subseteq V$. Picking one Hermitian representative $Q_v$ per $v\in L^\perp$ and forming $\sigma_n=|L^\perp|^{-1}\sum_{v\in L^\perp}Q_v\ket{\psi}\bra{\psi}Q_v^\dagger$, character orthogonality on $\mathbb{F}_2^{2n}$ gives $|L^\perp|^{-1}\sum_{v\in L^\perp}(-1)^{[u,v]_{\mathrm{sp}}}=\One[u\in(L^\perp)^\perp=L]$. Hence $\sigma_n$ is a positive trace-one operator inside the abelian Pauli algebra generated by $L$, therefore scalar on each joint eigenspace of independent generators of $L$ and thus a convex combination of normalized stabilizer projectors: $\sigma_n\in\STAB_n$. Every $P_j$ with $[P_j]\in L$ keeps its exact expectation on $\ket{\psi}$, while every annihilated $P_j$ ($[P_j]\notin L$) obeys $|\braket{P_j}_\psi|\le\eta_n$. Using Eq.~\eqref{eq:B11},
+\begin{equation}
+\label{eq:B12}
+\Estab(H) - \braket{H}_\psi \le \Tr(H\sigma_n) - \braket{H}_\psi \le \eta_n\sum_j|c_j| \le 2^w JD\,\eta_n\,n.
+\end{equation}
+For an exact ground state ($\braket{H}_\psi=E_0(H)$), $\Estab(H)-E_0(H)\ge 0$ holds as well, completing Eq.~\eqref{eq:thm2-energy} and Theorem~\ref{thm:gapped}. \qed
+
+\section{Proofs of Corollaries~\ref{cor:mi} and~\ref{cor:flat} and Remark~\ref{rem:diagnostics}}
+\label{app:mi}
+
+\subsection{Proof of Corollary~\ref{cor:mi}}
+\label{app:cor1}
+
+\begin{proof}[Proof of Corollary~\ref{cor:mi}]
+\emph{Proof strategy.} Without a spectral gap or Lieb--Robinson propagation, remote steering correlations are constrained directly by the exterior mutual information $I(X:E)_\psi\le I_R$. Applying quantum Pinsker to the $m$-centered steering observable yields the square-root branch, while coarsening the HJW POVM into three Pauli-expectation classes and bounding the Hellinger distance on the resulting six-outcome distribution via data processing produces the jointly $O(I_R+\epsilon_R)$ branch. At exact local convexity ($\epsilon_R=0$), evaluating the classical conditional entropy on the three-outcome mixture yields a strictly concave lower envelope $f(|m|)$ whose optimal secant fixes $c_*=2/[3\ln(4/3)]$ and is saturated pointwise by the 4-qubit family $\ket{\Psi_p}$.
+
+If $H=cI$ after merging, Eq.~\eqref{eq:mi-energy} holds trivially. Fix any relevant nonidentity Pauli $P$ ($X=\supp P$, $A=B_R(X)$, $E=[n]\setminus A$, $m=\braket{P}_\psi\in[-1,1]$), and construct $\ket{\Psi}$, $\ket{\widetilde{\Psi}}$, $\{M_s\}$, and $F_{\mathrm{cen}}$ as in Appendix~\ref{app:hjw}.
+
+\emph{Square-root branch.} If $E=\varnothing$, $\braket{PF_{\mathrm{cen}}}_\Psi-m\braket{F_{\mathrm{cen}}}_\Psi=0$ identically (and $I(X:\varnothing)_\psi=0$). Otherwise set $\bar{F}:=(I_E\otimes\bra{0}_{E'})F_{\mathrm{cen}}(I_E\otimes\ket{0}_{E'})$ on $E$ ($\|\bar{F}\|\le 1$). By matrix H\"older and quantum Pinsker~\cite{HOT81},
+\begin{equation}
+|\braket{PF_{\mathrm{cen}}}_\Psi - m\braket{F_{\mathrm{cen}}}_\Psi| = \bigl|\Tr\bigl((P\otimes\bar{F})(\rho_{XE}-\rho_X\otimes\rho_E)\bigr)\bigr| \le \sqrt{2I(X:E)_\psi} \le \sqrt{2I_R}.
+\end{equation}
+Substituting into Eq.~\eqref{eq:B3b} yields $\dist(m,\{0,\pm 1\})\le\sqrt{2I_R}+4\sqrt{2\epsilon_R}$.
+
+\emph{Jointly $O(I_R+\epsilon_R)$ branch.} Group $\{M_s\}$ into the three-outcome POVM $N_x:=\sum_{s:x_s=x}M_s$ ($x\in\{-1,0,+1\}$) on $E\cup E'$, and let $\{\Pi_b:=(I+bP)/2:b\in\{\pm 1\}\}$ be the projective measurement of $P$ on $X$. Define the six-outcome distributions
+\begin{equation}
+q(b,x) := \braket{\Psi|\Pi_b\otimes N_x|\Psi}, \qquad \tilde{q}(b,x) := \braket{\widetilde{\Psi}|\Pi_b\otimes N_x|\widetilde{\Psi}} = \tilde{p}_x\frac{1+bx}{2},
+\end{equation}
+where $p_x:=\braket{N_x}_\Psi$, $\tilde{p}_x:=\braket{N_x}_{\widetilde{\Psi}}$, and $\tilde{m}:=\braket{P}_{\widetilde{\Psi}}=\sum_x\tilde{p}_x x$ ($|m-\tilde{m}|\le 2\epsilon_R$). The marginals of $q$ are $q_B(b)=\frac{1+bm}{2}$ and $q_X(x)=p_x$. By data processing of quantum relative entropy~\cite{Lin75,HOT81},
+\begin{equation}
+\label{eq:C1}
+I(B:X_{\mathrm{out}})_\Psi = \DKL(q\,\|\,q_B\otimes q_X) \le I(X:EE')_\Psi = I(X:E)_\psi \le I_R.
+\end{equation}
+Viewing $\sqrt{q},\sqrt{\tilde{q}},\sqrt{q_B\otimes q_X}\in\mathbb{R}_{\ge 0}^6$ as unit vectors: (i)~using $\ln u\le u-1$ for $u>0$ (so $2(1-\sqrt{u})\le-\ln u$) on every $(b,x)$ with $q(b,x)>0$ (which implies $q_B(b)q_X(x)>0$) gives
+\begin{equation}
+\|\sqrt{q}-\sqrt{q_B\otimes q_X}\|_2^2 = 2\sum_{q(b,x)>0}q(b,x)\!\left(1-\sqrt{\frac{q_B(b)q_X(x)}{q(b,x)}}\right) \le \sum_{q(b,x)>0}q(b,x)\ln\frac{q(b,x)}{q_B(b)q_X(x)} = \DKL(q\,\|\,q_B\otimes q_X) \le I_R;
+\end{equation}
+(ii)~Cauchy--Schwarz on the POVM $\{\Pi_b\otimes N_x\}$ gives $|\braket{\Psi|\widetilde{\Psi}}|\le\sum_{b,x}\|\sqrt{\Pi_b\otimes N_x}\ket{\Psi}\|\,\|\sqrt{\Pi_b\otimes N_x}\ket{\widetilde{\Psi}}\|=\sum_{b,x}\sqrt{q(b,x)\tilde{q}(b,x)}$, hence $\|\sqrt{\tilde{q}}-\sqrt{q}\|_2^2=2-2\sum_{b,x}\sqrt{q(b,x)\tilde{q}(b,x)}\le 2(1-\mathrm{Fid}(\rho_A,\sigma_A))\le 2\epsilon_R$; and (iii)~by the triangle inequality, $\|\sqrt{\tilde{q}}-\sqrt{q_B\otimes q_X}\|_2\le\sqrt{I_R}+\sqrt{2\epsilon_R}$.
+
+For each $x\in\{-1,0,+1\}$, set unit vectors $\vec{\alpha}_x:=(\sqrt{\frac{1+x}{2}},\sqrt{\frac{1-x}{2}})$ and $\vec{\beta}:=(\sqrt{\frac{1+m}{2}},\sqrt{\frac{1-m}{2}})$ in $\mathbb{R}^2$. Since $\|u\vec{\alpha}_x-v\vec{\beta}\|_2^2=(v-u(\vec{\alpha}_x\cdot\vec{\beta}))^2+u^2(1-(\vec{\alpha}_x\cdot\vec{\beta})^2)\ge u^2(1-(\vec{\alpha}_x\cdot\vec{\beta})^2)$ for all $u,v\ge 0$ (even if $p_x=0$ or $\tilde{p}_x=0$),
+\begin{equation}
+\sum_{b\in\{\pm 1\}}\bigl(\sqrt{\tilde{q}(b,x)}-\sqrt{q_B(b)q_X(x)}\bigr)^2 = \|\sqrt{\tilde{p}_x}\vec{\alpha}_x-\sqrt{p_x}\vec{\beta}\|_2^2 \ge \tilde{p}_x\bigl(1-(\vec{\alpha}_x\cdot\vec{\beta})^2\bigr).
+\end{equation}
+For $x=\pm 1$, $1-(\vec{\alpha}_{\pm 1}\cdot\vec{\beta})^2=\frac{1\mp m}{2}\ge\frac{(1\mp m)^2}{4}$; for $x=0$, $1-(\vec{\alpha}_0\cdot\vec{\beta})^2=\frac{1-\sqrt{1-m^2}}{2}=\frac{m^2}{2(1+\sqrt{1-m^2})}\ge\frac{m^2}{4}$. Summing over $x$ and using $x^2=|x|$ (giving $\sum_x\tilde{p}_x(x-\tilde{m})^2\ge|\tilde{m}|(1-|\tilde{m}|)\ge\frac{1}{2}\dist(\tilde{m},\{0,\pm 1\})$),
+\begin{equation}
+\bigl(\sqrt{I_R}+\sqrt{2\epsilon_R}\bigr)^2 \ge \frac{1}{4}\sum_x\tilde{p}_x(x-m)^2 \ge \frac{1}{4}\sum_x\tilde{p}_x(x-\tilde{m})^2 \ge \frac{1}{8}\dist(\tilde{m},\{0,\pm 1\}).
+\end{equation}
+Multiplying by~$8$ and adding $|m-\tilde{m}|\le 2\epsilon_R$ proves Eq.~\eqref{eq:mi-approx}.
+
+\emph{Exact optimal constant at $\epsilon_R=0$.} When $\epsilon_R=0$, we set $\ket{\widetilde{\Psi}}=\ket{\Psi}$, so $q(b,x)=p_x\frac{1+bx}{2}$ and $m=p_{+1}-p_{-1}$. Writing $h(u):=-u\ln u-(1-u)\ln(1-u)$ ($0\ln 0:=0$), for every outcome $x$ with $p_x>0$ the conditional entropy $H(B\mid X_{\mathrm{out}}=x)$ equals $0$ for $x=\pm 1$ and $\ln 2$ for $x=0$, giving $H(B\mid X_{\mathrm{out}})=p_0\ln 2$. Since $p_0=1-(p_{+1}+p_{-1})\le 1-|m|$, Eq.~\eqref{eq:C1} implies
+\begin{equation}
+\label{eq:C2}
+I_R \ge I(B:X_{\mathrm{out}})_\Psi = h\!\left(\frac{1+|m|}{2}\right) - p_0\ln 2 \ge f(|m|) := h\!\left(\frac{1+|m|}{2}\right) - (1-|m|)\ln 2.
+\end{equation}
+On $[0,1]$, $f$ is continuous with $f(0)=f(1)=0$, $f(1/2)=h(3/4)-\frac{1}{2}\ln 2=\frac{3}{4}\ln(4/3)$, and $f''(u)=-\frac{1}{1-u^2}<0$ on $(0,1)$, so $f$ is strictly concave. Thus $f(u)\ge 2f(1/2)\min(u,1-u)=\frac{3\ln(4/3)}{2}\dist(u,\{0,1\})$ for all $u\in[0,1]$, proving Eq.~\eqref{eq:mi-exact}.
+
+For the 4-qubit family $\ket{\Psi_p}=\sqrt{p}\ket{000}_A\ket{0}_E+\sqrt{1-p}\ket{\Phi^+}_{01}\ket{1}_2\ket{1}_E$ ($p\in[0,1]$), tracing out $E$ leaves $\rho_A=p\ket{000}\bra{000}+(1-p)\ket{\Phi^+ 1}\bra{\Phi^+ 1}\in\STAB_3$ (orthogonal on $E$, with both branches pure stabilizer states on $A$), while tracing out $\{1,2\}$ (using orthogonality on qubit~$2$ to eliminate cross terms) leaves $\rho_{XE}=p\ket{0}\bra{0}_X\otimes\ket{0}\bra{0}_E+(1-p)(I/2)_X\otimes\ket{1}\bra{1}_E$, giving $S(\rho_X)=h(\frac{1+p}{2})$, $S(\rho_E)=h(p)$, $S(\rho_{XE})=h(p)+(1-p)\ln 2$, and hence $I(X:E)=f(p)$ identically for all $p\in[0,1]$, attaining exact equality in Eq.~\eqref{eq:mi-exact} at $p=1/2$. Applying Eq.~\eqref{eq:B12} when $\eta_{\mathrm{eff}}<1-1/\sqrt{2}$ completes Eq.~\eqref{eq:mi-energy}.
+\end{proof}
+
+\subsection{Proofs of Corollary~\ref{cor:flat} and Remark~\ref{rem:diagnostics}}
+\label{app:cor2}
+
+\begin{proof}[Proof of Corollary~\ref{cor:flat}]
+\emph{Proof strategy.} In Part~(a), well-discretized single-Pauli expectations automatically close into an abelian stabilizer group $\mathcal{S}_X$, allowing Pauli Parseval orthogonality to bound $\Dtr(\rho_X,\pi_{\mathcal{S}_X})$ while an explicit non-stabilizer projector built from single-qubit unitaries proves the $2^{|X|}$ factor cannot be removed from single Paulis alone. To eliminate all $|X|$-dependence in Part~(b), we replace single-Pauli measurements by a one-way adaptive Helstrom measurement conditioned on the remote HJW outcome~$s$, apply quantum data processing to control the mean-square distance $\sum_s p_s d_s^2$, and combine it with the universal $1/2$ trace-distance separation between distinct stabilizer projectors.
+
+\emph{Part~(a).} Assume $\dist(\braket{P}_\psi,\{0,\pm 1\})\le\eta_X<1-1/\sqrt{2}$ for every $P\in\mathcal{P}(X)\setminus\{I\}$, and set $\mathcal{S}_X:=\{sP:P\in\mathcal{P}(X),\,s\in\{\pm 1\},\,s\braket{P}_\psi\ge 1-\eta_X\}$ ($+I\in\mathcal{S}_X$, $-I\notin\mathcal{S}_X$). Every pair $s_1 P_1, s_2 P_2\in\mathcal{S}_X$ commutes by Sec.~\ref{sec:setup}. Because their projectors $\Pi_i:=(I-s_i P_i)/2$ commute and satisfy $\frac{I-s_1 s_2 P_1 P_2}{2}=\Pi_1+\Pi_2-2\Pi_1\Pi_2\preceq\Pi_1+\Pi_2$, taking expectations yields $s_1 s_2\braket{P_1 P_2}_\psi\ge 1-2\eta_X$. Writing $s_1 s_2 P_1 P_2=s_3 P_3$ ($P_3\in\mathcal{P}(X)$, $s_3\in\{\pm 1\}$), if $P_3=I$ then positivity forces $s_3=+1$; if $P_3\ne I$, then $\eta_X<1-1/\sqrt{2}<1/3$ implies $1-2\eta_X>\eta_X$, forcing $s_3\braket{P_3}_\psi\ge 1-\eta_X$, i.e., $s_1 P_1\cdot s_2 P_2\in\mathcal{S}_X$. Thus $\mathcal{S}_X$ is an abelian stabilizer group excluding $-I$, and $\pi_{\mathcal{S}_X}:=2^{-|X|}\sum_{Q\in\mathcal{S}_X}Q\in\STABProj_X$ is the normalized flat-spectrum projector onto the $+1$ joint eigenspace of $\mathcal{S}_X$ (of rank $2^{|X|}/|\mathcal{S}_X|$, hence flat R\'enyi spectrum $S_\alpha(\pi_{\mathcal{S}_X})=(|X|-\log_2|\mathcal{S}_X|)\ln 2$). Writing $\Delta:=\rho_X-\pi_{\mathcal{S}_X}=2^{-|X|}\sum_{P\in\mathcal{P}(X)\setminus\{I\}}\delta_P P$, we have $|\delta_P|=1-|\braket{P}_\psi|\le\eta_X$ for $\pm P\in\mathcal{S}_X$ and $|\delta_P|=|\braket{P}_\psi|\le\eta_X$ for $\pm P\notin\mathcal{S}_X$. Pauli trace orthogonality gives $\|\Delta\|_2^2=2^{-|X|}\sum_{P\ne I}\delta_P^2\le 2^{-|X|}(4^{|X|}-1)\eta_X^2$, and Cauchy--Schwarz on the $2^{|X|}$ eigenvalues of $\Delta$ gives $\Dtr(\rho_X,\pi_{\mathcal{S}_X})=\frac{1}{2}\|\Delta\|_1\le\frac{1}{2}\sqrt{2^{|X|}}\|\Delta\|_2\le\frac{\sqrt{4^{|X|}-1}}{2}\eta_X\le 2^{|X|-1}\eta_X$, proving Eq.~\eqref{eq:cor2a}. Continuity of $S_\alpha$ ($\alpha>0$) on finite-dimensional state spaces gives $S_\alpha(\rho_X)=S_\alpha(\pi_{\mathcal{S}_X})+o(1)$ for fixed or uniformly bounded $|X|$ as $\eta_X\to 0$.
+
+For the necessity of $2^{|X|}$, fix $m\ge 3$ and put $w_1:=\frac{I+iX+iY+iZ}{2}$ on $\mathbb{C}^2$; then $w_1 w_1^\dagger=I$, so $W_{\mathrm{ce}}:=w_1^{\otimes(m-1)}$ is unitary. Defining $U:=\ket{0}\bra{1}\otimes W_{\mathrm{ce}}+\ket{1}\bra{0}\otimes W_{\mathrm{ce}}^\dagger$ and $\rho:=(I+U)/2^m$, we have $U^\dagger=U$, $U^2=I$, $\Tr U=0$, so $U$ has eigenvalues $\pm 1$ with equal multiplicities $2^{m-1}$, making $\rho$ a normalized rank-$2^{m-1}$ projector. For every nonidentity Pauli $P=P_0\otimes Q$: if $P_0\in\{I,Z\}$, $\Tr(PU)=0$; if $P_0=X$, $\Tr(PU)=2\operatorname{Re}\Tr(QW_{\mathrm{ce}})$; if $P_0=Y$, $\Tr(PU)=-2\operatorname{Im}\Tr(QW_{\mathrm{ce}})$. Since $|\Tr(Q_r w_1)|=1$ for every $Q_r\in\{I,X,Y,Z\}$, $|\Tr(QW_{\mathrm{ce}})|=1$, giving $|\Tr(P\rho)|\le 2^{1-m}$ (attained by $X\otimes I^{\otimes(m-1)}$). Because $m\ge 3$, $\eta_X=2^{1-m}\le 1/4<1-1/\sqrt{2}$, so $\pi_{\mathcal{S}_X}=I/2^m$, yet $\Dtr(\rho,I/2^m)=\frac{1}{2}\|U/2^m\|_1=1/2$, and for any nontrivial stabilizer group $\mathcal{S}\ne\{+I\}$ picking any nonidentity $Q\in\mathcal{S}$ gives $\Dtr(\rho,\pi_{\mathcal{S}})\ge\Tr(\frac{I+Q}{2}(\pi_{\mathcal{S}}-\rho))\ge(1-2^{1-m})/2\ge 3/8$.
+
+\emph{Part~(b).} Let $A\supseteq X$ ($E:=[n]\setminus A$) satisfy $\Dtr(\rho_A,\sigma_A)=:e_{\mathrm{loc}}\le\min(\epsilon_R,1)$ for $\sigma_A=\sum_{s=1}^K p_s\ket{s}\bra{s}\in\STAB_{|A|}$ ($\ket{s}\bra{s}\in\STAB_{|A|}^{\mathrm{pure}}$, $p_s>0$, $\sum_s p_s=1$) and $I(X:E)_\psi\le I_R$. Construct $\ket{\Psi}$, $\ket{\widetilde{\Psi}}$, and $\{M_s\}_{s=1}^K$ as in Appendix~\ref{app:hjw}. Each $\pi_s:=\Tr_{A\setminus X}(\ket{s}\bra{s})\in\STABProj_X$ is a normalized stabilizer projector on $X$. Set $d_s:=\Dtr(\pi_s,\rho_X)$ and $p'_s:=\braket{\Psi|I_A\otimes M_s|\Psi}$. For each $s$, let $Q_s$ be the orthogonal projector onto the positive eigenspace of $\pi_s-\rho_X$, so $\Tr_X(Q_s(\pi_s-\rho_X))=d_s$, and set $Q_{s,0}:=Q_s$, $Q_{s,1}:=I_X-Q_s$. The one-way adaptive measurement CPTP channel $\mathcal{M}(\omega):=\sum_{s,b}\Tr((Q_{s,b}\otimes M_s)\omega)\ket{s,b}\bra{s,b}$ maps $\rho_{XEE'}$, $\rho_X\otimes\rho_{EE'}$, and $\tilde{\rho}_{XEE'}:=\Tr_{A\setminus X}(\ket{\widetilde{\Psi}}\bra{\widetilde{\Psi}})$ to
+\begin{equation}
+q(s,b):=\braket{\Psi|Q_{s,b}\otimes M_s|\Psi}, \qquad \bar{q}(s,b):=p'_s r_s(b), \qquad \tilde{q}(s,b):=p_s\alpha_s(b),
+\end{equation}
+where $c_s:=r_s(0)=\Tr_X(Q_s\rho_X)\in[0,1]$, $r_s(1):=1-c_s$, $a_s:=\alpha_s(0)=\Tr_X(Q_s\pi_s)\in[0,1]$, $\alpha_s(1):=1-a_s$, and $a_s-c_s=d_s\ge 0$; because $0\preceq Q_{s,b}\otimes M_s\preceq I_X\otimes M_s$ and $0\preceq Q_{s,b}\otimes M_s\preceq Q_{s,b}\otimes I_{EE'}$, we have $q(s,b)\le\min(p'_s,r_s(b))$, so $\supp(q)\subseteq\supp(\bar{q})$ always (and if $E=\varnothing$, then $\rho_{XEE'}=\rho_X\otimes\rho_{EE'}$ gives $q=\bar{q}$ identically). By DPI~\cite{Lin75,HOT81}, $\DKL(q\|\bar{q})\le I(X:EE')_\Psi=I(X:E)_\psi\le I_R$; as in Appendix~\ref{app:cor1}, $\|\sqrt{q}-\sqrt{\bar{q}}\|_2\le\sqrt{I_R}$ and $\|\sqrt{\tilde{q}}-\sqrt{q}\|_2\le\sqrt{2\epsilon_R}$, whence $\|\sqrt{\tilde{q}}-\sqrt{\bar{q}}\|_2\le\sqrt{I_R}+\sqrt{2\epsilon_R}$.
+
+For each $s$, let $\vec{\alpha}_s:=(\sqrt{a_s},\sqrt{1-a_s})$ and $\vec{\gamma}_s:=(\sqrt{c_s},\sqrt{1-c_s})$. Orthogonal projection in $\mathbb{R}^2$ and Lagrange's identity yield (immune to $p'_s=0$)
+\begin{equation}
+\sum_{b\in\{0,1\}}\bigl(\sqrt{\tilde{q}(s,b)}-\sqrt{\bar{q}(s,b)}\bigr)^2 \ge p_s\bigl(1-(\vec{\alpha}_s\cdot\vec{\gamma}_s)^2\bigr) = p_s\bigl(\sqrt{a_s(1-c_s)}-\sqrt{(1-a_s)c_s}\bigr)^2.
+\end{equation}
+Since $d_s=a_s-c_s=(\sqrt{a_s(1-c_s)}-\sqrt{(1-a_s)c_s})(\sqrt{a_s(1-c_s)}+\sqrt{(1-a_s)c_s})$ and the second factor is at most~$1$ by Cauchy--Schwarz, we obtain $1-(\vec{\alpha}_s\cdot\vec{\gamma}_s)^2\ge d_s^2$. Summing over $s$ gives
+\begin{equation}
+\label{eq:C3}
+\sum_{s=1}^K p_s d_s^2 \le \|\sqrt{\tilde{q}}-\sqrt{\bar{q}}\|_2^2 \le \bigl(\sqrt{I_R}+\sqrt{2\epsilon_R}\bigr)^2,
+\end{equation}
+immediately proving $\min_s d_s\le\sqrt{I_R}+\sqrt{2\epsilon_R}$.
+
+For the linear branch, observe that any two distinct normalized stabilizer projectors $\pi_{\mathcal{S}_1}\ne\pi_{\mathcal{S}_2}$ satisfy $\Dtr(\pi_{\mathcal{S}_1},\pi_{\mathcal{S}_2})\ge 1/2$: swapping labels if needed, pick $Q\in\mathcal{S}_1\setminus\mathcal{S}_2$, so $\Tr(Q\pi_{\mathcal{S}_1})=1$ while $\Tr(Q\pi_{\mathcal{S}_2})\in\{-1,0\}$, whence $\Dtr(\pi_{\mathcal{S}_1},\pi_{\mathcal{S}_2})\ge\Tr(\frac{I+Q}{2}(\pi_{\mathcal{S}_1}-\pi_{\mathcal{S}_2}))\ge 1/2$. Therefore $\Dtr(\pi_s,\pi_t)\le 2\Dtr(\pi_s,\pi_t)^2$ for every pair $s,t\in[K]$. Setting $\sigma_X:=\Tr_{A\setminus X}(\sigma_A)=\sum_s p_s\pi_s$ ($\Dtr(\rho_X,\sigma_X)\le\epsilon_R$),
+\begin{equation}
+\begin{aligned}
+\min_s d_s &\le \sum_s p_s\Dtr(\rho_X,\pi_s) \le \epsilon_R + \sum_{s,t}p_s p_t\Dtr(\pi_s,\pi_t) \\
+&\le \epsilon_R + 2\sum_{s,t}p_s p_t(d_s+d_t)^2 \le \epsilon_R + 8\sum_s p_s d_s^2 \\
+&\le \epsilon_R + 8\bigl(\sqrt{I_R}+\sqrt{2\epsilon_R}\bigr)^2,
+\end{aligned}
+\end{equation}
+establishing Eq.~\eqref{eq:cor2b} independently of $|X|$.
+
+Finally, when $\epsilon_R=0$, take $\ket{\widetilde{\Psi}}=\ket{\Psi}$ so $\rho_X=\sigma_X=\sum_s p_s\pi_s$ (hence $\supp(\pi_s)\subseteq\supp(\rho_X)$ for all $p_s>0$) and $\Tr_{EE'}((I_X\otimes M_s)\rho_{XEE'})=p_s\pi_s$. Applying the local HJW channel $\mathcal{N}_{EE'}(\omega):=\sum_s\Tr_{EE'}(M_s\omega)\ket{s}\bra{s}_{\mathrm{cl}}$ on $E\cup E'$ alone, DPI and quantum Pinsker~\cite{Lin75,HOT81} give
+\begin{equation}
+I_R \ge D\bigl(\rho_{XEE'}\,\|\,\rho_X\otimes\rho_{EE'}\bigr) \ge D\!\left(\sum_{s=1}^K p_s\pi_s\otimes\ket{s}\bra{s}_{\mathrm{cl}}\;\Big\|\;\sum_{s=1}^K p_s\rho_X\otimes\ket{s}\bra{s}_{\mathrm{cl}}\right) = \sum_{s=1}^K p_s D(\pi_s\,\|\,\rho_X) \ge 2\sum_{s=1}^K p_s d_s^2.
+\end{equation}
+Inserting $\sum_s p_s d_s^2\le I_R/2$ into $\min_s d_s\le\sqrt{\sum_s p_s d_s^2}$ and $\min_s d_s\le 8\sum_s p_s d_s^2$ proves Eq.~\eqref{eq:cor2c}.
+\end{proof}
+
+\begin{proof}[Proof of Remark~\ref{rem:diagnostics}]
+For Eq.~\eqref{eq:rom}~\cite{Reg18,CG19}, because $\STAB_m^{\mathrm{pure}}$ is finite and spans the Hermitian operators on $\Hilb_m$, the finite-dimensional linear program defining $\mathcal{R}(\rho)$ is feasible and bounded below by~$1$, hence attained by some $\rho=\sum_i q_i\tau_i$ with $\mathcal{R}(\rho)=\sum_i|q_i|$~\cite{HC17}. Taking traces gives $\sum_i q_i=1$; separating positive and negative weights writes $\rho=(1+p)\sigma_+-p\sigma_-$ with $p:=\sum_{q_i<0}|q_i|\ge 0$, $\sigma_+,\sigma_-\in\STAB_m$ (choosing $\sigma_-\in\STAB_m$ arbitrarily if $p=0$), and $\mathcal{R}(\rho)=1+2p$. Since $\rho-\sigma_+=p(\sigma_+-\sigma_-)$, $\Dtr(\rho,\STAB_m)\le\Dtr(\rho,\sigma_+)=p\Dtr(\sigma_+,\sigma_-)\le p=(\mathcal{R}(\rho)-1)/2$.
+
+For Eq.~\eqref{eq:antiflat}, let $\pi$ be any normalized orthogonal projector on $\Hilb_X$, and set $\Delta:=\rho_X-\pi$, $d:=\Dtr(\rho_X,\pi)=\frac{1}{2}\|\Delta\|_1$ ($\Tr\Delta=0$). Note $\mathcal{F}(\pi)=0$ and $\mathcal{F}(\rho_X)\ge 0$ by Cauchy--Schwarz. Define $M:=\rho_X^2+\frac{1}{2}(\rho_X\pi+\pi\rho_X)+\pi^2=\frac{1}{2}(\rho_X+\pi)^2+\frac{1}{2}\rho_X^2+\frac{1}{2}\pi^2$. By trace cyclicity, $\Tr(\Delta M)=\Tr(\rho_X^3)-\Tr(\pi^3)$. Since $0\preceq M\preceq 3I$ and $0\preceq\rho_X+\pi\preceq 2I$, $\|M-\frac{3}{2}I\|\le\frac{3}{2}$ and $\|\rho_X+\pi-I\|\le 1$; using $\Tr\Delta=0$,
+\begin{align}
+|\Tr(\rho_X^3)-\Tr(\pi^3)| &= \bigl|\Tr\bigl(\Delta(M-\tfrac{3}{2}I)\bigr)\bigr| \le \tfrac{3}{2}\|\Delta\|_1 = 3d, \\
+|\Tr(\rho_X^2)-\Tr(\pi^2)| &= \bigl|\Tr\bigl(\Delta(\rho_X+\pi-I)\bigr)\bigr| \le \|\Delta\|_1 = 2d.
+\end{align}
+Because $\Tr(\rho_X^2)+\Tr(\pi^2)\le 2$, $|(\Tr(\rho_X^2))^2-(\Tr(\pi^2))^2|\le 4d$, yielding $\mathcal{F}(\rho_X)\le 3d+4d=7d$ independently of $|X|$. Finally, monotonicity of $\ell_p$ norms on the eigenvalues $\{\lambda_i\ge 0\}$ of $\rho_X$ yields $\mathcal{F}(\rho_X)\le\sum_i\lambda_i^3\le(\sum_i\lambda_i^2)^{3/2}=e^{-\frac{3}{2}S_2(\rho_X)}$.
+\end{proof}
+
+\section{Physical Benchmarks, Contrapositive Witnesses, and Crossover Theorem}
+\label{app:benchmarks}
+
+\subsection{Amenable-lattice block products vs.\ finite expanders}
+\label{app:amenable}
+
+Let $H=\sum_a h_a$ live on a finite subset of $\mathbb{Z}^d$ of $n$ sites ($\|h_a\|\le J$, degree $\le D$), with open boundaries (intersecting a uniformly random shifted grid of side-$L$ hypercubes with the lattice region) or periodic boundaries on a torus whose side lengths are multiples of $L$ (general periodic side lengths $L_{\mathrm{sys}}$ add at most $O(dL/L_{\mathrm{sys}})$ from a boundary strip), such that each $\supp h_a$ fits inside an axis-aligned short box of side at most $r_0<L$. Assume uniformly across all $L^d$ grid shifts---or on a geometry-selected shift minimizing the fraction of boundary-crossing terms---that every nonempty block $B_\alpha$ obeys $\Dtr(\rho_{B_\alpha},\STAB_{|B_\alpha|})\le\epsilon_L$. Picking $\sigma_\alpha\in\STAB_{|B_\alpha|}$ with $\Dtr(\rho_{B_\alpha},\sigma_\alpha)\le\epsilon_L$ and setting $\sigma_{\mathrm{blk}}:=\bigotimes_\alpha\sigma_\alpha\in\STAB_n$, every interior term obeys $|\Tr(h_a(\sigma_{\mathrm{blk}}-\rho))|\le 2J\epsilon_L$, while every boundary-crossing term obeys $|\Tr(h_a(\sigma_{\mathrm{blk}}-\rho))|\le 2J$. Averaging over the $L^d$ shifts, each term crosses a boundary hyperplane with probability at most $d r_0/L$. Because there are at most $nD$ nonscalar terms, there exists a shift achieving $(\Estab(H)-\braket{H}_\psi)/n\le 2JD(\epsilon_L+dr_0/L)$ (two-sided $0\le(\Estab-E_0)/n\le 2JD(\epsilon_L+dr_0/L)$ on ground states).
+
+By contrast, a finite graph sequence whose rooted local limit at the original root is non-amenable need not have $\Omega(1)$ cut-edge fraction: cutting a depth-$2t$ truncated binary tree ($n=2^{2t+1}-1$) between layers $t-1$ and $t$ produces blocks of size $\le 2^{t+1}-1=o(n)$ while cutting only $2^t/(2^{2t+1}-2)\to 0$ of the edges. On any bounded-degree finite expander graph family (maximum degree $\Delta$, uniform small-set edge expansion $h>0$, i.e., $|\partial S|\ge h|S|$ for all $|S|\le n/2$), however, every partition into blocks $\{B_\alpha\}$ of size $|B_\alpha|\le n/2$ cuts $\frac{1}{2}\sum_\alpha|\partial B_\alpha|\ge\frac{h}{2}n$ out of $|E|\le\frac{\Delta}{2}n$ edges---a cut fraction $\ge h/\Delta=\Omega(1)$---so naive boundary counting fails to guarantee $o(n)$ error, whereas Theorems~\ref{thm:commuting}--\ref{thm:gapped} and Corollaries~\ref{cor:mi}--\ref{cor:flat} apply without modification.
+
+\subsection{Critical 1D TFIM: stabilizer energy, witness, and RoM lower bound}
+\label{app:tfim}
+
+Consider $H_{\mathrm{TFIM}}=-\sum_{i=0}^{n-1}(Z_i Z_{i+1}+X_i)$ on an $n$-qubit periodic ring ($n\ge 3$; and $n=2$ counting the two periodic bonds $(0,1)$ and $(1,0)$ with multiplicity~$2$). The $2n$ Paulis $X_0,Z_0Z_1,X_1,\dots,Z_{n-1}Z_0$ form an anticommutation cycle $C_{2n}$. On any pure stabilizer state $\ket{s}$, nonzero Pauli expectations lie in $\{\pm 1\}$ and form an independent set in $C_{2n}$ of size at most $n$; thus $\braket{s|H_{\mathrm{TFIM}}|s}\ge -n$, attained by $\ket{0^n}$ and $\ket{+^n}$, giving $\Estab(H_{\mathrm{TFIM}})=-n$.
+
+In the $Z$-basis, $H_{\mathrm{TFIM}}$ has non-positive off-diagonal entries and connects all bitstrings, so by Perron--Frobenius its ground state is unique with strictly positive amplitudes and lies in the even parity sector $\prod_{i=0}^{n-1}X_i=+1$. Jordan--Wigner mapping transforms this sector into free Bogoliubov fermions with antiperiodic boundary conditions, momenta $k_j=(2j+1)\pi/n$ ($j=0,\dots,n-1$), and dispersion $\varepsilon(k_j)=2|1-e^{ik_j}|=4\sin(k_j/2)$~\cite{LSM61,Pfe70}; for odd $n$, the self-paired mode $k=\pi$ has positive energy $\varepsilon(\pi)=4$ and stays unoccupied in the even-parity vacuum. Using the telescoping identity $2\sin(\frac{\pi}{2n})\sum_{j=0}^{n-1}\sin(\frac{(2j+1)\pi}{2n})=\sum_{j=0}^{n-1}(\cos\frac{j\pi}{n}-\cos\frac{(j+1)\pi}{n})=1-\cos\pi=2$ yields
+\begin{equation}
+E_0(H_{\mathrm{TFIM}}) = -\frac{1}{2}\sum_{j=0}^{n-1}\varepsilon(k_j) = -\sum_{j=0}^{n-1} 2\sin\!\left(\frac{(2j+1)\pi}{2n}\right) = -\frac{2}{\sin(\pi/(2n))},
+\end{equation}
+giving $(\Estab-E_0)/n=\frac{2}{n\sin(\pi/(2n))}-1>4/\pi-1\approx 0.27324$ for every $n\ge 2$. By translation invariance, $W_{01}:=\frac{1}{2}(Z_0Z_1+X_0)$ obeys $\Tr(W_{01}\rho_{\{0,1\}})=\frac{1}{n\sin(\pi/(2n))}>2/\pi$. Since $Z_0Z_1$ and $X_0$ anticommute, $\|W_{01}\|=1/\sqrt{2}$ and $|\Tr((Z_0Z_1+X_0)\tau)|\le 1$ for every $\tau\in\STAB_2^{\mathrm{pure}}$. Thus
+\begin{equation}
+\Dtr(\rho_{\{0,1\}},\STAB_2) \ge \frac{\Tr(W_{01}\rho_{\{0,1\}})-1/2}{2\|W_{01}\|} > \frac{4-\pi}{2\pi\sqrt{2}} \approx 0.09660,
+\end{equation}
+and inserting $2W_{01}=Z_0Z_1+X_0$ directly into any optimal decomposition $\rho_{\{0,1\}}=\sum_i q_i\tau_i$ ($\mathcal{R}(\rho_{\{0,1\}})=\sum_i|q_i|$~\cite{HC17}) yields
+\begin{equation}
+\mathcal{R}(\rho_{\{0,1\}}) \ge \sum_i|q_i|\bigl|\Tr((Z_0Z_1+X_0)\tau_i)\bigr| \ge \frac{2}{n\sin(\pi/(2n))} > \frac{4}{\pi},
+\end{equation}
+establishing Eq.~\eqref{eq:tfim-cert} and $\liminf_{n\to\infty}\mathcal{R}(\rho_{\{0,1\}})\ge 4/\pi$.
+
+\subsection{Pure analytic proof for the commuting $CCZ$ triangle Hamiltonian}
+\label{app:ccz}
+
+For one 3-qubit triangle, set $K_0^\triangle=X_0CZ_{12}$, $K_1^\triangle=X_1CZ_{02}$, $K_2^\triangle=X_2CZ_{01}$, and $H_\triangle=\sum_{q=0}^2\frac{I-K_q^\triangle}{2}$, with unique ground state $\ket{\psi_{\mathrm{CCZ}}}=CCZ_{012}\ket{+++}=2^{-3/2}\sum_{x\in\mathbb{F}_2^3}(-1)^{x_0x_1x_2}\ket{x}$ ($E_0=0$). Expanding $\ket{\psi_{\mathrm{CCZ}}}=\frac{1}{\sqrt{2}}(\ket{++}_{01}\ket{0}_2+(CZ_{01}\ket{++})_{01}\ket{1}_2)$ shows that every 2-qubit marginal lies in $\STAB_2$ and every 1-qubit marginal equals $\rho_1=\frac{3}{4}\ket{+}\bra{+}+\frac{1}{4}\ket{-}\bra{-}\in\STAB_1$; on $N$ disjoint triangles, every marginal on $|X|\le 2$ sites lies in $\STAB_{|X|}$.
+
+By the affine-quadratic representation of pure stabilizer states~\cite{DDM03}, every pure stabilizer state $\ket{s}$ ($\ket{s}\bra{s}\in\STAB_3^{\mathrm{pure}}$) takes the form $\ket{s}=2^{-k/2}\sum_{x\in A}i^{\ell(x)}(-1)^{q(x)}\ket{x}$ on an affine subspace $A\subseteq\mathbb{F}_2^3$ of dimension $k\in\{0,1,2,3\}$, with $\ell:A\to\{0,1\}$ affine and $q:A\to\mathbb{F}_2$ quadratic. Put $S:=\sum_{x\in A}i^{\ell(x)}(-1)^{q(x)+x_0x_1x_2}$, so $|\braket{s|\psi_{\mathrm{CCZ}}}|^2=2^{-(k+3)}|S|^2$. If $k\le 2$, $|S|\le 2^k$ gives $|\braket{s|\psi_{\mathrm{CCZ}}}|^2\le 2^{k-3}\le 1/2<9/16$. If $k=3$ and $\ell$ is constant, every quadratic Boolean function $q$ on $\mathbb{F}_2^3$ has even truth-table weight whereas $x_0x_1x_2$ has weight~$1$, so $q+x_0x_1x_2$ has odd weight, forcing $|S|\le 6$ and $|\braket{s|\psi_{\mathrm{CCZ}}}|^2\le 36/64=9/16$ (attained by $\ket{+++}$). If $k=3$ and $\ell$ is nonconstant, $\ell$ partitions $\mathbb{F}_2^3$ into parallel affine planes $H_0,H_1=H_0+v$, giving $S=R_0+iR_1$ with $R_j:=\sum_{x\in H_j}(-1)^{q(x)+x_0x_1x_2}$. Since $q(x+v)\oplus q(x)$ is affine on the 4-element plane $H_0$, $q|_{H_0}$ and $q|_{H_1}$ share weight parity, whereas $(1,1,1)$ lies in exactly one plane; thus one $R_j$ has $|R_j|\in\{0,4\}$ and the other has $|R_j|=2$, yielding $|S|^2\le 20$ and $|\braket{s|\psi_{\mathrm{CCZ}}}|^2\le 5/16<9/16$ (recovering the known maximum stabilizer fidelity $9/16$~\cite{BG16,BBCCGH19}).
+
+Now $2K_0^\triangle=X_0+X_0Z_1+X_0Z_2-X_0Z_1Z_2$ (and cyclically), so $\braket{s|K_q^\triangle|s}\in\frac{1}{2}\mathbb{Z}\cap[-1,1]$ for every pure stabilizer state $\ket{s}$ ($\ket{s}\bra{s}\in\STAB_3^{\mathrm{pure}}$). If $\braket{s|H_\triangle|s}<1/2$, then $\sum_q\braket{s|K_q^\triangle|s}\ge 5/2$, forcing (by symmetry) $K_0^\triangle\ket{s}=K_1^\triangle\ket{s}=\ket{s}$ and $\braket{s|K_2^\triangle|s}\ge 1/2$. Because $K_q^\triangle Z_r=(-1)^{\delta_{qr}}Z_r K_q^\triangle$, the joint $+1$ eigenspace of $K_0^\triangle,K_1^\triangle$ is $\operatorname{span}\{\ket{\psi_{\mathrm{CCZ}}},Z_2\ket{\psi_{\mathrm{CCZ}}}\}$, on which $K_2^\triangle$ has eigenvalues $\pm 1$, giving $\braket{s|K_2^\triangle|s}=2|\braket{s|\psi_{\mathrm{CCZ}}}|^2-1\le 2(9/16)-1=1/8<1/2$, a contradiction. Thus $\Estab(H_\triangle)=1/2$ (attained by $\ket{++0}$), and $\Estab(H_{\mathrm{CCZ}})=n/6$ on $N$ triangles.
+
+\subsection{Solvable matching-perturbed 2D toric code: exact crossover $e_R(L,\lambda)=\Theta(\min\{1,R\lambda\})$}
+\label{app:toric}
+
+\emph{Proof strategy.} Pairing neighboring star operators along a vertex-covering horizontal matching $\mathcal{M}$ splits $H_\lambda$ within each joint $(P_e,B_p)$ symmetry sector into $n/4$ commuting two-level blocks plus two uncoupled logical qubits, allowing a commuting depth-2 star-rotation unitary $U(-\theta)$ ($\tan\theta=\lambda$) to map the unperturbed ground space onto that of $H_\lambda$ and diagonalize the entire $P_e=+1$ sector. To establish $e_R(L,\lambda)=\Theta(\min\{1,R\lambda\})$, we extract $m_R=\Omega(R^2)$ disjoint copies of the tilted state $\ket{\theta}$ from $B_R(\{h_{0,0}\})$ via local Cliffords---yielding exponential saturation via stabilizer-fidelity multiplicativity and an $\Omega(\min\{1,R\lambda\})$ lower bound via a collective coherent dual witness---and match this with an $O(R\lambda)$ upper bound from star-syndrome orthogonality of the truncated rotation $W_j^{\mathrm{in}}$.
+
+On an $L\times L$ torus ($L\ge 2$ even, $n=2L^2$ edge qubits, with horizontal edges $h_{x,y}:=((x,y),(x+1,y))$ and vertical edges $v_{x,y}:=((x,y),(x,y+1))$ modulo $L$), let $A_v=\prod_{e\ni v}X_e$, $B_p=\prod_{e\in\partial p}Z_e$, and $\mathcal{M}:=\{e_{2j,y}=h_{2j,y}:0\le j<L/2,\,0\le y<L\}$ ($|\mathcal{M}|=L^2/2=n/4$), with $v_-(e)=(2j,y)$, $v_+(e)=(2j+1,y)$, and
+\begin{equation}
+H_\lambda := \sum_v\frac{I-A_v}{2} + \sum_p\frac{I-B_p}{2} - \lambda\sum_{e\in\mathcal{M}}Z_e \qquad (0<\lambda\le 1).
+\end{equation}
+Dropping $L^2 I$ yields $w=4$, $D=5$, and $J=\max(1/2,\lambda)$. All $B_p$ and pair products $P_e:=A_{v_-(e)}A_{v_+(e)}$ commute with $H_\lambda$ and each other, generating an abelian group of rank $3L^2/2-2$ (subject solely to $\prod_{e\in\mathcal{M}}P_e=I$ and $\prod_p B_p=I$). Within each joint $(P_e,B_p)$ sector, the remaining $L^2/2+2$ qubits split into $L^2/2$ commuting two-level blocks $h_e(\lambda)=\frac{I-A_{v_-(e)}}{2}+\frac{I-P_e A_{v_-(e)}}{2}-\lambda Z_e$ plus $2$ uncoupled logical qubits. On $P_e=+1$, $h_e(\lambda)$ has eigenvalues $1\mp\sqrt{1+\lambda^2}$; on $P_e=-1$, $1\mp\lambda>1-\sqrt{1+\lambda^2}$. Because $P_e$ and $B_p$ excitations occur in pairs, $H_\lambda$ has exact 4-fold ground degeneracy ($\Delta_b=0$), $E_0(H_\lambda)=-(\sqrt{1+\lambda^2}-1)(n/4)$, and exact spectral gap $g(\lambda)=\min(2,2(\sqrt{1+\lambda^2}-\lambda))=2(\sqrt{1+\lambda^2}-\lambda)>0$ (strictly below~$2$ for all $\lambda>0$).
+
+The commuting anti-Hermitian star operators $K_e:=A_{v_-(e)}Z_e$ ($K_e^2=-I$) define the commuting unitary $U(-\theta):=\prod_{e\in\mathcal{M}}\exp(-\frac{\theta}{2}A_{v_-(e)}Z_e)$ ($\tan\theta=\lambda$, $\theta\in(0,\pi/4]$; a depth-2 circuit of commuting 4-qubit star unitaries partitioned into even-$y$ and odd-$y$ layers, compiling to constant depth in the two-qubit gate model of Sec.~\ref{sec:boundary}) mapping the unperturbed toric code ground projector $G_{\mathrm{TC}}$ onto $G_\lambda=U(-\theta)G_{\mathrm{TC}}U(-\theta)^\dagger$ and diagonalizing the entire $P_e=+1$ sector. Direct conjugation gives
+\begin{align}
+U(-\theta)^\dagger A_{v_-(e)} U(-\theta) &= \cos\theta\,A_{v_-(e)} - \sin\theta\,Z_e &&\implies G_\lambda A_{v_-(e)} G_\lambda = (\cos\theta)\,G_\lambda, \\
+U(-\theta)^\dagger A_{v_+(e)} U(-\theta) &= \cos\theta\,A_{v_+(e)} - \sin\theta\,P_e Z_e &&\implies G_\lambda A_{v_+(e)} G_\lambda = (\cos\theta)\,G_\lambda, \\
+U(-\theta)^\dagger B_p U(-\theta) &= B_p &&\implies G_\lambda B_p G_\lambda = G_\lambda, \\
+U(-\theta)^\dagger Z_e U(-\theta) &= \cos\theta\,Z_e + \sin\theta\,A_{v_-(e)} &&\implies G_\lambda Z_e G_\lambda = (\sin\theta)\,G_\lambda \quad (e\in\mathcal{M}),
+\end{align}
+since $A_v=B_p=P_e=+1$ on $G_{\mathrm{TC}}$ and $G_{\mathrm{TC}}Z_e G_{\mathrm{TC}}=0$ (as $Z_e$ anticommutes with $A_{v_-(e)}$). Thus exact Hamiltonian-Pauli error detection ($\delta_b=0$) holds for every even $L\ge 2$, and exact TQO-1 holds on any region whose constant-depth enlarged support under $U(-\theta)$ remains contractible. On any pure stabilizer state $\ket{s}$, if $\braket{s|Z_e|s}=0$ the $e$-block is $\ge 0$, while if $\braket{s|Z_e|s}=\pm 1$ anticommutation kills $\braket{A_{v_\pm(e)}}$ and the $e$-block is $1\mp\lambda\ge 0$; thus $\Estab(H_\lambda)=0$, attained by any unperturbed toric code stabilizer ground state.
+
+Now let $R\ge 1$, $\lambda\in(0,1]$ ($c:=\cos(\theta/2)$, $s:=\sin(\theta/2)$), and $L>4R+8$ even, and set $e_R(L,\lambda):=\max_j\Dtr(\rho_{B_R(X_j)},\STAB)$.
+
+\emph{(a) Diamond star count and exponential saturation.} Fix the relevant matching-edge ball $\Omega_R:=B_R(\{h_{0,0}\})$. The even-row matching stars $S(2j,2k)=\{h_{2j,2k},h_{2j-1,2k},v_{2j,2k},v_{2j,2k-1}\}$ are pairwise disjoint across $(j,k)\in\mathbb{Z}_{L/2}^2$. Let $\mathcal{M}'_R:=\{e_{2j,2k}\in\mathcal{M}:S(2j,2k)\subseteq\Omega_R\}$ ($m_R:=|\mathcal{M}'_R|$), and set $M:=\lfloor(R-1)/2\rfloor\ge 0$. For every integer pair $(j,k)$ with $|j|+|k|\le M$, stepping $|2j|$ times horizontally between consecutive edges (sharing a star clique), $|2k|$ times vertically (sharing a plaquette clique), and $1$ step inside the star clique $S(2j,2k)$ gives $\dist_{\Gint}(h_{0,0},e)\le 2|j|+2|k|+1\le 2M+1\le R$ for all $e\in S(2j,2k)$, and $L>4R+8$ ensures $|2j|,|2k|<R<L/2$ and hence distinctness on the torus, yielding
+\begin{equation}
+m_R \ge 1 + 4\sum_{r=1}^M r = 2M^2 + 2M + 1 \ge (M+1)^2 = \left\lfloor\frac{R+1}{2}\right\rfloor^2 \ge \frac{R^2}{4}.
+\end{equation}
+Define the commuting local projectors $Q_e:=\frac{1}{2}(I+\cos\theta\,A_{v_-(e)}+\sin\theta\,Z_e)$ and, for any subset $\mathcal{S}\subseteq\mathcal{M}'_R$ of size $m$, set $\Pi_{\mathcal{S}}:=\bigotimes_{e\in\mathcal{S}}Q_e$ (supported on $\Omega_R$, satisfying $\Tr(\Pi_{\mathcal{S}}\rho_{\Omega_R})=1$). On each star $S(v_-(e))=\{e_1=e,e_2,e_3,e_4\}$, the 4-qubit Clifford $\Gamma_e:=H_1\mathrm{CNOT}_{1\to 4}\mathrm{CNOT}_{1\to 3}\mathrm{CNOT}_{1\to 2}$ (with Hadamard gate $H_1$ on qubit~$1$) maps $A_{v_-(e)}\mapsto Z_1$ and $Z_e\mapsto X_1$, hence $\Gamma_e Q_e \Gamma_e^\dagger=\ket{\theta}\bra{\theta}_1\otimes I_{234}$ where $\ket{\theta}:=c\ket{0}+s\ket{1}$. Applying $\Gamma_{\mathcal{S}}:=\bigotimes_{e\in\mathcal{S}}\Gamma_e$ and tracing out all sites in $\Omega_R$ outside $\{e_1:e\in\mathcal{S}\}$ yields a reduced state $\tilde{\rho}_m$ obeying $\braket{\theta^{\otimes m}|\tilde{\rho}_m|\theta^{\otimes m}}=\Tr(\Pi_{\mathcal{S}}\rho_{\Omega_R})=1$, hence $\tilde{\rho}_m=(\ket{\theta}\bra{\theta})^{\otimes m}$, while preserving $\STAB$, giving $e_R(L,\lambda)\ge\Dtr(\rho_{\Omega_R},\STAB_{|\Omega_R|})\ge\Dtr((\ket{\theta}\bra{\theta})^{\otimes m},\STAB_m)$ for all $1\le m\le m_R$.
+
+For $0\le\theta\le\pi/4$, stabilizer-fidelity multiplicativity~\cite{BBCCGH19} admits a 4-line inductive proof: at $m=1$, checking the six pure stabilizer states gives maximum squared overlap $\frac{1+\cos\theta}{2}$; for $m\ge 2$, the 1-qubit marginal $\rho_1$ of any pure stabilizer state $\ket{t}$ ($\ket{t}\bra{t}\in\STAB_m^{\mathrm{pure}}$) is either pure (so $\ket{t}=\ket{s_1}\otimes\ket{t'}$ factors directly) or $I/2$ (so $\ket{t}=\frac{1}{\sqrt{2}}(\ket{0}\ket{t_0}+\ket{1}\ket{t_1})$ with $\ket{t_0}\bra{t_0},\ket{t_1}\bra{t_1}\in\STAB_{m-1}^{\mathrm{pure}}$, giving $|\braket{t|\theta^{\otimes m}}|^2\le\frac{(c+s)^2}{2}(\frac{1+\cos\theta}{2})^{m-1}=\frac{1+\sin\theta}{2}(\frac{1+\cos\theta}{2})^{m-1}\le(\frac{1+\cos\theta}{2})^m$). Setting $m=m_R$ proves $e_R(L,\lambda)\ge 1-(\frac{1+(1+\lambda^2)^{-1/2}}{2})^{m_R}\to 1$ as $R\to\infty$. Because $L>4R+8$ keeps the $U(-\theta)^\dagger$-expanded support of every $B_R(X_j)$ contractible, the unperturbed toric code marginal depends solely on local stabilizers inside the same finite planar patch independently of $L$ and logical sector; by the fixed translation periodicity of $\mathcal{M}$, $e_R(L,\lambda)$ is eventually constant in $L$ for each fixed $R$, so $\lim_{L\to\infty}e_R(L,\lambda)$ exists, is strictly positive via $m=1$ on $S(v_-(e))\subseteq B_R(\{e\})$, and satisfies $\lim_{R\to\infty}\lim_{L\to\infty}e_R(L,\lambda)=1$.
+
+\emph{(b) Collective coherent dual witness for $\Omega(\min\{1,R\lambda\})$.} For $1\le m\le m_R$, let $\ket{0}:=\ket{0^m}$, let $\ket{e_i}$ ($i=1,\dots,m$) be the Hamming-weight-1 basis states, and set
+\begin{equation}
+W := \frac{1}{\sqrt{m}}\sum_{i=1}^m\bigl(\ket{0}\bra{e_i}+\ket{e_i}\bra{0}-2\ket{e_i}\bra{e_i}\bigr).
+\end{equation}
+For any pure stabilizer state $\ket{t}=\sum_x\alpha_x\ket{x}$ ($\ket{t}\bra{t}\in\STAB_m^{\mathrm{pure}}$), all nonzero amplitudes share equal modulus $|\alpha_x|=2^{-k/2}$~\cite{DDM03}: if $\alpha_0=0$, $\braket{t|W|t}\le 0$; if $\alpha_0\ne 0$, then for every $i$ either $\alpha_{e_i}=0$ or $|\alpha_{e_i}|=|\alpha_0|$, so $2\operatorname{Re}(\overline{\alpha_0}\alpha_{e_i})\le 2|\alpha_{e_i}|^2$ and $\braket{t|W|t}\le 0$, giving $\Tr(W\sigma)\le 0$ for all $\sigma\in\STAB_m$. Putting $\ket{\phi_1}:=m^{-1/2}\sum_i\ket{e_i}$, $W$ acts on $\operatorname{span}\{\ket{0},\ket{\phi_1}\}$ as $\bigl(\begin{smallmatrix}0&1\\1&-2/\sqrt{m}\end{smallmatrix}\bigr)$ (eigenvalues $-1/\sqrt{m}\pm\sqrt{1+1/m}$), as $-2/\sqrt{m}$ on $\operatorname{span}\{\ket{e_i}\}\cap\ket{\phi_1}^\perp$, and as~$0$ on weights $\ge 2$. Hence $\widetilde{W}:=W+\frac{1}{\sqrt{m}}I$ satisfies $\|\widetilde{W}\|=\sqrt{1+1/m}$, and $\braket{\theta^{\otimes m}|W|\theta^{\otimes m}}=2\sqrt{m}\,s(c-s)c^{2m-2}$ yields
+\begin{equation}
+\Dtr\bigl((\ket{\theta}\bra{\theta})^{\otimes m},\STAB_m\bigr) \ge \frac{\sqrt{m}\,s(c-s)\,c^{2m-2}}{\sqrt{1+1/m}}.
+\end{equation}
+Strict concavity of $s(\lambda)=\sin(\frac{1}{2}\arctan\lambda)$ on $[0,1]$ gives $\sin(\pi/8)\lambda\le s\le\sin(\pi/8)<1/2$ (hence $1/s^2>4$) and $c-s\ge\sqrt{2}\sin(\pi/8)$. Choosing $m_*:=\min(m_R,\lfloor 1/s^2\rfloor)\in\{1,\dots,m_R\}$ yields $(m_*-1)s^2\le 1-s^2$, so $\ln(1-s^2)\ge -s^2/(1-s^2)$ gives $c^{2m_*-2}=(1-s^2)^{m_*-1}\ge e^{-1}$; moreover, if $m_*=m_R$ then $\sqrt{m_*}s\ge\frac{1}{2}\sin(\pi/8)R\lambda$, while if $m_*=\lfloor 1/s^2\rfloor$ then $m_*>1/(2s^2)$ gives $\sqrt{m_*}s\ge 1/\sqrt{2}>\frac{1}{2}\sin(\pi/8)$, so $\sqrt{m_*}s\ge\frac{1}{2}\sin(\pi/8)\min(1,R\lambda)$ in both branches. Using $\sqrt{1+1/m_*}\le\sqrt{2}$, we obtain $e_R(L,\lambda)\ge\frac{\sin^2(\pi/8)}{2e}\min(1,R\lambda)=\frac{2-\sqrt{2}}{8e}\min(1,R\lambda)$.
+
+\emph{(c) Matching $O(R\lambda)$ upper bound via star-syndrome orthogonality.} Let $\rho_\lambda$ be any ground state of $H_\lambda$ and $\rho^{\mathrm{TC}}:=U(-\theta)^\dagger\rho_\lambda U(-\theta)$. Because $L>4R+8$, no $B_R(X_j)$ supports a non-contractible primal or dual loop, so $\rho^{\mathrm{TC}}_{B_R(X_j)}\in\STAB_{|B_R(X_j)|}$ across all logical sectors. Fix any relevant support $X_j$ and pure $\ket{\psi^{\mathrm{TC}}}\in\im G_{\mathrm{TC}}$, and let $\mathcal{M}_j\subseteq\mathcal{M}$ ($q_R:=|\mathcal{M}_j|$) be the matching edges whose star $S(v_-(e))$ intersects $B_R(X_j)$. Because every star or plaquette clique has $\ell_\infty$-diameter~$1$ in edge-midpoint coordinates, all intersecting vertices $v_-(e)$ lie inside a square box containing at most $2R+3$ integer lattice coordinates per axis, so $q_R\le(2R+3)^2$. Factoring $U(-\theta)=W_j^{\mathrm{in}}W_j^{\mathrm{out}}$ with $W_j^{\mathrm{in}}=\prod_{e\in\mathcal{M}_j}\exp(-\frac{\theta}{2}A_{v_-(e)}Z_e)$ and $W_j^{\mathrm{out}}$ trivial on $B_R(X_j)$, so $\Tr_{B_R(X_j)^c}(U(-\theta)\ket{\psi^{\mathrm{TC}}}\bra{\psi^{\mathrm{TC}}}U(-\theta)^\dagger)=\Tr_{B_R(X_j)^c}(W_j^{\mathrm{in}}\ket{\psi^{\mathrm{TC}}}\bra{\psi^{\mathrm{TC}}}(W_j^{\mathrm{in}})^\dagger)$, expanding $W_j^{\mathrm{in}}=\sum_{T\subseteq\mathcal{M}_j}\cos^{q_R-|T|}(\theta/2)(-\sin(\theta/2))^{|T|}\prod_{e\in T}(A_{v_-(e)}Z_e)$ shows that every nonempty subset $T\subseteq\mathcal{M}_j$ flips the star eigenvalues $A_{v_-(e)}$ ($e\in T$) to $-1$ and is strictly orthogonal to $\ket{\psi^{\mathrm{TC}}}$. Hence $\braket{\psi^{\mathrm{TC}}|W_j^{\mathrm{in}}|\psi^{\mathrm{TC}}}=\cos^{q_R}(\theta/2)$. By partial-trace contractivity, Bernoulli's inequality $\cos^{2q_R}(\theta/2)\ge 1-q_R\sin^2(\theta/2)$, and convexity over mixed $\rho_\lambda$,
+\begin{equation}
+\Dtr\bigl(\rho_{B_R(X_j)},\STAB_{|B_R(X_j)|}\bigr) \le \Dtr\bigl(\rho_{B_R(X_j)},\rho^{\mathrm{TC}}_{B_R(X_j)}\bigr) \le \sqrt{1-\cos^{2q_R}(\theta/2)} \le \sqrt{q_R}\sin(\theta/2) \le \frac{(2R+3)\lambda}{2}.
+\end{equation}
+Taking $\max_j$ proves $e_R(L,\lambda)\le\min(1,(2R+3)\lambda/2)$ and establishes Eq.~\eqref{eq:crossover}.
+
+\emph{Necessity of the no-wrap condition.} Without a no-wrap condition such as $L>4R+8$, the $O(R\lambda)$ upper bound fails. At $L=2$ and $R=1$, both $B_1(A_v)$ and $B_1(B_p)$ cover all $8$ qubits. Taking the logical representatives $\bar{Z}_1=Z_{h_{0,0}}Z_{h_{1,0}}$, $\bar{X}_1=X_{h_{0,0}}X_{h_{0,1}}$, and $\bar{Y}_1=i\bar{X}_1\bar{Z}_1$, let $\ket{\psi_T^{\mathrm{TC}}}\in\im G_{\mathrm{TC}}$ encode $\ket{T}\otimes\ket{0}$ with $\ket{T}:=(\ket{0}+e^{i\pi/4}\ket{1})/\sqrt{2}$, and set $\ket{\psi_{T,\lambda}}:=U(-\theta)\ket{\psi_T^{\mathrm{TC}}}$. Both matching generators $A_{v_-(e)}Z_e$ anticommute with $W_L=(\bar{X}_1+\bar{Y}_1)/\sqrt{2}$, so expanding $U(-\theta)^\dagger W_L U(-\theta)$ and using star-syndrome orthogonality on $A_v\ket{\psi_T^{\mathrm{TC}}}=\ket{\psi_T^{\mathrm{TC}}}$ kills all $\sin\theta$ cross terms, yielding $\braket{W_L}_{\psi_{T,\lambda}}=\cos^2\theta=(1+\lambda^2)^{-1}$. Consequently $\Dtr\ge\frac{1}{2}((1+\lambda^2)^{-1}-1/\sqrt{2})$, which equals $\approx 0.14645$ at $\lambda=10^{-3}$ and exceeds $5\lambda/2$ by over $58\times$.
+
+\section{Proof of Proposition~\ref{prop:k0} and Discarded-Wire Variance Lemma}
+\label{app:prop3}
+
+\subsection{Minimal interface to Property~1 of Ref.~\cite{ABN} and discarded-wire variance}
+\label{app:abn}
+
+Proposition~\ref{prop:k0} builds on Property~1 (clustering of approximate codewords) of Anshu, Breuckmann, and Nirkhe~\cite{ABN} (STOC 2023, pp.~1090--1096; arXiv:2206.13228, Secs.~1 and~3, Lemma~8, with check violations normalized as fractions of $m_Z$ and $m_X$) for the quantum Tanner CSS qLDPC codes of Leverrier and Z\'emor~\cite{LZ22}. Along the tail subsequence of block lengths $N\to\infty$ with $d_{\mathrm{out}}>1$, removing any identically zero check rows leaves the code space invariant and shrinks the relative-threshold low-syndrome sets ($\mathcal{G}_{Z,\mathrm{new}}^\delta\subseteq\mathcal{G}_{Z,\mathrm{orig}}^\delta$ and $\mathcal{G}_{X,\mathrm{new}}^\delta\subseteq\mathcal{G}_{X,\mathrm{orig}}^\delta$), preserving Property~1. Let $H_X\in\mathbb{F}_2^{m_X\times N}$ and $H_Z\in\mathbb{F}_2^{m_Z\times N}$ ($H_X H_Z^T=0$) be the resulting binary check matrices, with row spaces $C_X:=\operatorname{row}(H_X)$ and $C_Z:=\operatorname{row}(H_Z)$, check weight $\le w_{\mathrm{out}}$, qubit degree $\le D_{\mathrm{out}}$, linear logical dimension $k_{\mathrm{out}}=N-\dim C_X-\dim C_Z\ge\kappa N$ (constant rate $k_{\mathrm{out}}/N\ge\kappa>0$), distance $d_{\mathrm{out}}=\Omega(N)>1$, and Hamiltonian $H_{\mathrm{out}}:=H_X^{\mathrm{q}}+H_Z^{\mathrm{q}}=\sum_{r=1}^{m_X}\frac{I-S_r^X}{2}+\sum_{r=1}^{m_Z}\frac{I-S_r^Z}{2}$. By Property~1 of Ref.~\cite{ABN}, there exist universal constants $c_1,c_2,\delta_0>0$ such that for every $0\le\delta<\delta_0$ and $y\in\{0,1\}^N$,
+\begin{align}
+y\in\mathcal{G}_Z^\delta:=\{z:|H_Z z|\le\delta m_Z\} &\implies |y|_{C_X}\le c_1\delta N \text{ or } |y|_{C_X}\ge c_2 N, \\
+y\in\mathcal{G}_X^\delta:=\{x:|H_X x|\le\delta m_X\} &\implies |y|_{C_Z}\le c_1\delta N \text{ or } |y|_{C_Z}\ge c_2 N,
+\end{align}
+where $|y|_C:=\min_{c\in C}|y+c|$.
+
+To normalize check counts, let $U_X\subseteq[N]$ be the qubits untouched by all rows of $H_X$. For every $i\in U_X$, $H_X e_i=0$ so $Z_i$ commutes with all checks; since $d_{\mathrm{out}}>1$, $Z_i$ cannot be a nontrivial logical operator, forcing $e_i\in C_Z$ and $|U_X|\le\dim C_Z$. Hence $k_{\mathrm{out}}=N-\dim C_X-\dim C_Z\le N-|U_X|=|\bigcup_{r=1}^{m_X}\supp(H_{X,r})|\le w_{\mathrm{out}}m_X$, giving $m_X\ge k_{\mathrm{out}}/w_{\mathrm{out}}\ge(\kappa/w_{\mathrm{out}})N$ and symmetrically $m_Z\ge k_{\mathrm{out}}/w_{\mathrm{out}}\ge(\kappa/w_{\mathrm{out}})N$ (while $m_X,m_Z\le D_{\mathrm{out}}N$ since every retained check row has support size $\ge 1$).
+
+For existential single-basis well-spreadness, write $h_2(u):=-u\log_2 u-(1-u)\log_2(1-u)$ (binary entropy in bits). Pick $\delta\in(0,\delta_0/2)$ so $r:=2c_1\delta<\min(1/2,c_2/2)$ and $h_2(r)\le\kappa/4$, and set $\varepsilon_{\mathrm{out}}:=\delta\kappa/(20 w_{\mathrm{out}})>0$. For $z,z'\in\mathcal{G}_Z^\delta$, $z+z'\in\mathcal{G}_Z^{2\delta}$, so Property~1 and $2r<c_2$ make $|z+z'|_{C_X}\le rN$ an equivalence relation partitioning $\mathcal{G}_Z^\delta$ into classes $\{K_Z\}$ separated by Hamming distance $\ge|z+z'|_{C_X}\ge c_2 N$, each contained in $z_0+C_X+B_{\mathrm{Ham}}(0,rN)$ and hence of cardinality $|K_Z|\le|C_X|\sum_{j\le rN}\binom{N}{j}\le 2^{\dim C_X+N h_2(r)}$ (and symmetrically for $\mathcal{G}_X^\delta$ with $C_Z$). For any $N$-qubit state $\rho$ with $\Tr(H_{\mathrm{out}}\rho)\le\varepsilon_{\mathrm{out}}N$, positivity of $H_X^{\mathrm{q}},H_Z^{\mathrm{q}}$ and $m_Z,m_X\ge(\kappa/w_{\mathrm{out}})N$ give $\mathbb{E}_Z[|H_Z z|]=\Tr(H_Z^{\mathrm{q}}\rho)\le(\delta/20)m_Z$ and $\mathbb{E}_X[|H_X x|]=\Tr(H_X^{\mathrm{q}}\rho)\le(\delta/20)m_X$, so Markov's inequality yields $\Pr_Z(\mathcal{G}_Z^\delta)\ge 19/20$ and $\Pr_X(\mathcal{G}_X^\delta)\ge 19/20$. No pair of single classes $(K_Z,K_X)$ (orthogonal projectors $P,Q$) can both hold mass $\ge 4/5$ when $N>(2\log_2 5)/\kappa$: on a purification $\ket{\Psi}$, $\|PQ\|\ge\|PQ\ket{\Psi}\|\ge\|P\ket{\Psi}\|-\|P\|\,\|(I-Q)\ket{\Psi}\|\ge\sqrt{4/5}-\sqrt{1/5}=1/\sqrt{5}$, whereas $\|PQ\|^2\le\Tr(PQ)=2^{-N}|K_Z||K_X|\le 2^{-k_{\mathrm{out}}+2N h_2(r)}\le 2^{-\kappa N/2}<1/5$. Hence in at least one of the $Z$ or $X$ bases, every class has mass $<4/5$; greedily aggregating classes into $S_1$ until $\Pr(S_1)\ge 1/20$ for the first time gives $\Pr(S_1)<1/20+4/5=17/20$, leaving $S_2:=\mathcal{G}^\delta\setminus S_1$ with $\Pr(S_2)>19/20-17/20=1/10>1/20$ and $\dist_H(S_1,S_2)\ge c_2 N$, establishing existential single-basis well-spreadness with $p=1/20$ and $\beta=c_2>0$.
+
+Note that the existential quantifier---``at least one of the $Z$ or $X$ bases''---is essential: the logical codeword state $\ket{C_X}$ has $Z$-basis distribution $\operatorname{Unif}(C_X)$, for which independent low-weight generator rows and the bounded-differences inequality give $\Var(f)\le N w_{\mathrm{out}}^2/4=O(N)$ for every Hamming $1$-Lipschitz function $f$, whereas its $X$-basis measurement is well-spread.
+
+\begin{lemma}[Tightened discarded-wire variance bound]
+\label{lem:var}
+If a depth-$h$ circuit $U$ of two-qubit gates on an arbitrary product input (with arbitrarily many product ancillas) prepares an $N$-qubit output state $\rho$ on a designated set $O_{\mathrm{out}}$ of $N$ output wires (after tracing out all remaining wires) whose $Z$- or $X$-basis measurement admits subsets $S_1,S_2\subseteq\{0,1\}^N$ with $\Pr(S_1),\Pr(S_2)\ge p>0$ and $\dist_H(S_1,S_2)\ge\beta N>0$, then unconditionally
+\begin{equation}
+p^2\beta^2 N^2 \le N 2^{2h}, \qquad h \ge \frac{1}{2}\log_2(p^2\beta^2 N),
+\end{equation}
+yielding $h=\Omega(\log N)$ whenever $p,\beta>0$ admit $N$-independent lower bounds.
+\end{lemma}
+
+Variance and concentration lower bounds for shallow circuits originate in Refs.~\cite{EH17,AN22}, and exponential quantum Wasserstein-1 concentration is established in Ref.~\cite{DPMRSF23}. Lemma~\ref{lem:var} provides a self-contained elementary variance proof handling arbitrary product ancillas and discarded output wires directly via light-cone double counting, tightening an elementary $N 2^{3h}$ light-cone upper bound to $N 2^{2h}$ without claiming optimality over the exponential concentration bounds of Ref.~\cite{DPMRSF23}.
+
+\begin{proof}
+Let $f$ be diagonal in the relevant measurement basis ($Z$ or $X$) on $O_{\mathrm{out}}$ with eigenvalues $f(x):=\dist_H(x,S_1)$. For independent samples $X,Y$, $S_1\cap S_2=\varnothing$ makes $\{X\in S_1,Y\in S_2\}$ and $\{X\in S_2,Y\in S_1\}$ disjoint, giving $\Var(f)=\frac{1}{2}\mathbb{E}[(f(X)-f(Y))^2]\ge\Pr(S_1)\Pr(S_2)\beta^2 N^2\ge p^2\beta^2 N^2$. Purifying each input qubit factor locally gives a pure product state $\ket{\Omega}$ with unchanged output distribution and light cones. Set $F:=U^\dagger f U$ and let $P_i$ project enlarged input site~$i$ onto its initial pure factor. Because the $P_i$ commute, $I-\ket{\Omega}\bra{\Omega}\preceq\sum_i(I-P_i)$, whence $\Var_\Omega(F)\le\sum_i\|(I-P_i)F\ket{\Omega}\|^2$. Let $s_i$ be the number of designated output wires in $O_{\mathrm{out}}$ inside the forward light cone of input site~$i$: fan-out~$\le 2$ gives $s_i\le 2^h$, while backward light cones of size $\le 2^h$ give $\sum_i s_i\le N 2^h$ by double counting. Freezing the $s_i$ output bits in $i$'s forward light cone to~$0$ produces a diagonal observable $f_i$ with $\|f-f_i\|\le s_i$ and $(I-P_i)(U^\dagger f_i U)\ket{\Omega}=0$, so $\|(I-P_i)F\ket{\Omega}\|\le s_i$. Summing over $i$ yields $p^2\beta^2 N^2\le\Var_\Omega(F)\le\sum_i s_i^2\le(\max_i s_i)\sum_i s_i\le N 2^{2h}$.
+\end{proof}
+
+\subsection{Inner code, generator normalization, and verification of Proposition~\ref{prop:k0}}
+\label{app:inner}
+
+\begin{proof}[Proof of Proposition~\ref{prop:k0}]
+\emph{Proof strategy.} To force maximal mixing on all $\le k_0$-site marginals while preserving NLTS and an exact $\Omega(n)$ stabilizer energy penalty, we concatenate the outer quantum Tanner code $H_{\mathrm{out}}$ with a fixed $[[m,1,d_{\mathrm{in}}]]$ inner stabilizer code pure to distance $k_0+1$ and apply a single-site $T$-gate rotation $U_T$ to site~$0$ of each block. Normalizing the inner generators and logical operators so that all but one generator $g_1$ commute with $Z_0$ and $T_0$ leaves every outer check invariant under $U_T$, decoupling $H^{(k_0)}$ under the parallel block Clifford decoder into $H_{\mathrm{out}}$ plus decoupled single-ancilla fields ($N$ rotated and $(m-2)N$ unrotated). Discarded-wire variance (Lemma~\ref{lem:var}) then lifts the outer NLTS depth bound to $H^{(k_0)}$, while the single rotated generator per block pins down $\Estab(H^{(k_0)})-E_0(H^{(k_0)})=\frac{1-1/\sqrt{2}}{2m}n$ and $U_T$ prepares an exact ground state in depth~$1$ from a pure stabilizer ground state of $H_{\mathrm{cat}}$.
+
+Given $k_0\ge 1$, choose a fixed integer $m>k_0$ satisfying
+\begin{equation}
+\label{eq:E1}
+\left(\sum_{j=1}^{k_0} 3^j\binom{m}{j}\right)\frac{2^{m+1}-1}{2^{2m}-1} < 1.
+\end{equation}
+Since the first factor is polynomial in $m$ while the fraction decays as $2^{-m+1}$, such a fixed $m>k_0$ exists for every prescribed $k_0\ge 1$ (for $k_0=1,\dots,6$, the first passing values are $m=5,10,15,20,25,30$). For a uniformly random $(m-1)$-dimensional isotropic subspace $S_{\mathrm{in}}\subset\mathbb{F}_2^{2m}$, transitivity of $\mathrm{Sp}(2m,\mathbb{F}_2)$ gives probability $(2^{m+1}-1)/(2^{2m}-1)$ for any nonzero Pauli label to lie in $S_{\mathrm{in}}^\perp$. The left-hand side of Eq.~\eqref{eq:E1} is the exact expected number of nonidentity normalizer labels of weight $\le k_0$; hence there exists an $[[m,1,d_{\mathrm{in}}]]$ stabilizer code pure to distance $k_0+1$ (zero nonidentity normalizer elements of weight $\le k_0$, hence $d_{\mathrm{in}}\ge k_0+1$).
+
+Pick independent generators $g_1,\dots,g_{m-1}$ of $S_{\mathrm{in}}$ and one site (labeled~$0$) in $\supp g_1$, apply a single-qubit Clifford on site~$0$ so $g_1$ has Pauli factor $X$ on site~$0$, and flip $g_1\mapsto -g_1$ if needed so its overall sign is $+1$ (preserving code purity and all Pauli weights). For each $g_s$ ($s=2,\dots,m-1$) and canonical inner logicals $\bar{X}_{\mathrm{in}},\bar{Z}_{\mathrm{in}}$, multiply by $g_1$ whenever the factor on site~$0$ is $X$ or $Y$; all $g_2,\dots,g_{m-1}$ and both $\bar{X}_{\mathrm{in}},\bar{Z}_{\mathrm{in}}$ then have factor $I$ or $Z$ on site~$0$ and therefore commute with $Z_0$ and $T_0:=\operatorname{diag}(1,e^{i\pi/4})$.
+
+By symplectic Gaussian elimination~\cite{NC10}, a fixed-depth block Clifford encoder $V_{\mathrm{in}}$ maps data $(X,Z)\mapsto(\bar{X}_{\mathrm{in}},\bar{Z}_{\mathrm{in}})$ and ancillas $Z_s\mapsto g_s$ ($s=1,\dots,m-1$). Moreover, since $V_{\mathrm{in}}^\dagger Z_0 V_{\mathrm{in}}$ commutes with data $(X,Z)$ and all $Z_2,\dots,Z_{m-1}$ while anticommuting with $Z_1$, it equals $\pm X_1\prod_{s\ge 2}Z_s^{a_s}$ or $\pm Y_1\prod_{s\ge 2}Z_s^{a_s}$ for some $a_s\in\{0,1\}$. Replacing $V_{\mathrm{in}}\mapsto V_{\mathrm{in}} S_1$ with $S_1=\operatorname{diag}(1,i)$ if $Y_1$ appears (which fixes $Z_1$ and maps $S_1^\dagger Y_1 S_1=+X_1$) and absorbing $CZ$ gates between ancilla~$1$ and those ancillas $s\ge 2$ with $a_s=1$ into $V_{\mathrm{in}}$ leaves every $V_{\mathrm{in}} Z_s V_{\mathrm{in}}^\dagger=g_s$ and $(\bar{X}_{\mathrm{in}},\bar{Z}_{\mathrm{in}})$ invariant while giving $V_{\mathrm{in}}^\dagger Z_0 V_{\mathrm{in}}=\pm X_1$. Setting $U:=V_{\mathrm{in}}^{\otimes N}$ on $n=mN$ qubits, define
+\begin{equation}
+\label{eq:E2}
+H_{\mathrm{cat}} := U\left(H_{\mathrm{out}}\otimes I_{\mathrm{anc}} + \sum_{j=1}^N\sum_{s=1}^{m-1}\frac{I-Z_{j,s}}{2}\right)U^\dagger, \qquad H^{(k_0)} := U_T H_{\mathrm{cat}} U_T^\dagger,
+\end{equation}
+where $U_T$ applies $T$ to site~$0$ of each block. The concatenated code has $k_{\mathrm{cat}}=k_{\mathrm{out}}=\Omega(n)$, $d_{\mathrm{cat}}\ge d_{\mathrm{in}}d_{\mathrm{out}}=\Omega(n)$, check weight $\le m\max(1,w_{\mathrm{out}})$, degree $\le(m-1)+D_{\mathrm{out}}$, and spectral gap $\ge 1$. Conjugation by $U^\dagger$ decouples $H^{(k_0)}$ into $U^\dagger H^{(k_0)} U = H_{\mathrm{out}}\otimes I_{\mathrm{anc}} + \sum_{j=1}^N\frac{I-(Z_{j,1}\pm Y_{j,1})/\sqrt{2}}{2} + \sum_{j=1}^N\sum_{s=2}^{m-1}\frac{I-Z_{j,s}}{2}$.
+
+We verify items~1--3 in turn:
+\begin{enumerate}
+  \item Every nonidentity Pauli of weight $\le k_0$ has block weight $\in[1,k_0]$ on some block, hence anticommutes with an inner stabilizer and has zero expectation on every ground state of $H_{\mathrm{cat}}$; product conjugation by $U_T$ preserves maximally mixed $\le k_0$-site marginals, $2^{\Omega(n)}$ degeneracy, subspace error-detection distance $\Omega(n)$, and gap $\ge 1$.
+  \item For any state $\rho$ with $\Tr(H^{(k_0)}\rho)\le\varepsilon(k_0)n$ ($\varepsilon(k_0)=\varepsilon_{\mathrm{out}}/m=\frac{\delta\kappa}{20mw_{\mathrm{out}}}>0$), applying the fixed-depth parallel decoder $U^\dagger U_T^\dagger$ (two-qubit depth $d_{\mathrm{dec}}(k_0)\ge 1$) and discarding all $(m-1)N$ ancillas yields $\rho_{\mathrm{data}}$ with $\Tr(H_{\mathrm{out}}\rho_{\mathrm{data}})\le m\varepsilon(k_0)N=\varepsilon_{\mathrm{out}}N$. Setting $N_0:=\lfloor(2\log_2 5)/\kappa\rfloor$ and $C_{\mathrm{dec}}(k_0):=\max\bigl(d_{\mathrm{dec}}(k_0),\,\frac{1}{2}\log_2(p^2\beta^2\max(1,N_0))\bigr)>0$ (with $p=1/20$ and $\beta=c_2>0$), Appendix~\ref{app:abn} and Lemma~\ref{lem:var} give $h+d_{\mathrm{dec}}(k_0)\ge\frac{1}{2}\log_2(p^2\beta^2 N)$ for all $N>N_0$---hence $h\ge\frac{1}{2}\log_2(p^2\beta^2 N)-C_{\mathrm{dec}}(k_0)$---while for every $1\le N\le N_0$ the right-hand side $\frac{1}{2}\log_2(p^2\beta^2 N)-C_{\mathrm{dec}}(k_0)$ is $\le 0\le h$; thus $h\ge\frac{1}{2}\log_2(p^2\beta^2 n/m)-C_{\mathrm{dec}}(k_0)=\Omega(\log n)$ holds unconditionally for all $N$.
+  \item In each block $j$, $g_{j,1}$ conjugates under $U_T$ to $C_j=(P_j^{\mathrm{blk}}+Q_j^{\mathrm{blk}})/\sqrt{2}$, where $P_j^{\mathrm{blk}}=g_{j,1}$ and $Q_j^{\mathrm{blk}}$ are signed anticommuting Paulis supported on between $k_0+1$ and $m$ qubits. For any pure stabilizer state $\ket{s}$, $\braket{s|P_j^{\mathrm{blk}}|s},\braket{s|Q_j^{\mathrm{blk}}|s}\in\{0,\pm 1\}$ with at most one nonzero, so $\braket{C_j}\le 1/\sqrt{2}$ on every stabilizer mixture (global or local on $\supp C_j$), whereas every ground state of $H^{(k_0)}$ satisfies $\braket{C_j}=1$. Positivity of all remaining checks and disjointness of the $N$ blocks yield $\Estab(H^{(k_0)})-E_0(H^{(k_0)})\ge\sum_{j=1}^N\frac{1-1/\sqrt{2}}{2}=\frac{1-1/\sqrt{2}}{2m}n$. Conversely, any pure stabilizer ground state $\ket{s_0}$ of $H_{\mathrm{cat}}$ is stabilized by every lifted outer check and every $g_{j,2},\dots,g_{j,m-1}$ (all of which commute with $U_T$), so every associated check projector $(I-S)/2$ annihilates $\ket{s_0}$ and contributes~$0$ to $\braket{s_0|H^{(k_0)}|s_0}$, while obeying $\braket{s_0|P_j^{\mathrm{blk}}|s_0}=1$ and $\braket{s_0|Q_j^{\mathrm{blk}}|s_0}=0$, attaining $\braket{s_0|H^{(k_0)}|s_0}=\frac{1-1/\sqrt{2}}{2m}n$ and proving exact equality in Eq.~\eqref{eq:prop3-energy}. Because $\supp C_j$ is a single term support (inside a radius-1 ball), stabilizer convexity fails at radius~1; finally, $U_T\ket{s_0}$ is an exact ground state prepared in depth~$1$ from the pure stabilizer state $\ket{s_0}$, refuting NLTM.
+\end{enumerate}
+\end{proof}
+
+\twocolumngrid
+\bibliography{refs}
+
+\end{document}

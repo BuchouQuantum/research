@@ -1,0 +1,187 @@
+\section{The \texorpdfstring{$5\PM$-$2\SF$}{5PM-2SF} Ap\'ery K3 Motive, All-Rational Non-Isogeny, and \texorpdfstring{$\Sp_4(\C)/\SO_3(\C)$}{Sp\_4(C)/SO\_3(C)} Orbit Geometry}
+\label{sec:apery-orbits}
+
+\subsection{Ap\'ery Picard--Fuchs operator, Gauss--Manin derivation, and Tate elliptic curve over \texorpdfstring{$K_x$}{Kx}}
+\label{subsec:apery-k3}
+
+In the $5\PM$-$2\SF$ sector, Klemm, Nega, Sauer, and Plefka~\cite[\S VIII]{KNSP24} identified the third-order Ap\'ery K3 Picard--Fuchs operator~\cite{BP84,PS89} in $z := z_A = x^2$:
+\begin{equation}\label{eq:LA3}
+\mathcal{L}_A^{(3)} = (1 - 34z + z^2)\theta_z^3 + 3z(z - 17)\theta_z^2 + (3z^2 - 27z)\theta_z + (z^2 - 5z),
+\end{equation}
+whose canonical holomorphic solution is the generating function of the Ap\'ery numbers for $\zeta(3)$:
+\begin{equation}\label{eq:apery-series}
+\varpi_A(z) = \sum_{n=0}^\infty A_n z^n, \qquad A_n := \sum_{k=0}^n \binom{n}{k}^2 \binom{n+k}{k}^2.
+\end{equation}
+In \texttt{CY-PRD.tex} of~\cite[Appendix~A]{KNSP24}, the printed second-order square root of~\eqref{eq:LA3} omits the coefficient~$68$ in its middle term; see Appendix~\ref{sec:errata}.
+
+\begin{proposition}[Symmetric-square factorization, Zeilberger recurrence, Gauss--Manin proof, and Tate elliptic curve $E^{\Ap}(u)$]
+\label{prop:apery-model}
+Set $D_A(z) := 1 - 34z + z^2$, and restrict to $z \notin \{0, 17 \pm 12\sqrt{2}, \infty\}$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Exact $\Sym^2$ factorization.} The corrected second-order Fuchsian operator
+\[
+\mathcal{L}_A^{(2)} := D_A(z)\theta_z^2 + z(z - 17)\theta_z + \frac{z(z - 10)}{4}
+= \theta_z^2 + z^2\!\left(\theta_z + \tfrac{1}{2}\right)^2 - \frac{z}{2}\!\left(68\theta_z^2 + 34\theta_z + 5\right)
+\]
+satisfies $D_A(z)\,\Sym^2\!\big(D_A(z)^{-1}\mathcal{L}_A^{(2)}\big) = \mathcal{L}_A^{(3)}$ identically.
+\item \emph{Ap\'ery square identity.} The generating function~\eqref{eq:apery-series} satisfies $\mathcal{L}_A^{(3)}\varpi_A = 0$ and $\varpi_A(z) = f_A(z)^2$, where $f_A(z) = 1 + \frac{5}{2}z + \cdots$ is the unique canonical holomorphic solution of $\mathcal{L}_A^{(2)} f_A = 0$.
+\item \emph{Tate normal form and Nori motive over $K_x$.} Let $Z(u) := -\frac{u(1+9u)}{1+u}$, so $Z(u) = z$ has roots
+\[
+u_\pm(z) = \frac{-(1+z) \pm \sqrt{1 - 34z + z^2}}{18} \;\in\; K_z := \Q\!\left(z, \sqrt{1 - 34z + z^2}\right).
+\]
+Consider the $\Gamma_1(6)$ Tate normal-form curve $E_u : Y^2 + (1-u)XY - u(1+u)Y = X^3 - u(1+u)X^2$ over $K_z$ (with $\Delta(E_u) = u^6(1+u)^3(1+9u)$, $c_4(u) = (3u+1)(3u^3+3u^2+9u+1)$, $c_6(u) = (3u^2-6u-1)(9u^4+36u^3+30u^2+12u+1)$, and short Weierstrass coefficients $A_w(u) := -c_4(u)/48$, $B_w(u) := -c_6(u)/864$), and its quadratic twist by $(1+u)^{-1}$:
+\[
+E^{\Ap}(u) : Y^2 = X^3 + A(u) X + B(u), \qquad A(u) := \frac{A_w(u)}{(1+u)^2}, \quad B(u) := \frac{B_w(u)}{(1+u)^3},
+\]
+with discriminant $\Delta_*(u) = \frac{u^6(1+9u)}{(1+u)^3}$. Then $\mathcal{L}_A^{(2)}[\omega] = 0$ in $H^1_\dR(E^{\Ap}(u))$ for $\omega := \frac{dX}{2Y}$. Setting $E_{x^2}^{\Ap} := E^{\Ap}(u_+(x^2))$, $\Sym^2 H^1(E_{x^2}^{\Ap})$ (with the Koszul sign for degree-$1$ classes when realized on $E \times E$) is a $3$-dimensional weight-$2$ Nori motive and compatibly presented system over $K_x$, carrying the motivic symmetric polarization $b_2(uv, st) = \frac{1}{2}(\psi(u,s)\psi(v,t) + \psi(u,t)\psi(v,s)) : (\Sym^2 H^1)^{\otimes 2} \to \Q(-2)$ and realizing $\varpi_A(x^2) = f_A(x^2)^2$ (after $(2\pi i)^{-2} \in \Fbg^\times$).
+\item \emph{V\'elu geometric $6$-isogeny and exact twist.} Under the Fricke involution $v = -\frac{1+9u}{9(1+u)}$ exchanging $u_\pm(z)$, quotienting $E_u$ by the $6$-torsion subgroup $\langle(0,0)\rangle$ yields $E_u / \langle(0,0)\rangle \simeq E_v^{(-3)}$ over $K_z$, a $K_z$-rational $6$-isogeny $E^{\Ap}(u) \to (E^{\Ap}(v))^{(-6)}$, and an untwisted geometric $6$-isogeny $\phi : E^{\Ap}(u) \to E^{\Ap}(v)$ over $K_z(\sqrt{-6})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Linking the Ap\'ery series $\varpi_A(z)$ to a concrete elliptic motive over $K_x$ requires three independent verifications: certifying the third-order Ap\'ery recurrence and its $\Sym^2$ factorization, computing the Gauss--Manin connection on the twisted Tate curve $E^{\Ap}(u)$, and constructing the geometric $6$-isogeny between Galois-conjugate fibers. We establish the recurrence by a Zeilberger creative-telescoping certificate, reduce the Weierstrass Gauss--Manin derivatives modulo exact differentials $d(Q(X)/(2Y))$ via explicit polynomial identities in $\Q(u)[X]$, and apply V\'elu's formulas to the rational $6$-torsion subgroup $\langle(0,0)\rangle$.
+
+Part~(1) is a direct symbolic identity. For~(2), set $a(n,k) := \binom{n}{k}^2 \binom{n+k}{k}^2$ ($0$ outside $0 \le k \le n$), $A_{-1} := 0$, and $G(n,k) := 4(2n+1)\big(2k^2 - 3k - 4n(n+1)\big) a(n,k-1)$~\cite{Zei91}. Exact rational simplification gives for all $n \ge 1$ and $0 \le k \le n$:
+\[
+(n+1)^3 a(n+1, k) - (2n+1)(17n^2 + 17n + 5) a(n,k) + n^3 a(n-1, k) = G(n, k+1) - G(n, k),
+\]
+with boundary identities verified at $k = n+1$ and $n = 0$. Summing over $k \in \Z$ proves $(n+1)^3 A_{n+1} - (2n+1)(17n^2+17n+5) A_n + n^3 A_{n-1} = 0$ for all $n \ge 0$, equivalently $\mathcal{L}_A^{(3)} \varpi_A = 0$. Since $f_A(z)^2$ is also annihilated by $\mathcal{L}_A^{(3)}$ by~(1) and shares the initial values $A_0 = 1$, $A_1 = 5$ (and zero logarithmic terms at $z = 0$), $\varpi_A(z) = f_A(z)^2$.
+
+For~(3), write $P(X) := X^3 + A(u)X + B(u)$ (so $4A^3 + 27B^2 = -\frac{1}{16}\Delta_*$), $\eta := X\omega$, and $\delta := \theta_z = \frac{u(1+u)(1+9u)}{1+18u+9u^2}\frac{d}{du}$. Using $\delta\omega = -\frac{1}{2}(\delta P)\,\frac{dX}{2Y^3}$, $\delta\eta = -\frac{1}{2}X(\delta P)\,\frac{dX}{2Y^3}$, and $d\!\left(\frac{Q(X)}{2Y}\right) = \big(Q'(X)P(X) - \frac{1}{2}Q(X)P'(X)\big)\frac{dX}{2Y^3}$, the Weierstrass Gauss--Manin coefficients
+\[
+a := -\frac{2A^2\,\delta A + 9B\,\delta B}{2(4A^3 + 27B^2)} = -\frac{1}{12}\,\delta\log\Delta_*, \qquad
+b := -\frac{3(2A\,\delta B - 3B\,\delta A)}{2(4A^3 + 27B^2)} = \frac{6(1+u)}{1+18u+9u^2}
+\]
+satisfy the exact-differential reduction identities (polynomial identities in $\Q(u)[X]$ upon clearing $\frac{dX}{2Y^3}$)
+\begin{align*}
+\delta\omega - (a\,\omega + b\,\eta) &= d\!\left(\frac{-2b\,X^2 + 2a\,X - \frac{4}{3}A(u)b}{2Y}\right), \\
+\delta\eta - \left(\frac{A(u)b}{3}\,\omega - a\,\eta\right) &= d\!\left(\frac{2a\,X^2 + \frac{2}{3}A(u)b\,X + 2B(u)b}{2Y}\right),
+\end{align*}
+yielding $\nabla_\delta \omega = a\,\omega + b\,\eta$ and $\nabla_\delta \eta = \frac{A(u)b}{3}\,\omega - a\,\eta$ in $H^1_\dR(E^{\Ap}(u))$. These satisfy $\delta\log b = -\frac{z(z-17)}{D_A(z)}$ and $\delta a + a^2 + \frac{A(u)b^2}{3} + \frac{z(z-17)}{D_A(z)} a + \frac{z(z-10)}{4 D_A(z)} = 0$, whence $\mathcal{L}_A^{(2)}[\omega] = 0$. On $u = u_+(z)$ ($u_+(0) = 0$), normalizing $f_A(Z(u)) = \frac{1}{2\pi i}\int_{\gamma_u} \omega$ gives $f_A(0) = 1$, so $\Sym^2 H^1(E_{x^2}^{\Ap})$ realizes $\varpi_A(x^2) = f_A(x^2)^2$ as stated.
+
+For~(4), the point $(0,0) \in E_u$ satisfies $2P = (c, uc)$ and $3P = (u, u^2)$ with $c = u(1+u)$, having exact order~$6$ for $u \notin \{0,-1,-1/9\}$. Applying V\'elu's formulas~\cite{Vel71} to $\langle(0,0)\rangle \subset E_u$ gives quotient short Weierstrass coefficients $A' = \lambda^2 A_w(v)$, $B' = \lambda^3 B_w(v)$ with $\lambda = -\frac{27}{4}(1+u)^2$, hence $E_u/\langle(0,0)\rangle \simeq E_v^{(-3)}$ over $K_z$. After the $(1+u)^{-1}$ twist, $\lambda\frac{1+v}{1+u} = -6$, producing the $K_z$-rational $6$-isogeny $E^{\Ap}(u) \to (E^{\Ap}(v))^{(-6)}$ and the untwisted geometric $6$-isogeny $\phi : E^{\Ap}(u) \to E^{\Ap}(v)$ over $K_z(\sqrt{-6})$.
+\end{proof}
+
+\subsection{Unconditional all-rational Ap\'ery non-CM and non-isogeny theorem}
+\label{subsec:apery-all-rational}
+
+We now show that $K_x$ is genuinely quadratic and $E_{x^2}^{\Ap}$ is non-CM and geometrically non-isogenous to every $\Q$-defined elliptic curve for \emph{every} rational velocity $x \in (0,1)\cap\Q$, requiring zero congruence restrictions.
+
+\begin{lemma}[$K_x$ is quadratic for every $x \in (0,1) \cap \Q$]
+\label{lem:Kx-quadratic}
+For every $x \in (0,1) \cap \Q$, $1 - 34x^2 + x^4 \notin \Q^2$, so $[K_x : \Q] = 2$.
+\end{lemma}
+
+\begin{proof}
+If $1 - 34x^2 + x^4 = y^2$ with $x, y \in \Q$, then $(X, Y) := (x^2, xy)$ is a rational point with $X > 0$ on $E' : Y^2 = X(X^2 - 34X + 1)$, whose dual $2$-isogenous curve scales to $E : Y^2 = X(X+8)(X+9)$. For $E'$, the $2$-descent classes are $\{\pm 1\}$ with $-1$ excluded over $\R$ (size~$1$). For $E$, the candidate classes are $d \in \{\pm 1, \pm 2, \pm 3, \pm 6\}$, with covering quartics
+\[
+N^2 = d U^4 + 17 U^2 V^2 + \frac{72}{d} V^4 \qquad (\gcd(U,V) = 1).
+\]
+If $3 \mid d$, reduction modulo~$3$ gives $N^2 \equiv 2 \pmod 3$ when $3 \nmid UV$, whereas when $3 \mid UV$ the right-hand side has exact $3$-adic valuation~$1$; both are impossible. The remaining four classes $\{\pm 1, \pm 2\}$ arise from rational $2$-torsion on $E$, giving $2^{\rank E(\Q)} = \frac{4\cdot 1}{4} = 1$, hence $\rank E'(\Q) = 0$. Since $|E'(\F_5)| = |E'(\F_7)| = 8$, $E'$ has only one non-trivial rational $2$-torsion point $(0,0)$, and $2P = (0,0)$ requires $X(P)^2 = 1$ (neither yielding a rational square $Y^2$), we get $E'(\Q) = \{\mathcal{O}, (0,0)\}$, ruling out $x \in (0,1)\cap\Q$.
+\end{proof}
+
+\begin{theorem}[All-rational Ap\'ery non-CM and geometric non-isogeny]
+\label{thm:apery-all-rational}
+For every rational $x = a/b \in (0,1) \cap \Q$ ($\gcd(a,b) = 1$, $b \ge 2$), let $E_+ := E_{x^2}^{\Ap} = E^{\Ap}(u_+(x^2))$ and $E_- := E^{\Ap}(u_-(x^2))$ over $K_x = \Q(\sqrt{1 - 34x^2 + x^4})$. Unconditionally:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item For every prime $p \mid b$ ($e := v_p(b) \ge 1$), $p$ splits in $K_x$, and at the place $\mathfrak{p} \mid p$ where $u_+ \equiv -1 \pmod{\mathfrak{p}}$ we have $v_{\mathfrak{p}}(j(E_+)) = -6e < 0$. Consequently, $E_+$ and $E_-$ are non-CM, and $G_2(\Sym^2 H^1(E_+))^\circ = \Gmot(\Sym^2 H^1(E_+))^\circ_{\Q_2} = \GSO_{3,\Q_2}$.
+\item For every elliptic curve $E_0$ defined over $\Q$ (in particular the $4\PM$ Legendre curve $\mathcal{E}_{m(\gamma)}$), $E_+ \not\sim_{\Qbar} E_0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+To rule out complex multiplication uniformly for every rational velocity $x = a/b \in (0,1)\cap\Q$, we exploit the fact that $b \ge 2$ always carries a prime divisor $p \mid b$, at which the defining quadratic for $\delta = 1 + u$ admits a simple-root Hensel lift yielding $v_{\mathfrak{p}}(j(E_+)) = -6e < 0$ (uniformly for odd $p$ and $p = 2$). Once $E_+$ is non-CM, any geometric isogeny to a $\Q$-defined elliptic curve would compose with Galois conjugation and the V\'elu $6$-isogeny of Proposition~\ref{prop:apery-model}(4) to give an endomorphism of non-square degree $6n^2$, contradicting $\End_{\Qbar}(E_+) = \Z$.
+
+(1) The equation $Z(u) = a^2/b^2$ is $9b^2 u^2 + (a^2 + b^2)u + a^2 = 0$, avoiding $\{0, -1, -1/9\}$ since $a, b \ne 0$, so $E_\pm$ are smooth. Setting $\delta := 1 + u$ gives
+\[
+F(\delta) := 9b^2 \delta^2 + (a^2 - 17b^2)\delta + 8b^2 = 0.
+\]
+For any prime $p \mid b$ ($e = v_p(b) \ge 1$), $p \nmid a$, so $F(0) = 8b^2 \equiv 0 \pmod p$ while $F'(0) = a^2 - 17b^2 \in \Z_p^\times$. Simple-root Hensel lifting yields a unique root $\delta \in p\Z_p$, and $\delta(a^2 - 17b^2 + 9b^2\delta) = -8b^2$ gives the exact valuation
+\[
+v_p(\delta) = 2e + v_p(8) \qquad (\text{for every } p \mid b,\text{ including } p = 2, 3).
+\]
+Since $F$ is irreducible over $\Q$ (Lemma~\ref{lem:Kx-quadratic}) and splits over $\Q_p$, $p$ splits in $K_x$; let $\mathfrak{p}$ correspond to the embedding $K_x \hookrightarrow \Q_p$ sending $u_+ \mapsto -1 + \delta$.
+
+Since quadratic twisting preserves $j$, $j(E_+) = c_4(u_+)^3/\Delta(E_{u_+})$, where
+\[
+c_4(-1+\delta) = 16 - 48\delta + 48\delta^2 - 24\delta^3 + 9\delta^4, \qquad
+\Delta(-1+\delta) = (-1+\delta)^6\,\delta^3\,(-8 + 9\delta).
+\]
+For odd $p \mid b$ (including $p = 3$), $v_p(\delta) = 2e \ge 2$, giving $v_p(c_4) = 0$, $v_p(\Delta) = 6e$, and $v_{\mathfrak{p}}(j(E_+)) = -6e < 0$. For $p = 2 \mid b$, $v_2(\delta) = 2e + 3 \ge 5$, so the leading term $16$ dominates in $c_4(-1+\delta)$ ($v_2(c_4) = 4$), $v_2(-8+9\delta) = 3$, and $v_2(\Delta) = 3(2e+3)+3 = 6e+12$, giving $v_{\mathfrak{p}}(j(E_+)) = 12 - (6e+12) = -6e < 0$. Because CM elliptic curves have integral $j$-invariants, $E_+$ is non-CM, so Serre's theorem~\cite{Ser72} gives $G_2(H^1(E_+))^\circ = \GL_{2,\Q_2}$ and therefore $G_2(\Sym^2 H^1(E_+))^\circ = \Gmot(\Sym^2 H^1(E_+))^\circ_{\Q_2} = \GSO_{3,\Q_2}$.
+
+(2) Let $\tilde{\sigma} \in \Gal(\Qbar/\Q)$ restrict to the non-trivial automorphism of $K_x/\Q$, so $E_+^{\tilde{\sigma}} = E_-$. If $f : E_+ \to E_0$ were a geometric isogeny of degree $n \ge 1$ to an elliptic curve $E_0/\Q$, then $f^{\tilde{\sigma}} : E_- \to E_0$ would also have degree~$n$. Composing with the dual isogeny $\widehat{f} : E_0 \to E_+$ and the V\'elu geometric $6$-isogeny $\phi : E_+ \to E_-$ (Proposition~\ref{prop:apery-model}(4)) would produce a geometric endomorphism $\widehat{f} \circ f^{\tilde{\sigma}} \circ \phi \in \End_{\Qbar}(E_+) = \Z$ of degree $6n^2$, contradicting $6 \notin \Q^{\times 2}$.
+\end{proof}
+
+\begin{remark}[Analytic continuation path for $\varpi_A(x^2)$]
+The nearest singularity of~\eqref{eq:LA3} is $z_0 = 17 - 12\sqrt{2} \approx 0.02944$. For $x^2 > z_0$ (e.g.\ $x = 1/2$), $\varpi_A(x^2)$ is defined by analytic continuation of~\eqref{eq:apery-series} along a fixed path in $\C \setminus \{0, 17 \pm 12\sqrt{2}, \infty\}$ with the matching branch of $u_+(x^2) \in K_x$. Different path choices act by Betti monodromy and leave the $\SO_3(\C)$-orbit and all transcendence claims invariant.
+\end{remark}
+
+\subsection{\texorpdfstring{$\Sp_4(\C)$}{Sp\_4(C)} orbit geometry and unconditional \texorpdfstring{$1\SF$}{1SF} non-vanishing of \texorpdfstring{$A W_{z_1}$}{A W\_z1}}
+\label{subsec:sp4-orbits}
+
+Let $V$ be either $V_{x^4}^{1\SF}$, with $z = z_1 = x^4/256$ and $\sigma = 256 z_1 = x^4 \ne 1$, or $V_x^{2\SF}$, with $z = z_2 = -(1-x^2)^2/(4096 x^2)$ and $\sigma = 1024 z_2 = 1 - \gamma^2 \ne 1$, continued along $\rho \in (-\infty, 0)$ via Theorem~\ref{thm:betti-3cycles}(2). In the rational de Rham basis $(\Omega, \nabla_{\theta_z}\Omega, \nabla_{\theta_z}^2\Omega, \nabla_{\theta_z}^3\Omega)$ and rational symplectic Betti basis $(\bar{\gamma}_0, \bar{\gamma}_1, \bar{\gamma}_2, \bar{\gamma}_3)$ of $V_\Betti^\vee$ with $J = \begin{psmallmatrix} 0&0&0&1\\0&0&1&0\\0&-1&0&0\\-1&0&0&0 \end{psmallmatrix}$, the normalized period matrix $\widetilde{P} := ((2\pi i)\pi^2)^{-1} P$ satisfies $\widetilde{P}^T J \widetilde{P} = \widetilde{Q}_\dR$ and has first two rows $\widetilde{P}_{0, j} = \theta_z^j \varpi_0$, $\widetilde{P}_{1, j} = \theta_z^j(\varpi_1/(2\pi i))$ ($j = 0,1,2,3$). Setting $A := \widetilde{P}_{0,0} = \varpi_0$, $B := \widetilde{P}_{1,0} = \varpi_1/(2\pi i)$, and $W_z := A\theta_z B - B\theta_z A = \det(\widetilde{P}_{0:1, 0:1})$, we define the logarithmic mirror coordinate, Yukawa-normalization invariant, and quantum Yukawa coupling (written $t_{1\SF}, t_{2\SF}$ in Theorem~D, distinct from the $1\SF$ modulus $t = x^4$):
+\begin{equation}\label{eq:t-alpha-Y}
+t_{\mathrm{mir}} := \frac{B}{A} = \frac{\varpi_1}{2\pi i\,\varpi_0}, \qquad
+\widehat{\alpha}_1 := \frac{A^2}{2\pi i\,W_z}, \qquad
+\widehat{Y}_1 := \frac{\widehat{\alpha}_1^3}{(1-\sigma) A^2}.
+\end{equation}
+
+Solving $\mathcal{L}_1^{(4)}$ and $\mathcal{L}_2^{(4)}$ directly gives
+\[
+\widehat{\alpha}_{1,1\SF} = 1 - 64 z_1 - 5952 z_1^2 + \cdots, \qquad \widehat{Y}_{1,1\SF} = 1 + 32 z_1 + 6944 z_1^2 + \cdots,
+\]
+\[
+\widehat{\alpha}_{1,2\SF} = 1 - 320 z_2 - 136000 z_2^2 + \cdots, \qquad \widehat{Y}_{1,2\SF} = 1 - 160 z_2 - 106720 z_2^2 + \cdots.
+\]
+Note that $(1 - \sigma) A^2 \widehat{Y}_1 = \widehat{\alpha}_1^3$ limits $(A, \widehat{\alpha}_1, \widehat{Y}_1)$ to transcendence degree at most~$2$, whereas $(t_{\mathrm{mir}}, \widehat{\alpha}_1, \widehat{Y}_1)$ sweeps a $3$-dimensional $\Sp_4(\C)$-orbit unconditionally (Proposition~\ref{prop:sp4-orbits}(2)), and under Standing Hypothesis~\ref{hyp:B} attains transcendence degree~$3$ over $\Fbg$ at every certified velocity of Theorem~D(2).
+
+\begin{proposition}[$\Sp_4(\C)$ period-orbit geometry and denominator non-vanishing]
+\label{prop:sp4-orbits}
+Assume $1 - \sigma \ne 0$, and let $\widetilde{P} \in \GL_4(\C)$ satisfy $\widetilde{P}^T J \widetilde{P} = \widetilde{Q}_\dR$ (non-degenerate skew-symmetric).
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Full matrix and single-row orbits (unconditional).} Left multiplication by $\Sp_4(\C)$ is free on the $10$-dimensional Griffiths polarization locus $\{M \in \GL_4(\C) : M^T J M = \widetilde{Q}_\dR\}$ ($\Psi(M) = M^T J M$ has Jacobian rank~$6$ at $I_4$; allowing the $\Gm$ similitude gives dimension~$11$), and the first row sweeps $\C^4 \setminus \{0\}$ (dimension~$4$).
+\item \emph{$3$-dimensional orbit of $(t_{\mathrm{mir}}, \widehat{\alpha}_1, \widehat{Y}_1)$ (unconditional).} On $\{A W_z \ne 0\}$, the $3$-parameter subgroup $g(a,b,c) \in \Sp_4(\C)$ with blocks $\begin{psmallmatrix} a & 0 \\ c & b \end{psmallmatrix}$ and $\begin{psmallmatrix} b^{-1} & 0 \\ -c/(ab) & a^{-1} \end{psmallmatrix}$ ($a,b \in \C^\times, c \in \C$) satisfies $A \mapsto aA$, $B \mapsto cA + bB$, $W_z \mapsto ab W_z$, sending $(t_{\mathrm{mir}}, \widehat{\alpha}_1, \widehat{Y}_1) \mapsto \big(\frac{c+b t_{\mathrm{mir}}}{a}, \frac{a}{b}\widehat{\alpha}_1, \frac{a}{b^3}\widehat{Y}_1\big)$ with Jacobian determinant $-\frac{2\widehat{\alpha}_1\widehat{Y}_1}{b^5} \ne 0$ and image $\C \times (\C^\times)^2$ (dimension~$3$).
+\item \emph{Unconditional non-vanishing for $1\SF$ on $(0,1)$ and certified-point non-vanishing for $2\SF$.} For $5\PM$-$1\SF$, at \emph{every} physical velocity $x \in (0, 1)$ ($0 < z_1 = x^4/256 < 1/256$), we have \emph{unconditionally} (without Standing Hypothesis~\ref{hyp:B})
+\[
+A(z_1) > 0, \qquad (2\pi i)\,\theta_{z_1} t_{1\SF}(z_1) = \frac{2\pi i\,W_{z_1}}{A(z_1)^2} > 1,
+\]
+and hence $A(z_1) W_{z_1}(z_1) \ne 0$ throughout $(0,1)$. For $5\PM$-$2\SF$, $A(\rho) > 0$ unconditionally on $(-\infty, 0)$ by~\eqref{eq:2sf-beta-pos}; more generally, for either $V \in \{V_{x^4}^{1\SF}, V_x^{2\SF}\}$ at any arithmetic point with $G_2(V)^\circ = \GSp_{4,\Q_2}$ (in particular, $V_x^{2\SF}$ at every certified arithmetic velocity), Proposition~\ref{prop:dual-orbit}(1) under Standing Hypothesis~\ref{hyp:B} yields $A \ne 0$ and $W_z \ne 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+While the orbit dimensions in~(1) and~(2) follow from direct matrix differentiation and an explicit $3$-parameter symplectic subgroup, the substantive obstacle in~(3) is guaranteeing that the mirror Wronskian denominator $A W_z$ never vanishes at physical velocities. For $5\PM$-$1\SF$, we identify $(2\pi i)W_{z_1}/A^2$ as $1$ plus a positive probability covariance of two strictly increasing sequences via Chebyshev's inequality throughout $x \in (0,1)$; for general full-$\GSp_4$ arithmetic points such as $2\SF$, transitivity of $\Sp_4(\C)$ on lines and separately on Lagrangian and symplectic $2$-planes shows that $A W_z$ does not vanish identically on the complex orbit, enabling Proposition~\ref{prop:dual-orbit}(1).
+
+Parts~(1) and~(2) follow by direct matrix computation. For the unconditional $1\SF$ statement in~(3), write $A(z_1) = \sum_{n\ge 0} a_n z_1^n$ with $a_n := \binom{2n}{n}^4 > 0$, so $A(z_1) > 0$ on $0 < z_1 < 1/256$. The canonical logarithmic Frobenius solution of $\mathcal{L}_1^{(4)} = \theta_{z_1}^4 - 256 z_1(\theta_{z_1} + \frac{1}{2})^4$ is $\varpi_1^{1\SF}(z_1) = A(z_1)\log z_1 + \Sigma_1(z_1)$ with $\Sigma_1(z_1) = \sum_{n\ge 0} a_n d_n z_1^n$, where $a_n = 16^n \prod_{j=1}^n (2j-1)^4/j^4$ and $d_n := 8(H_{2n} - H_n) = \frac{d}{d\varepsilon}\big|_{\varepsilon=0} \log \prod_{j=1}^n \frac{(2j-1+2\varepsilon)^4}{(j+\varepsilon)^4}$ with $H_k := \sum_{j=1}^k 1/j$. Since
+\[
+d_{n+1} - d_n = 8\!\left(\frac{1}{2n+1} + \frac{1}{2n+2} - \frac{1}{n+1}\right) = \frac{4}{(n+1)(2n+1)} > 0 \qquad (n \ge 0),
+\]
+the sequence $(d_n)_{n\ge 0}$ is strictly increasing. Defining the probability weights $p_n(z_1) := a_n z_1^n / A(z_1) > 0$ on $\Z_{\ge 0}$, we obtain
+\[
+\frac{2\pi i\,W_{z_1}}{A(z_1)^2} = (2\pi i)\,\theta_{z_1} t_{1\SF} = 1 + \frac{A\theta_{z_1}\Sigma_1 - \Sigma_1 \theta_{z_1} A}{A^2} = 1 + \Cov_{p(z_1)}(n, d_n) > 1
+\]
+by Chebyshev's covariance inequality for two strictly increasing sequences ($n$ and $d_n$), proving $A W_{z_1} \ne 0$ unconditionally on $(0, 1/256)$.
+
+For general full-$\GSp_4$ arithmetic points (in particular $2\SF$), since $\widetilde{P} \in \GL_4(\C)$, its first column $v_0 \ne 0$ and first two columns span a $2$-plane $U \subset \C^4$. Because $\Sp_4(\C)$ acts transitively on $\C^4 \setminus \{0\}$ and on both Lagrangian and symplectic $2$-planes, it maps any Lagrangian $2$-plane to $\langle e_1, e_2 \rangle$ and any symplectic $2$-plane to $\langle e_1, e_2 + e_4 \rangle$, both of which have non-zero upper-left $2\times 2$ minor. Consequently, the two Zariski open subsets $\{g \in \Sp_4(\C) : (g\widetilde{P})_{0,0} \ne 0\}$ and $\{g \in \Sp_4(\C) : \det((g\widetilde{P})_{0:1,0:1}) \ne 0\}$ of the irreducible group $\Sp_4(\C)$ are both non-empty; hence their intersection is non-empty, so $A W_z$ does not vanish identically on $\Sp_4(\C)\cdot\widetilde{P}$, and Proposition~\ref{prop:dual-orbit}(1) yields $A W_z \ne 0$ at the arithmetic point.
+\end{proof}
+
+\subsection{\texorpdfstring{$\SO_3(\C)$}{SO\_3(C)} punctured null-cone orbit for K3 periods}
+\label{subsec:so3-orbits}
+
+\begin{proposition}[Sharp $2$-dimensional null-cone orbit for Ap\'ery K3 and $4\PM$ K3]
+\label{prop:so3-orbit}
+Let $(w_0, w_1, w_2) = (\varpi_A, \theta_z \varpi_A, \theta_z^2 \varpi_A)$ for~\eqref{eq:LA3}.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item The homogeneous quadratic Griffiths invariant vanishes identically along $\varpi_A$:
+\begin{equation}\label{eq:apery-griffiths}
+Q_A(w_0, w_1, w_2) := D_A(z)(2 w_0 w_2 - w_1^2) + 2z(z-17) w_0 w_1 + z(z-10) w_0^2 = 0,
+\end{equation}
+and analogously for the $4\PM$ Legendre K3 operator $\Sym^2(\mathcal{L}_{\Leg})$.
+\item Under $\SO_3(\C) \simeq \PSL_2(\C)$ acting on $\Sym^2(\C^2)$, non-zero isotropic vectors are squares of non-zero vectors in $\C^2$, so the $\SO_3(\C)$-orbit of $(w_0, w_1, w_2)$ is the $2$-dimensional punctured null cone $\{Q_A = 0\} \setminus \{0\}$.
+\item For $D_A(z) \ne 0$ and $w_0 \ne 0$, \eqref{eq:apery-griffiths} solves uniquely for $w_2$, so $(w_0, w_1, w_2) \mapsto (w_0, w_1)$ is unconditionally dominant onto $\A^2$ (containing $\C^\times \times \C$). Under Standing Hypothesis~\ref{hyp:B}, for every $x \in (0,1)\cap\Q$, $\varpi_A(x^2)$ and $\theta_z \varpi_A(x^2)$ are algebraically independent over $\Fbg$, while $\trdeg_{\Fbg}\Fbg(\varpi_A, \theta_z\varpi_A, \theta_z^2\varpi_A) = 2$ sharply.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Direct differentiation confirms $\theta_z Q_A(w_0, w_1, w_2) = 2 w_0\,\mathcal{L}_A^{(3)} w_0 = 0$ (equivalently $Q_A = 4 f_A^3 \mathcal{L}_A^{(2)} f_A = 0$); parts~(2)--(3) follow immediately from Proposition~\ref{prop:dual-orbit}(a) and Theorem~\ref{thm:apery-all-rational}(1).
+\end{proof}

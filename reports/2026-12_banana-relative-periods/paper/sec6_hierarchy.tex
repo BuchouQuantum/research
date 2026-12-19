@@ -1,0 +1,871 @@
+\section{Frattini--Hilbert Transfer, the Infinite Loop Hierarchy, and Master Integral Independence}\label{sec:hierarchy}
+
+We will specialize a single finite cover attached to the target
+representation.  The separation from lower loops will then hold
+uniformly for every finite collection of base periods.  This order
+of the two steps avoids any countable intersection of Hilbert sets.
+
+\subsection{Specialization of the full arithmetic image}
+
+\begin{lemma}\label{lem:frattini-hilbert}
+Let $X$ be a nonempty open subset of $\A^m_\Q$ or a product of
+nonempty opens in $\PP^1_\Q$.  For a continuous representation
+\[
+ \rho:\pi_1(X,\bar\eta)\longrightarrow\GL_d(\Z_2),\qquad
+ \Gamma=\operatorname{im}\rho ,
+\]
+there is a connected finite \'etale Galois cover of $X$ over $\Q$
+and a Hilbert subset $\mathscr{H}\subset X(\Q)$ on which its fibers are
+connected and
+\[
+                   \rho_t(\Gal(\Qbar/\Q))=\Gamma
+\]
+up to the choice of paths.  The set $\mathscr{H}$ is dense in every nonempty
+real open box in $X(\R)$.  In particular the connected specialized
+Zariski closure contains the connected geometric monodromy group.
+\end{lemma}
+
+\begin{proof}
+To specialize the entire $2$-adic image $\Gamma$ through a single finite
+cover, we use the pro-$2$ Frattini theorem on the congruence subgroup
+$\Gamma_0=\Gamma\cap(1+4M_d(\Z_2))$: any closed subgroup of $\Gamma$
+mapping onto the finite quotient $D=\Gamma/\Phi(\Gamma_0)$ must equal
+$\Gamma$.  Applying Hilbert irreducibility to a primitive polynomial of
+the resulting connected $D$-cover produces the Hilbert set $\mathscr{H}$,
+and a birational inversion $T_i=c_i+1/S_i$ establishes density in every
+real open box.
+
+The compact group $\Gamma$ has an open normal pro-$2$ subgroup
+\[
+ \Gamma_0=\Gamma\cap(1+4M_d(\Z_2)).
+\]
+It is topologically finitely generated, being a closed subgroup of a
+compact $2$-adic analytic group.  Its Frattini subgroup
+\[
+       \Phi(\Gamma_0)=\overline{\Gamma_0^2[\Gamma_0,\Gamma_0]}
+\]
+is characteristic and open in $\Gamma_0$ by the pro-$2$ Frattini
+theorem.  Thus $D=\Gamma/\Phi(\Gamma_0)$ is a finite quotient,
+defining the asserted connected Galois cover $V\to X$.
+For any closed $H\le\Gamma$ mapping onto $D$ we have
+\[
+ H\Phi(\Gamma_0)=\Gamma,\qquad
+ (H\cap\Gamma_0)\Phi(\Gamma_0)=\Gamma_0 .
+\]
+The Frattini theorem gives $H\cap\Gamma_0=\Gamma_0$, and surjectivity
+modulo $\Gamma_0$ gives $H=\Gamma$.
+
+Since $V$ is normal and connected, $\Q(V)$ is a field.  Its constant
+field $\Qbar\cap\Q(V)$ may strictly contain $\Q$.  Take the minimal
+polynomial $F(T_1,\ldots,T_m,Y)$ of a primitive element over
+$\Q(X)=\Q(T_1,\ldots,T_m)$.  Shrink the affine chart so that this
+polynomial presents the cover and its discriminant is invertible.
+Hilbert irreducibility over $\Q$ \cite[Theorem~3.4.1]{SerreTopics} applies directly
+to this irreducible polynomial of degree $|D|$, including when $V$
+is geometrically disconnected.  On the resulting Hilbert set the
+specialized algebra is a field.  The geometric fiber is a $D$-torsor,
+so transitivity of the specialized Galois action by translations means
+surjectivity onto $D$.  The preceding closed subgroup argument applies
+to the compact specialized image.
+
+Inside any smaller real box choose a rational interior point $c$ and
+substitute $T_i=c_i+1/S_i$.  The substitution is birational and preserves
+irreducibility over the rational function field.  The integral form
+of Hilbert irreducibility \cite[Theorem~3.4.1 and \S3.5]{SerreTopics} allows us to avoid the finitely many
+hyperplanes $S_i=k$ for $|k|\le M$, as well as the excluded closed
+sets of the chart.  Taking $M$ large puts the specialization in the
+smaller box.  This proves density, and equality of the arithmetic
+images gives the last assertion.
+\end{proof}
+
+\subsection{The cut projector and Hodge--Tate weights}
+
+Use the convention in which $\Q_2(-1)$ has Hodge--Tate weight one.
+The span of a multiset of weights is its largest member minus its
+smallest.  In particular a Tate twist preserves the span.
+
+\begin{lemma}\label{lem:ht-weights}
+The cut summand $W_L$ is cut out by a projector compatible with Betti,
+de Rham and \'etale comparison.  For $d=L-1$ it has
+\[
+             h^{a,d-a}(W_L)=1\quad(0\le a\le d),
+       \qquad \text{Hodge--Tate weights }\{0,1,\ldots,L-1\}
+\]
+at every smooth algebraic fiber.  Every irreducible constituent of a
+full $k$-loop relative system has weight span at most $k-1$.
+
+Suppose the connected arithmetic group on a cut fiber contains $\bS_L$.
+Fix a place above $2$ after passing to a finite extension of the base
+number field so that the joint arithmetic group is connected; in a joint
+Hodge--Tate representation let $S$ be the simple factor of its connected
+reductive quotient mapping onto $\bS_L$ up to central isogeny.  On any
+absolutely irreducible constituent on which $S$ acts nontrivially, its
+contribution to the span has the lower bound
+\[
+ \begin{array}{c|c}
+    L=2a,\ \Sp_{2a} & L-1\\
+    L=2a+1,\ \Spin_{2a+1} & \min\{2a,a(a+1)/2\}.
+ \end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+Because the projector $e_W$ is built purely from smooth projective
+varieties, it cuts out a polarized variation whose intermediate Hodge
+numbers cannot vanish without violating geometric irreducibility via
+Griffiths transversality, fixing the Hodge--Tate weights of $W_L$ as
+$\{0,1,\ldots,L-1\}$ by $2$-adic comparison.  On the lower-loop side,
+excision and the blowup formula place every simple constituent of a
+$k$-loop relative system, up to Tate twist, inside the cohomology of
+smooth projective varieties of dimension at most $k-1$, bounding its
+weight span by $k-1$.  Finally, testing a shared simple factor $S$ of $G^{\red}$
+against the Hodge--Tate cocharacter on the semisimplification reduces
+the minimum span of any nontrivial representation of $S$ to a
+dominant-weight calculation in types $C_a$ and $B_a$.
+
+\smallskip
+\noindent\emph{The compatible projector and Hodge numbers.}
+By Theorem~\ref{thm:pf-exact-rank} (Section~\ref{sec:monodromy}), the
+cut summand $W_L=\operatorname{im}e_W$ is cut out by the trace-pairing
+projector $e_W\in\End_{\pi_1^{\geom}}(H^d(\overline{X}_t))$, constructed
+purely from the smooth projective compactification $\overline{Z}$ of the
+blown-up fiber square and its smooth projective exceptional quadric $E$
+via the global invariant cycle theorem
+\cite[Th\'eor\`eme~4.1.1(ii)]{DeligneII} and Deligne's semisimplicity
+theorem \cite[Th\'eor\`eme~4.2.6]{DeligneII}.  Because every step uses
+only smooth projective varieties, $e_W$ is compatible with Betti, de
+Rham, \'{e}tale, and $2$-adic de Rham comparison, has Hodge type $(0,0)$,
+and defines a polarized subvariation containing the unique holomorphic
+top line $H^{d,0}$ and its complex conjugate $H^{0,d}$.
+
+If some intermediate Hodge number vanished, $F^aW_L=F^{a+1}W_L$ for some
+$0<a<d$.  Griffiths transversality would imply
+\[
+         \nabla F^{a+1}W_L\subseteq F^{a+1}W_L
+                       \otimes\Omega^1_{\mathcal{S}_L},
+\]
+a proper nonzero flat subbundle, contradicting geometric
+irreducibility.  There are $d+1=L$ indices and the rank is $L$ by
+Theorem~\ref{thm:pf-exact-rank}.  Each multiplicity is therefore one.
+Applying the general $2$-adic de Rham comparison theorem for smooth
+projective varieties over finite extensions of $\Q_2$
+\cite[Theorem~1.10]{Scholze2013} (or Tsuji's semistable comparison
+theorem \cite[Theorem~0.2]{Tsuji1999} via de Jong's alterations
+\cite[Theorem~6.5]{deJong1996}, together with Faltings's Hodge--Tate
+comparison \cite[Theorem~8]{Faltings1988}) to the smooth projective projector $e_W$
+gives the stated Hodge--Tate weights.
+
+\smallskip
+\noindent\emph{The lower-loop bound.}
+Apply the exact sequence of the relative pair, the alternating
+restriction complex for the boundary, and localization with purity
+for the pole divisor on each intersection.  Every simple constituent
+then occurs, up to Tate twist, in the cohomology of the ambient
+compactification, the pole hypersurface, or a closed boundary stratum
+or its intersection with that hypersurface.  Apart from the ambient
+variety all have dimension at most $k-1$.  For the ambient variety
+the blowup formula reduces the extra terms to cohomology of centers
+of smaller dimension, while the initial toric variety has only Tate
+cohomology.  Equivalently one can first resolve the strata and use
+the corresponding proper descent spectral sequence.  Cohomology of
+a smooth projective variety of dimension $b$ has Hodge--Tate weights
+in $[0,b]$.  Passage to subquotients and a single twist on each term
+therefore give the bound, including for parts of the relative system
+undetected by the scalar differential equation.
+
+\smallskip
+\noindent\emph{The contribution of a simple factor.}
+Pass to a finite extension to work with connected arithmetic groups
+and choose a place over $2$.  Replace the joint arithmetic
+representation by its semisimplification $V^{\mathrm{ss}}$, namely
+the direct sum of $W_{L,t}$ and the simple geometric composition
+factors of the base generators.  Because the kernel of the action on
+$V^{\mathrm{ss}}$ acts by upper unitriangular matrices on a
+composition filtration and is therefore the unipotent radical, the
+connected Zariski closure of $G_E$ on $V^{\mathrm{ss}}$ is precisely
+the reductive quotient $G^{\red}$, retaining all simple Lie factors.
+Moreover, $V^{\mathrm{ss}}$ is a direct sum of subquotients of
+twisted smooth projective cohomologies and is therefore Hodge--Tate
+(without needing extension stability of Hodge--Tate representations).
+The tensor-compatible Hodge--Tate grading on $V^{\mathrm{ss}}$ gives
+a cocharacter of $G^{\red}$ over $\C_2$ (cf.\ \cite{Pink1998}): in all tensor constructions
+of $V^{\mathrm{ss}}$, the grading preserves every Galois-stable
+subspace by functoriality of the Hodge--Tate decomposition, and
+Chevalley's line-stabilizer characterization of algebraic subgroups
+places the cocharacter inside $G^{\red}(\C_2)$.
+After a central isogeny an
+irreducible constituent is a tensor product of irreducibles for the
+simple factors and a central character.  The cocharacter may be
+lifted rationally, or after multiplying by a common denominator and
+then dividing the weights by it.  The center translates all weights
+equally, and the spans from the different factors add.
+
+On $W_L$ the derived group is $\bS_L$, since the polarization confines
+the group to similitudes.  Thus the weights of its simple factor on
+the standard representation are obtained by subtracting the mean
+$(L-1)/2$.  Choose a dominant chamber, and denote the positive
+coordinates in decreasing order by $b_1,\ldots,b_a$.  In both types
+the longest Weyl element acts as $-1$.  Hence for highest weight
+$\lambda=\sum m_i\omega_i$ the span is
+$2\langle\lambda,b\rangle$, minimized for a nontrivial representation
+at a fundamental weight.
+
+In type $C_a$ the positive coordinates are
+$a-\tfrac12,a-\tfrac32,\ldots,\tfrac12$ and
+$\omega_i=e_1+\cdots+e_i$.  The minimum is $2b_1=2a-1$.
+In type $B_a$ the coordinates are $a,a-1,\ldots,1$ and the standard
+representation has an additional zero weight.  For $i<a$ the
+fundamental weights are again the initial sums, while
+$\omega_a=(e_1+\cdots+e_a)/2$.  The vector representation has span
+$2a$ and the spin representation has span $a(a+1)/2$.  This gives
+the asserted minimum on the simply connected cover, including $a=1$
+where the vector weight is twice the spin weight.
+\end{proof}
+
+\subsection{Kernels in joint arithmetic groups}
+
+\begin{lemma}\label{lem:goursat-comm}
+Work in characteristic zero, testing simple factors over an algebraic
+closure.  Let $J\subseteq A\times G_B$ be a connected algebraic
+subgroup surjecting onto both factors, and put
+$K_A=\{a:(a,1)\in J\}$.  If a connected almost simple factor $S$
+of the derived group of a Levi subgroup of $A$ cannot occur in a
+common reductive quotient up to isogeny, then $K_A^\circ\supseteq S$.
+In particular this holds if its simple Lie algebra is absent from
+$G_B^{\red}$.
+
+If $P,Q$ are closed normal subgroups of a connected group $G$, and
+$\pi:G\to A$ maps each of $P^\circ,Q^\circ$ onto a subgroup containing
+a connected semisimple group $S$, then
+\[
+                    \pi((P\cap Q)^\circ)\supseteq S .
+\]
+Finally let $A\subseteq\GL(M_{L,t})$ be a connected algebraic subgroup
+preserving the extension filtration
+$0\to\Q(0)\to M_{L,t}\to W_{L,t}(-1)\to 0$ and acting trivially on the
+constant line $\Q(0)$ (such as $G_{M_{L,t}}^{\mathrm{ar}}$ over $\Q_2$,
+or $G_{M_{L,t}}$ over $\Q$), containing $\Ga^L\rtimes \bS_L$ in the
+extension representation of Theorem~\ref{thm:relative-ext}.
+If the connected kernel over $B$ projects onto a subgroup containing
+$\bS_L$ on the pure quotient, its image on $M_{L,t}$ contains
+$\Ga^L\rtimes \bS_L$, with the Tate line included in $B$.
+\end{lemma}
+
+\begin{proof}
+The three assertions package the group-theoretic separation steps used
+below: Goursat's lemma rules out a shared simple factor in
+$A/K_A\cong G_B/K_B$, taking commutators of normal subgroups keeps any
+perfect factor $S=[S,S]$ inside their intersection, and irreducibility
+of $\bS_L$ on the translation radical $V=\Ga^L$ recovers all
+translations via $[K_A^\circ,V]\supseteq[\bS_L,V]=V$.
+
+Define $K_B=\{b:(1,b)\in J\}$.  Pairing $a$ with any lift $(a,b)$
+identifies $A/K_A$ with $G_B/K_B$.  Both kernels are normal.
+If $S$ does not lie in $K_A^\circ$, simplicity makes its Lie algebra
+inject into the common quotient and then into its reductive quotient,
+since a semisimple Lie algebra has no nonzero solvable ideal.
+The image is a simple ideal there by surjectivity from $A^{\red}$.
+This contradicts the hypothesis.  In a joint Hodge--Tate system the
+same argument applies when a common factor is ruled out by its weights.
+
+For the intersection assertion the commutator map on
+$P^\circ\times Q^\circ$ has connected image containing the identity
+and lying in $P\cap Q$.  The group generated by its projected image
+contains $[S,S]=S$, which proves the assertion.
+
+For the last assertion let $N$ be the connected kernel and write
+$K_A^\circ=\operatorname{im}(N\to A)$.  This is normal in $A$.
+Let $V=\Ga^L$ be the vector group of linear maps from
+$(W_{L,t}(-1))_\Betti$ to $\Q(0)_\Betti$.  Conjugation on $V$
+factors through the linear quotient.  Consequently
+\[
+ [K_A^\circ,V]\subseteq K_A^\circ\cap V,\qquad
+ [K_A^\circ,V]\supseteq[\bS_L,V]=V,\qquad
+ V\rtimes \bS_L\subseteq K_A^\circ .
+\]
+Indeed the differences $(s-1)v$ span the nontrivial irreducible
+dual standard module.  Once $V$ is in the kernel image, subtracting
+translations from lifts gives the displayed linear subgroup.  In
+particular $[K_A,\Ga^L]=\Ga^L$ regardless of the unipotent radical
+of $G_B$.
+\end{proof}
+
+\subsection{Dyadic pure-cut separation, proof of Theorem~\ref{thm:infinite-hierarchy}, and examples}\label{subsec:proof-hierarchy}
+
+We first isolate the $2$-adic Galois-group core of the pure-cut
+hierarchy (proved unconditionally from classical theorems in the
+three-realization framework of Section~\ref{sec:framework} and
+Theorem~\ref{thm:snc-suspension}).
+
+\begin{proposition}[$2$-adic pure-cut single-factor separation]\label{prop:uncond-pure-sep}
+Let $L\ge 2$ and $m\ge 1$, and let $\mathscr{H}_{L,m}\subset\mathcal{S}_L(\Q)^m$
+be the joint Hilbert set (dense in every open box of $((L+1)^2,\infty)^m$)
+obtained by applying Lemma~\ref{lem:frattini-hilbert} to
+$\bigoplus_{j=1}^m\operatorname{pr}_j^*\cT$ on $\mathcal{S}_L^m$, where
+$\cT=H^L(Y,D)\oplus H^d(\overline{X})\oplus M_L\oplus W_L\oplus\Q(-1)$.
+For every tuple $(t_1,\ldots,t_m)\in\mathscr{H}_{L,m}$ and every finite
+direct sum $B$ over a number field $E$, containing $\Q(-1)$ as a direct
+summand, of three-realization geometric systems (in the classical sense
+of Section~\ref{sec:framework} and Theorem~\ref{thm:snc-suspension})
+each constructed by finite direct sums, tensor products, duals, and
+compatible subquotients from the primitive generating blocks of
+\begin{itemize}[leftmargin=1.8em]
+\item $\cB_{<L}$ (mixed Tate systems and $H^{k-1}(\overline{X}_{k,s})$,
+$H^k(Y_{k,s},D_{k,s})$, $W_{k,s}$, $M_{k,s}$ for $2\le k<L$, with
+$\cB_{<2}=\cP_{\MT}$) when $L\in\{2,4\}\cup\{6,7,8,\ldots\}$,
+\item $\cB_{\le 3}$ (mixed Tate systems, $H^1(E')$ for elliptic curves
+$E'/E$, and the three-loop banana blocks $H^2(\overline{X}_{3,s})$,
+$H^3(Y_{3,s},D_{3,s})$, $W_{3,s}$, $M_{3,s}$) when $L\ge 4$, or
+\item $\cP_{\MT}$ (mixed Tate systems) for any $L\ge 2$,
+\end{itemize}
+the connected $2$-adic arithmetic group
+$G^{\mathrm{ar}}:=G_{(\bigoplus_{j=1}^m\cT_{t_j})\oplus B}^{\mathrm{ar}}$
+over $\Q_2$ satisfies
+\[
+ \operatorname{im}\Bigl(
+  \ker\bigl(G^{\mathrm{ar}}\longrightarrow G_B^{\mathrm{ar}}\bigr)^\circ
+  \longrightarrow G_{\bigoplus_{j=1}^m W_{L,t_j}}^{\mathrm{ar}}
+ \Bigr)
+ =\prod_{j=1}^m \bS_L(W_{L,t_j}).
+\]
+Moreover, for each $1\le j\le m$, the connected kernel fixing both $B$
+and $\bigoplus_{i\ne j}\cT_{t_i}$ still projects onto $\bS_L(W_{L,t_j})$.
+The same single-point conclusion ($m=1$) holds at any rational
+$t>(L+1)^2$ where $G_{W_{L,t}}^{\mathrm{ar}}\supseteq\bS_L(W_{L,t})$,
+and for any tuple $(t_1,\ldots,t_m)$ of rational points above threshold
+satisfying
+$G_{\bigoplus_{j=1}^m W_{L,t_j}}^{\mathrm{ar}}\supseteq\prod_{j=1}^m\bS_L(W_{L,t_j})$,
+the displayed equality holds and the ``Moreover'' clause holds with
+$\bigoplus_{i\ne j}W_{L,t_i}$ in place of $\bigoplus_{i\ne j}\cT_{t_i}$.
+\end{proposition}
+
+\begin{proof}
+Passing from a composite coefficient system $B$ to the direct sum $B_0$
+of its primitive generating blocks reduces the connected kernel test to
+$B_0$, where Lemma~\ref{lem:goursat-comm} and the Hodge--Tate
+weight-span bounds of Lemma~\ref{lem:ht-weights} exclude any common
+simple factor between $\bS_L(W_{L,t})$ and $G_{B_0}^{\mathrm{ar},\red}$
+across the stated ranges.  For $m$ simultaneous parameters, intersecting
+the kernel fixing $B$ with the geometric-product kernels fixing the
+complementary factors via Lemma~\ref{lem:goursat-comm} isolates an
+independent copy of $\bS_L$ on each factor.
+
+Write $T:=\bigoplus_{j=1}^m\cT_{t_j}$.  Let $B_0$ be the finite direct
+sum of $\Q(-1)$ and the finitely many \emph{primitive generating blocks}
+used in constructing $B$.  Replacing $E$ by a common finite extension,
+we may assume that the Galois image is Zariski dense in the connected
+arithmetic group $J:=G_{T\oplus B_0\oplus B}^{\mathrm{ar}}$.  Because
+$B$ is obtained from $B_0$ by finite direct sums, tensor products, duals, and
+$G_E$-stable subquotients (and any $G_E$-stable subspace is stabilized by
+the Zariski closure $G_{B_0}^{\mathrm{ar}}$), there is an algebraic
+representation $\phi\colon G_{B_0}^{\mathrm{ar}}\to\GL(B_\et)$ with
+$\rho_B=\phi\circ\rho_{B_0}$ on $G_E$.  Hence $J$ is the graph of $\phi$
+over $J_0:=G_{T\oplus B_0}^{\mathrm{ar}}$, giving an isomorphism
+$J\xrightarrow{\sim}J_0$.  Forgetting $B_0$ yields a surjection
+$p\colon J\twoheadrightarrow G_{T\oplus B}^{\mathrm{ar}}$ that commutes
+with projection to $G_T^{\mathrm{ar}}$ and maps
+$N_0:=\ker(J\to G_{B_0}^{\mathrm{ar}})^\circ$ into
+$N_B:=\ker(G_{T\oplus B}^{\mathrm{ar}}\to G_B^{\mathrm{ar}})^\circ$
+(as $N_0$ is connected and acts trivially on $B_0$, hence on $B$).
+Thus to show $\operatorname{im}(N_B\to G_{\bigoplus W_{L,t_j}}^{\mathrm{ar}})
+\supseteq\prod_{j=1}^m\bS_L(W_{L,t_j})$ it suffices to prove this
+inclusion for $N_0$ over the primitive direct sum $B_0$.
+
+We first verify the single-point inclusion ($m=1$) for $B_0$ at any
+rational $t>(L+1)^2$ with $G_{W_{L,t}}^{\mathrm{ar}}\supseteq\bS_L(W_{L,t})$
+(guaranteed on $\mathscr{H}_L=\mathscr{H}_{L,1}$ by
+Lemma~\ref{lem:frattini-hilbert} and Theorem~\ref{thm:big-monodromy}).
+If the projection of $N_0$ to $G_{W_{L,t}}^{\mathrm{ar}}$ failed to
+contain $\bS_L$, Lemma~\ref{lem:goursat-comm} would produce a simple
+ideal of the joint reductive Lie algebra mapping onto $\Lie\bS_L$ and
+acting nontrivially on an irreducible constituent of some \emph{primitive
+generating block} in $B_0$ (since the kernel of the action on all
+semisimplified primitive blocks is unipotent).  Lemma~\ref{lem:ht-weights}
+tests this ideal in both representations with a single Hodge--Tate
+cocharacter:
+\begin{itemize}[leftmargin=1.8em]
+\item For primitive blocks of $\cB_{\le 3}$, the irreducible
+constituents have Hodge--Tate spans at most $0,1,2$ (for $\cP_{\MT}$,
+$\cP_{\ellp}$, and three-loop banana blocks), whereas the target minimum
+up to central isogeny is $3$ at $L=4,5$ and at least $5$ for $L\ge 6$,
+separating every $L\ge 4$.
+\item For primitive blocks of $\cB_{<L}$, the base bound is $L-2$ (and
+$0$ for $L=2$, where $\cB_{<2}=\cP_{\MT}$), whereas the target minimum
+is $L-1$ for every even $L\ge 2$ and every odd $L\ge 7$, separating
+$L\in\{2,4\}\cup\{6,7,8,\ldots\}$.
+\item For primitive blocks of $\cP_{\MT}$, all base constituents have
+span $0$, separating every $L\ge 2$.
+\end{itemize}
+This contradiction gives
+$\operatorname{im}(N_0\to G_{W_{L,t}}^{\mathrm{ar}})\supseteq\bS_L(W_{L,t})$,
+and hence $\operatorname{im}(N_B\to G_{W_{L,t}}^{\mathrm{ar}})\supseteq\bS_L(W_{L,t})$.
+Because $B$ itself contains $\Q(-1)$ as a direct summand, fixing $B$
+fixes the Tate line, so the polarization forces the reverse inclusion
+$\operatorname{im}(N_B\to G_{W_{L,t}}^{\mathrm{ar}})=\bS_L(W_{L,t})$.
+
+For $m\ge 1$, the geometric fundamental group of $\mathcal{S}_L^m$
+decomposes as $\pi_1(\mathcal{S}_{L,\Qbar})^m$ and acts independently on
+the $m$ factors (giving the same product decomposition in the $2$-adic
+realization by Artin comparison).  Hence on $\mathscr{H}_{L,m}$, for
+each $1\le j\le m$, the connected kernel
+$Q_j^\circ:=\ker(G_{T\oplus B}^{\mathrm{ar}}\to G_{\bigoplus_{i\ne j}\cT_{t_i}}^{\mathrm{ar}})^\circ$
+projects onto a subgroup containing $\bS_L(W_{L,t_j})$; for an arbitrary
+tuple with $G_{\bigoplus W_{L,t_j}}^{\mathrm{ar}}\supseteq\prod_j\bS_L(W_{L,t_j})$,
+the same projection property holds for
+$\widetilde{Q}_j^\circ:=\ker(G_{T\oplus B}^{\mathrm{ar}}\to G_{\bigoplus_{i\ne j}W_{L,t_i}}^{\mathrm{ar}})^\circ$.
+Indeed, $G_{T\oplus B}^{\mathrm{ar}}\twoheadrightarrow G_{\bigoplus W_{L,t_k}}^{\mathrm{ar}}$
+is a surjection of connected algebraic groups in characteristic~$0$, so
+the identity component of the preimage of
+$\ker(G_{\bigoplus W_{L,t_k}}^{\mathrm{ar}}\to G_{\bigoplus_{i\ne j}W_{L,t_i}}^{\mathrm{ar}})^\circ$
+surjects onto it and lies in $\widetilde{Q}_j^\circ$.  Meanwhile $N_B$
+also projects onto $\bS_L(W_{L,t_j})$ by the $m=1$ step.
+Lemma~\ref{lem:goursat-comm} gives
+$\operatorname{im}((N_B\cap Q_j)^\circ\to G_{W_{L,t_j}}^{\mathrm{ar}})\supseteq\bS_L(W_{L,t_j})$
+on $\mathscr{H}_{L,m}$ (and the same with $\widetilde{Q}_j$ for an
+arbitrary full-pure-product tuple) for every $j$.  Multiplying these
+independent factor subgroups inside $N_B$ yields
+$\prod_{j=1}^m\bS_L(W_{L,t_j})$, and fixing $\Q(-1)\subseteq B$ gives
+the reverse inclusion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:infinite-hierarchy}]
+We combine the $2$-adic separation of
+Proposition~\ref{prop:uncond-pure-sep} with the period orbit criterion
+and complex conjugation descent: after doubling any finite coefficient
+base to $B=B_E\oplus{}^c B_E$, the connected kernel projects onto
+$\bS_L$ on each factor and moves the positive cut period nontrivially,
+whence conjugation descent implies nonconstancy of the causal boundary
+value.  Iterating Hilbert specialization with previously chosen fibers
+adjoined as constant systems yields an infinite algebraically
+independent family inside any nonempty open interval above threshold.
+
+Given finitely many elements of
+the coefficient field $K$ in one of the ranges of
+Proposition~\ref{prop:uncond-pure-sep}, choose a finite direct sum $B_E$
+of primitive generating blocks of $K$ over a finite Galois extension
+$E/\Q$ (containing $\Q(-1)$ as a direct summand) whose comparison
+entries generate these elements over $\Qbar$, and pass to the
+conjugate-symmetric system $B=B_E\oplus{}^c B_E$ as in
+Proposition~\ref{prop:complex-conj}.  Conjugation by $c$ maps each place
+$w\mid 2$ to $c(w)\mid 2$, so every primitive summand of $B$ satisfies
+the uniform Hodge--Tate span bounds of Lemma~\ref{lem:ht-weights}.
+For a single parameter $t\in\mathscr{H}_L$ ($t>n^2$),
+Proposition~\ref{prop:uncond-pure-sep} and faithful flatness in the
+rational Betti marking of Theorem~\ref{thm:period-orbit} give
+$\operatorname{im}(N\to G_{W_{L,t}})=\bS_L$ for
+$N=\ker(G_{\cT_t\oplus B}\to G_B)^\circ$.
+
+Let $v=\Omega_{W_{L,t}}\overline{\eta}_L$ and let $e$ be the cut row.
+We have $ev=A_L(t)>0$.  The span of $(s-1)v$ for $s\in\bS_L$ is a
+nonzero invariant subspace and hence the whole standard module, so $esv$
+is nonconstant on $N(\C)$.  The tube identity and
+Proposition~\ref{prop:complex-conj} imply nonconstancy of the positive
+causal coordinate on the same kernel orbit, and
+Lemma~\ref{lem:relative-orbit} proves transcendence of $I_L(t+i0)$ and
+$A_L(t)$ over $K$.
+
+For $m$ simultaneous parameters $(t_1,\ldots,t_m)\in\mathscr{H}_{L,m}$
+in prescribed open boxes above threshold,
+Proposition~\ref{prop:uncond-pure-sep} shows that for each $j$ the
+connected kernel fixing both $B$ and $\bigoplus_{i\ne j}\cT_{t_i}$ still
+projects onto $\bS_L(W_{L,t_j})$.  Thus each $I_L(t_j+i0)$ is
+transcendental over $K(I_L(t_i+i0):i\ne j)$, and likewise each
+$A_L(t_j)$ is transcendental over $K(A_L(t_i):i\ne j)$, proving joint
+algebraic independence separately for the $m$ causal values and the $m$
+cuts.
+
+For an infinite sequence in a prescribed open interval
+$J\subset((L+1)^2,\infty)$, after choosing $t_1,\ldots,t_{j-1}$ adjoin
+$\bigoplus_{i<j}\cT_{t_i}$ as a constant local system to $\cT$ and
+specialize by Lemma~\ref{lem:frattini-hilbert} in $J$ avoiding earlier
+points; intersecting the kernels over $B$ and over
+$\bigoplus_{i<j}\cT_{t_i}$ via Lemma~\ref{lem:goursat-comm} gives
+transcendence of $I_L(t_j+i0)$ over $K(I_L(t_i+i0):i<j)$ and of
+$A_L(t_j)$ over $K(A_L(t_i):i<j)$ inductively, yielding
+\[
+ \trdeg_K K\bigl(I_L(t+i0):t\in J\cap\Q\bigr)=\infty,\qquad
+ \trdeg_K K\bigl(A_L(t):t\in J\cap\Q\bigr)=\infty .
+\]
+The final two sharpness assertions (at $L=3$ and $L=2$) follow from
+Proposition~\ref{prop:t20-counterexample} and the $X_0(18)$ remark below.
+\end{proof}
+
+\begin{remark}[The two small odd orders]
+Proposition~\ref{prop:t20-counterexample} gives an actual failure of
+separation for the pure three-loop periods over $\cB_{<3}$ even at
+a point with full orthogonal derived group.  At five loops
+$\Spin_5\simeq\Sp_4$ and the four-dimensional spin module has span
+three, exactly the span of the four-loop standard module.  In the
+other direction $\bigwedge^2_0 W_{4,s}(1)$, the primitive exterior
+square with its weight adjusted to four, has the five-dimensional
+orthogonal representation.  While Theorem~\ref{thm:five-loop-correspondence}
+proves that no global algebraic correspondence (of
+three-loop type) can identify $\pi_5^*W_5$ with
+$\chi\otimes\pi_4^*(\bigwedge^2_0 W_4(1))$ on any curve, a pointwise
+common adjoint quotient of the two arithmetic groups at isolated
+algebraic points remains compatible with the Hodge--Tate span
+calculation.  Thus our argument proves the five-loop pure-cut assertion
+over $\cB_{\le 3}$ and leaves the pointwise arithmetic separation of the
+five-loop pure cut from all four-loop numerical periods open; the
+relative causal comparison over $K_5$ is settled in
+Section~\ref{subsec:causal-all-orders} (and without Hilbert quantifiers
+in Theorem~\ref{thm:explicit-4loop-ext}).
+\end{remark}
+
+\begin{remark}[Distinct parameters and the isogeny correspondence]
+Even above threshold, distinct rational parameters need not have
+independent simple factors.  We give the construction at two loops.
+On the smooth cubic
+\[
+      (x_1+x_2+x_3)(x_1x_2+x_2x_3+x_3x_1)=t x_1x_2x_3
+\]
+cyclic permutation and simultaneous inversion of the coordinates
+on the torus extend to commuting automorphisms of orders three and
+two.  Neither has a fixed point on the generic fiber.  In the torus
+a fixed point of the cycle has equal coordinates after normalization
+by their sum, while inversion requires equal squares.  These give
+only exceptional parameters.  On the boundary the three vertices
+and the three permutations of $[0:1:-1]$ form two free orbits of the
+cycle.  Inversion exchanges the two triples, since near $x_1=1$,
+$x_2=x_3=0$ one has $x_2+x_3=O(x_2^2)$ and inversion is
+$[x_2x_3:x_3:x_2]$.
+
+Choose a rational vertex as origin.  An automorphism of an elliptic
+curve whose linear part $u$ differs from the identity has a fixed
+point over the algebraic closure, since $1-u$ is an isogeny.  Our
+two automorphisms are consequently translations and give a rational
+cyclic subgroup of order six.  The induced map
+$\PP^1_t\to X_0(6)$ extends over the missing points by properness.
+The invariant computed in Section~\ref{sec:explicit} has degree
+twelve, equal to $[\PSL_2(\Z):\overline{\Gamma_0(6)}]=12$, so this
+map has degree one and is an isomorphism over $\Q$.  Its pole of
+order six at $t=\infty$ identifies that point with the unique
+width-six cusp $0$ of $X_0(6)$.
+
+Consider the two degeneracy maps over $\Q$
+\[
+             X_0(18)\rightrightarrows X_0(6),\qquad
+                         z\longmapsto z,\quad z\longmapsto3z .
+\]
+On the moduli problem they retain the subgroup of order six, or
+quotient by the subgroup of order three and take the image of the
+order-eighteen subgroup.  The underlying elliptic curves are
+$3$-isogenous.  The index at level $18$ is $36$, there are eight
+cusps by $\sum_{b\mid18}\varphi(\gcd(b,18/b))=8$, and there are no
+elliptic points.  The genus formula gives $1+36/12-8/2=0$.  The
+cusp $0$ is rational, so $X_0(18)\simeq\PP^1_\Q$.
+
+For the sign of the two parameters use the real cusp coordinate
+$q=\exp(-2\pi i/(18z))$ near $0$.  The width-six coordinate on the
+target pulls back to $q^3$ and $q$, respectively.  Thus the \emph{same}
+real leading coefficient $c\ne0$ in the simple pole of $t$ gives
+\[
+             t_1=cq^{-3}+O(1),\qquad t_2=cq^{-1}+O(1).
+\]
+Here the coordinate is real on the real locus because complex
+conjugation acts on the upper half-plane by $z\mapsto-\bar z$.
+On the side where $c/q>0$, sufficiently close to the cusp, the two
+parameters are distinct and both exceed $9$.  Density of rational
+points on the real projective line gives infinitely many such
+rational pairs.  The isogeny identifies the two $H^1$ representations
+after finite extension, so the connected group cannot contain
+$\SL_2\times\SL_2$ acting independently.
+
+In fact, the two specified real cut periods $A_2(t_1)$ and $A_2(t_2)$
+are themselves linearly dependent over $\Qbar$ (and indeed over $\Q$).
+First, away from finitely many special $j$-values, the rational
+$X_0(18)$-point endows $E_{t_1}$ with a Galois-stable cyclic subgroup
+$C_{18}$ of order $18$ containing the pointwise-rational subgroup
+$C_6=3C_{18}$ constructed above.  Any Galois element acts on $C_{18}$
+by multiplication by $u\in(\Z/18\Z)^\times$ satisfying
+$u\equiv 1\pmod{6}$, so the image $C_{18}/C_3$ in the quotient curve
+$E_{t_1}/C_3$ is likewise pointwise rational.  The geometric isomorphism
+of the marked quotient with $E_{t_2}$ carries this subgroup of order six
+to the distinguished one.  Both order-three subgroups are pointwise
+rational.  Away from the exceptional automorphisms the descent discrepancy
+is $\pm 1$, and fixing the image of a point of order three forces $+1$.
+The isomorphism therefore descends to $\Q$, yielding a $\Q$-rational (hence real) $3$-isogeny
+$\varphi\colon E_{t_1}\to E_{t_2}$.  Because each positive real cut
+cycle spans the one-dimensional real eigenspace
+$H_1(E_{t_i}(\C),\Q)^{F_\infty=1}$, we have
+$\varphi_*[C_2(t_1)]=r[C_2(t_2)]$ ($r\in\Q^\times$) and
+$\varphi^*\overline{\eta}_{2,t_2}=\lambda\,\overline{\eta}_{2,t_1}$
+($\lambda\in\Qbar^\times$), whence $r A_2(t_2)=\lambda A_2(t_1)$.
+
+For related modular parametrizations see \cite{Maier2006}.
+More explicitly, one obtains an elementary one-parameter family
+of rational pairs directly from the two-loop equation
+$\frac{d}{dt}[t(t-1)(t-9)A_2'(t)]+(t-3)A_2(t)=0$
+of Section~\ref{sec:explicit}.  For any $u\in\Q_{>0}$, set
+\[
+ D=1+3u+3u^2,\qquad T_1=9(1+u)D,\qquad T_2=\frac{9(1+u)^3}{D}.
+\]
+Then $T_1>T_2>9$, and with $b(T)=T(T-1)(T-9)$, $R_i=b(T_i)/T_i'$,
+and $S_i=(T_i-3)T_i'$ ($i=1,2$), direct rational algebra verifies the
+identities $R_1=3D^2 R_2$ and $S_1=3D((R_2 D')'+S_2 D)$, whence
+\[
+ \bigl(R_2(Dy)'\bigr)'+S_2 D y
+ =\frac{1}{3D}\bigl((R_1 y')'+S_1 y\bigr).
+\]
+Consequently $y(u)=A_2(T_1(u))$ and $D(u)^{-1}A_2(T_2(u))$ satisfy
+the same second-order differential equation with a regular singularity
+at the threshold $u=0$ ($T_1=T_2=9$), where both are holomorphic with
+the same nonzero limit $A_2(9^+)=\pi/\sqrt{3}$.  Uniqueness of the
+holomorphic solution at the threshold forces the exact identity
+\[
+ A_2(T_2)=D\,A_2(T_1)
+ \qquad\text{for all }u\in\Q_{>0};
+\]
+for example, $u=1$ yields $A_2(72/7)=7 A_2(126)$ (verified symbolically
+and numerically in Appendix~\ref{app:verification}).  This proves the
+final sharpness assertion of Theorem~\ref{thm:infinite-hierarchy}.
+It makes no claim of algebraic dependence for the two relative causal
+integrals.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:master-indep} and Theorem~\ref{thm:explicit-t27}}\label{subsec:proof-master}
+
+\begin{proof}[Proof of Theorem~\ref{thm:master-indep}]
+In the Gauss--Manin derivative basis of $W_{L,t}$, the pure cut column
+$\bA_L(t)$ traces the $\bS_L$-orbit of a nonzero row, which fills
+$\C^L\setminus\{0\}$ for even $L$ and the smooth $(L-1)$-dimensional
+polarization quadric for odd $L$.  On the relative extension $M_{L,t}$,
+the image of the connected kernel $N$ either contains the full
+translation radical $\Ga^L$---translating the causal column across all
+of $\C^L$ in both parities, as guaranteed on the extended Hilbert set
+$\mathscr{H}_L^{\mathrm{ext}}$---or splits reductively, in which case
+complex conjugation descent forces a nonzero quotient row whose
+$\bS_L$-orbit still has dimension $L$ (even $L$) or $L-1$ (odd $L$).
+
+Let $K$ be any of the fields in the ranges just proved.  More generally
+we use only that $K$ contains $\Qbar$ and the Tate periods, and that
+for every finite choice of base generators, enlarged as in
+Proposition~\ref{prop:complex-conj}, the connected kernel $N$ over
+these generators has image $\bS_L$ on $W_{L,t}$.  Fix a rational
+$t>n^2$ satisfying this condition.  In the following argument
+Lemma~\ref{lem:relative-orbit} is applied to the full tuple of
+coordinates.  A relation over $K$ and any coefficients used for
+linear projections can be handled in the same finite base system.
+
+\smallskip
+\noindent\emph{The derivative basis.}
+For $0\le j<L$ put $v_j=\nabla_{\partial_t}^j\overline{\eta}_L$.
+On a simply connected neighborhood, integration of $\overline{\eta}_L$
+gives a map from flat rows of $W_L^\vee$ to germs of period functions.
+The map is nonzero by $A_L(t)>0$.  Its kernel is preserved by analytic
+continuation and hence vanishes by irreducibility.  Theorem~\ref{thm:pf-exact-rank} shows that these
+periods form a basis of the solution space of the gauge-shifted
+order-$L$ equation $\widetilde{\cL}_L(A_L)=0$.
+In particular every $t>n^2$ is ordinary.  Indeed, up to a nonzero
+rational constant, the leading coefficient of $\widetilde{\cL}_L$ in
+$\theta$ is
+\[
+              t\prod_{0\le k<n/2}\left(1-\frac{(n-2k)^2}{t}\right),
+\]
+which does not vanish for $t>n^2$.  A solution with its first $L$ Taylor
+coefficients zero at such a point vanishes identically.  Thus the
+Wronskian is everywhere nonzero on this interval and the $v_j$ form
+a de Rham basis at every point of it.
+
+Write $P$ for the matrix of $\Omega_{W_{L,t}}$ in this basis and
+a rational Betti basis.  With $e$ the flat cut row we have
+\[
+ \bA_L(t)=\bigl(\partial_t^j A_L(t)\bigr)_{0\le j<L},\qquad
+                 \bA_L(t)^{\mathsf T}=eP ,
+\]
+where the tuple is a column.  Its relative orbit, transposed, is
+$\{esP:s\in \bS_L(\C)\}$.  For even $L$ the symplectic group is
+transitive on $\C^L\setminus\{0\}$ and on its dual, by completion to
+a symplectic basis.  Since $P$ is invertible this proves
+\[
+                     \trdeg_K K(\bA_L(t))=L\qquad(L\ \text{even}).
+\]
+
+\smallskip
+\noindent\emph{The odd-loop quadric.}
+For odd $L$ let $B$ now denote the symmetric Betti polarization matrix
+and put $H_L^{\dR}(t)=(\langle v_i,v_j\rangle_{\dR})_{0\le i,j<L}$.
+The comparison to $\Q(-d)$ gives
+$P^{\mathsf T}BP=(2\pi i)^d H_L^{\dR}(t)$.  Inverting this identity yields
+the Riemann quadratic relation
+\[
+ \boxed{\quad
+ \bA_L(t)^{\mathsf T} H_L^{\dR}(t)^{-1}\bA_L(t)
+       =(2\pi i)^{L-1}e B^{-1}e^{\mathsf T} .\quad}
+\]
+Its right side is nonzero, since the self-intersection of the
+even-dimensional vanishing sphere is $\pm2$ in the cup product
+normalization.  Both the constant and the coefficients belong to
+$K$.  By Witt's extension theorem the special orthogonal group is
+transitive on the corresponding nonzero norm level.  One can correct
+a determinant by a reflection in a nonisotropic vector perpendicular
+to the target.  The orbit is therefore the whole smooth affine
+quadric, of dimension $L-1$.  The relative orbit bound and the
+relation give
+\[
+                     \trdeg_K K(\bA_L(t))=L-1\qquad(L\ \text{odd}).
+\]
+In fact every relation over $K$ vanishes on the quadric, which is
+geometrically integral since the form is nondegenerate of rank
+$L\ge3$.  The displayed equation generates the relation ideal.
+
+Let $C\in M_{L-1,L}(K)$ have rank $L-1$, and let $v$ span its kernel.
+Write $Q(x)=x^{\mathsf T}H_L^{\dR}(t)^{-1}x$, with associated bilinear form
+$B_Q$.  On a fiber of $C$ one has
+\[
+             Q(x_0+sv)=Q(x_0)+2s B_Q(x_0,v)+s^2 Q(v).
+\]
+If $Q(v)\ne0$, a quadratic equation over $\C$ gives the intersection
+with the prescribed level.  If $Q(v)=0$, the nonzero functional
+$B_Q(-,v)$ descends to the quotient by $\C v$, and on its nonvanishing
+locus the equation is linear with a unique solution.  Thus every
+such projection is dominant.  The $L-1$ entries of $C\bA_L(t)$
+are algebraically independent over $K$.
+
+\smallskip
+\noindent\emph{The relative coordinates.}
+By Theorem~\ref{thm:relative-ext} we have
+\[
+ 0\longrightarrow\Q(0)\longrightarrow M_{L,t}
+           \longrightarrow W_{L,t}(-1)\longrightarrow0 .
+\]
+In $M_{L,t,\dR}$ take the classes of the integrand and its first
+$L-1$ derivatives as in Proposition~\ref{prop:cut-contours}.
+Their residues are the $v_j$ with the indicated twist.  Choose a
+linear splitting on the Betti side and use a compatible generator
+of the Tate line.  The matrix of these $L$ columns under $\Omega_{M_{L,t}}$
+and the rows of the two contours have the form
+\[
+       \begin{pmatrix}r\\ P_*\end{pmatrix},
+      \qquad P_*=(2\pi i)P,\qquad
+                  e_\pm=(a_\pm,b_\pm).
+\]
+Here $r$ is one row and $P_*$ is invertible.  In particular
+\[
+ \bI_L(t\pm i0)^{\mathsf T}
+  =\bigl(\partial_t^j I_L(t\pm i0)\bigr)_{0\le j<L}^{\mathsf T}
+  =a_\pm r+b_\pm P_* ,
+\]
+using the same column convention as for the cuts.  Both $a_\pm$
+equal one in the orientation fixed above.  Indeed the bottom weight line comes from
+$H_c^L(T)^{\sgn}$, and after forgetting the pole the deformed contours
+represent the positive real cell.  Its intersection with a compact
+angular torus of fixed radii is one transverse point.  This evaluates
+the generator dual to that torus up to sign.  The Leray tube identity
+on the entire kernel orbit is, in column notation,
+\[
+               \bI_L(t+i0)-\bI_L(t-i0)=2\pi i\,\bA_L(t).
+\]
+
+In this splitting the image of $N$ acts by matrices
+$\left(\begin{smallmatrix}1&u\\0&s\end{smallmatrix}\right)$
+with $s\in \bS_L$ and surjects onto $\bS_L$.  Its intersection with the
+vector group of translations is a linear subspace stable under $\bS_L$,
+hence either the full dual standard module or zero.
+
+\smallskip
+\noindent\emph{Case 1. The translations act.}
+For $s=1$ the positive contour tuple changes, in row notation, by
+$a_+uP_*$.  These differences fill $\C^L$.  It follows that
+\[
+                 \trdeg_K K(\bI_L(t))=L
+\]
+for either parity.  To guarantee this case, apply
+Lemma~\ref{lem:frattini-hilbert} to the extension system together
+with the pure system.  Denote the resulting Hilbert set by
+$\mathscr{H}_L^{\mathrm{ext}}$, imposing also the finite cover condition
+for $\mathscr{H}_L$ if necessary.  By Theorems~\ref{thm:pf-exact-rank}
+and~\ref{thm:big-monodromy} the geometric extension has the block
+$J_{L+1}(1)$ at infinity and connected group $\Ga^L\rtimes \bS_L$.
+The specialized arithmetic group contains this group on
+$\mathscr{H}_L^{\mathrm{ext}}$.  The pure kernel surjection proved above and
+Lemma~\ref{lem:goursat-comm} retain all the translations after
+fixing any finite base.  This proves full algebraic independence
+there, including at odd loop orders.
+
+\smallskip
+\noindent\emph{Case 2. The translation kernel is zero.}
+The image of $N$ is then isomorphic to $\bS_L$ and is reductive.
+Complete reducibility gives an invariant splitting over $\C$.
+In the new splitting the positive row has quotient component
+$\tilde{e}_+$, and its orbit on the derivative columns is
+\[
+                   a_+\widetilde r+\tilde{e}_+sP_*,
+                         \qquad s\in \bS_L(\C).
+\]
+Necessarily $\tilde{e}_+\ne0$.  Otherwise the positive tuple would
+be constant on the $N$-orbit.  Proposition~\ref{prop:complex-conj}
+would make the negative tuple constant as well, since the joint
+system and the kernel are stable under conjugation.  Their difference
+would then make the cut tuple constant, contradicting the cut orbit
+computed above.  The descent argument uses the original contour coordinates and
+places no reality condition on the splitting.
+
+For even $L$ the orbit of the nonzero row has dimension $L$ by
+symplectic transitivity.  For odd $L$ it has dimension $L-1$ in
+both possible cases.  A nonisotropic row ranges through a nonzero
+norm level.  An isotropic nonzero row ranges through the punctured
+null cone by Witt's theorem, applied to the isometry between the
+two isotropic lines carrying the specified vectors to one another.
+For determinant correction the perpendicular space modulo the
+isotropic line is nondegenerate of dimension $L-2\ge1$, so a
+reflection fixing the target is again available.  The punctured cone
+is smooth of dimension $L-1$.  Translation by a fixed row and right
+multiplication by $P_*$ preserve these dimensions.
+
+Combining the two cases for every finite base over which the pure
+kernel projects onto $\bS_L$ gives
+\[
+ \trdeg_K K(\bI_L(t))\ \ge\
+ \begin{cases}
+ L& L\ \text{even},\\
+ L-1& L\ \text{odd}.
+ \end{cases}
+\]
+Indeed, if the bound failed over $K$, one could choose a transcendence
+basis from the tuple and include in a single finite base all the
+coefficients witnessing algebraicity of the remaining entries over
+that basis.  This would violate the finite-base bound.  At even
+orders the bound is an equality, and on
+$\mathscr{H}_L^{\mathrm{ext}}$ the equality with $L$ holds at every order.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:explicit-t27}]
+Theorem~\ref{thm:cert-t27} identifies the connected $2$-adic arithmetic
+group at $27>25$ with
+$G_{W_{4,27}}^{\mathrm{ar}}=\GSp_{4,\Q_2}\supseteq\Sp(W_{4,27})$.
+The single-point clause of Proposition~\ref{prop:uncond-pure-sep}
+(reducing any finite $\cB_{\le 3}$-base containing $\Q(-1)$ to its
+primitive generating blocks) gives the pure kernel surjection onto
+$\Sp(W_{4,27})$ over every finite $\cB_{\le 3}$-base.  The symplectic
+cut orbit and the two cases for the physical orbit in the proof of
+Theorem~\ref{thm:master-indep} therefore give
+\[
+ \trdeg_{\cB_{\le 3}}\cB_{\le 3}(\bA_4(27))
+   =\trdeg_{\cB_{\le 3}}\cB_{\le 3}(\bI_4(27))=4 .
+\]
+Thus each of the two four-tuples is algebraically independent over
+$\cB_{\le 3}$, and in particular $I_4(27+i0)$ is transcendental over
+that field.  No specialization assertion about the translation kernel at
+$27$ is required.
+\end{proof}
+
+\begin{corollary}[A dense two-prime congruence family]\label{cor:congruence}
+Let $t=27+133a/b>25$ with integers $a,b$, $b>0$, and $\gcd(b,133)=1$.
+Then $G_{W_{4,t}}^{\mathrm{ar}}=\GSp_{4,\Q_2}$, the four entries of
+$\bA_4(t)$ are algebraically independent over $\cB_{\le 3}$, and
+separately the four entries of $\bI_4(t)$ are algebraically independent
+over $\cB_{\le 3}$.
+\end{corollary}
+\begin{proof}
+The integral model used for Theorem~\ref{thm:cert-t27} has the
+same smooth reduction, with its sign projector, at $7$ and $19$
+as for $27$. Smooth proper base change gives the identical two
+Frobenius polynomials. The group argument uses only these polynomials
+and the symplectic similitude pairing. The preceding proof applies
+unchanged, since every $t>25$ is ordinary for the four-loop equation.
+Allowing $b=133m+1$ and varying $a$ gives grids of mesh $133/b$
+tending to zero, proving density. The two columns are treated
+separately at each point; no joint independence between different
+members of the family or between the two columns is asserted here.
+\end{proof}

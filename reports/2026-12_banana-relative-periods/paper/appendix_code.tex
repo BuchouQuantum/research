@@ -1,0 +1,387 @@
+\appendix
+\section{Reproducible Algebraic and Numerical Checks}\label{app:verification}
+
+The driver \texttt{run\_all.py} in the accompanying ancillary verification
+suite (\texttt{scripts/}) uses SymPy, NumPy, and mpmath.  Running
+\texttt{python3 -B run\_all.py} reproduces the ten core verification
+drivers through seven loops.  Passing \texttt{-{}-independent} (or
+executing \texttt{python3 -B run\_verify.py} with
+\texttt{-{}-independent}) additionally runs the four standalone
+cross-check scripts in \texttt{independent/}.
+The algebraic checks below complement the geometric and arithmetic
+arguments in Sections~\ref{sec:geometry}--\ref{sec:4d}.
+
+\subsection{Period operators and real cuts}
+
+\texttt{picard\_fuchs.py} checks the Euler operators, leading
+coefficients and indicial data through seven loops (captured to
+\texttt{operators.txt} by \texttt{run\_all.py}).  With
+\(z=1/t\) and \(H=z\,d/dz\), its holomorphic solution is
+\[
+ \sum_{m\ge0}\operatorname{CT}(\Phi_n^m)z^m,\qquad
+ \operatorname{CT}(\Phi_n^m)=
+ \sum_{a_1+\cdots+a_n=m}\binom{m}{a_1,\ldots,a_n}^{\!2}.
+\]
+The script forms the symmetric power of
+\((X\partial_X)^2 f=Xf\), rescales the coefficients by \((m!)^2\)
+and checks the exact removal of the left factor \(H^2\).
+It tests the result against independently computed constant terms
+for \(0\le m\le60\).  In the physical variable the extra factor
+\(1/t\) in the period changes \(H\) to \(-\theta-1\).
+The indicial polynomial at \(z=0\) before this change is \(\rho^L\).
+Theorem~\ref{thm:pf-exact-rank} proves minimality.
+
+\begin{table}[!htbp]
+ \caption{Homogeneous Picard--Fuchs equations in \(t\).
+ The threshold polynomial is monic.}
+ \centering
+ \small
+ \begin{tabular}{@{}cccl@{}}
+ \toprule
+ \(L\) & Order & Singular locus & Indicial polynomial at \(t=(L+1)^2\)\\
+ \midrule
+ \(2\)&\(2\)&\(\{0,1,9,\infty\}\)&\(\rho^2\)\\
+ \(3\)&\(3\)&\(\{0,4,16,\infty\}\)&\(\rho(\rho-1)(2\rho-1)/2\)\\
+ \(4\)&\(4\)&\(\{0,1,9,25,\infty\}\)&\(\rho(\rho-2)(\rho-1)^2\)\\
+ \(5\)&\(5\)&\(\{0,4,16,36,\infty\}\)&
+   \(\rho(\rho-3)(\rho-2)(\rho-1)(2\rho-3)/2\)\\
+ \(6\)&\(6\)&\(\{0,1,9,25,49,\infty\}\)&
+   \(\rho(\rho-4)(\rho-3)(\rho-2)^2(\rho-1)\)\\
+ \(7\)&\(7\)&\(\{0,4,16,36,64,\infty\}\)&
+   \(\rho(\rho-5)(\rho-4)(\rho-3)(\rho-2)(\rho-1)(2\rho-5)/2\)\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\texttt{coarea.py} solves the radial level equation by Newton iteration
+in the sectors of Proposition~\ref{prop:asymptotics}.  It compares
+Gauss--Legendre rules with \(48\) and \(72\) nodes per coordinate,
+including points near threshold (standard output captured to
+\texttt{coarea.csv} by \texttt{run\_all.py}).  At three loops \texttt{elliptic.py} checks
+the symmetric square, the differential reduction, the cover
+\(t=10-s-9/s\) and the denominators of the elliptic invariants
+(captured to \texttt{elliptic.txt} by \texttt{run\_all.py}).  Independently, \texttt{cut\_check.py}
+compares the elliptic period with the positive real cut (standard output
+captured to \texttt{cut\_check.txt} by \texttt{run\_all.py}).  This last test checks
+the normalization, which a homogeneous equation alone leaves free.
+
+\subsection{The four-loop certificate at 27}
+
+The script \texttt{frobenius.py} provides the four-loop torus point
+counter; \texttt{certificate.py} computes the table, saves
+\texttt{frobenius.csv}, and runs the prime/quadratic recomputation,
+discriminant character sum, sign projection, Newton polygons, and dyadic
+tests (output \texttt{certificate.txt}), while
+\texttt{independent/four/check\_frobenius.py} verifies all \(50\) count
+pairs and \(31\) good-reduction polynomial rows in \texttt{frobenius.csv}
+and independently recomputes the four \(t=27\) traces at
+\(q\in\{7,49,19,361\}\) via the quintic discriminant character sum.  Write
+\[
+ N_m(q)=\#\{x\in(\F_q^\times)^{m-1}:
+              \Phi_m(x_1,\ldots,x_{m-1},1)=27\}.
+\]
+By Theorem~\ref{thm:cert-t27} and weight-three duality,
+\begin{align*}
+ a_q&=q^3-9q^2+25q-19-N_5(q)+4qN_3(q),\\
+ b_p&=(a_p^2-a_{p^2})/2,\\
+ f_p(X)&=\det(X-\Frob_p\mid W_{4,27})
+       =X^4-a_pX^3+b_pX^2-p^3a_pX+p^6 .
+\end{align*}
+Here \(a_{p^2}\) is the trace of \(\Frob_p^2\).
+The tables include the good-reduction rows at \(t=27\) selected
+by the script among the sampled primes \(5<p\le 31\).
+
+\begin{table}[!htbp]
+ \caption{Torus point counts and traces at \(t=27\).}
+ \centering
+ \small
+ \begin{tabular}{@{}r rr rr rr@{}}
+ \toprule
+ &\multicolumn{2}{c}{\(\F_p\)}&\multicolumn{2}{c}{\(\F_{p^2}\)}
+ &\multicolumn{2}{c}{Traces}\\
+ \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+ \(p\)&\(N_5(p)\)&\(N_3(p)\)&\(N_5(p^2)\)&\(N_3(p^2)\)&\(a_p\)&\(a_{p^2}\)\\
+ \midrule
+ \(7\) & \(70\)    & \(0\)  & \(107490\)    & \(54\)   & \(-12\)& \(340\)\\
+ \(11\)& \(730\)   & \(6\)  & \(1708610\)   & \(138\)  & \(32\) & \(980\)\\
+ \(17\)& \(2950\)  & \(6\)  & \(23722850\)  & \(282\)  & \(176\)& \(-3772\)\\
+ \(19\)& \(4990\)  & \(12\) & \(46448130\)  & \(390\)  & \(-12\)& \(-2972\)\\
+ \(23\)& \(9690\)  & \(18\) & \(146735970\) & \(570\)  & \(-72\)& \(676\)\\
+ \(29\)& \(19590\) & \(18\) & \(591395970\) & \(858\)  & \(24\) & \(-30860\)\\
+ \(31\)& \(24870\) & \(24\) & \(883192290\) & \(1014\) & \(4\)  & \(-78476\)\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+ \caption{Characteristic polynomials on \(W_{4,27}\) and
+ discriminants \(D_p=a_p^2-4(b_p-2p^3)\).}
+ \centering
+ \small
+ \begin{tabular}{@{}r l r@{}}
+ \toprule
+ \(p\)&\(f_p(X)\)&\(D_p\)\\
+ \midrule
+ \(7\) &\(X^4+12X^3-98X^2+4116X+117649\)&\(3280\)\\
+ \(11\)&\(X^4-32X^3+22X^2-42592X+1771561\)&\(11584\)\\
+ \(17\)&\(X^4-176X^3+17374X^2-864688X+24137569\)&\(784\)\\
+ \(19\)&\(X^4+12X^3+1558X^2+82308X+47045881\)&\(48784\)\\
+ \(23\)&\(X^4+72X^3+2254X^2+876024X+148035889\)&\(93504\)\\
+ \(29\)&\(X^4-24X^3+15718X^2-585336X+594823321\)&\(132816\)\\
+ \(31\)&\(X^4-4X^3+39246X^2-119164X+887503681\)&\(81360\)\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Only \(p=7,19\) enter the group certificate.  The valuations of
+the roots, normalized by \(v_p(p)=1\), are respectively
+\((0,3/2,3/2,3)\) and \((0,1,2,3)\).  At \(7\), the substitution
+\(Y=X+7^3/X\) gives
+\(f_7(X)/X^2=Y^2-a_7Y+b_7-2\cdot7^3\).  Its discriminant \(3280\)
+and the norm \((b_7+2\cdot7^3)^2-4\cdot7^3 a_7^2=148176\)
+of \(Y^2-4\cdot7^3\) both have \(2\)-adic valuation \(4\) and
+odd part \(5\bmod 8\).  Thus the quadratic in \(Y\) is irreducible
+over \(\Q_2\), and the discriminant for \(X\) is a nonsquare in the
+quadratic field.  At \(19\) the check is
+\[
+ f_{19}(5)=47498496,\qquad f'_{19}(5)=99288,\qquad
+ v_2(f_{19}(5))=8>2v_2(f'_{19}(5))=2\cdot3 .
+\]
+Hensel's lemma therefore gives a root in \(\Q_2\).
+
+\subsection{Dimensional shift and convergent moments}
+
+The script \texttt{dim\_shift\_4d.py} checks \(c_j^{(L)},Q_L,P_L^{\mathrm{loc}}\),
+the principal parts in Theorem~\ref{thm:dim-shift-formulas}, full-interval
+positivity of \(c_2^{(3)}(t)\) on \(t>16\) and \(c_3^{(4)}(t)\) on \(t>25\),
+and the values at \(27\).  It also verifies the pullback in
+Proposition~\ref{prop:t20-counterexample} (including \(s=-9\),
+\(t=20\), and \(j(-9)=488095744/125\)) as well as the explicit
+two-loop \(X_0(18)\) cut identity \(A_2(T_2)=(1+3u+3u^2)A_2(T_1)\)
+and \(A_2(72/7)=7A_2(126)\) from Section~\ref{subsec:proof-hierarchy}.
+
+For \(k\ge n-1=L\), the Taylor coefficient
+\([t^k]F_L(t)=\lim_{\epsilon\to0}[t^k]\cB_L^{(4)}(t,\epsilon)\) is
+given directly by a convergent four-dimensional integral and all local
+polynomials of degree at most \(L-1\) drop out.  With \(K,H\) as in
+Section~\ref{sec:4d}, the independent inputs are
+\[
+ [t^k]F_L(t)
+ =\frac{1}{k!(k+1)!}\int_0^\infty x^{k+1}H(x)^n\,dx,\qquad
+ [t^m]I_L=\frac{1}{(m!)^2}\int_0^\infty x^mK(x)^n\,dx .
+\]
+Retaining all Laurent powers of the \(c_j^{(L)}\) and setting \(m^0=1\)
+gives the comparison value
+\[
+ [t^k]D_L I_L=\sum_{j=0}^{L-1}\sum_{m\ge0}
+    \bigl([t^{k-m}]c_j^{(L)}(t)\bigr)\,m^j\,\bigl([t^m]I_L\bigr).
+\]
+
+\begin{table}[!htbp]
+ \caption{Moment check at 50-digit working precision (assertion
+ threshold \(10^{-40}\)).  Values are printed as in
+ \texttt{dim\_shift\_4d.txt}; relative errors compare unrounded
+ evaluations.}
+ \centering
+ \small
+ \begin{tabular}{@{}lrr@{}}
+ \toprule
+ Coefficient & Direct four-dimensional integral & Relative error\\
+ \midrule
+ \([t^3]F_3(t)\)&\texttt{0.000821137562417143}&\texttt{2.239e-48}\\
+ \([t^4]F_3(t)\)&\texttt{7.918319873293661e-6}&\texttt{6.644e-49}\\
+ \([t^4]F_4(t)\)&\texttt{2.977390179946801e-5}&\texttt{3.359e-45}\\
+ \([t^5]F_4(t)\)&\texttt{1.348272495381842e-7}&\texttt{3.649e-48}\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\subsection{All-loop four-dimensional checks, five- through seven-loop certificates, and explicit sequences}
+
+Exact rational-function and integer checks for
+Theorems~\ref{thm:explicit-4loop-ext} and~\ref{thm:all-loop-4d} and
+Corollary~\ref{cor:finite-columns} through six loops are carried out by
+the script \texttt{jet\_determinants.py}, invoked by \texttt{run\_all.py}
+with output written to \texttt{jet\_determinants.txt}.  For
+\(L=2,\ldots,6\) it verifies over \(\Q(t)\) (explicit \texttt{QQ}
+polynomial domain) the exact inhomogeneous causal equation
+\(\cH_L I_L=-n!\,t^{m_L-1}\), automatic \(Z_0\)-cancellation,
+Laurent regularity of \(c_j^{(L)}(t)\), polynomiality
+\(Q_L\in\Q[t]\) (\(\deg Q_L\le L-1\)), construction of the reverse
+Bessel--IBP operator \(\mathcal{G}_L\) (\(\mathcal{U}(1)=0\),
+\(\operatorname{ord}\mathcal{G}_L=L\), \([\theta^L]\mathcal{G}_L=h_L^{(L)}\),
+and exact right divisibility \(\mathcal{G}_L D_L\equiv 0\pmod{\cH_L}\)),
+construction of the explicit left inverse
+\(E_L=\frac{1}{n!}Z_L\circ m_t\) (checking \(E_L D_L\equiv 1\pmod{\cH_L}\),
+\(D_L E_L\equiv 1\pmod{\mathcal{G}_L}\), and the explicit formula for
+\(E_2\)), the Abel--Wronskian identity for the subleading coefficients of
+\(\cH_L\) and \(\mathcal{G}_L\), and the exact global closed-form jet
+determinant \(\det T_L(t)\) for every \(L=2,\ldots,6\), including
+\(\det T_6\).
+
+In addition, for \(L=2,\ldots,5\) the same script verifies the exact
+leading pole \([\epsilon^{-L}]\Delta_{L+1}=(-1)^n n/2\), the complete
+two-loop formulas of Corollary~\ref{cor:finite-columns}(i) together with
+the exact two-loop on-shell evaluations
+\(F_2(1)=-59/8-\frac32\zeta(2)\) and \(F_2'(1)=-3/8\), and an
+ordinary-derivative cross-check against \cite{Vanhove2026} for
+\(L=3,4\).  For Theorem~\ref{thm:explicit-4loop-ext}(ii), it checks the
+one-good-prime \(p=7\) congruence, denominator-prime infinity-valuation,
+and good-reduction conditions along the recursive four-loop sequence
+\(p_1=11,p_2=307,p_3=8297,p_4=224027,p_5=6048743,p_6=163316089\)
+(\(t_j=27+7/p_j\), starting at \(t_1=304/11\)) as well as the two-prime
+subfamily \(t_j'=27+133/p_j'\).
+
+The five-loop one-good-prime (\(p=7\)) maximal-torus certificate, global
+determinant character, and correspondence obstruction
+(Proposition~\ref{prop:five-loop-p7},
+Theorem~\ref{thm:five-loop-correspondence}, and
+Theorem~\ref{thm:explicit-4loop-ext}(iii)) are verified independently in
+\texttt{five\_loop\_cert.py} (output captured to
+\texttt{five\_loop\_cert.txt} by \texttt{run\_all.py}).
+It verifies the alternating Euler characteristic~\(5\)
+(Proposition~\ref{prop:all-loop-alt-trace}) and the five-loop
+Fourier--M\"obius trace formula of
+Proposition~\ref{prop:five-loop-p7}(i), computes the
+sextic point counts and Frobenius traces at \(t\equiv 6\pmod 7\) over
+\(\F_7,\F_{49},\F_{343}\) by two independent algorithms (one-dimensional
+scaling DP and two-dimensional pair/triple convolution, plus
+brute-force M\"obius summation over \(\F_7\)), obtaining
+\(a_7=41\), \(a_{49}=-3499\), \(a_{343}=131081\) and
+\[
+ f_7(X)=(X-49)(X^4+8X^3+2982X^2+19208X+5764801).
+\]
+
+The script confirms the \(2\)-adic irreducibility of the quartic factor
+(\(\operatorname{disc}_Y=7344=2^4\cdot 459\) with \(459\equiv 3\pmod 8\),
+\(\operatorname{Nm}(Y^2-4\cdot 7^4)=59976000=2^6\cdot 937125\) with
+\(937125\equiv 5\pmod 8\)) and the \(7\)-adic Newton slopes \((0,1,2,3,4)\),
+verifies the Wronskian \(h_4^{(5)}=\frac52(t(h_5^{(5)})'-h_5^{(5)})\), the integral section
+\(f(6)=3600\in\Z[1/30]^\times\), and all twelve trace entries
+\((a_p,a_{p^2},a_{p^3})\) in the four-prime character-elimination
+table at \(p\in\{7,11,13,17\}\) (including the negative-sign test
+\(t=458/11\), \(p=13\), \(\lambda(\Frob_{13})=-2197\)) by both exact
+one-dimensional scaling DP (via multi-prime \texttt{int64} CRT, guarded
+by explicit \texttt{int64} overflow and CRT dynamic-range assertions) and
+exact Kloosterman inversion.  It further checks the five-loop recursive
+sequence
+\(p_1=11,p_2=461,p_3=18911,p_4=775361,p_5=31789819,p_6=1303382603\)
+(\(t_j=41+7/p_j\), starting at \(t_1=458/11\)), as well as the exact
+local monodromy Jordan types at \(t=0\) (\([2,2]\) for \(\cH_4\) versus
+eigenvalue \(-1\) block \([1]\) and eigenvalue \(+1\) blocks \([2,2]\)
+for \(\cH_5\)) and at \(t\in\{4,16,36\}\) (single reflections).
+
+The six-loop one-good-prime (\(p=17\)) Frobenius maximal-torus
+certificate and the three- and six-loop explicit recursive sequences
+(Proposition~\ref{prop:six-loop-p17} and
+Theorem~\ref{thm:explicit-4loop-ext}(i),(iv)) are checked by the
+standalone script \texttt{six\_loop\_cert.py} (output captured to
+\texttt{six\_loop\_cert.txt} by \texttt{run\_all.py}).
+It verifies the alternating Euler characteristic~\(-6\) and
+Fourier--M\"obius trace formula (including a brute-force \(\F_5\)
+sanity check), computes the septic point counts \(N_3,N_5,N_7\) and
+Frobenius traces \(a_q\) at \(t\equiv 13\pmod{17}\) over
+\(\F_{17},\F_{289},\F_{4913}\) via one-dimensional scaling DP (guarded
+by explicit \texttt{int64} overflow and CRT dynamic-range assertions)
+and independently confirms all three traces \(a_q\) via exact
+Kloosterman inversion, obtaining
+\[
+ (a_{17},a_{289},a_{4913})=(-1162,-2815130,-1371370666)
+\]
+and the sextic polynomial \(f_{17}(X)=X^3 h(X+17^5/X)\).  It confirms
+the \(2\)-adic irreducibility of \(f_{17}\) via
+\(h(8z+2)/512\equiv z^3+z+1\pmod 2\) and
+\(v_2(\operatorname{Nm}(Y^2-4\cdot 17^5))=15\), checks the \(17\)-adic
+Newton slopes \((0,1,2,3,4,5)\) and the global Galois group
+\(\Gal(f_{17}/\Q)=W(C_3)\) of order~\(48\) via reduction modulo
+\(\ell=11\) and \(\ell=23\), and verifies all congruence, valuation, and
+good-reduction conditions along both the six-loop sequence
+\(p_1=11,p_2=727,p_3=46549,p_4=2979173,p_5=190667119,p_6=12202695647\)
+(\(t_j=64+17/p_j\), starting at \(t_1=721/11\)) and the three-loop
+sequence \(p_1=5,p_2=89,p_3=1523,p_4=25903,p_5=440371,p_6=7486309\)
+(\(t_j=17+1/p_j\), starting at \(t_1=86/5\)), together with the three-loop
+Abel--Wronskian identity \(h_2^{(3)}(t)=\frac32 t(h_3^{(3)})'\) and integral
+section \(t=8\).
+
+The exact arithmetic data for the three-loop global determinant
+character (Proposition~\ref{prop:three-loop-char}), the seven-loop
+\(p=11\) maximal-torus certificate (Proposition~\ref{prop:seven-loop-p11}
+and Theorem~\ref{thm:explicit-4loop-ext}(v)), the odd-loop geometric
+Wronskian identities (Remark~\ref{rem:odd-loop-char}), the seven-loop jet
+determinant (Corollary~\ref{cor:finite-columns}(ii)), and the universal
+Chinese-remainder sequence (Theorem~\ref{thm:explicit-4loop-ext}(vi))
+are verified in exact integer and rational arithmetic by
+\texttt{verify\_new\_results.py}, whose standard output is captured to
+\texttt{verify\_new\_results.txt} by \texttt{run\_all.py} and also
+executed by \texttt{run\_verify.py}:
+\begin{itemize}[leftmargin=1.8em]
+\item At three loops, \(h_2^{(3)}(t)=3t(t-10)=\frac32 t(h_3^{(3)})'\),
+the integral section \(t=8\) satisfies
+\(8(8-4)(8-16)=-256=-2^8\in\Z[1/6]^\times\), and the exact
+\(\F_p/\F_{p^2}\) traces at \(t=86/5\) for \(p\in\{7,13,17\}\)---computed
+by direct pair convolution in \texttt{verify\_new\_results.py} and
+independently by \(1\)D scaling DP in \texttt{six\_loop\_cert.py}---give
+\((-3,51),(13,507),(5,195)\) and \(\varepsilon=(+1,-1,-1)=\left(\frac{11}{p}\right)\).
+The Legendre matrix of \(\{-1,2,3\}\) at \(p\in\{7,13,17\}\) has
+\(\F_2\)-rank~\(3\), fixing \(d=+1\) and
+\(\det(\mathcal{W}_3)(3)\simeq\mathcal{K}_{(t-4)(t-16)}\), with
+\(\varepsilon_{86/5}^{(3)}=\chi_{11}\).
+\item At seven loops (\(L=7,n=8\)), the alternating Euler characteristic
+equals~\(7\), and the algebraic trace identity of
+Proposition~\ref{prop:seven-loop-p11}(i) passes an auxiliary
+combinatorial brute-force \(\F_5\) check at \(\bar{t}=2\)
+(tuple count \(N_8=3990\) and direct octic M\"obius sum
+\(a_5=5219-5204=15\); the hypothesis of
+Proposition~\ref{prop:seven-loop-p11} is \(p>8\)).  At \(p=11\),
+\(\bar{t}=7\), meet-in-the-middle \(1\)D scaling DP via \(5\)-prime
+\texttt{int64} CRT with Frobenius orbit compression computes the point
+counts \(N_2,N_4,N_6,N_8\) and traces \(a_q\), with all four traces
+\(a_q\) (\(q\in\{11,11^2,11^3,11^4\}\)) independently confirmed by exact
+Kloosterman inversion, yielding
+\(f_{11}(X)=(X+1331)g_{11}(X)\) with asserted \(2\)-Eisenstein cubic resolvent
+\(h_{11}(4w+2)/64=w^3-842w^2-18990w+93837030\),
+\(\operatorname{Nm}(Y^2-4\cdot 11^6)=-2^{13}\cdot 825278405604345\),
+\(11\)-adic Newton slopes \((0,1,2,3,4,5,6)\), and asserted
+\(\Gal(g_{11}/\Q)=W(B_3)\) factorization patterns at \(\ell\in\{17,23,29\}\).
+The first six primes of the seven-loop recursive sequence
+\(t_j=73+11/p_j\) are \(p_1=13\), \(p_2=967\), \(p_3=70607\),
+\(p_4=5154343\), \(p_5=376267063\), \(p_6=27467495621\) (starting at
+\(t_1=960/13\)), and direct exact \(\Q(t)\)-matrix evaluation of the
+\(7\times 7\) jet matrix \(T_7(t)\) confirms
+\(\det T_7(t)=-(t-64)^7(t-36)^7(t-16)^7(t-4)^7/634153008009974906880000000\).
+\item For Remark~\ref{rem:odd-loop-char}, symbolic checks for odd
+\(L\in\{3,5,7,9\}\) verify
+\(h_{L-1}^{(L)}/h_L^{(L)}=\frac{L}{2}\,t(h_L^{(L)})'/h_L^{(L)}-L(L-3)/4\),
+and at \(L=7\) verify the integral section
+\(1(-3)(-15)(-35)(-63)=3^4\cdot 5^2\cdot 7^2\in\Z[1/210]^\times\)
+together with \(h_7^{(7)}(7)\equiv 7\pmod{11}\) and
+\(\left(\frac{7}{11}\right)=-1=\varepsilon\).
+\item For the universal cross-loop Chinese-remainder sequence
+\(t_j=370+1309/p_j\) (\(1309=7\cdot 11\cdot 17\)), the first six primes
+are \(p_1=13\), \(p_2=6121\), \(p_3=2266087\), \(p_4=838453507\),
+\(p_5=310227798919\), \(p_6=114784285601387\) (starting at
+\(t_1=6119/13\)), satisfying every congruence, denominator-valuation,
+and good-reduction condition across all \(L\in\{2,3,4,5,6,7\}\).
+\end{itemize}
+
+Running \texttt{python3 -B run\_verify.py -{}-independent} (or
+\texttt{run\_all.py -{}-independent}) additionally executes four
+standalone cross-check scripts in the \texttt{independent/} subdirectory.
+These scripts verify completeness across all \(50\) finite-field count
+pairs and \(31\) good-reduction rows in \texttt{frobenius.csv} for
+\(t\in\{26,27,28,29,31\}\) (including \(7\) at \(t=27\)), independently
+recompute the four \(t=27\) quintic discriminant traces at
+\(q=7,49,19,361\), compare the three- and four-loop shift coefficients
+against \cite{Vanhove2026}, compare phase-space cut convolutions with
+Picard--Fuchs threshold series, and check all seven low-order
+four-dimensional moments and Laurent poles by radial contour integration.
+All finite-field, polynomial, and Wronskian certificates are exact
+integer/rational verifications; the quadrature and moment checks use
+high-precision floating-point tolerances rather than certified interval
+arithmetic and serve purely as auxiliary sanity checks.  The comparison
+and specialization results are proved in Sections~\ref{sec:framework},
+\ref{sec:explicit}, and~\ref{sec:hierarchy}, whereas period orbit
+propagation enters through the Standing Hypothesis
+(Theorem~\ref{thm:period-orbit}).
+
+\clearpage

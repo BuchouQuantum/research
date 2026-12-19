@@ -1,0 +1,117 @@
+% !TeX program = pdflatex
+\documentclass[9pt,a4paper]{extarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.35cm,top=1.0cm,bottom=1.0cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{braket}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\titlespacing*{\section}{0pt}{4pt}{1.5pt}
+\titleformat{\section}{\normalsize\bfseries\color{accent}}{\thesection}{0.5em}{}
+
+\definecolor{accent}{RGB}{22,68,124}
+\definecolor{softbg}{RGB}{245,248,252}
+
+\newtcolorbox{resultbox}[1]{
+  enhanced,
+  breakable,
+  colback=softbg,
+  colframe=accent,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.65pt,
+  arc=2pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt,
+  before skip=2.5pt,after skip=2.5pt
+}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=14pt, itemsep=1pt, topsep=1.5pt}
+
+\begin{document}
+
+{\large\bfseries\color{accent} Research Summary: Finite-Block Quantum Reliability of Bosonic Gaussian Channels}\\[2pt]
+{\footnotesize\color{black!65} Target Format: Physical Review X (Two-Column Format) \quad|\quad Date: \today}\\[1pt]
+\rule{\linewidth}{0.6pt}
+
+\section*{1. Core Problem and Minimal Notation}
+Quantum capacities govern asymptotic rates across growing numbers of channel uses, leaving open how small the entanglement infidelity $\varepsilon = 1-F$ can be made when transmitting a $K$-dimensional quantum system ($K\ge 2$) across a \emph{fixed} number $m\ge 1$ of bosonic modes below capacity---and whether mean photon number, photon-tail decay, or a hard Hilbert-space cutoff fundamentally limits that reliability.
+
+We consider $m$ independent uses of a phase-preserving (gauge-covariant), phase-insensitive bosonic Gaussian channel $\Phi_{\tau,y}$ ($\tau>0$, $y\ge |1-\tau|/2$, excluding the noiseless identity) on $\mathcal{H}_m=L^2(\mathbb{R}^m)$, with canonical quadratures $X=(Q,P)$ ($[Q_i,P_j]=\ii\delta_{ij}$), ladder operators $a_j=(Q_j+\ii P_j)/\sqrt{2}$, and quantum characteristic function $\chi_\rho(\xi)=\Tr(\rho\ee^{\ii\xi\cdot X})$. The channel obeys $\chi_{\Phi_{\tau,y}(\rho)}(\xi)=\chi_\rho(\sqrt{\tau}\,\xi)\ee^{-y|\xi|^2/2}$ with receiver-compensated real-coordinate displacement variance $v=(y+|1-\tau|/2)/\tau > 0$: specifically $v=p/(1-p)$ for pure loss $\mathcal{L}_{1-p}$, $p(1+n_{\mathrm{th}})/(1-p)$ for thermal loss, $v$ for additive Gaussian noise $\mathcal{N}_v$, and $(G-1)/G$ for quantum-limited amplification $\mathcal{A}_G$. Phase-conjugating ($\tau<0$) and erasure ($\tau=0$) channels obey $F\le 1/K$ and $F=1/K^2$, respectively.
+
+Write $D=K^{1/m}$, $x=vD$, total photon number $N=\sum_{j=1}^m a_j^\dagger a_j$, average channel input $\rho_A=\mathcal{E}(I/K)$, and average input energy $\bar E=\Tr[\rho_A N]$, understood in the closed quadratic-form sense for unbounded positive operators. Protocols allow arbitrary normal CPTP encoders $\mathcal{E}$ and deterministic joint CPTP decoders $\mathcal{D}$ with no shared entanglement, feedback, or postselection. Denote by $\varepsilon_*(E)$ the infimum infidelity under the worst-case logical-input budget $\sup_{\rho_L}\Tr[N\mathcal{E}(\rho_L)]\le E$ ($\varepsilon_*(\infty)$ unconstrained), and by $\varepsilon_{\beta,\lambda,M}(\Phi_{\tau,y})$ the infimum under the noise-uniform average-input moment bound $\Tr[\rho_A\ee^{\lambda N^\beta}]\le M$ ($1\le M<\infty$). All logarithms are natural unless written $\log_2$.
+
+\section*{2. Principal Rigorous Results}
+
+\begin{resultbox}{Theorem 1 (Sharp i.i.d.\ finite-block reliability law) \& Corollary 1}
+For every phase-preserving bosonic Gaussian channel $\Phi_{\tau,y}$ with $v>0$, $\varepsilon_*(\infty)>0$ everywhere (explicit global positive floor for all $v>0$). Whenever $0<x=vD\le 1/128$ (at least $7$~bits/mode below pure-loss capacity),
+\begin{align*}
+  \ee^{-7.842\,m/x} &\le \varepsilon_*(\infty) \le \varepsilon_*(1300mD) \le \ee^{-0.083714\,m/x} &&\text{(general $\Phi_{\tau,y}$)}, \\
+  \ee^{-7.781\,m/x} &\le \varepsilon_*(\infty) \le \varepsilon_*(1300mD) \le \ee^{-0.1302\,m/x} &&\text{(pure loss $\mathcal{L}_{1-p}$)},
+\end{align*}
+giving constant ratios $<94$ (general) and $<60$ (pure loss). A single noise-independent smooth-comb isometry per $(m,K)$ achieves the upper bounds throughout $0<x\le 1/128$ with all fixed polynomial photon moments uniformly bounded; for $D\ge 2$ and $F\ge 0.9$, $\bar E=\Omega(mD)$.
+\emph{Corollary 1:} For fixed $K\ge 2$ and $0<v<1/128$, reaching infidelity $\epsilon\downarrow 0$ requires $m=\Theta_v(\log(1/\epsilon))$ modes (entering $vD\le 1/128$ once $m\ge\lceil\log K/\log(1/(128v))\rceil$).
+\emph{Single-mode \& pure-AGN sharpenings (Propositions 1--3):} For pure AGN $\mathcal{N}_v$ across \emph{all} $v>0$, $\varepsilon_*(\infty)\ge Q_m(c_{m,K}\max(1,1/v))\ge Q_m(b_m\max(1,w_*/v))$ with $w_*=2^{1/m}/D$, $Q_m(x)=\Pr(\mathrm{Gamma}(m,1)\ge x)$, $Q_m(c_{m,K})=1-1/K$, and $Q_m(b_m)=1/2$, giving large-$m$ leading constant $1+o_m(1)$ on $0<v<w_*$. For a single pure-loss qubit ($m=1, K=2$, $J_E(p)=-v\log\varepsilon_*(E)$), fixed-energy smooth $A_2$ codes reach $>0.66107$ at $E=138$ and $\pi/(2\sqrt{3})$ as $E\to\infty$, while unconstrained noise-dependent Gaussian damping ($t=p^2$) on $A_2$ and a certified $N_0=45000$ rational Laguerre converse bracket $1.813799 < \pi/\sqrt{3}\le \liminf_{p\downarrow 0}J_\infty(p)\le\limsup_{p\downarrow 0}J_\infty(p)\le 2.473$ (ratio $<1.364$).
+\end{resultbox}
+
+\begin{resultbox}{Theorem 2 (Heterogeneous Gaussian reliability law) \& Proposition 4}
+For any product $\bigotimes_{j=1}^m\Phi_{\tau_j,y_j}$ with inverse variances $a_j=1/v_j>0$, let $T(B)=\min_{s_j\ge 1,\prod s_j\le B}\sum_{j=1}^m a_j/s_j$ and $T=T(K)$. For an absolute constant $C>0$, $-\log\varepsilon_*(\infty)\le C(m+T)$ for all $v_j>0$, and in the heterogeneous high-reliability parameter regime $T\ge 128m$,
+\[
+  2^{-20}\,T \le -\log\varepsilon_*(\infty) \le C\,T,
+\]
+achieved using finite energy on each finite block without pre-shared entanglement via unknown-location weighted quantum secret sharing across weaker modes (giving an unbounded $\Theta(\log m)$ gain over single-subset geometric-mean lattice bounds on the harmonic profile $K=2, a_j=B/j, B=256m$). For heterogeneous pure AGN across all $v_j>0$, $-\log\varepsilon_*(\infty)\le \max\{\log\frac{K}{K-1},\min\{T(K/2), 2(\log 2)T\}\}$ (sharp factor $2\log 2$ within the transposition relaxation).
+\end{resultbox}
+
+\begin{resultbox}{Theorem 3 (Photon-tail phase transition at $\beta_c=1/2$), Corollary 2, \& Propositions 5--6}
+Fix $m\ge 1, K\ge 2, \lambda>0, 1\le M<\infty$ under $\Tr[\rho_A\ee^{\lambda N^\beta}]\le M$.
+(1) \emph{Subcritical ($0<\beta<1/2$):} For every $s>1$, a fixed noise-independent Gevrey-$s$ comb with exact two-sided tail $\Pr_\psi(N\ge n)=\exp[-\Theta(n^{1/(2s)})]$ achieves $\varepsilon\le\ee^{-c/v}$ across all $v>0$; taking $s\in(1,1/(2\beta))$ gives $-\log\varepsilon_{\beta,\lambda,M}=\Theta(1/v)$ as $v\downarrow 0$ for sufficiently large fixed $M$.
+(2) \emph{Critical/supercritical ($1/2\le\beta\le 1$):} Call integer $t\ge 0$ feasible if an isometry $V$ satisfies $K^{-1}\|\ee^{\lambda N^\beta/2}V\|_2^2\le M$ and $(B_i V)^\dagger(B_j V)=c_{ij}I_K$ for all $B_i,B_j\in\mathcal{B}_t$, where $\mathcal{B}_t$ is $\{a^k:|k|\le t\}$ for pure loss ($y_0=p$), $\{(a^\dagger)^l:|l|\le t\}$ for quantum-limited gain ($y_0=(G-1)/G$), and $\{(a^\dagger)^l a^k:|k|+|l|\le t\}$ for AGN ($y_0=v$) and fixed-$n_{\mathrm{th}}$ thermal loss ($y_0=p$, $0<n_{\mathrm{th}}<\infty$). The largest feasible order $t_*\in\{-1,0,1,\dots\}$ is finite ($t_*=-1$ means no order $t\ge 0$ is feasible and $\varepsilon_{\beta,\lambda,M}=\Theta(1)$) and enforces $\varepsilon_{\beta,\lambda,M}=\Theta(y_0^{t_*+1})$ along those four canonical paths (constants depending on $n_{\mathrm{th}}$ for thermal loss), while general paths obey $\varepsilon_{\beta,\lambda,M}\ge c v^{t_*+1}$ with the corresponding one-sided order (plus an explicit Blaschke lower bound) and $O(v)$ whenever an isometry is feasible ($-\log\varepsilon_{\beta,\lambda,M}=\Theta(\log(1/v))$).
+(3) \emph{Unified static criterion (Prop.~5):} Taking $\log(2/0)=+\infty$ and minimizing over canonical purifications $\psi_{RJ_eA}$ on $J_e=\overline{\mathcal{H}_R\otimes\mathcal{H}_A}$ of Choi states obeying $\Tr[\rho_A\ee^{\lambda N^\beta}]\le M$, define $d(r)=\min_\psi\sup_{|\xi|\le r}\|\Tr_A[(\psi_{RJ_eA}-(I_R/K)\otimes\psi_{J_eA})\ee^{\ii\xi\cdot X}]\|_1$. Uniformly over all $\Phi_{\tau,y}$ with $0<v\le 1/2$ (and $0<p\le 1/2$ for pure loss, where $v=p/(1-p)$), $-\log\varepsilon_{\beta,\lambda,M}(\Phi_{\tau,y})\asymp 1+\sup_{r\ge 0}\min\{r^2/v, \log(2/d(r))\}$.
+(4) \emph{Hard Fock cutoffs at fixed mean energy (Cor.~2, Prop.~6):} Independently of the exponential-moment bound above, fix $E\ge 0$ and $c>0$ and write $P_L=\one_{\{N\le L\}}$. Simultaneously imposing $\Tr[\rho_A N]\le E$ and $N\le N_{\max}$ with noise-dependent encoders forces $N_{\max}=\Omega_{m,K,E,c}(v^{-2})$ to sustain $F\ge 3/4$ and $\varepsilon\le\ee^{-c/v}$ on $0<v\le 1/2$, and analogously $N_{\max}=\Omega_{m,K,E,c}(p^{-2})$ for pure loss on $0<p\le 1/2$ with $\varepsilon\le\ee^{-c/p}$. Conversely, whenever $E$ accommodates a fixed isometry $V$ with $V^\dagger N V=E_f I_K\le E I_K$ and scalar Weyl compression on $|w|\le 2R$ ($R>0$), pre-filtered polar truncation $U_\varsigma=\widetilde V_\varsigma(\widetilde V_\varsigma^\dagger\widetilde V_\varsigma)^{-1/2}$ with $\widetilde V_\varsigma=P_{\lceil A/\varsigma^2\rceil}\ee^{-t(\varsigma)N}V$, $t(\varsigma)=\min\{b_\mu(A)\varsigma, 1/(8E_f)\}$, and $b_\mu(A)=(\sqrt{\mu^2+4R^2/A}-\mu)/2$ ($\mu=1,\varsigma=p$ for pure loss; $\mu=2,\varsigma=v$ in general) preserves worst-case energy $\le E_f$ and achieves: (i) for any fixed $c<R^2/\mu$, choosing $A>c^2/(R^2-\mu c)$ with $A\ge\max\{1,E_f\}$ gives $\varepsilon\le\ee^{-c/\varsigma}$ for all sufficiently small $\varsigma>0$; (ii) for any $A\ge\max\{1,E_f\}$, a uniform $c_0>0$ gives $\varepsilon\le\ee^{-c_0/\varsigma}$ across $0<\varsigma\le 1/2$. By contrast, for any fixed single-mode finite-mean isometry $V$, direct polar projection $P_L V(V^\dagger P_L V)^{-1/2}$ cannot sustain $\varepsilon_{\mathrm{dir}}(p)\le\ee^{-a/p}$ along $L(p)=\lceil A/p^2\rceil$ for any fixed $a,A>0$. For the explicit single-mode Gevrey-$s$ smooth comb (exact two-sided tail $\exp[-\Theta(n^{1/(2s)})]$) along power-law schedules $L(p)=\lceil A p^{-\alpha}\rceil$, sustaining $\varepsilon_{\mathrm{dir}}(p)\le\ee^{-a/p}$ for all small $p>0$ requires $\alpha\ge 2s$ for every fixed $a,A>0$---achieved at $\alpha=2s$ for all sufficiently large $A$ and small $p>0$ whenever $a$ lies below the unprojected pure-loss exponent---yielding $L_{\mathrm{direct}}=\Theta(p^{-2s})$ ($p^{-4}$ at $s=2$ versus $p^{-2}$ with pre-filtering).
+\end{resultbox}
+
+\begin{resultbox}{Theorem 4 (Two energy laws across all rates) \& Corollary 3}
+Let $J_0=\min\{j\ge 0:\binom{m+j}{m}\ge K\}$. (1) Achieving fixed fidelity $F\ge 0.9$ forces $\bar E=\Omega(J_0)$ across all phase-preserving Gaussian channels, matched by $E=\Theta(J_0)$ under pure loss throughout the \emph{entire} high-reliability regime $0<vD\le 1/128$ (no extra small-$p$ restriction; $8J_0$ photons for $m/J_0\ge 256$, and $O(1)$ photons for fixed $K$ as $m\to\infty$). (2) Achieving the full exponent $\varepsilon\le\ee^{-cm/(vD)}$ with $F\ge 0.9$ on $0<vD\le 1/128$ forces $\bar E=\Omega_c(mD)$ at every rate $D>1$ (a $\Theta(m)$ separation even for $K=2$; this does not assert arbitrary fixed $c>0$ is achievable).
+\emph{Corollary 3:} For pure loss on $0<p\le 1/8$ and $F\ge 3/4$, $-\log\varepsilon \le C(\bar E+1)/p$ with an absolute constant $C$ independent of $m$ and $K$ (extending to AGN/thermal loss with $p\mapsto v/(1+v)\le 1/8$).
+\end{resultbox}
+
+\section*{3. Core Physical Mechanism and Comparison with Prior Work}
+A single phase-space mechanism governs both converses and codes: the channel environment acquires a noisy phase-space measurement of the input. Whenever analytic continuation (for quantum-limited loss or gain) or bandlimited Weyl deconvolution (for heterogeneous modes) reconstructs a low-rank input projection with positive margin, decoupling from the reference fails and forces a universal exponential floor even at infinite energy. Conversely, smooth compactly supported phase-space profiles carve a hole in the environment characteristic function while keeping mean energy and all polynomial moments finite; piecewise-smooth profiles such as the cosine comb likewise keep mean energy finite with diverging higher moments. Their subcritical Gevrey-$s$ tails avoid the Gelfand--Shilov real-analyticity threshold at $\beta_c=1/2$, explaining why fixed-damping GKP (of damping-controlled mean photon number $n_\Delta$), fixed-order rotation cat, and binomial codes---all obeying $\beta=1$ moment bounds at bounded mean---collapse polynomially whereas smooth combs sustain $\ee^{-\Theta(1/v)}$.
+
+Equal-energy comparisons against symmetrically orthogonalized square Gaussian-damped GKP codes certify $>113$--$126$ orders of magnitude separation for infinite-support combs at $p=0.001$, alongside strictly positive linear leading error $\Theta(p)$ for fixed-damping GKP. Yet direct finite-Fock truncation onto $N<D_f$ produces nonmonotone crossovers at $p=0.002$ and leaves GKP ahead by $\approx 4.2\times 10^{15}$ at $D_f=4096$, driven by multi-photon loss branches $j\sim 6$--$15$, before inevitable re-reversal back to comb dominance as $D_f\to\infty$.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabular}{@{}p{3.0cm}p{4.1cm}p{4.3cm}p{4.9cm}@{}}
+\toprule
+Work & Setting and resource model & Scaling / bound & Contribution of present work \\
+\midrule
+Holevo--Werner; PLOB; WTB; TWW; Wilde & Quantum capacities and strong converses at/above capacity. & Asymptotic capacity and above-capacity strong converses. & Below-capacity finite-block floor $-\log\varepsilon_*(\infty)=\Theta(m/(vD))$ (Thm.~1) and exact all-$v$ pure-AGN NP converse (Props.~1, 4). \\
+GKP; Harrington--Preskill; Conrad; Royer; Shaw & Ideal/damped lattice GKP codes and subsystem decompositions. & Infinite-energy exponents; Gaussian damping scale $(1-p)/(p+1/n_\Delta)$. & Unconstrained-encoder converse; fixed finite energy $1300mD$ achievability; single-mode pure loss in $[\pi/\sqrt{3}, 2.473]$ (ratio $<1.364$). \\
+Albert; Grimsmo; B\'eny; Faist; Zheng & Binomial, cat, and GKP benchmarks; perturbative QEC. & Polynomial error for specific families; $p n_\Delta\to\infty$ for damped GKP. & Sharp $\beta_c=1/2$ transition across noise-varying mixed encoders; static Weyl law; hard cutoff $N_{\max}=\Theta(v^{-2})$ at sufficient $E$ vs.\ $L_{\mathrm{direct}}=\Theta(p^{-2s})$ for explicit Gevrey-$s$ combs on power-law schedules. \\
+Winter; Shirokov; Wilde--Qi; Sharma; Becker & Energy-constrained capacities and entropy continuity. & Asymptotic energy-constrained capacities. & Full-rate separation $\Theta(J_0)$ vs.\ $\Omega_c(mD)$ throughout $vD\le 1/128$ and mode-independent ceiling $C(\bar E+1)/p$ (Thm.~4, Cor.~3). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{4. Verification Status, Scope Boundaries, and Outlook}
+\begin{itemize}
+  \item \textbf{Mathematical and computational verification:} All four theorems, three corollaries, eight propositions, and accompanying lemmas are proved self-containedly in Appendices~A--I of \texttt{paper/main.pdf} from published references (three recent 2025--2026 preprints are cited strictly for context). Exact rational certificates ($N_0=45000$ Laguerre bound, all $80$ entries of the single-mode trial table, four $>16$--$126$ order GKP separations, and Theorem~4 $vD\le 1/128$ assertions) and finite consistency modules pass with \texttt{100\% PASS} in the zero-dependency script \texttt{scripts/run\_verify.py}; multiprecision diagnostic tables are reproduced by \texttt{scripts/gkp\_comparison.py}. Lean~4 formalization: Not enabled for this edition.
+  \item \textbf{Scope boundaries and physical realizability:} Theorems~1--4 apply to phase-preserving channels ($\tau>0$) with unrestricted deterministic joint decoders. Theorem~1 operates in the i.i.d.\ high-reliability regime $0<vD\le 1/128$ (at least $7$~bits/mode below pure-loss capacity), whereas Theorem~2 operates in the heterogeneous high-reliability parameter regime $T\ge 128m$ (without implying a uniform per-mode capacity gap). Heavy-tailed compact-profile combs are information-theoretic achievability witnesses rather than near-term hardware replacements for Gaussian-damped GKP codes, facing steep direct-truncation penalties ($L_{\mathrm{direct}}=\Theta(p^{-4})$ along power-law schedules for our explicit Gevrey-2 smooth comb) and sensitivity to state-preparation, stochastic/interleaved Kerr noise, and constrained decoding.
+  \item \textbf{Open directions:} Closing the single-mode pure-loss gap $[\pi/\sqrt{3}, 2.473]$ (ratio $<1.364$; fixed-energy gap $[\pi/(2\sqrt{3}), 2.473]$, ratio $<2.727$), establishing capacity-boundary finite-block scaling and optimal heterogeneous energy budgets, extending the $\beta_c=1/2$ transition to composite loss--dephasing/Kerr channels, and designing structured low-complexity decoders for pre-filtered compact-profile codes.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,1262 @@
+\section{Exact All-Loop Picard--Fuchs Equations and Big Geometric Monodromy}\label{sec:monodromy}
+
+The two ends of the physical interval play different roles.
+At \(t=n^2\) a single vanishing sphere singles out the irreducible
+summand detected by the cut.  At infinity the growth of its period
+measures the length of a unipotent block.  To compare that length
+with the rank we shall construct a scalar equation, keeping its
+leading coefficient throughout the calculation.
+
+\subsection{Range coordinates and dispersion}
+
+\begin{proposition}\label{prop:asymptotics}
+Let \(V_L(t)=\operatorname{vol}\{u\in\R^L:\Phi_n(e^u)\le t\}\),
+with \(u_n=0\).  As \(t\to+\infty\),
+\[
+ \begin{aligned}
+ V_L(t)&=(L+1)(\log t)^L+O((\log t)^{L-1}),\\
+ A_L(t)=V_L'(t)&=\frac{L(L+1)(\log t)^{L-1}}{t}
+                   +O\left(\frac{(\log t)^{L-2}}{t}\right).
+ \end{aligned}
+\]
+As \(R\to+\infty\),
+\[
+ I_L(-R)=\frac{(L+1)(\log R)^L}{R}
+            +O\left(\frac{(\log R)^{L-1}}{R}\right).
+\]
+\end{proposition}
+
+\begin{proof}
+To extract the large-\(t\) logarithmic asymptotics of \(V_L(t)\) and
+\(A_L(t)\), we partition logarithmic space into \(n(n-1)\) symmetric
+sectors indexed by the extreme coordinates and rewrite \(\log\Phi_n\) as
+the coordinate range \(r\) plus a uniformly bounded remainder
+\(h(r,w)\).  Uniform control of the implicit radius \(r_s(w)\) and its
+\(s\)-derivative yields both \(V_L(t)\) and \(A_L(t)=V_L'(t)\) directly
+by coarea, and substituting the cut estimate into the dispersion
+integral gives the Euclidean growth of \(I_L(-R)\).
+
+Outside a null set let \(a,b\) be the unique indices of the minimum
+and maximum of the \(n\) coordinates.  Put
+\[
+ r=u_b-u_a,\qquad u_i-u_a=rw_i,\qquad
+ w_a=0,\quad w_b=1,\quad 0<w_i<1\quad(i\ne a,b).
+\]
+Changing the coordinate fixed at zero from \(n\) to \(a\) is
+unimodular.  The Jacobian in each of the \(n(n-1)\) regions is
+therefore \(r^{L-1}\).  In particular the exact volume where the
+range is at most \(s\ge0\) is \(ns^L\).  On every region,
+\[
+ \log\Phi_n(e^u)=r+h(r,w),\qquad
+ h(r,w)=\log\sum_i e^{-r(1-w_i)}+\log\sum_i e^{-rw_i}.
+\]
+Each sum is between \(1\) and \(n\).  Using \(y e^{-ry}\le1/(er)\)
+for \(y\ge0\) gives
+\[
+ 0\le h\le2\log n,\qquad
+ |\partial_r h|\le
+ \sum_i\bigl((1-w_i)e^{-r(1-w_i)}+w_i e^{-rw_i}\bigr)
+ \le\frac{2n}{er}.
+\]
+For \(s=\log t>2\log n\) let \(r_s(w)\) solve
+\(r_s+h(r_s,w)=s\).  The radial strict increase proved in
+Proposition~\ref{prop:cut-contours} gives a unique positive solution
+even on the closed cube.  Uniformly there as \(s\to\infty\),
+\[
+ r_s=s+O(1),\qquad
+ \partial_s r_s=\frac{1}{1+\partial_r h(r_s,w)}
+                =1+O(s^{-1}).
+\]
+By symmetry the integrals in all regions coincide.  We obtain
+the exact volume formula and its derivative on the fixed cube
+\(Q_0=[0,1]^{L-1}\),
+\[
+ \begin{aligned}
+ V_L(e^s)&=\frac{n(n-1)}{L}\int_{Q_0} r_s(w)^L\,dw
+              =ns^L+O(s^{L-1}),\\
+ e^s A_L(e^s)&=n(n-1)\int_{Q_0} r_s(w)^{L-1}\partial_s r_s(w)\,dw
+              =n(n-1)s^{L-1}+O(s^{L-2}).
+ \end{aligned}
+\]
+Here coarea gives \(A_L=V_L'\), and the uniform bounds justify
+differentiation under the integral independently of the volume
+error term.
+
+For the dispersion integral, coarea and the preceding estimates give
+\[
+ \begin{aligned}
+ I_L(-R)&=\int_{n^2}^{\infty}\frac{A_L(t)}{t+R}\,dt\\
+ &=\frac{V_L(R)}{R}
+    +O\left(\frac{1}{R^2}\int_{n^2}^R tA_L(t)\,dt
+             +\int_R^\infty\frac{A_L(t)}{t}\,dt\right)\\
+ &=\frac{V_L(R)}{R}+O\left(\frac{(\log R)^{L-1}}{R}\right)\\
+ &=\frac{(L+1)(\log R)^L}{R}
+      +O\left(\frac{(\log R)^{L-1}}{R}\right).
+ \end{aligned}
+ \qedhere
+\]
+\end{proof}
+
+\subsection{The vanishing summand and its scalar equation}
+
+We use \(\theta=t\,d/dt\).  The leading coefficient of an operator
+in \(\theta\) will always mean the coefficient of its highest
+Euler power, with the functions of \(t\) written on the left.
+
+\begin{theorem}\label{thm:pf-exact-rank}
+The middle cohomology of the family over \(\mathcal{S}_L\) has a
+unique irreducible summand \(W_L\) on which local monodromy at
+\(n^2\) acts nontrivially.  It is an absolutely irreducible
+polarized subvariation containing the residue line, with a
+compatible projector.  The periods of the residue section
+\(w_t=[\overline{\eta}_L]\) against flat cycles in \(W_L\), multiplied
+by \(t\), form the full solution space of the order-\(L\) equation
+\[
+ \cL_L(tA_L)=0,\qquad
+ [\theta^L]\cL_L=\prod_{0\le k<n/2}
+                 \left(1-\frac{(n-2k)^2}{t}\right),
+\]
+and equivalently the unscaled periods \(\int_{v_t}\overline{\eta}_L\)
+form the full solution space of the gauge-shifted operator
+\(\widetilde{\cL}_L:=\cL_L\circ m_t\), where \(m_t\) denotes
+multiplication by \(t\).
+The operator constructed below has no apparent singularities on
+\(t>n^2\), and the order is minimal.  In particular
+\[
+ \dim_\Q W_{L,t}=L,\qquad
+ T_\infty|_{W_L}\sim J_L(1),\qquad
+ T_\infty|_{M_L}\sim J_{L+1}(1).
+\]
+\end{theorem}
+
+\begin{proof}
+The proof proceeds in four stages.  First, the unique ordinary double
+point at threshold \(t=n^2\) induces a Picard--Lefschetz monodromy
+\(T_{\mathrm{th}}\) whose variation \(T_{\mathrm{th}}-1\) has rank
+one, which by Deligne's semisimplicity isolates a unique absolutely
+irreducible summand \(W_L\); blowing up the node in the fiber square and
+restricting to the exceptional quadric constructs its projector \(e_W\)
+compatibly across all realizations.  Second, representing \(A_L\) via
+the \(n\)-th power of the modified Bessel kernel \(k(z)\) converts the
+order-\((n+1)\) symmetric-power differential equation into a Mellin
+difference relation whose factor \(\Gamma(s)^2 s^2\) cancels two orders,
+producing an explicit order-\(L\) operator \(\cL_L\) annihilating
+\(tA_L\) with leading symbol computed from a binary-form derivation;
+this gives \(\dim W_L\le L\).  Third, solving the regular singular
+companion system at \(z=1/t=0\) and matching with the
+\((\log t)^{L-1}\) asymptotic of Proposition~\ref{prop:asymptotics}
+forces a single Jordan block \(J_L(1)\), proving \(\dim W_L=L\) and
+minimality.  Finally, transporting the slit-plane discontinuity around
+infinity adds one further Jordan step on \(M_L\), yielding
+\(T_\infty|_{M_L}\sim J_{L+1}(1)\).
+
+\smallskip
+\noindent\emph{The node and the irreducible summand.}
+Take a rational base point \(t_0>n^2\) close to \(n^2\), put
+\(H=H^d(\overline{X}_{t_0},\Q)\), and let \(\Gamma\) be the
+image of the topological fundamental group of
+\(\mathcal{S}_L(\C)\) on \(H\).  Denote the middle intersection
+form by \(B\), and the Poincar\'e dual of \(C_L(t_0)\) by \(\delta\),
+with the convention that pairing with \(\delta\) evaluates a form
+on the sphere.  It is nonzero by Proposition~\ref{prop:cut-contours}.
+
+By Proposition~\ref{prop:crit-vals} and the boundary calculation in
+Theorem~\ref{thm:permutohedral-res}, the entire projective fiber at
+\(n^2\) has just one ordinary double point.  The real analytic Morse
+lemma at the strict minimum, followed by complexification, gives the
+local equation
+\[
+ z_1^2+\cdots+z_{d+1}^2=t-n^2.
+\]
+Properness on the real logarithmic locus and uniqueness of the
+minimum force the whole positive sphere into this chart as
+\(t\downarrow n^2\).  It is the real vanishing sphere.
+The Picard--Lefschetz formula therefore reads
+\[
+ T_{\mathrm{th}}x=x+\epsilon_d B(x,\delta)\delta,\qquad
+ \epsilon_d\in\{1,-1\}.
+\]
+Indeed the local Milnor fiber retracts to the sphere, and variation
+takes a transverse relative disk to the sphere with multiplicity
+one up to orientation.  In the disk bundle model obtained by writing
+\(z=X+iY\) and using \((X/|X|,Y)\in TS^d\), the twist rotates
+the frame \((X/|X|,Y/|Y|)\) through an angle decreasing from \(\pi\)
+to zero towards the boundary.  The difference of a twisted fiber
+disk and the original disk projects to the sphere with degree
+\(\pm1\).  Excision identifies the coefficient of the relative
+disk with the intersection number.  Thus \(T_{\mathrm{th}}-1\)
+has rank exactly one by nondegeneracy of \(B\).  For \(L\) even
+the form is alternating and this is a transvection.  For \(L\) odd
+the antipodal action on the sphere has degree \(-1\), so
+\(\epsilon_d B(\delta,\delta)=-2\) and the action is a reflection.
+
+The smooth projective variation is polarizable, so its underlying
+local system is semisimple by Deligne's theorem
+\cite[Th\'eor\`eme~4.2.6]{DeligneII}.  In any irreducible
+decomposition of \(H\) exactly one summand has nonzero image under
+\(T_{\mathrm{th}}-1\).  It contains \(\delta\), hence equals
+\[
+ W=\Span_\Q\{\gamma\delta:\gamma\in\Gamma\}.
+\]
+Every other summand is orthogonal to \(\delta\) by the formula,
+and therefore to \(W\) by invariance.  Thus \(B|_W\) is nondegenerate
+and \(H=W\oplus W^\perp\).  For \(0\ne u\) in a complex invariant
+subspace of \(W_\C\), some \(\gamma\) satisfies
+\(B(u,\gamma\delta)\ne0\).  Applying
+\(\gamma T_{\mathrm{th}}\gamma^{-1}-1\) puts \(\gamma\delta\)
+in this subspace.  Its translates span \(W_\C\), proving absolute
+irreducibility.
+
+\emph{A projector from restriction at the node.}
+We give the realization argument, since an invariant subspace of
+a single Betti fiber by itself would give no de Rham projector.
+Write \(\mathcal{E}=\End_\Gamma H\).  The preceding decomposition
+gives
+\[
+ \mathcal{E}=\Q e_W\oplus\End_\Gamma(W^\perp)
+\]
+as a product of algebras, where \(e_W\) projects along \(W^\perp\).
+Indeed \(W\) has multiplicity one, as is seen from the rank of
+\(T_{\mathrm{th}}-1\), and \(\End_\Gamma W=\Q\).  We shall
+recover the second factor by an algebraic restriction map.
+
+Adjoin \(n^2\) to \(\mathcal{S}_L\), calling the resulting open
+curve \(S'\), and let \(\mathcal X=\pi_L^{-1}(S')\).
+The fiber product \(\mathcal X\times_{S'}\mathcal X\) is smooth
+except at the pair of nodes.  There it has the ordinary quadratic
+equation \(\sum z_i^2-\sum (z'_i)^2=0\) in \(2d+2\) variables by
+the Morse description.  Let \(Z\) be its blowup at this rational
+point and \(E\subset Z\) the exceptional divisor.  Then \(Z\)
+is smooth and \(E\) is a smooth quadric of dimension \(2d\) with
+normal bundle \(\cO_E(-1)\).  The tangent form is the difference
+of two copies of the same nonsingular form, so this quadric is
+split over \(\Q\).  Choose a smooth projective compactification
+\(\overline{Z}\) of \(Z\) over \(\Q\) by resolution \cite{Hironaka}.
+Both \(E\) and the smooth product fibers are already proper and
+remain closed in \(\overline{Z}\).
+
+Restriction to the product fiber, K\"unneth projection to bidegree
+\((d,d)\), and Poincar\'e duality give a map
+\[
+ a:H^{2d}(\overline{Z})(d)\longrightarrow
+ H^d(\overline{X}_{t_0})\otimes H^d(\overline{X}_{t_0})(d)
+ \simeq\End(H).
+\]
+Its image is \(\mathcal{E}\).  Indeed restriction gives invariant
+classes, and the global invariant cycle theorem \cite[Th\'eor\`eme~4.1.1(ii)]{DeligneII}
+applied to the smooth product family over \(\mathcal{S}_L\)
+supplies every invariant class from \(\overline{Z}\).  Put
+\[
+ b:H^{2d}(\overline{Z})(d)\longrightarrow H^{2d}(E)(d),\qquad
+ \mathcal{I}=a(\ker b),
+\]
+where \(b\) is restriction.
+
+A class in \(\ker b\) restricts on \(Z\) to a class that lifts
+to \(H^{2d}(Z,E)(d)\).  By proper
+excision this is the relative cohomology of the singular fiber
+product modulo the pair of nodes, since collapsing \(E\) recovers
+that product.  Its restriction to a nearby smooth product fiber
+pairs to zero with \(C_L(t_0)\times\gamma\) for every middle
+cycle \(\gamma\).  Here is an explicit contraction in the singular
+product.  Write \(s_0=t_0-n^2\) and take a Milnor ball of radius
+\(\varepsilon\) with \(0<s_0<\varepsilon^2\).  In the disk bundle
+coordinates \((q,Y)=(X/|X|,Y)\) above, transport to the fiber at
+\(n^2+s\), \(0\le s\le s_0\), by
+\[
+ Y_s=\left(\frac{\varepsilon^2-s}{\varepsilon^2-s_0}\right)^{1/2}Y,
+ \qquad z_s=(s+|Y_s|^2)^{1/2}q+iY_s .
+\]
+This preserves the boundary of the ball, since
+\(|z_s|^2=s+2|Y_s|^2\).  On that boundary the maps are smooth
+diffeomorphisms even at \(s=0\).  They extend over the exterior
+by integrating a lift of \(\partial_s\) agreeing with the prescribed
+boundary velocity, possible by proper submersivity there.  Applying
+the resulting continuous family in both factors keeps their parameters
+equal.  At \(s=0\) the first sphere has contracted to the node.
+The resulting product class vanishes by the cross product formula,
+since the constant map kills degree \(d>0\).  Pairing with the
+original class gives the claimed vanishing.  Under duality the
+pairings with all \(\delta\times\gamma\) detect the image of
+\(\delta\) under the middle correspondence.  Thus every element
+of \(\mathcal{I}\) has zero scalar on \(W\).
+
+Conversely \(H^{2d}(E)\) has dimension two by the cell decomposition
+of an even quadric.  Writing \(i:E\hookrightarrow\overline{Z}\) and
+\(h=c_1(\cO_E(1))\), we have
+\[
+ i_*h^{d-1}\in\ker a,\qquad b(i_*h^{d-1})=-h^d\ne0.
+\]
+Hence \(\mathcal{E}/\mathcal{I}\), a quotient of
+\(\operatorname{im}b/b(\ker a)\), has dimension at most one.
+The identity acts nontrivially on \(W\), so equality holds and
+\(\mathcal{I}=\End_\Gamma(W^\perp)\) extended by zero on \(W\).
+
+The trace pairing \((u,v)\mapsto\Tr(uv)\) on \(\mathcal{E}\)
+is nondegenerate, also on its second factor.  Over \(\C\) it is
+a sum of matrix trace pairings on multiplicity spaces weighted
+by the dimensions of the irreducibles.  It follows that
+\(\mathcal{E}\cap\mathcal{I}^{\perp_{\Tr}}=\Q e_W\).
+Trace identifies this line with \(\Q(0)\), and
+\(e_W\) is the inverse image of \(\dim W\).  Restrictions,
+K\"unneth components, duality, kernels, images and trace all commute
+with comparison.  Since \(\overline{Z}\) and \(E\) are smooth
+projective, this gives a compatible presentation of the projector
+in Betti, de Rham and
+\'etale cohomology over \(\Q\) at rational fibers.  Restrictions
+of global classes are horizontal, so the construction works in the
+family.  Both \(\mathcal{E}\) and \(\mathcal{I}\) are Hodge
+substructures of the weight-zero endomorphisms, and the rational
+line is of type \((0,0)\).
+Consequently \(W_L=\operatorname{im} e_W\) is a subvariation.
+It lies in primitive middle cohomology: take a relatively ample line
+bundle on the ambient smooth projective variety \(\widehat{P}_L\); its
+first Chern class restricts to zero on a contractible Morse ball in
+the total space \(\widehat{P}_L\) around the threshold node, hence
+restricts to zero on the vanishing sphere \(C_L(t)\subset\overline{X}_t\),
+so \(\delta\smile c_1(\mathcal{L})=0\).  Since the ample class is flat,
+all monodromy translates of \(\delta\) are primitive.  The middle
+pairing with the usual primitive sign thus polarizes \(W_L\).
+Finally \(h^{d,0}=1\) and the residue pairs nontrivially with
+\(\delta\).  The Hodge decomposition for \(W\oplus W^\perp\)
+therefore puts the whole residue line in \(W_L\).
+
+\emph{Period germs.}
+For \(v\in W_\C\), let \(v_t\) denote its flat transport, interpreted
+as a cycle by duality.  The map to holomorphic germs
+\[
+ v\longmapsto t\int_{v_t}\overline{\eta}_L
+\]
+has invariant kernel, since a zero germ continues to zero along
+every loop.  Its value on \(\delta\) is \(tA_L(t)\ne0\).  Absolute
+irreducibility proves injectivity.  Its image is spanned by the
+continuations of this one germ.
+
+\emph{The Bessel kernel.}
+For \(z>0\) put (cf.\ \cite{Katz1990,FSY2022} for the Kloosterman and
+symmetric-power differential-equation context)
+\[
+ k(z)=\int_0^\infty e^{-x-z/x}\,\frac{dx}{x},\qquad
+ \vartheta=z\frac{d}{dz}.
+\]
+Differentiation under the integral gives \(\vartheta^2 k=zk\),
+since the integrand of the difference with respect to \(dx/x\)
+is \(x\partial_x((z/x)e^{-x-z/x})\), with zero boundary terms.
+In the \(n\)-fold product integral put \(x_i=a e^{u_i}\),
+\(u_n=0\), so the logarithmic measure becomes \(da/a\,du\).
+Replacing \(a\) in the inner integral by the variable
+\(a\sum_i e^{u_i}\) gives, by Tonelli and coarea,
+\[
+ k(z)^n=\int_{\R^L} k\bigl(z\Phi_n(e^u)\bigr)\,du
+       =\int_{n^2}^\infty A_L(t)k(zt)\,dt .
+\]
+Define the symmetric-power operators by composition on the left,
+\[
+ P_0=1,\qquad P_1=\vartheta,\qquad
+ P_{j+1}=\vartheta P_j-j(n-j+1)zP_{j-1}\quad(1\le j\le n).
+\]
+The product rule and \(\vartheta^2 k=zk\) give inductively
+\[
+ P_j(k^n)=\frac{n!}{(n-j)!}k^{n-j}(\vartheta k)^j
+       \quad(0\le j\le n),\qquad P_{n+1}(k^n)=0 .
+\]
+The commutation rule \(\vartheta z=z(\vartheta+1)\) gives
+\[
+ P_{n+1}=\sum_{j=0}^{\lfloor(n+1)/2\rfloor} z^j p_j(\vartheta),
+ \qquad p_0(X)=X^{n+1},\qquad \deg p_j\le n+1-2j .
+\]
+Indeed left multiplication by \(\vartheta\) increases the degree
+bound by one, while the second term of the recurrence increases
+the exponent of \(z\) by one and starts two steps earlier.
+
+\emph{Removal of two orders by Mellin transformation.}
+For \(\operatorname{Re}s>0\) put
+\[
+ M(s)=\int_{n^2}^\infty A_L(t)t^{-s}\,dt .
+\]
+This is absolutely convergent by Proposition~\ref{prop:asymptotics}
+and local finiteness of the sublevel volume.  Integrating first in
+\(z\) in the kernel integral gives
+\[
+ \int_0^\infty z^{s-1}k(z)\,dz=\Gamma(s)^2,\qquad
+ \int_0^\infty z^{s-1}k(z)^n\,dz=\Gamma(s)^2 M(s).
+\]
+Thus the transformed symmetric-power equation is
+\[
+ \sum_j p_j(-s-j)\Gamma(s+j)^2 M(s+j)=0 .
+\]
+For the integrations by parts, a fixed number of Euler derivatives
+of the product integrand inserts a polynomial in \(q=z\sum_i x_i^{-1}\).
+Since any such polynomial times \(e^{-q}\) is bounded in absolute
+value by a constant times \(e^{-q/2}\), the differentiated integrals
+are bounded by a constant times \(k(z/2)^n\).  The preceding Mellin
+identity gives absolute integrability with every required weight.
+Smooth cutoffs in \(\log z\) tending to one with uniformly bounded
+derivatives now justify all integrations by parts.
+
+Every term admits division by \(\Gamma(s)^2s^2\).  For \(j=0\)
+this follows from \(p_0(-s)=(-s)^{n+1}\), and for \(j\ge1\)
+from the first factor of \(\Gamma(s+j)/\Gamma(s)\).
+Normalize also by \((-1)^{n+1}\) and set
+\[
+ R_0(s)=s^L,\qquad
+ R_j(s)=(-1)^{n+1}p_j(-s-j)\prod_{a=1}^{j-1}(s+a)^2
+ \quad(j\ge1).
+\]
+We have obtained
+\[
+ \sum_j R_j(s)M(s+j)=0,\qquad
+ \deg R_j\le n+1-2j+2(j-1)=L\quad(j\ge1).
+\]
+
+To invert this identity without integrations by parts at the
+threshold, extend \(b(r)=e^r A_L(e^r)\) by zero below \(\log n^2\)
+and put \(D=d/dr\).  This is a locally integrable function of
+polynomial growth with bilateral Laplace transform \(M(s)\).
+For each \(\sigma>0\) the tempered distribution
+\[
+ e^{-\sigma r}\sum_j R_j(D)\bigl(e^{-jr}b(r)\bigr)
+\]
+has Fourier transform \(\sum_jR_j(\sigma+i\xi)M(\sigma+i\xi+j)=0\).
+Indeed conjugating \(D\) by the exponential replaces it by
+\(D+\sigma\), and each weighted function is integrable.  Fourier
+injectivity proves the distributional equation.  Restricting to the
+open physical interval, where the period is analytic, gives
+\[
+ \boxed{\displaystyle
+ \cL_L=\sum_{j=0}^{\lfloor(n+1)/2\rfloor}
+       t^{-j} R_j(\theta-j),\qquad
+ \cL_L\bigl(tA_L(t)\bigr)=0 ,}
+\]
+and therefore the unscaled cut period \(A_L(t)\) satisfies
+\(\widetilde{\cL}_L(A_L(t))=0\) for the gauge-shifted operator
+\[
+ \widetilde{\cL}_L:=\cL_L\circ m_t
+ =t\sum_{j=0}^{\lfloor(n+1)/2\rfloor} t^{-j} R_j(\theta+1-j),
+ \qquad [\theta^L]\widetilde{\cL}_L
+ =t\prod_{0\le k<n/2}\left(1-\frac{(n-2k)^2}{t}\right).
+\]
+
+\emph{The leading coefficient.}
+Give \(\vartheta\) weight one and \(z\) weight two.  The commutator
+has lower weight than the product.  Thus the highest weight part of
+\(P_{n+1}\) is obtained by the commutative recurrence in a variable
+\(\lambda\) in place of \(\vartheta\).  It is
+\[
+ \sum_j c_j z^j\lambda^{n+1-2j},\qquad
+ c_j=[X^{n+1-2j}]p_j(X).
+\]
+This is the characteristic polynomial of
+\(X\partial_Y+zY\partial_X\) on binary forms of degree \(n\).
+In the ordered basis \(X^{n-i}Y^i\) the two off-diagonal entries
+across the \(j\)-th link have product \(j(n-j+1)z\), so expansion
+of the leading principal minors gives precisely the recurrence.
+On linear forms the eigenvalues are \(\pm\sqrt z\).  The derivation
+therefore has eigenvalues \((n-2k)\sqrt z\), \(0\le k\le n\), on
+degree \(n\).  Since \([s^L]R_j(s)=c_j\) with our normalization,
+evaluation at \(\lambda=1\), \(z=1/t\) yields
+\[
+ [\theta^L]\cL_L
+ =\sum_j c_j t^{-j}
+ =\prod_{0\le k<n/2}\left(1-\frac{(n-2k)^2}{t}\right).
+\]
+All coefficients are polynomials in \(1/t\).  Thus the order is
+\(L\), and every point of \(\mathcal{S}_L(\C)\), in particular
+every \(t>n^2\), is ordinary.  The period germs already constructed
+are continuations of solutions and span a space of dimension
+\(\dim W\) by injectivity.  This proves \(\dim W\le L\).
+
+\emph{Normal form at infinity.}
+Now use \(z=1/t\), \(\vartheta=z\,d/dz\), and put
+\(f(z)=z^{-1}A_L(z^{-1})\).  The equation becomes
+\[
+ \left((-\vartheta)^L+
+       \sum_{j\ge1} z^j R_j(-\vartheta-j)\right)f=0.
+\]
+It is regular singular with indicial polynomial \((-\rho)^L\).
+For \(Y=(f,\vartheta f,\ldots,\vartheta^{L-1}f)^{\mathsf T}\)
+the companion system is
+\[
+ \vartheta Y=\left(N+\sum_{j\ge1}A_j z^j\right)Y,\qquad
+ N_{i,i+1}=1,\quad N_{ij}=0\ \text{otherwise}.
+\]
+The series converges near zero since the leading Euler coefficient
+is a unit there.  To reduce to the constant system take
+\(P(z)=\mathrm{Id}+\sum_{m\ge1}P_m z^m\), \(P_0=\mathrm{Id}\),
+with
+\[
+ (m\,\mathrm{Id}-\ad N)P_m=\sum_{j=1}^m A_j P_{m-j}.
+\]
+Nilpotence of \(\ad N\) bounds the inverse on the left by \(C/m\).
+If \(\|A_j\|\le C_0 r_0^{-j}\), choose \(D_0>r_0^{-1}\) so that
+\(CC_0\sum_{j\ge1}(r_0D_0)^{-j}\le1\).
+Induction gives \(\|P_m\|\le D_0^m\) in an operator norm.
+Thus \(P\) is holomorphic and invertible near zero, and every
+solution has the form
+\[
+ Y=P(z)\exp(N\log z)v.
+\]
+The monodromy on solutions is \(\exp(2\pi iN)\).  The first
+component on the positive real radius is
+\[
+ f(z)=\sum_{j=0}^{L-1}\frac{v_{j+1}}{j!}(\log z)^j
+          +O\bigl(z|\log z|^{L-1}\bigr).
+\]
+By Proposition~\ref{prop:asymptotics} the vector for the physical
+cut satisfies
+\[
+ v_L=(-1)^{L-1}(L-1)!\,L(L+1)\ne0 .
+\]
+Consequently \((T_\infty-1)^{L-1}f\ne0\) and
+\((T_\infty-1)^L f=0\) on period germs.  These successive
+differences give \(L\) independent continuations in their linear
+span.  This proves the reverse bound \(\dim W\ge L\) and minimality
+of the scalar order, since a lower order equation over \(\C(t)\)
+could not contain this many independent germs at an ordinary point.
+The period map identifies the full solution space with the cycle
+space of \(W_L\), and passage to the dual or the inverse leaves
+the unipotent block size unchanged.  We have proved
+\(T_\infty|_{W_L}\sim J_L(1)\).
+
+In particular, at every ordinary point the \(L\) classes
+\(\nabla_{\partial_t}^j w_t\), \(0\le j<L\), form a basis of the
+de Rham fiber of \(W_L\).  Indeed the initial jets of a basis of
+solutions give an invertible matrix by uniqueness for the ordinary
+differential equation.  Removing the multiplier \(t\ne0\) changes
+this matrix by an invertible triangular operation.
+
+\emph{The additional Jordan step.}
+The pure part of the proof is now complete, so
+Theorem~\ref{thm:relative-ext} gives a rank-\((L+1)\) system \(M_L\)
+with unipotent monodromy at infinity.  We can detect the extra step directly
+on the slit plane.  Start with the germ \(I_L(t)\) at a large
+negative point.  It is a period of \(M_L\) by continuation from
+the upper half-plane in Proposition~\ref{prop:cut-contours}.
+A large circle about the origin crosses the positive cut once.
+Comparing the continued determination with the original one just
+after the crossing gives, up to the orientation sign,
+\(2\pi i A_L(t)\).  This is an identity of germs since both
+determinations are holomorphic on the flow disk.  Transporting
+back along the rest of the circle gives
+\[
+ (T_\infty-1)I_L=\pm2\pi i\, A_L^{\mathrm{cont}},
+\]
+where \(A_L^{\mathrm{cont}}\) is the continuation of the positive
+cut along the return arc.  That arc lies in the punctured
+neighborhood of infinity, so it transports the local monodromy
+as well.  Multiplication by the single-valued \(t\) commutes with
+continuation.  The preceding calculation therefore gives
+\((T_\infty-1)^L I_L\ne0\), in agreement with the degree-\(L\)
+logarithm in the dispersion asymptotic.  The de Rham section
+\(v_t^{(0)}\) is single-valued, so continuation of its periods
+acts through the dual local system.  Rank \(L+1\) now forces
+\(T_\infty|_{M_L}\sim J_{L+1}(1)\).
+\end{proof}
+
+\subsection{From a single block to the geometric groups}
+
+We write \(G_{\geom}\) for the Zariski closure of geometric
+monodromy.  The group calculations may be made after extension to
+\(\C\), since they identify closed subgroups of the groups defined
+by the given pairings.  Equivalently they give the geometric
+\'etale groups after scalar extension, by comparison and density
+of the topological fundamental group in its profinite completion.
+
+\begin{theorem}\label{thm:big-monodromy}
+In the standard representation with its polarization \(B\), put
+\[
+ \bS_L=
+ \begin{cases}
+  \Sp_L,& L\ \text{even},\\
+  \SO_L,& L\ \text{odd}.
+ \end{cases}
+\]
+Then
+\[
+ G_{\geom}^\circ(W_L)=\bS_L,\qquad
+ G_{\geom}^\circ(M_L)=\Ga^L\rtimes \bS_L .
+\]
+Here the vector group is \(\Hom(W_L(-1),\Q(0))\) on the marked
+fiber.  For odd \(L\) the full geometric group of \(W_L\) is
+\(\OO_L\).
+\end{theorem}
+
+\begin{proof}
+The single-block unipotent monodromy \(T_\infty\sim J_L(1)\) has a
+unique invariant subspace in each dimension, forcing the connected
+geometric monodromy group \(G=G_{\geom}^\circ(W_L)_\C\) to act
+irreducibly on \(V\).  Combining irreducibility with the threshold
+Picard--Lefschetz transformation---whose transvection one-parameter
+group generates \(\mathfrak{sp}_L\) by Lie brackets for even \(L\), and
+whose reflection splits \(\mathfrak{g}\) into \(\pm 1\) eigenspaces
+whose brackets exhaust \(\mathfrak{so}_L\) for odd \(L\)---identifies
+\(G=\bS_L\).  For the relative extension \(M_L\), the translation
+radical is an \(\bS_L\)-submodule of the irreducible dual standard
+representation, and the single block \(J_{L+1}(1)\) at infinity rules
+out splitting, yielding \(\Ga^L\rtimes\bS_L\).
+
+Put \(V=W_{L,t_0}\otimes_\Q\C\),
+\(\mathcal G=G_{\geom}(W_L)_\C\),
+\(G=\mathcal G^\circ\) and \(\mathfrak g=\Lie G\).
+
+\emph{Irreducibility of the identity component.}
+Some positive power \(U=T_\infty^a\) belongs to \(G\) since the
+component group is finite.  By Theorem~\ref{thm:pf-exact-rank},
+\(U-1\) is the product of \(T_\infty-1\) with a polynomial in
+\(T_\infty-1\) having constant term \(a\ne0\).  It still has one
+nilpotent block.  Hence \(U\) has a unique invariant subspace
+of each dimension.  In fact, with \(X\) acting by \(U-1\), the
+module is \(\C[X]/(X^L)\) and its submodules are the ideals
+\((X^j)\).  If \(E\subset V\) is \(G\)-stable, so is \(gE\) for
+each \(g\in\mathcal G\), by normality.  These two subspaces are
+\(U\)-stable of equal dimension and thus equal.  Irreducibility
+for \(\mathcal G\) now proves irreducibility for \(G\).
+
+\emph{Even \(L\).}
+Here \(G\subseteq\Sp(V,B)\).  Write
+\[
+ N_v(x)=B(v,x)v,\qquad
+ S_{u,v}(x)=B(u,x)v+B(v,x)u .
+\]
+The threshold transformation is \(1+cN_\delta\) for some
+\(c\ne0\).  Since \(N_\delta^2=0\), its integer powers are
+Zariski dense in the line \(1+sN_\delta\).  This connected
+one-parameter group lies in \(G\), whence
+\(N_v\in\mathfrak g\) for all \(v\in G\delta\) by conjugation.
+The orbit \(G\delta\) is irreducible as a variety and spans \(V\).
+For a fixed \(u\) in this orbit the condition \(B(u,v)\ne0\)
+therefore defines a nonempty dense open subset of the orbit.
+On it the identity
+\[
+ [N_u,N_v]=B(u,v)S_{u,v}
+\]
+puts \(S_{u,v}\) in \(\mathfrak g\).  Membership is closed in \(v\),
+so it holds on the entire orbit.  Bilinearity and spanning now give
+all \(S_{u,v}\) with \(u,v\in V\).  Under
+\(\Sym^2 V\simeq\mathfrak{sp}(V,B)\) these span the whole Lie
+algebra.  Connectedness of the symplectic group proves equality.
+
+\emph{Odd \(L\).}
+Now \(G\subseteq\SO(V,B)\).  Put \(v=\delta\), \(q=B(v,v)\ne0\)
+and let \(r\) denote the threshold reflection
+\(r(x)=x-2B(x,v)v/q\).  It normalizes \(G\) as an element of
+\(\mathcal G\).  Identify \(\bigwedge^2 V\) with
+\(\mathfrak{so}(V,B)\) by
+\[
+ (a\wedge b)x=B(a,x)b-B(b,x)a .
+\]
+Conjugation by \(r\) preserves \(\mathfrak g\).  In the splitting
+\(V=\C v\oplus v^\perp\) its positive and negative eigenspaces
+on the ambient Lie algebra are \(\bigwedge^2 v^\perp\) and
+\(v\wedge v^\perp\), respectively.  For \(X\in\mathfrak g\)
+the negative projection is
+\[
+ \frac{X-rXr^{-1}}{2}=\frac{1}{q}v\wedge Xv .
+\]
+Indeed both sides have the same value \(Xv\) on \(v\), which
+determines a negative bivector.  Consequently for
+\(E=\mathfrak g v\subset v^\perp\) the two eigenspaces in
+\(\mathfrak g\) satisfy
+\[
+ \mathfrak g^+\subseteq\mathfrak{so}(v^\perp),\qquad
+ \mathfrak g^-=v\wedge E .
+\]
+For \(Y\in\mathfrak g^+\) one has \(Yv=0\) and
+\(Y(Xv)=[Y,X]v\in E\).  For \(w,e\in E\),
+\[
+ (v\wedge w)v=qw,\qquad (v\wedge w)e=-B(w,e)v .
+\]
+Hence \(\C v+E\) is \(\mathfrak g\)-stable.  Its stabilizer in
+\(G\) has full Lie algebra, so connectedness makes it \(G\)-stable.
+Irreducibility forces \(E=v^\perp\).  In particular
+\[
+ v\wedge v^\perp\subseteq\mathfrak g,\qquad
+ [v\wedge w,v\wedge u]=q\,w\wedge u
+ \quad(w,u\in v^\perp).
+\]
+These brackets supply all of \(\bigwedge^2v^\perp\), proving
+\(\mathfrak g=\mathfrak{so}(V,B)\).  This excludes every proper
+connected subgroup directly.  In particular for \(L=7\) the two
+spaces have dimensions \(6\) and \(15\), whereas
+\(G_2\subset\SO_7\) has dimension \(14\).  Since \(\SO(V,B)\)
+is connected and the reflection has determinant \(-1\), the
+connected and full groups are \(\SO(V,B)\) and \(\OO(V,B)\),
+respectively.
+
+\emph{The extension.}
+In a linear splitting of Theorem~\ref{thm:relative-ext}, geometric
+monodromy fixes the constant line and the Tate twist pointwise.
+Its connected closure on \(M_L\) thus lies in the algebraic group
+\[
+ \left\{\begin{pmatrix}1&u\\0&g\end{pmatrix}:
+     u\in\Hom(W_{L,t_0}(-1),\Q(0)),\ g\in \bS_L\right\}.
+\]
+Projection onto \(\bS_L\) is
+surjective, since algebraic group images are closed and passage
+to identity components preserves surjectivity.  Its kernel is a
+closed subgroup of a vector group in characteristic zero, hence a
+linear subspace, stable under the dual standard action.  It is
+either zero or the whole space.  If zero, the connected group is
+reductive and its representation splits off the constant line.
+Some positive power of \(T_\infty\) belongs to this group.  On a
+split representation it would have blocks of sizes \(1\) and \(L\),
+contradicting the single block of size \(L+1\), which persists
+under positive powers.  Thus the kernel is the entire vector group.
+Together with surjectivity this gives the full displayed block
+group and the asserted semidirect product.
+\end{proof}
+
+\subsection{Separating loop orders by their thresholds}
+
+\begin{proposition}\label{prop:joint-geom}
+Let \(2\le L_1<\cdots<L_k\).  On the common base
+\(S=\bigcap_{i=1}^k\mathcal{S}_{L_i}\) let \(\cH\) and \(\cH_{\mathrm{rel}}\)
+be the Zariski closures of the simultaneous geometric monodromy on
+\(\bigoplus_{i=1}^k W_{L_i}\) and \(\bigoplus_{i=1}^k M_{L_i}\),
+respectively.  Then
+\[
+ \cH^\circ=\prod_{i=1}^k \bS_{L_i},
+ \qquad
+ \cH_{\mathrm{rel}}^\circ=\prod_{i=1}^k\bigl(\Ga^{L_i}\rtimes \bS_{L_i}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Because distinct loop orders have strictly ordered thresholds
+\((L_i+1)^2\), a small loop around the largest threshold \((L_k+1)^2\)
+acts trivially on all lower-order systems while acting by the threshold
+transvection or reflection on \(W_{L_k}\), which by induction isolates
+each simple factor \(\bS_{L_k}\) in the kernel.  On the joint relative
+system, pairwise non-isomorphism of the irreducible \(S_0\)-modules
+\(\Hom(W_{L_i}(-1),\Q(0))\) together with the nontrivial unipotent
+radical of each individual \(G_{\geom}^\circ(M_{L_i})\) then forces
+the full product of translation radicals.
+
+We first prove the pure assertion by induction on \(k\) from
+Theorem~\ref{thm:big-monodromy}.  Deleting
+finitely many points induces a surjection on fundamental groups,
+so projection onto the joint group of any subfamily is surjective.
+At \(t_*=(L_k+1)^2\) all the earlier families are smooth by
+Proposition~\ref{prop:crit-vals} and Theorem~\ref{thm:permutohedral-res}.
+A small loop there gives
+\[
+ (1,\ldots,1,T_{\mathrm{th},L_k})\in\cH .
+\]
+View the kernel \(K\) of projection to the earlier systems as a
+subgroup of the last factor.  It is normal in that full factor
+by surjectivity and contains the indicated threshold element.
+
+For even \(L_k\), taking powers and conjugates of the transvection
+puts the lines \(1+sN_v\) for \(v\in \bS_{L_k}\delta\) in \(K\).
+The symplectic bracket calculation above gives
+\(\Lie K=\mathfrak{sp}_{L_k}\).  For odd \(L_k\) the reflection
+\(r\in K\) can lie outside \(K^\circ\).  For every
+\(X\in\mathfrak{so}_{L_k}\) differentiate the curve
+\[
+ \exp(sX)r\exp(-sX)r^{-1}\in K
+\]
+at zero.  This gives \(X-\Ad(r)X\in\Lie K\), and these elements
+fill \(v\wedge v^\perp\) by the negative projection formula.
+Their brackets give \(\Lie K=\mathfrak{so}_{L_k}\).  Thus in both
+cases \(K^\circ\) contains the entire last connected factor.
+The identity component of the projection is surjective onto the
+earlier connected product by induction, which proves
+\(\cH^\circ=\prod_{i=1}^k\bS_{L_i}\).
+In particular the argument separates loop orders with isomorphic simple
+Lie algebras.
+
+For the joint relative group, set \(S_0:=\prod_{i=1}^k\bS_{L_i}\) and
+\(V_i:=\Hom(W_{L_i}(-1),\Q(0))\cong\Ga^{L_i}\).  Since geometric
+monodromy acts trivially on each constant line \(\Q(0)\) and Tate twist,
+\(\cH_{\mathrm{rel}}^\circ\subseteq\prod_{i=1}^k(V_i\rtimes\bS_{L_i})\),
+and projection onto \(\cH^\circ=S_0\) is surjective with kernel
+\(U\subseteq V:=\bigoplus_{i=1}^k V_i\).  In characteristic zero, the
+closed subgroup \(U\) of the vector group \(V\) is a linear subspace.
+Conjugation by a lift in \(\cH_{\mathrm{rel}}^\circ\) acts on
+\(u=(u_1,\ldots,u_k)\in V\) by \(u_i\mapsto u_i s_i^{-1}\),
+independently of the translation component of the lift, so \(U\) is an
+\(S_0\)-submodule of \(V\).  Because \(\bS_{L_i}\) acts irreducibly on
+\(V_i\) while every \(\bS_{L_j}\) (\(j\ne i\)) acts trivially on
+\(V_i\), the summands \(V_1,\ldots,V_k\) are pairwise nonisomorphic
+irreducible \(S_0\)-modules (each with multiplicity one).  Hence \(U\)
+is the direct sum of a subset of \(\{V_1,\ldots,V_k\}\).  If some
+\(V_j\) were absent from \(U\), the surjective projection
+\(\cH_{\mathrm{rel}}^\circ\twoheadrightarrow G_{\geom}^\circ(M_{L_j})
+=V_j\rtimes\bS_{L_j}\) (Theorem~\ref{thm:big-monodromy}) would kill
+\(U\) and thus factor through the reductive quotient
+\(\cH_{\mathrm{rel}}^\circ/U\cong S_0\), contradicting that in
+characteristic zero the image of a reductive algebraic group is
+reductive whereas \(V_j\rtimes\bS_{L_j}\) has nontrivial unipotent
+radical \(V_j\).  Therefore \(U=V\) and
+\(\cH_{\mathrm{rel}}^\circ=\prod_{i=1}^k(\Ga^{L_i}\rtimes\bS_{L_i})\).
+\end{proof}
+
+\subsection{Picard--Vessiot functional independence and five-loop correspondence separation}\label{subsec:pv-functional}
+
+The big geometric monodromy groups of Theorem~\ref{thm:big-monodromy}
+and Proposition~\ref{prop:joint-geom} yield two functional theorems
+independent of Theorem~\ref{thm:period-orbit}: full multi-loop algebraic independence
+of two- and four-dimensional master functions over \(\overline{\C(t)}\),
+and a local-monodromy obstruction ruling out any three-loop-style
+algebraic correspondence between the five-loop and four-loop pure cut
+systems.
+
+To realize all loop orders \(L\ge 2\) simultaneously on a single simply
+connected domain, work on the upper half-plane
+\(\mathbb{H}=\{t\in\C:\operatorname{Im}t>0\}\).  Because all finite
+singularities \(\Sigma_{L+1}\subset\R\) lie on the real axis, each
+causal function \(I_L(t)\), its four-dimensional finite part
+\(F_L(t)\) (Theorem~\ref{thm:all-loop-4d}), and the analytic
+continuation of the real cut \(A_L(t)\) from \(((L+1)^2,\infty)\) into
+\(\mathbb{H}\) belong simultaneously to the field \(\mathscr{M}(\mathbb{H})\)
+of meromorphic functions on \(\mathbb{H}\), where the upper boundary
+values on \(((L+1)^2,\infty)\) recover \(\bA_L(t)\), \(\bI_L(t)\), and
+\(\bF_L(t)\).  Fix an algebraic closure \(\overline{\mathscr{M}(\mathbb{H})}\)
+and let \(K:=\overline{\C(t)}\subset\overline{\mathscr{M}(\mathbb{H})}\)
+be the algebraic closure of \(F:=\C(t)\).
+
+\begin{theorem}[All-loop two- and four-dimensional functional independence]\label{thm:pv-functional}
+For every integer \(N\ge 2\):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+\item Over \(K=\overline{\C(t)}\) (hence also over \(\C(t)\)), the
+two-dimensional and four-dimensional master derivative columns on
+\(\mathbb{H}\) satisfy
+\begin{align*}
+ \trdeg_K K\bigl(\bA_L(t),\bI_L(t)\mid 2\le L\le N\bigr)
+ &=\trdeg_K K\bigl(\bA_L(t),\bF_L(t)\mid 2\le L\le N\bigr)\\
+ &=\sum_{L=2}^N\bigl(2L-\mathbf{1}_{L\text{ odd}}\bigr).
+\end{align*}
+\item The ideal of algebraic relations over \(K\) among the entries of
+\((\bA_L(t),\bI_L(t))_{2\le L\le N}\) is generated by the single
+polarization quadratic relation
+\[
+ q_L(X_L):=X_L^{\mathsf T}(H_L^{\dR}(t))^{-1}X_L
+           -(2\pi i)^{L-1}e_L B_L^{-1}e_L^{\mathsf T}=0
+\]
+for each odd \(L\in\{3,5,\ldots,N\}\) (where
+\(H_L^{\dR}(t)=(\langle\nabla_{\partial_t}^i\overline{\eta}_L,
+\nabla_{\partial_t}^j\overline{\eta}_L\rangle_\dR)_{0\le i,j<L}\in\GL_L(\Q(t))\)
+and \(e_L B_L^{-1}e_L^{\mathsf T}\in\Q^\times\)).
+\item Across all loop orders simultaneously, each of the two infinite
+families
+\[
+ \bigl\{\partial_t^a I_L(t):L\ge 2,\ 0\le a<L\bigr\},
+ \qquad
+ \bigl\{\partial_t^a F_L(t):L\ge 2,\ 0\le a<L\bigr\}
+\]
+is algebraically independent over
+\(K\bigl(\partial_t^a A_L(t):L\ge 2,\ 0\le a<L\bigr)\); the same holds
+if each \(F_L(t)\) is replaced by any renormalized function differing
+from \(F_L(t)\) by a polynomial in \(\C[t]\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Regular singularity of the joint Gauss--Manin connection
+\(\mathcal{M}_{\le N}=\bigoplus_{L=2}^N M_L\) identifies its
+differential Galois group over \(\overline{\C(t)}\), via Schlesinger's
+density theorem, with the connected geometric monodromy product
+\(\prod_{L=2}^N(\Ga^L\rtimes\bS_L)\) of Proposition~\ref{prop:joint-geom}.
+Trivializing the Picard--Vessiot torsor over an algebraic closure
+\(\Omega_{\mathrm{PV}}\) reduces the relation ideal of the cut and
+causal columns to the Zariski closure of a product of explicit orbits,
+where each translation factor fills \(\A^L\) while each pure factor
+fills \(\A^L\) (even \(L\)) or the smooth polarization quadric \(Q_L\)
+(odd \(L\)).  Faithful flatness descends this ideal to
+\(\overline{\C(t)}\), and the invertible all-loop jet matrix \(T_L(t)\)
+transfers the result to four dimensions.
+
+Fix \(N\ge 2\) and consider the joint flat algebraic connection
+\(\mathcal{M}_{\le N}:=\bigoplus_{L=2}^N M_L\) on
+\(\mathcal{S}_{\le N}=\bigcap_{L=2}^N\mathcal{S}_L\).  By Theorem~\ref{thm:relative-ext}
+each \(M_L\) is a subquotient of the Gauss--Manin connection on the
+relative logarithmic de Rham cohomology of a smooth projective family
+with relative strict normal crossings divisor, hence is regular singular
+at every point of \(\PP^1(\C)\) by Deligne's regularity theorem
+\cite[Theorem~II.7.9]{Deligne1970}.  Equivalently, one sees regularity
+and cyclicity explicitly from Section~\ref{subsec:all-loop-4d}: since
+\(\cH_L\) annihilates all pure cut periods and the residue map \(r\) is
+horizontal, \(r(\cH_L(\nabla)v^{(0)})=(\cH_L(\nabla)w)\otimes\tau_\dR=0\),
+so \(\cH_L(\nabla)v^{(0)}=c_L(t)\mathbf{1}_\dR\).  Pairing with \(e_+\)
+using \(e_+(\Omega\mathbf{1}_\dR)=1\) and \(\cH_L I_L=-n!t^{m_L-1}\)
+gives \(\cH_L(\nabla)v^{(0)}=-n!t^{m_L-1}\mathbf{1}_\dR\), making
+\(v^{(0)}\) a cyclic vector for the Fuchsian operator
+\((\theta-(m_L-1))\circ\cH_L\), whose singularities at \(0\), the simple
+roots of \(h_L^{(L)}\), and \(\infty\) are all regular.
+
+In the rational algebraic de Rham basis
+\((\mathbf{1}_\dR,v_t^{(0)},\ldots,v_t^{(L-1)})\) of \(M_L\) and a
+rational Betti basis adapted to \(0\to\Q(0)\to M_L\to W_L(-1)\to 0\)
+(cf.\ Section~\ref{subsec:proof-master}), the period matrix on
+\(\mathbb{H}\) takes the block upper-triangular form
+\[
+ \Pi_L(t)=\begin{pmatrix}1 & r_L(t)\\ 0 & \Pi_{*,L}(t)\end{pmatrix},
+ \qquad \Pi_{*,L}(t)=2\pi i\,\Pi_{W,L}(t)\in\GL_L(\mathscr{M}(\mathbb{H})),
+\]
+whose inverse is a fundamental solution matrix of the flat connection
+on \(M_L\), and whose rows yield
+\(\bA_L(t)^{\mathsf T}=e_L \Pi_{W,L}(t)\) and
+\(\bI_L(t)^{\mathsf T}=r_L(t)+b_{+,L}\Pi_{*,L}(t)\) (with
+\(a_+=e_+|_{\Q(0)}=1\)).  Let \(E_0\subset\mathscr{M}(\mathbb{H})\) be
+the Picard--Vessiot field of \(\mathcal{M}_{\le N}\) over \(F=\C(t)\)
+generated by the entries of \(\Pi_L(t)\) (\(2\le L\le N\)).  By
+Schlesinger's density theorem \cite[Theorem~5.8]{vanderPutSinger2003},
+\(G_0:=\operatorname{Gal}_\partial(E_0/F)\cong G_{\geom}(\mathcal{M}_{\le N})_\C\).
+Inside \(\overline{\mathscr{M}(\mathbb{H})}\), set \(E:=E_0 K\).
+Because derivation extends uniquely to algebraic extensions in
+characteristic zero and \(\C\) is algebraically closed, the constant
+fields satisfy \(C_F=C_K=C_{E_0}=C_E=\C\).  By the Picard--Vessiot
+Galois correspondence \cite[Proposition~1.34]{vanderPutSinger2003},
+\(F':=E_0^{G_0^\circ}=E_0\cap K\), so \(E_0/F'\) is a regular field
+extension and hence linearly disjoint from \(K/F'\).  Consequently
+\(E/K\) is a Picard--Vessiot extension for \(\mathcal{M}_{\le N}\otimes_F K\)
+with connected differential Galois group
+\[
+ G:=\operatorname{Gal}_\partial(E/K)\cong G_0^\circ
+   =G_{\geom}^\circ(\mathcal{M}_{\le N})_\C
+   =\prod_{L=2}^N\bigl(\Ga^L\rtimes\bS_L\bigr)_\C
+\]
+by Proposition~\ref{prop:joint-geom}.
+
+Let \(R_{\mathrm{PV}}\subset E\) be the Picard--Vessiot ring of \(E/K\)
+(generated over \(K\) by the entries of \(\Pi_L\) and
+\((\det\Pi_L)^{-1}\) inside the integral domain \(E\)), so all entries
+of \(\bA_L(t)\) and \(\bI_L(t)\) lie in \(R_{\mathrm{PV}}\).  Let
+\(J:=\ker(K[X_L,Y_L]_{2\le L\le N}\to R_{\mathrm{PV}})\) be the ideal
+of algebraic relations over \(K\), where \(X_L=(X_{L,0},\ldots,X_{L,L-1})\)
+and \(Y_L=(Y_{L,0},\ldots,Y_{L,L-1})\) map to \(\bA_L(t)\) and
+\(\bI_L(t)\).  Fix an algebraic closure \(\Omega_{\mathrm{PV}}:=\overline{E}\supseteq R_{\mathrm{PV}}\).
+Because \(\Spec R_{\mathrm{PV}}\) is a \(G\)-torsor over \(\Spec K\)
+\cite[Theorem~1.28]{vanderPutSinger2003}, the tautological
+\(\Omega_{\mathrm{PV}}\)-point \(R_{\mathrm{PV}}\hookrightarrow\Omega_{\mathrm{PV}}\) trivializes
+\(\Spec(R_{\mathrm{PV}}\otimes_K\Omega_{\mathrm{PV}})\simeq G_{\Omega_{\mathrm{PV}}}\).  Under this
+trivialization, the base-changed coordinate morphism
+\(\varphi_{\Omega_{\mathrm{PV}}}\colon G_{\Omega_{\mathrm{PV}}}\to\prod_{L=2}^N(\A_{\Omega_{\mathrm{PV}}}^L\times\A_{\Omega_{\mathrm{PV}}}^L)\)
+sends \(g=(u_L,s_L)_{L=2}^N\in\prod_{L=2}^N(\Ga^L\rtimes\bS_L)(\Omega_{\mathrm{PV}})\)
+to
+\[
+ \bigl(e_L s_L \Pi_{W,L},\ r_L+(u_L+b_{+,L}s_L)\Pi_{*,L}\bigr)_{L=2}^N.
+\]
+For each fixed \(s_L\), invertibility of \(\Pi_{*,L}\) in \(\Omega_{\mathrm{PV}}\) and
+\(a_+=1\) imply that the second component fills all of \(\A_{\Omega_{\mathrm{PV}}}^L\)
+as \(u_L\) varies over \(\Ga^L(\Omega_{\mathrm{PV}})\).  For the first component: when
+\(L\) is even, \(\Sp_L(\Omega_{\mathrm{PV}})\) acts transitively on
+\(\Omega_{\mathrm{PV}}^L\setminus\{0\}\), so the image is the punctured affine space
+\(\mathcal{O}_L=\A_{\Omega_{\mathrm{PV}}}^L\setminus\{0\}\) with Zariski closure
+\(\overline{\mathcal{O}}_L=\A_{\Omega_{\mathrm{PV}}}^L\); when \(L\) is odd, Witt's
+extension theorem (as in Section~\ref{subsec:proof-master}) identifies
+the image with the smooth geometrically integral affine quadric
+\(Q_L=\{x\in\A_{\Omega_{\mathrm{PV}}}^L:q_L(x)=0\}\) of dimension \(L-1\), whose
+defining polynomial \(q_L\in\C(t)[X_L]\subset K[X_L]\) has nonzero
+constant term because the even-dimensional vanishing sphere has
+self-intersection \(\pm 2\).  Since \(\varphi_{\Omega_{\mathrm{PV}}}\) is a product over
+\(2\le L\le N\), the vanishing ideal of
+\(\overline{\operatorname{im}\varphi_{\Omega_{\mathrm{PV}}}}^{\,\Zar}
+=\prod_{L=2}^N(\overline{\mathcal{O}}_L\times\A_{\Omega_{\mathrm{PV}}}^L)\) equals
+\((q_L(X_L)\mid 2\le L\le N,\ L\text{ odd})\Omega_{\mathrm{PV}}[X,Y]\).  By flatness
+of \(\Omega_{\mathrm{PV}}/K\), \(J\Omega_{\mathrm{PV}}[X,Y]\) equals this vanishing ideal, and
+faithful flatness descends the equality to
+\(J=(q_L(X_L)\mid 2\le L\le N,\ L\text{ odd})\subset K[X,Y]\).  This
+proves~(ii) and the two-dimensional half of~(i).
+
+For the four-dimensional transfer, Theorem~\ref{thm:all-loop-4d}(i)--(ii)
+(whose proof uses only Sections~\ref{sec:geometry}--\ref{sec:monodromy}
+and~\ref{sec:4d}, independently of the present theorem) yields
+\(\bF_{\theta,L}(t)=T_L(t)\bI_{\theta,L}(t)+b_L(t)\) with
+\(T_L(t)\in\GL_L(\Q(t))\) and \(b_L(t)\in\C(t)^L\); passing to ordinary
+derivatives conjugates \(T_L(t)\) by an invertible triangular matrix in
+\(\GL_L(\Q(t))\), so \(K(\bF_L(t))=K(\bI_L(t))\) for every \(L\ge 2\),
+and adding any polynomial in \(\C[t]\) to \(F_L(t)\) translates
+\(\bF_L(t)\) by a vector in \(\C[t]^L\subset K^L\).  This completes~(i).
+Finally, any polynomial relation among finitely many entries of
+\(\{\partial_t^a I_L(t)\}\) (or \(\{\partial_t^a F_L(t)\}\)) over
+\(K(\partial_t^a A_L(t):L\ge 2,\,0\le a<L)\) involves only loop orders
+\(L\le N\) for some finite \(N\), where~(ii) shows that the variables
+\(Y_L\) are free of relations modulo \(J\), proving~(iii).
+\end{proof}
+
+Next, recall that at three loops the modular pullback
+\(\tau_{\mathrm{cov}}(s)=10-s-9/s\) produces the global identification
+\(\tau_{\mathrm{cov}}^*W_3\cong\Sym^2 W_2\) and the collapse
+\(\bA_3(\tau_{\mathrm{cov}}(s))\in\cB_{<3}^3\) of~\eqref{eq:all-three-cuts}.  At five
+loops, the accidental isogeny \(\Spin_5\cong\Sp_4\) gives
+\(\bigwedge^2_0 W_4(1)\) the same rank, group type \(\SO_5\), Hodge
+numbers, Hodge--Tate span, and infinity Jordan block \(J_5(1)\) as
+\(W_5\).  The following theorem shows that no analogous
+algebraic correspondence exists between the five-loop and four-loop
+families.
+
+\begin{theorem}[Functional and correspondence separation at five loops]\label{thm:five-loop-correspondence}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+\item Let \(C\) be a smooth irreducible complex algebraic curve with
+nonconstant morphisms \(\pi_5\colon C\to\PP^1_t\) and
+\(\pi_4\colon C\to\PP^1_s\), and let \(U\subset C\) be a nonempty
+Zariski open subset over which both \(\pi_5^*W_5\) and \(\pi_4^*W_4\)
+are smooth.  Then
+\[
+ G_{\geom}^\circ\bigl(\pi_5^*W_5\oplus\pi_4^*W_4\bigr)
+ =\SO_5\times\Sp_4.
+\]
+In particular, there is no rank-\(1\) local system \(\chi\) on \(U\)
+(nor on any finite \'{e}tale cover of \(U\)) for which
+\(\pi_5^*W_5\cong\chi\otimes\pi_4^*(\bigwedge^2_0 W_4(1))\).
+\item More generally, for any finite collection of nonconstant morphisms
+\(\pi_{k,i}\colon C\to\PP^1\) (\(2\le k\le 4\)) and any nonconstant
+\(\pi_5\colon C\to\PP^1\), let \(U'\subset C\) be a nonempty Zariski
+open subset over which \(\pi_5^*W_5\) and all \(\pi_{k,i}^*M_k\) are
+smooth; inside a fixed algebraic closure of the meromorphic germ field
+\(\mathscr{M}(D)\) on a simply connected disk \(D\subset U'\) one has
+\[
+ \trdeg_{K_C} K_C\bigl(\bA_5(\pi_5)\bigr)=4,
+ \qquad
+ K_C:=\overline{\C(C)}\bigl(\bA_k(\pi_{k,i}),\bI_k(\pi_{k,i}),\bF_k(\pi_{k,i})\bigr)_{k,i}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because the accidental isogeny \(\Spin_5\cong\Sp_4\) gives \(W_5\) and
+\(\bigwedge^2_0 W_4(1)\) the same global monodromy group, Hodge numbers,
+and infinity Jordan block, any obstruction to a curve-pullback
+correspondence must be detected at finite singular fibers.  Computing
+Frobenius solutions at \(t=0\) shows that \(\bigwedge^2_0 W_4(1)\)
+acquires the unipotent Jordan partition \(\operatorname{Jord}_u=[3,1,1]\)
+(the Jordan partition of the unipotent part \(T_u\) in \(T=T_s T_u\)),
+whereas classifying all singular fibers of \(W_5\) yields only
+\(\{[5],[2,2,1],[1,1,1,1,1]\}\).  Since raising local monodromy to
+positive powers and twisting by rank-\(1\) local systems both preserve
+unipotent Jordan partitions, Goursat's lemma rules out any graph
+subgroup in \(\SO_5\times\Sp_4\), and a Levi-factor projection argument
+then isolates an independent \(\SO_5\)-factor fixing all lower-loop
+pullbacks to prove~(ii).
+
+\smallskip
+\noindent\emph{Local monodromy of \(W_4\) and \(W_5\) at \(t=0\).}
+Write the polynomial-coefficient Picard--Fuchs operator
+\(\cH_L=t^{m_L-1}\widetilde{\cL}_L\) (Section~\ref{subsec:all-loop-4d};
+cf.\ Corollary~\ref{cor:finite-columns}(ii)) in the form
+\(\cH_L=\sum_{j=0}^3 t^j A_j^{(L)}(\theta)\) with \(\theta=t\,d/dt\).
+Direct expansion from Theorem~\ref{thm:pf-exact-rank} gives (verified in
+Appendix~\ref{app:verification})
+\begin{align*}
+ A_0^{(4)}(\rho)&=-225\rho^2(\rho-1)^2,
+ & A_1^{(4)}(\rho)&=259\rho^4+26\rho^2,\\
+ A_0^{(5)}(\rho)&=-1152\rho^2(\rho-1)^2(2\rho-1),
+ & A_1^{(5)}(\rho)&=4\rho^3(196\rho^2+59).
+\end{align*}
+Form the formal Frobenius family
+\(Y(t,\rho)=t^\rho\sum_{m\ge 0}c_m(\rho)t^m\) with \(c_0(\rho)=1\) and
+\[
+ c_m(\rho)=-\frac{\sum_{j=1}^{\min(3,m)}A_j^{(L)}(\rho+m-j)c_{m-j}(\rho)}
+                 {A_0^{(L)}(\rho+m)}\qquad (m\ge 1).
+\]
+Near \(\rho=0\), the only denominator that vanishes is
+\(A_0^{(L)}(\rho+1)\) at \(m=1\), which has a double zero at \(\rho=0\);
+since \(A_1^{(4)}(\rho)\) has a double zero and \(A_1^{(5)}(\rho)\) has
+a triple zero at \(\rho=0\), the singularity of
+\(c_1(\rho)=-A_1^{(L)}(\rho)/A_0^{(L)}(\rho+1)\) is removable.  Near
+\(\rho=1\) (and \(\rho=1/2\) for \(L=5\)) every denominator
+\(A_0^{(L)}(\rho+m)\) (\(m\ge 1\)) is nonzero.  Because
+\(\deg A_j^{(L)}\le L=\deg A_0^{(L)}\), the recurrence ratios are
+uniformly bounded for large \(m\), so \(Y(t,\rho)\) converges locally
+uniformly on a punctured disk around \(t=0\) and satisfies
+\(\cH_L Y(t,\rho)=A_0^{(L)}(\rho)t^\rho\).  Evaluating \(Y(t,r)\) and
+\(\partial_\rho Y(t,r)\) at each double root \(r\in\{0,1\}\) yields two
+linearly independent pairs of solutions (with nonzero \(\log t\) term in
+each \(\partial_\rho Y(t,r)\)), plus the nonresonant solution
+\(Y(t,1/2)\) at \(L=5\).  Identifying the solution space with the dual
+of \(W_L\) (Theorem~\ref{thm:pf-exact-rank}) gives
+\[
+ T_{4,0}\sim J_2(1)\oplus J_2(1),
+ \qquad
+ T_{5,0}\sim J_2(1)\oplus J_2(1)\oplus J_1(-1).
+\]
+Writing \(J_2(1)\oplus J_2(1)=U\oplus V\), we have
+\(\bigwedge^2(U\oplus V)=\det U\oplus(U\otimes V)\oplus\det V\) with
+\(J_2(1)\otimes J_2(1)\sim J_3(1)\oplus J_1(1)\), so
+\(\bigwedge^2(T_{4,0})\) has Jordan partition \([3,1,1,1]\).  Removing
+the symplectic-invariant line (split off equivariantly in
+characteristic zero) yields
+\[
+ \operatorname{Jord}_u\bigl(\bigwedge\nolimits^2_0 W_4(1),\,0\bigr)=[3,1,1].
+\]
+
+\smallskip
+\noindent\emph{All singularities of \(W_5\).}
+At \(t=\infty\), Theorem~\ref{thm:pf-exact-rank} gives
+\(\operatorname{Jord}_u(W_5,\infty)=[5]\).  At \(t=0\), the Frobenius
+computation above gives \(\operatorname{Jord}_u(W_5,0)=[2,2,1]\).  At
+each nonzero finite critical value \(t_0\in\{4,16,36\}\),
+Proposition~\ref{prop:crit-vals} and Theorem~\ref{thm:permutohedral-res}
+show that the projective fiber \(\overline{X}_{5,t_0}\) has only
+isolated ordinary double points in \(T\) and is smooth along the
+boundary.  Choosing pairwise disjoint Milnor balls around these nodes,
+their vanishing spheres in the even-dimensional fiber (\(d=4\)) are
+pairwise orthogonal with self-intersection \(\pm 2\), so the
+Picard--Lefschetz monodromy \(T_{5,t_0}\) is a product of commuting
+reflections; hence \(T_{5,t_0}^2=\mathrm{Id}\) on \(H^4\) of an adjacent
+smooth fiber \(\overline{X}_{5,t}\) and therefore on \(W_5\), giving
+\(\operatorname{Jord}_u(W_5,t_0)=[1,1,1,1,1]\).  In fact, direct
+expansion of
+\(\cH_5=h_5^{(5)}(t)\theta^5+h_4^{(5)}(t)\theta^4+\cdots\) gives
+\(h_5^{(5)}(t)=(t-4)(t-16)(t-36)\) and
+\(h_4^{(5)}(t)=\frac{5}{2}(t(h_5^{(5)})'(t)-h_5^{(5)}(t))\), so Abel's
+identity yields the Euler Wronskian \(D(t)=C(t/h_5^{(5)}(t))^{5/2}\) and
+hence exact local determinants \(\det T_{5,s}=-1\) for
+\(s\in\{0,4,16,36\}\) and \(\det T_{5,\infty}=+1\).  Together with
+\(T_{5,t_0}^2=\mathrm{Id}\) and local exponents \(\{0,1,2,3,3/2\}\),
+each \(T_{5,t_0}\) for \(t_0\in\{4,16,36\}\) is a single orthogonal
+reflection on \(W_5\).  Thus the only unipotent Jordan partitions
+occurring anywhere on \(W_5\) are \(\{[5],[2,2,1],[1,1,1,1,1]\}\); in
+particular, \([3,1,1]\) never occurs.
+
+\smallskip
+\noindent\emph{Exclusion of correspondences and functional independence.}
+Let \(\overline{C}\) be the smooth projective model of \(C\), so
+\(\pi_5,\pi_4\) extend to finite surjective morphisms
+\(\overline{\pi}_5,\overline{\pi}_4\colon\overline{C}\to\PP^1\).
+Deleting finitely many branch points shows that each pullback preserves
+the connected geometric monodromy group, so
+\(H:=G_{\geom}^\circ(\pi_5^*W_5\oplus\pi_4^*W_4)\subseteq\SO_5\times\Sp_4\)
+surjects onto both factors.  If \(H\ne\SO_5\times\Sp_4\), Goursat's
+lemma gives a common nontrivial quotient of \(\SO_5\) and \(\Sp_4\).
+Since \(\SO_5\cong\mathrm{PSp}_4\) is centerless simple and
+\(\operatorname{Out}(\SO_5)=1\), there exists \(A\in\GL_5(\C)\) such
+that \(g_5=A(\bigwedge^2_0 g_4)A^{-1}\) for all \((g_5,g_4)\in H(\C)\).
+Choose any point \(x\in\overline{\pi}_4^{-1}(0)\subset\overline{C}\)
+(nonempty by surjectivity of \(\overline{\pi}_4\)).  Up to conjugacy,
+the joint local monodromy around \(x\) is
+\(h=(T_{5,\overline{\pi}_5(x)}^{e_5},T_{4,0}^{e_4})\) with ramification
+indices \(e_4,e_5\ge 1\).  Since the full joint monodromy group has
+finitely many connected components, \(h^M\in H(\C)\) for some \(M\ge 1\).
+In characteristic zero, raising to a positive power preserves the
+unipotent Jordan partition of a matrix, so
+\(g_5=A(\bigwedge^2_0 g_4)A^{-1}\) forces
+\(\operatorname{Jord}_u(W_5,\overline{\pi}_5(x))=[3,1,1]\), contradicting
+the classification of singular fibers of \(W_5\) above.  Hence
+\(H=\SO_5\times\Sp_4\).  For any rank-\(1\) twist
+\(\chi\) with local scalar \(\lambda\in\C^\times\), we have
+\((\lambda T)_u=T_u\), so no twisted isomorphism
+\(\pi_5^*W_5\cong\chi\otimes\pi_4^*(\bigwedge^2_0 W_4(1))\) can exist
+even after finite \'{e}tale base change.
+
+For~(ii), set \(B:=\bigoplus_{2\le k\le 4,\,i}\pi_{k,i}^*M_k\) and let
+\(\mathfrak{g}:=\Lie G_{\geom}^\circ(\pi_5^*W_5\oplus B)_\C\).  Writing
+\(\mathfrak{g}=\mathfrak{r}\rtimes\mathfrak{s}\) for a Levi
+decomposition, the semisimple Levi factor \(\mathfrak{s}\) contains a
+simple ideal \(\mathfrak{l}\cong\mathfrak{so}_5\) mapping isomorphically
+onto \(\Lie\SO_5\) on the \(\pi_5^*W_5\) block.  The projection of
+\(\mathfrak{l}\) to every \(2\)-loop and \(3\)-loop pure quotient
+vanishes by dimension (\(\dim\mathfrak{so}_5=10>3\)).  If
+\(\mathfrak{l}\) projected nontrivially onto some \(4\)-loop pure
+quotient \(\pi_{4,i}^*W_4\), that projection would be an isomorphism
+\(\mathfrak{l}\xrightarrow{\sim}\mathfrak{sp}_4\), forcing every other
+simple ideal of the Levi factor to commute with it and hence map to zero
+on \(\pi_{4,i}^*W_4\); the joint projection of \(\mathfrak{g}\) to
+\(\pi_5^*W_5\oplus\pi_{4,i}^*W_4\) would then be a graph, contradicting~(i).
+Hence \(\mathfrak{l}\) acts trivially on every pure quotient of \(B\)
+and maps into the abelian translation radical of each \(\pi_{k,i}^*M_k\);
+since \(\mathfrak{l}=[\mathfrak{l},\mathfrak{l}]\) is perfect, this map
+is zero.  Thus \(G_{\geom}^\circ(\pi_5^*W_5\oplus B)\) contains
+\(\SO_5\times\{1_B\}\).  Any putative algebraic relation of
+\(\bA_5(\pi_5)\) over \(K_C\) uses only finitely many algebraic
+functions in \(\overline{\C(C)}\), which become single-valued on a
+finite cover of \(U'\) without changing connected monodromy, and by
+Theorem~\ref{thm:all-loop-4d}(ii) each \(\bF_k(\pi_{k,i})\) is generated
+over \(\C(\pi_{k,i})\) by \(\bI_k(\pi_{k,i})\) and \(\C\).  Applying the Picard--Vessiot orbit calculation of
+Theorem~\ref{thm:pv-functional} to the independent \(\SO_5\)-factor
+fixing \(B\) yields the smooth \(4\)-dimensional polarization quadric
+\(X^{\mathsf T}H_5^{\dR}(\pi_5)^{-1}X=(2\pi i)^4 e_5 B_5^{-1}e_5^{\mathsf T}\),
+proving \(\trdeg_{K_C}K_C(\bA_5(\pi_5))=4\).
+\end{proof}
+
+\begin{corollary}[Classification of exceptional loop-order pairs under curve pullbacks]\label{cor:all-loop-correspondence}
+Let \(C/\C\) be any smooth irreducible algebraic curve, let
+\(S\subset\{2,3,4,\ldots\}\) be any finite set of pairwise distinct loop
+orders not containing both \(2\) and \(3\), and for each \(L\in S\) let
+\(\pi_L\colon C\to\PP^1\) be a nonconstant morphism.  On any nonempty
+Zariski open subset \(U\subset C\) over which every \(\pi_L^*W_L\)
+(\(L\in S\)) is smooth, one has
+\[
+ G_{\geom}^\circ\Bigl(\bigoplus_{L\in S}\pi_L^*W_L\Bigr)
+ =\prod_{L\in S}\bS_L,
+ \qquad
+ G_{\geom}^\circ\Bigl(\bigoplus_{L\in S}\pi_L^*M_L\Bigr)
+ =\prod_{L\in S}\bigl(\Ga^L\rtimes\bS_L\bigr).
+\]
+In particular, \(\{2,3\}\) is the unique pair of distinct loop orders
+admitting a cross-loop curve-pullback algebraic correspondence (i.e.\ a
+non-product connected geometric monodromy group) among the pure cut
+local systems of the equal-mass banana family; this sole exceptional
+pair is witnessed by the three-loop modular pullback
+\(\tau_{\mathrm{cov}}^*W_3\cong\Sym^2 W_2\)
+(Section~\ref{subsec:three-loop}) and its composites with two- and
+three-loop self-correspondences and isogenies.
+\end{corollary}
+
+\begin{proof}
+Pulling back along any nonconstant morphism \(\pi_L\colon C\to\PP^1\)
+retains finite-index monodromy and therefore preserves each connected
+factor \(\bS_L\), so any failure of the joint pure group to be the
+full product must pair two isomorphic simple Lie algebras among types
+\(C_a\) and \(B_b\).  By Cartan's classification, the only accidental
+isomorphisms between distinct loop orders are \(C_1\cong B_1\)
+(\(\{2,3\}\), excluded by hypothesis) and \(C_2\cong B_2\) (\(\{4,5\}\),
+ruled out by Theorem~\ref{thm:five-loop-correspondence}(i)), while the
+relative product follows from pairwise non-isomorphism of the
+irreducible translation radicals.
+
+Let \(\overline{C}\) be the smooth projective completion of \(C\), so
+each \(\pi_L\) extends to a finite surjective morphism
+\(\overline{\pi}_L\colon\overline{C}\to\PP^1\) of degree \(d_L\).
+Shrinking \(U\) by deleting finitely many points does not change
+monodromy images; for each \(L\in S\), let \(V_L\subset\mathcal{S}_L\)
+be the complement of the branch values of \(\overline{\pi}_L\) and
+\(\overline{\pi}_L(\overline{C}\setminus U)\).  Then
+\(\overline{\pi}_L^{-1}(V_L)\to V_L\) is a connected finite \'{e}tale
+cover of degree \(d_L\) and \(\pi_1(V_L)\twoheadrightarrow\pi_1(\mathcal{S}_L)\),
+so \([\pi_1(\mathcal{S}_L):(\pi_L)_*\pi_1(U)]\le d_L\).  Thus each
+pullback retains finite-index monodromy and the same connected Zariski
+closure: \(G_{\geom}^\circ(\pi_L^*W_L)=\bS_L\) and
+\(G_{\geom}^\circ(\pi_L^*M_L)=\Ga^L\rtimes\bS_L\) by
+Theorem~\ref{thm:big-monodromy}.
+
+Set \(G:=G_{\geom}^\circ(\bigoplus_{L\in S}\pi_L^*W_L)\) and
+\(\mathfrak{g}:=\Lie G_\C\subseteq\bigoplus_{L\in S}\mathfrak{s}_L\),
+where each \(\mathfrak{s}_L=\Lie(\bS_L)_\C\) is a \emph{simple} complex
+Lie algebra (\(\mathfrak{sp}_{2a}\) of type \(C_a\) for \(L=2a\),
+\(\mathfrak{so}_{2b+1}\) of type \(B_b\) for \(L=2b+1\)).  Every
+projection \(\mathfrak{g}\to\mathfrak{s}_L\) is surjective, so the
+solvable radical of \(\mathfrak{g}\) projects to zero in every factor
+and hence vanishes: \(\mathfrak{g}\) is semisimple.  In its
+decomposition into simple ideals, each \(\mathfrak{s}_L\) receives an
+isomorphism from a unique simple ideal of \(\mathfrak{g}\).  If two
+distinct \(L_1,L_2\in S\) received isomorphisms from the same simple
+ideal, then \(\mathfrak{s}_{L_1}\cong\mathfrak{s}_{L_2}\) and the
+projection of \(G\) to \(\bS_{L_1}\times\bS_{L_2}\) would be a proper
+graph subgroup.  Since \(\dim C_a=a(2a+1)\) and \(\dim B_b=b(2b+1)\) are
+strictly increasing in rank, Cartan's classification of simple complex
+Lie algebras leaves only two accidental isomorphisms between distinct
+loop orders: \(C_1\cong B_1\) (\(\{2,3\}\), excluded by hypothesis) and
+\(C_2\cong B_2\) (\(\{4,5\}\), ruled out by
+Theorem~\ref{thm:five-loop-correspondence}(i)).  Hence
+\(\mathfrak{g}=\bigoplus_{L\in S}\mathfrak{s}_L\) and
+\(G=\prod_{L\in S}\bS_L\).
+
+For the causal extensions (with one pullback \(\pi_L^*M_L\) per
+\(L\in S\)), the same unipotent-radical argument as in
+Proposition~\ref{prop:joint-geom} applies verbatim: the kernel of
+\(G_{\geom}^\circ(\bigoplus_{L\in S}\pi_L^*M_L)\twoheadrightarrow\prod_{L\in S}\bS_L\)
+is a \(\prod_{L\in S}\bS_L\)-submodule of
+\(\bigoplus_{L\in S}\Hom(W_L(-1),\Q(0))\), whose summands are pairwise
+non-isomorphic irreducible modules; omitting any summand \(L\) would
+make the surjection onto \(G_{\geom}^\circ(\pi_L^*M_L)\) factor
+through a reductive group, contradicting
+\(G_{\geom}^\circ(\pi_L^*M_L)=\Ga^L\rtimes\bS_L\).  Finally, the
+existence of a cross-loop correspondence for the exceptional pair
+\(\{2,3\}\) is established explicitly by
+\(\tau_{\mathrm{cov}}^*W_3\cong\Sym^2 W_2\) in
+Section~\ref{subsec:three-loop} (and composing with self-correspondences
+or isogenies preserves the non-product connected monodromy group).
+\end{proof}

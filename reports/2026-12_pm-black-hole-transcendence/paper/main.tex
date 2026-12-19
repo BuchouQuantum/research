@@ -1,0 +1,492 @@
+% !TeX program = pdflatex
+% Communications in Mathematical Physics (CMP) style long paper
+% Build (no shell-escape): latexmk -pdf -norc -no-shell-escape main.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.45cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,bm}
+\usepackage{booktabs,array,longtable,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!55!black,citecolor=teal!60!black,urlcolor=blue!55!black,bookmarksnumbered=true]{hyperref}
+
+\setlength{\emergencystretch}{2.5em}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\allowdisplaybreaks[2]
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{mainthmA}{Theorem A}
+\newtheorem*{mainthmB}{Theorem B}
+\newtheorem*{mainthmC}{Theorem C}
+\newtheorem*{mainthmD}{Theorem D}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Standing Hypothesis}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% Unified macros (one symbol per object)
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\et}{\mathrm{\acute{e}t}}
+\newcommand{\Betti}{\mathrm{B}}
+\newcommand{\PMT}{\mathcal{P}_{\mathrm{MT}}}
+\newcommand{\FMT}{F_{\mathrm{MT}}}
+\newcommand{\Fbg}{F_{\mathrm{bg}}}
+\newcommand{\PNori}{\mathcal{P}_{\mathrm{MT}}^{\mathrm{Nori}}}
+\newcommand{\FNori}{F_{\mathrm{MT}}^{\mathrm{Nori}}}
+\newcommand{\Fsol}{F_{\mathrm{sol},2}^{\mathrm{Nori}}}
+\newcommand{\MMNori}{\mathbf{MM}_{\mathrm{Nori}}}
+\newcommand{\Gmot}{G_{\mathrm{mot}}}
+\newcommand{\MTgrp}{\mathrm{MT}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\GSO}{\mathrm{GSO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\PSp}{\mathrm{PSp}}
+\newcommand{\PGSp}{\mathrm{PGSp}}
+\newcommand{\Zar}{\mathrm{Zar}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\Std}{\mathrm{Std}}
+\newcommand{\ban}{\mathrm{ban}}
+\newcommand{\Leg}{\mathrm{Leg}}
+\newcommand{\Had}{\mathrm{Had}}
+\newcommand{\Ap}{\mathrm{Ap}}
+\newcommand{\Baikov}{\mathrm{Baikov}}
+\newcommand{\PM}{\mathrm{PM}}
+\newcommand{\SF}{\mathrm{SF}}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\Swan}{\operatorname{Swan}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\tot}{\mathrm{tot}}
+\newcommand{\cons}{\mathrm{cons}}
+\newcommand{\rel}{\mathrm{rel}}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\phys}{\mathrm{phys}}
+
+\title{\textbf{Arithmetic Monodromy, Motivic Galois Groups, and\\ the Post-Minkowskian Transcendence Hierarchy\\ for Binary Black-Hole Scattering}}
+
+% === ARCHIVE:META:BEGIN ===
+\author{Shuaifan Cao\thanks{State Key Laboratory of Surface Physics, Institute of Nanoelectronics and Quantum Computing, and Department of Physics, Fudan University, Shanghai 200433, China; Shanghai Buchou Quantum Technology Co., Ltd}}
+\date{\today}
+% === ARCHIVE:META:END ===
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Post-Minkowskian expansions of spinless binary black-hole scattering generate motives of rising Hodge weight: mixed Tate polylogarithms through $3\PM$ and in $4\PM$ radiated energy, a Legendre elliptic family at $4\PM$, a hypergeometric Calabi--Yau threefold $V_{x^4}^{1\SF}$ at $5\PM$-$1\SF$, and an Ap\'ery K3 surface paired with a non-hypergeometric Calabi--Yau threefold $V_x^{2\SF}$ at $5\PM$-$2\SF$. Unconditionally, we construct smooth projective realizations and Nori motivic polarizations, prove a degree-$4$ Baikov correspondence with trivial residual twist $\eta = 1$, and continue rational Betti cycles across $\rho = 1-\gamma^2 = -1$. We likewise prove $4\PM$ positivity, Nesterenko/Chudnovsky transcendence, $5\PM$-$1\SF$ mirror non-vanishing on $(0,1)$, and a $5\PM$-$2\SF$ involution $I(x) = (1-x)/(1+x)$ enforcing $\mathcal{B}(f,g) = -1/(2\pi^3)$. Via a two-prime $\ell = 2$ local-spectral $\GSp_4$ criterion, cyclotomic-ratio Goursat separation, all-rational Ap\'ery rigidity, and a $2$-adic Frattini--Hilbert sieve, we determine unconditionally the exact $27$-dimensional Nori motivic Galois group $\mathscr{G}$ and connected $2$-adic monodromy $\mathscr{G}_{\Q_2}$ of $M_{\PM}(x)$ on explicit dense congruence families of moduli~$221$ and~$1309$ and a height natural density~$1$ locus in $(0,1)\cap\Q$, separate both $5\PM$ threefolds from the $4$-loop QFT banana motive at $x = 1/2$, and build a $5$-velocity $(\Sp_4)^{10}$ tower. Under a single Standing Period-Orbit Hypothesis---either~\cite[Theorem~7.3]{OAI26} or the classical mixed Nori Grothendieck Period Conjecture---we deduce zero-exception $4\PM$ physical transcendence and the five-level hierarchy over $\Fbg$; transcendence of full physical $5\PM$ observables remains open.
+\end{abstract}
+
+\tableofcontents
+
+\input{sec1_intro}
+\input{sec2_m4_and_mt}
+\input{sec3_4pm}
+\input{sec4_hadamard_baikov}
+\input{sec5_gsp4_goursat}
+\input{sec6_apery_orbits}
+\input{sec7_hierarchy_certificates}
+\input{sec8_open_problems}
+\input{app_errata}
+
+% === ARCHIVE:ACK:BEGIN ===
+\section*{Acknowledgments}
+% ARCHIVE:ACK_TEXT
+During the preparation of this work, the authors used AI-assisted reasoning and coding tools (Google Gemini and OpenAI Codex) to assist with proof exploration, auxiliary symbolic and numerical verification scripts, and LaTeX editing. All mathematical statements, proofs, references, and verification code were independently reviewed and verified by the authors, who take full responsibility for the content of the manuscript.
+% === ARCHIVE:ACK:END ===
+
+\begin{thebibliography}{99}
+
+\bibitem{AESZ}
+G.~Almkvist, C.~van~Enckevort, D.~van~Straten, and W.~Zudilin,
+\emph{Tables of Calabi--Yau equations},
+arXiv:math/0507430 [math.AG] (2005).
+
+\bibitem{And04}
+Y.~Andr\'e,
+\emph{Une introduction aux motifs (motifs purs, motifs mixtes, p\'eriodes)},
+Panoramas et Synth\`eses, vol.~17, Soci\'et\'e Math\'ematique de France, Paris, 2004.
+
+\bibitem{AGP15}
+S.~Arias-de-Reyna, W.~Gajda, and S.~Petersen,
+\emph{Big monodromy theorem for abelian varieties over finitely generated fields},
+J.\ Pure Appl.\ Algebra \textbf{219} (2015), no.~1, 206--220.
+
+\bibitem{SGA4}
+M.~Artin, A.~Grothendieck, and J.-L.~Verdier (eds.),
+\emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas} (SGA~4, Tome~3),
+Lecture Notes in Math., vol.~305, Springer, Berlin, 1973 (Expos\'es XII, XVII, and XVIII).
+
+\bibitem{Bat94}
+V.~V.~Batyrev,
+\emph{Dual polyhedra and mirror symmetry for Calabi--Yau hypersurfaces in toric varieties},
+J.\ Algebraic Geom.\ \textbf{3} (1994), no.~3, 493--535.
+
+\bibitem{BH89}
+F.~Beukers and G.~Heckman,
+\emph{Monodromy for the hypergeometric function ${}_n F_{n-1}$},
+Invent.\ Math.\ \textbf{95} (1989), no.~2, 325--354.
+
+\bibitem{BP84}
+F.~Beukers and C.~A.~M.~Peters,
+\emph{A family of K3 surfaces and $\zeta(3)$},
+J.\ Reine Angew.\ Math.\ \textbf{351} (1984), 42--54.
+
+\bibitem{BKV15}
+S.~Bloch, M.~Kerr, and P.~Vanhove,
+\emph{A Feynman integral via higher normal functions},
+Compos.\ Math.\ \textbf{151} (2015), no.~12, 2329--2375.
+
+\bibitem{BKV17}
+S.~Bloch, M.~Kerr, and P.~Vanhove,
+\emph{Local mirror symmetry and the sunset Feynman integral},
+Adv.\ Theor.\ Math.\ Phys.\ \textbf{21} (2017), no.~6, 1373--1453.
+
+\bibitem{BDFKN22}
+K.~B\"onisch, C.~Duhr, F.~Fischbach, A.~Klemm, and C.~Nega,
+\emph{Feynman integrals in dimensional regularization and extensions of Calabi--Yau motives},
+JHEP \textbf{09} (2022), 156, arXiv:2108.05310 [hep-th].
+
+\bibitem{Bou98}
+N.~Bourbaki,
+\emph{Lie Groups and Lie Algebras, Chapters~1--3},
+Elements of Mathematics, Springer, Berlin, 1998.
+
+\bibitem{Bro12}
+F.~Brown,
+\emph{Mixed Tate motives over $\Z$},
+Ann.\ of Math.\ (2) \textbf{175} (2012), no.~2, 949--976.
+
+\bibitem{Bro17}
+F.~Brown,
+\emph{Feynman amplitudes, coaction principle, and cosmic Galois group},
+Commun.\ Number Theory Phys.\ \textbf{11} (2017), no.~3, 453--556.
+
+\bibitem{BD21}
+F.~Brown and C.~Dupont,
+\emph{Single-valued integration and superstring amplitudes in genus zero},
+Comm.\ Math.\ Phys.\ \textbf{382} (2021), no.~2, 815--874.
+
+\bibitem{BS12}
+F.~Brown and O.~Schnetz,
+\emph{A K3 in $\phi^4$},
+Duke Math.\ J.\ \textbf{161} (2012), no.~10, 1817--1862.
+
+\bibitem{CT12}
+A.~Cadoret and A.~Tamagawa,
+\emph{A uniform open image theorem for $\ell$-adic representations, I},
+Duke Math.\ J.\ \textbf{161} (2012);
+\emph{II}, Duke Math.\ J.\ \textbf{162} (2013).
+
+\bibitem{Chu76}
+G.~V.~Chudnovsky,
+\emph{Algebraic independence of constants connected with the exponential and the elliptic functions},
+Dokl.\ Akad.\ Nauk Ukrain.\ SSR Ser.\ A (1976), 698--701, 767.
+
+\bibitem{Chu80}
+G.~V.~Chudnovsky,
+\emph{Algebraic independence of values of exponential and elliptic functions},
+in \emph{Proceedings of the International Congress of Mathematicians} (Helsinki, 1978), Vol.~I,
+Academia Scientiarum Fennica, Helsinki, 1980, pp.~339--350.
+
+\bibitem{Coh81}
+S.~D.~Cohen,
+\emph{The distribution of Galois groups and Hilbert's irreducibility theorem},
+Proc.\ London Math.\ Soc.\ (3) \textbf{43} (1981), no.~2, 227--250.
+
+\bibitem{CLS11}
+D.~A.~Cox, J.~B.~Little, and H.~K.~Schenck,
+\emph{Toric Varieties},
+Graduate Studies in Mathematics, vol.~124, Amer.\ Math.\ Soc., Providence, RI, 2011.
+
+\bibitem{Del71}
+P.~Deligne,
+\emph{Th\'eorie de Hodge.\ II},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{40} (1971), 5--57.
+
+\bibitem{Del74}
+P.~Deligne,
+\emph{Th\'eorie de Hodge.\ III},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{44} (1974), 5--77.
+
+\bibitem{Del77}
+P.~Deligne (with J.-F.~Boutot, A.~Grothendieck, L.~Illusie, and J.-L.~Verdier),
+\emph{Cohomologie \'etale} (SGA~$4\frac{1}{2}$),
+Lecture Notes in Math., vol.~569, Springer, Berlin, 1977.
+
+\bibitem{Del79}
+P.~Deligne,
+\emph{Valeurs de fonctions $L$ et p\'eriodes d'int\'egrales},
+in \emph{Automorphic Forms, Representations and $L$-Functions}, Part~2,
+Proc.\ Sympos.\ Pure Math., vol.~33, Amer.\ Math.\ Soc., Providence, RI, 1979, pp.~313--346.
+
+\bibitem{Del80}
+P.~Deligne,
+\emph{La conjecture de Weil.\ II},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{52} (1980), 137--252.
+
+\bibitem{Del89}
+P.~Deligne,
+\emph{Le groupe fondamental de la droite projective moins trois points},
+in \emph{Galois Groups over $\Q$}, MSRI Publ., vol.~16, Springer, New York, 1989, pp.~79--297.
+
+\bibitem{Die02}
+L.~V.~Dieulefait,
+\emph{Explicit determination of the images of the Galois representations attached to abelian surfaces with $\End(A) = \Z$},
+Experiment.\ Math.\ \textbf{11} (2002), no.~4, 503--512.
+
+\bibitem{DDMS99}
+J.~D.~Dixon, M.~P.~F.~du~Sautoy, A.~Mann, and D.~Segal,
+\emph{Analytic Pro-$p$ Groups}, 2nd ed.,
+Cambridge Studies in Advanced Mathematics, vol.~61, Cambridge Univ.\ Press, Cambridge, 1999.
+
+\bibitem{DKLNP23}
+C.~Dlapa, G.~K\"alin, Z.~Liu, J.~Neef, and R.~A.~Porto,
+\emph{Radiation reaction and gravitational waves at fourth post-Minkowskian order},
+Phys.\ Rev.\ Lett.\ \textbf{130} (2023), 101401, arXiv:2210.05541 [hep-th] (with ancillary file \texttt{anc-4pm.m}).
+
+\bibitem{DKLP23}
+C.~Dlapa, G.~K\"alin, Z.~Liu, and R.~A.~Porto,
+\emph{Bootstrapping the relativistic two-body problem},
+JHEP \textbf{08} (2023), 109, arXiv:2304.01275 [hep-th].
+
+\bibitem{DJKMNPSU25}
+M.~Driesse, G.~U.~Jakobsen, A.~Klemm, G.~Mogull, C.~Nega, J.~Plefka, B.~Sauer, and J.~Usovitsch,
+\emph{Emergence of Calabi--Yau manifolds in high-precision black-hole scattering},
+Nature \textbf{641} (2025), 603--607, arXiv:2411.11846 [hep-th].
+
+\bibitem{Fal83}
+G.~Faltings,
+\emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern},
+Invent.\ Math.\ \textbf{73} (1983), 349--366; Erratum, Invent.\ Math.\ \textbf{75} (1984), 381--382.
+
+\bibitem{FMW24}
+H.~Frellesvig, R.~Morales, and M.~Wilhelm,
+\emph{Calabi--Yau meets gravity: a Calabi--Yau threefold at fifth post-Minkowskian order},
+Phys.\ Rev.\ Lett.\ \textbf{132} (2024), 201602, arXiv:2312.11371 [hep-th].
+
+\bibitem{Ful98}
+W.~Fulton,
+\emph{Intersection Theory}, 2nd ed.,
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~2, Springer, Berlin, 1998.
+
+\bibitem{Gre87}
+J.~Greene,
+\emph{Hypergeometric functions over finite fields},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{301} (1987), no.~1, 77--101.
+
+\bibitem{Gro66}
+A.~Grothendieck,
+\emph{On the de Rham cohomology of algebraic varieties},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{29} (1966), 95--103.
+
+\bibitem{Hal11}
+C.~Hall,
+\emph{An open-image theorem for a general class of abelian varieties},
+Bull.\ Lond.\ Math.\ Soc.\ \textbf{43} (2011), no.~4, 703--711.
+
+\bibitem{Har77}
+R.~Hartshorne,
+\emph{Algebraic Geometry},
+Graduate Texts in Math., vol.~52, Springer, New York, 1977.
+
+\bibitem{HMS17}
+A.~Huber and S.~M\"uller-Stach,
+\emph{Periods and Nori Motives},
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~65, Springer, Cham, 2017.
+
+\bibitem{HV05}
+K.~Hulek and H.~Verrill,
+\emph{On modularity of rigid and nonrigid Calabi--Yau varieties associated to the root lattice $A_4$},
+Nagoya Math.\ J.\ \textbf{179} (2005), 103--146.
+
+\bibitem{Kat90}
+N.~M.~Katz,
+\emph{Exponential Sums and Differential Equations},
+Annals of Mathematics Studies, vol.~124, Princeton Univ.\ Press, Princeton, NJ, 1990.
+
+\bibitem{Kat96}
+N.~M.~Katz,
+\emph{Rigid Local Systems},
+Annals of Mathematics Studies, vol.~139, Princeton Univ.\ Press, Princeton, NJ, 1996.
+
+\bibitem{KNSP24}
+A.~Klemm, C.~Nega, B.~Sauer, and J.~Plefka,
+\emph{Calabi--Yau periods for black hole scattering in classical general relativity},
+Phys.\ Rev.\ D \textbf{109} (2024), 124046, arXiv:2401.07899 [hep-th].
+
+\bibitem{KZ01}
+M.~Kontsevich and D.~Zagier,
+\emph{Periods},
+in \emph{Mathematics Unlimited---2001 and Beyond}, Springer, Berlin, 2001, pp.~771--808.
+
+\bibitem{LP92}
+M.~Larsen and R.~Pink,
+\emph{On $\ell$-independence of algebraic monodromy groups in compatible systems of representations},
+Invent.\ Math.\ \textbf{107} (1992), no.~3, 603--636.
+
+\bibitem{LP95}
+M.~Larsen and R.~Pink,
+\emph{Abelian varieties, $\ell$-adic representations, and $\ell$-independence},
+Math.\ Ann.\ \textbf{302} (1995), no.~3, 561--579.
+
+\bibitem{Loe17}
+D.~Loeffler,
+\emph{Images of adelic Galois representations for modular forms},
+Glasg.\ Math.\ J.\ \textbf{59} (2017), no.~1, 11--25.
+
+\bibitem{Lom16}
+D.~Lombardo,
+\emph{Explicit surjectivity of Galois representations for abelian surfaces and $\GL_2$-varieties},
+J.\ Algebra \textbf{460} (2016), 26--59.
+
+\bibitem{Lom18}
+D.~Lombardo,
+\emph{Galois representations attached to abelian varieties of CM type},
+Bull.\ Soc.\ Math.\ France \textbf{146} (2018), no.~1, 209--235.
+
+\bibitem{Nes96}
+Yu.~V.~Nesterenko,
+\emph{Modular functions and transcendence questions},
+Sb.\ Math.\ \textbf{187} (1996), no.~9, 1319--1348.
+
+\bibitem{OAI26}
+OpenAI,
+\emph{Monodromy and algebraic relations among periods},
+preprint, December~9, 2026.
+
+\bibitem{PS89}
+C.~A.~M.~Peters and J.~Stienstra,
+\emph{A pencil of K3-surfaces related to Ap\'ery's recurrence for $\zeta(3)$ and Fermi surfaces for potential zero},
+in \emph{Arithmetic of Complex Manifolds} (Erlangen, 1988),
+Lecture Notes in Math., vol.~1399, Springer, Berlin, 1989, pp.~110--127.
+
+\bibitem{PWW23}
+S.~P\"ogel, X.~Wang, and S.~Weinzierl,
+\emph{The three-loop equal-mass banana integral in $\varepsilon$-factorised form with meromorphic modular forms},
+JHEP \textbf{09} (2022), 062; and \emph{Bananas of equal mass: any loop, any order in the dimensional regularisation parameter},
+JHEP \textbf{04} (2023), 117.
+
+\bibitem{Rib75}
+K.~A.~Ribet,
+\emph{On $\ell$-adic representations attached to modular forms},
+Invent.\ Math.\ \textbf{28} (1975), 245--275.
+
+\bibitem{Sch88}
+C.~Schoen,
+\emph{On fiber products of rational elliptic surfaces with section},
+Math.\ Z.\ \textbf{197} (1988), no.~2, 177--200.
+
+\bibitem{Ser72}
+J.-P.~Serre,
+\emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques},
+Invent.\ Math.\ \textbf{15} (1972), 259--331.
+
+\bibitem{Ser86}
+J.-P.~Serre,
+\emph{Lettres \`a Ken Ribet du 1/1/1981 et du 29/1/1981},
+and \emph{Lettre \`a Marie-France Vign\'eras du 10/2/1986},
+in \emph{\OE uvres / Collected Papers}, Vol.~IV, Springer, Berlin, 2000.
+
+\bibitem{Ser97}
+J.-P.~Serre,
+\emph{Lectures on the Mordell--Weil Theorem}, 3rd ed.,
+Aspects of Mathematics, E15, Vieweg, Braunschweig, 1997.
+
+\bibitem{Ser08}
+J.-P.~Serre,
+\emph{Topics in Galois Theory}, 2nd ed.,
+Research Notes in Mathematics, vol.~1, A~K~Peters, Wellesley, MA, 2008.
+
+\bibitem{vSt18}
+D.~van~Straten,
+\emph{Calabi--Yau operators},
+in \emph{Uniformization, Riemann--Hilbert Correspondence, Calabi--Yau Manifolds \& Picard--Fuchs Equations},
+Adv.\ Lect.\ Math., vol.~42, Int.\ Press, Somerville, MA, 2018, pp.~401--451.
+
+\bibitem{Vel71}
+J.~V\'elu,
+\emph{Isog\'enies entre courbes elliptiques},
+C.\ R.\ Acad.\ Sci.\ Paris S\'er.\ A-B \textbf{273} (1971), A238--A241.
+
+\bibitem{Ver96}
+H.~A.~Verrill,
+\emph{Root lattices and pencils of varieties},
+J.\ Math.\ Kyoto Univ.\ \textbf{36} (1996), no.~2, 423--446.
+
+\bibitem{Zar00}
+Yu.~G.~Zarhin,
+\emph{Hyperelliptic Jacobians without complex multiplication},
+Math.\ Res.\ Lett.\ \textbf{7} (2000), no.~1, 123--132.
+
+\bibitem{Zei91}
+D.~Zeilberger,
+\emph{The method of creative telescoping},
+J.\ Symbolic Comput.\ \textbf{11} (1991), no.~3, 195--204.
+
+\bibitem{Zuc79}
+S.~Zucker,
+\emph{Hodge theory with degenerating coefficients: $L_2$ cohomology in the Poincar\'e metric},
+Ann.\ of Math.\ (2) \textbf{109} (1979), no.~3, 415--476.
+
+\bibitem{Zyw22}
+D.~Zywina,
+\emph{Determining monodromy groups of abelian varieties},
+arXiv:2009.07441 [math.NT] (2020/2022).
+
+\end{thebibliography}
+
+\end{document}
